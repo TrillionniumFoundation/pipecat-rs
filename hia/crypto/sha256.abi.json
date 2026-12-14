@@ -1,0 +1,19 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "expected_exports": [
+    "pc_sha256_scratch_bytes",
+    "pc_hmac_sha256_scratch_bytes",
+    "pc_sha256",
+    "pc_hmac_sha256"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_sha256",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_hmac_sha256",
+      "max_extent": 1048576
+    }
+  ]
+}

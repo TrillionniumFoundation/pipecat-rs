@@ -69,6 +69,8 @@ Tests compile sources and execute the emitted libraries.
 - `numeric/`: integer-only [binary64 operations](docs/float64_ops.md), including
   nearest-even arithmetic, saturating integer conversion and comparison, plus
   [finite decimal parsing](docs/decimal64.md) with exact rounding.
+- `crypto/`: [SHA-256 and HMAC-SHA256](docs/sha256.md), including native key
+  reduction, padding and caller-visible scratch erasure.
 - [`text/`](text/README.md): fragment and complete markup handling, original
   text-run grouping and Unicode scalar cursor operations.
 
