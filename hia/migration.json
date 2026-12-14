@@ -1008,17 +1008,17 @@
       "area": "Native I/O and asynchronous payload/task ownership",
       "status": "OPEN",
       "closure_criteria": "Compose the verified HIA owners with a pinned native carrier and execute real partial-write, clock, readiness, EOF, cancellation and retirement tests.",
-      "evidence": "docs/effect_runtime.md; docs/runtime_integration.md",
-      "qualified_slice": "Direct HIA single-channel ownership plus an explicit static Linux assembly syscall carrier; real partial-write, EAGAIN, EINTR, CLOCK_MONOTONIC deadline, EOF, cancellation and descriptor-retirement executions.",
-      "remaining_work": "Connect owned frame queues, concurrent task generations, lifecycle effects and actual transport/provider/device routes; replace the explicit assembly carrier before claiming whole-program HIA."
+      "evidence": "docs/queued_worker.md; docs/effect_runtime.md; docs/runtime_integration.md",
+      "qualified_slice": "Direct HIA single-channel and queued-byte ownership with explicit static Linux assembly syscall carriers. The queued worker executes actual queue publication/dequeue, immutable body references, independently settled write attempts, leases, partial writes, EAGAIN, EINTR, CLOCK_MONOTONIC deadlines, EOF, cancellation, broken output and descriptor retirement, including child-before-root terminal publication/cleanup.",
+      "remaining_work": "Generalize beyond the bounded sequential opaque-byte profile to concurrent task generations, complete typed frame/processor effects and actual HTTP/TLS/WebSocket/provider/device routes. Replace the explicit assembly carriers before claiming whole-program HIA."
     },
     {
       "id": "FRAME_AND_PIPELINE_PARITY",
       "area": "Complete frame payloads and pipeline lifecycle",
       "status": "OPEN",
       "closure_criteria": "Port all payload/value contracts, fanout/switching/task ownership and lifecycle behavior; compare original integration observations, not only kernel calls.",
-      "evidence": "docs/owned_composition.md; docs/composition_queue.md; docs/payload_arena.md; docs/lifecycle_commit.md",
-      "qualified_slice": "Native membership, graceful commit, actual output queue publication/ACK and immutable payload references/leases are composed. Caller, staged and queued accounts transfer actual references; publication failure and retirement release inside HIA. Bounded root-plus-seven-child profile; full frame profiles, arbitrary processor execution and task effects remain open."
+      "evidence": "docs/queued_worker.md; docs/owned_composition.md; docs/composition_queue.md; docs/payload_arena.md; docs/lifecycle_commit.md",
+      "qualified_slice": "Native membership, graceful commit, actual output queue publication/ACK and immutable payload references/leases are composed. Caller, staged and queued accounts transfer actual references; publication failure and retirement release inside HIA. Bounded root-plus-seven-child profile; full frame profiles, arbitrary processor execution and task effects remain open. A bounded sequential queued byte worker now executes the actual body/queue/lease/write/retirement chain, with root and child terminal payloads; this does not establish arbitrary processor execution or full typed payload parity."
     },
     {
       "id": "AUDIO_AND_MODELS",
@@ -1061,7 +1061,8 @@
   "reference_retirement_allowed": false,
   "native_runtime_components": [
     "runtime/effect_owner",
-    "runtime/payload_arena"
+    "runtime/payload_arena",
+    "runtime/queued_worker"
   ],
   "native_numeric_components": [
     "numeric/float64_ops",

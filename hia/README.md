@@ -57,7 +57,8 @@ Tests compile sources and execute the emitted libraries.
 - `runtime/`: an executed [read/write/readiness effect owner](docs/effect_runtime.md)
   with actual short-write, backpressure, cancellation, clock and retirement cases,
   plus a [native immutable payload arena](docs/payload_arena.md) with references
-  and separately retained I/O leases.
+  and separately retained I/O leases, now joined by a [queued byte worker](docs/queued_worker.md)
+  with actual native queue publication, payload leases, short writes and terminal cleanup.
 - `numeric/`: integer-only [binary64 operations](docs/float64_ops.md), including
   nearest-even arithmetic, saturating integer conversion and comparison, plus
   [finite decimal parsing](docs/decimal64.md) with exact rounding.

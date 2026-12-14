@@ -1,0 +1,16 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "core/owned_composition"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_queued_worker_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_queued_worker_step",
+      "max_extent": 1048576
+    }
+  ]
+}
