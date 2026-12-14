@@ -1093,7 +1093,8 @@
   ],
   "native_numeric_components": [
     "numeric/float64_ops",
-    "numeric/decimal64"
+    "numeric/decimal64",
+    "numeric/float64_sqrt"
   ],
   "native_crypto_components": [
     "crypto/sha256"

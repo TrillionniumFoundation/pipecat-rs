@@ -1,0 +1,116 @@
+hia-asm.v1 hepta.hia.program.v8 pipecat_float64_sqrt
+
+fn pc_f64_sqrt(value:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(value:u64)
+  mask:u64 = const() {"value":9223372036854775807}
+  zero:u64 = const() {"value":0}
+  absolute:u64 = bit.and(value,mask)
+  empty:bool = compare.eq(absolute,zero)
+  branch empty same(value) sign(value,absolute)
+block same(same__value:u64)
+  ret(same__value)
+block sign(sign__value:u64,sign__absolute:u64)
+  sign__signbit:u64 = const() {"value":9223372036854775808}
+  sign__zero:u64 = const() {"value":0}
+  sign__sign:u64 = bit.and(sign__value,sign__signbit)
+  sign__negative:bool = compare.ne(sign__sign,sign__zero)
+  branch sign__negative nan() classify(sign__value,sign__absolute)
+block classify(classify__value:u64,classify__absolute:u64)
+  classify__infinity:u64 = const() {"value":9218868437227405312}
+  classify__special:bool = compare.ge(classify__absolute,classify__infinity)
+  branch classify__special special(classify__value,classify__absolute) finite(classify__value)
+block special(special__value:u64,special__absolute:u64)
+  special__infinity:u64 = const() {"value":9218868437227405312}
+  special__inf:bool = compare.eq(special__absolute,special__infinity)
+  branch special__inf same(special__value) nan()
+block nan()
+  nan__quiet:u64 = const() {"value":9221120237041090560}
+  ret(nan__quiet)
+block finite(finite__value:u64)
+  finite__exponent:i64 = call(finite__value) {"function":"_f64_exponent"}
+  finite__significand:u64 = call(finite__value) {"function":"_f64_significand"}
+  finite__one:i64 = const() {"value":1}
+  finite__zero:i64 = const() {"value":0}
+  finite__two:i64 = const() {"value":2}
+  finite__odd:i64 = bit.and(finite__exponent,finite__one)
+  finite__is_odd:bool = compare.ne(finite__odd,finite__zero)
+  finite__one_u:u64 = const() {"value":1}
+  finite__doubled:u64 = int.shl.checked(finite__significand,finite__one_u)
+  finite__normalized:u64 = select(finite__is_odd,finite__doubled,finite__significand)
+  finite__even:i64 = int.sub.wrap(finite__exponent,finite__odd)
+  finite__half:i64 = int.div.checked(finite__even,finite__two)
+  finite__ten:u64 = const() {"value":10}
+  finite__shift:u64 = const() {"value":54}
+  finite__high:u64 = int.shr.checked(finite__normalized,finite__ten)
+  finite__low:u64 = int.shl.checked(finite__normalized,finite__shift)
+  finite__zero_u:u64 = const() {"value":0}
+  jump loop(finite__high,finite__low,finite__shift,finite__zero_u,finite__zero_u,finite__half)
+block loop(loop__high:u64,loop__low:u64,loop__left:u64,loop__root:u64,loop__remainder:u64,loop__half:i64)
+  loop__zero:u64 = const() {"value":0}
+  loop__done:bool = compare.eq(loop__left,loop__zero)
+  branch loop__done round(loop__root,loop__remainder,loop__half) next(loop__high,loop__low,loop__left,loop__root,loop__remainder,loop__half)
+block next(next__high:u64,next__low:u64,next__left:u64,next__root:u64,next__remainder:u64,next__half:i64)
+  next__one:u64 = const() {"value":1}
+  next__two:u64 = const() {"value":2}
+  next__sixtyfour:u64 = const() {"value":64}
+  next__following:u64 = int.sub.wrap(next__left,next__one)
+  next__shift:u64 = int.mul.wrap(next__following,next__two)
+  next__upper:bool = compare.ge(next__shift,next__sixtyfour)
+  branch next__upper highpair(next__high,next__low,next__following,next__root,next__remainder,next__half,next__shift) lowpair(next__high,next__low,next__following,next__root,next__remainder,next__half,next__shift)
+block highpair(highpair__high:u64,highpair__low:u64,highpair__left:u64,highpair__root:u64,highpair__remainder:u64,highpair__half:i64,highpair__shift:u64)
+  highpair__sixtyfour:u64 = const() {"value":64}
+  highpair__offset:u64 = int.sub.wrap(highpair__shift,highpair__sixtyfour)
+  highpair__pair:u64 = int.shr.checked(highpair__high,highpair__offset)
+  jump step(highpair__high,highpair__low,highpair__left,highpair__root,highpair__remainder,highpair__half,highpair__pair)
+block lowpair(lowpair__high:u64,lowpair__low:u64,lowpair__left:u64,lowpair__root:u64,lowpair__remainder:u64,lowpair__half:i64,lowpair__shift:u64)
+  lowpair__pair:u64 = int.shr.checked(lowpair__low,lowpair__shift)
+  jump step(lowpair__high,lowpair__low,lowpair__left,lowpair__root,lowpair__remainder,lowpair__half,lowpair__pair)
+block step(step__high:u64,step__low:u64,step__left:u64,step__root:u64,step__remainder:u64,step__half:i64,step__pair:u64)
+  step__one:u64 = const() {"value":1}
+  step__two:u64 = const() {"value":2}
+  step__three:u64 = const() {"value":3}
+  step__digit:u64 = bit.and(step__pair,step__three)
+  step__shifted:u64 = int.shl.checked(step__remainder,step__two)
+  step__full:u64 = bit.or(step__shifted,step__digit)
+  step__root4:u64 = int.shl.checked(step__root,step__two)
+  step__trial:u64 = bit.or(step__root4,step__one)
+  step__enough:bool = compare.ge(step__full,step__trial)
+  step__subtracted:u64 = int.sub.wrap(step__full,step__trial)
+  step__remaining:u64 = select(step__enough,step__subtracted,step__full)
+  step__nextroot:u64 = int.shl.checked(step__root,step__one)
+  step__roundedroot:u64 = bit.or(step__nextroot,step__one)
+  step__selected:u64 = select(step__enough,step__roundedroot,step__nextroot)
+  jump loop(step__high,step__low,step__left,step__selected,step__remaining,step__half)
+block round(round__root:u64,round__remainder:u64,round__half:i64)
+  round__zero:u64 = const() {"value":0}
+  round__one:u64 = const() {"value":1}
+  round__guard:u64 = bit.and(round__root,round__one)
+  round__integer:u64 = int.shr.checked(round__root,round__one)
+  round__odd:u64 = bit.and(round__integer,round__one)
+  round__guard_set:bool = compare.ne(round__guard,round__zero)
+  round__odd_set:bool = compare.ne(round__odd,round__zero)
+  round__sticky:bool = compare.ne(round__remainder,round__zero)
+  round__above:bool = bool.or(round__odd_set,round__sticky)
+  round__increment:bool = bool.and(round__guard_set,round__above)
+  round__plus:u64 = int.add.wrap(round__integer,round__one)
+  round__rounded:u64 = select(round__increment,round__plus,round__integer)
+  round__limit:u64 = const() {"value":9007199254740992}
+  round__carry:bool = compare.eq(round__rounded,round__limit)
+  branch round__carry carry(round__rounded,round__half) pack(round__rounded,round__half)
+block carry(carry__integer:u64,carry__half:i64)
+  carry__one:u64 = const() {"value":1}
+  carry__one_i:i64 = const() {"value":1}
+  carry__shifted:u64 = int.shr.checked(carry__integer,carry__one)
+  carry__higher:i64 = int.add.wrap(carry__half,carry__one_i)
+  jump pack(carry__shifted,carry__higher)
+block pack(pack__integer:u64,pack__half:i64)
+  pack__bias:i64 = const() {"value":1023}
+  pack__biased:i64 = int.add.wrap(pack__half,pack__bias)
+  pack__exponent:u64 = int.cast(pack__biased) {"mode":"wrap"}
+  pack__shift:u64 = const() {"value":52}
+  pack__expbits:u64 = int.shl.checked(pack__exponent,pack__shift)
+  pack__mask:u64 = const() {"value":4503599627370495}
+  pack__fraction:u64 = bit.and(pack__integer,pack__mask)
+  pack__result:u64 = bit.or(pack__expbits,pack__fraction)
+  ret(pack__result)
+end

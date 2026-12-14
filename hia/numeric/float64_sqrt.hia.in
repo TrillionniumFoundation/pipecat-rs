@@ -1,0 +1,114 @@
+fn pc_f64_sqrt(value:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(value:u64)
+  mask:u64 = const() {"value":9223372036854775807}
+  zero:u64 = const() {"value":0}
+  absolute:u64 = bit.and(value,mask)
+  empty:bool = compare.eq(absolute,zero)
+  branch empty same(value) sign(value,absolute)
+block same(value:u64)
+  ret(value)
+block sign(value:u64,absolute:u64)
+  signbit:u64 = const() {"value":9223372036854775808}
+  zero:u64 = const() {"value":0}
+  sign:u64 = bit.and(value,signbit)
+  negative:bool = compare.ne(sign,zero)
+  branch negative nan() classify(value,absolute)
+block classify(value:u64,absolute:u64)
+  infinity:u64 = const() {"value":9218868437227405312}
+  special:bool = compare.ge(absolute,infinity)
+  branch special special(value,absolute) finite(value)
+block special(value:u64,absolute:u64)
+  infinity:u64 = const() {"value":9218868437227405312}
+  inf:bool = compare.eq(absolute,infinity)
+  branch inf same(value) nan()
+block nan()
+  quiet:u64 = const() {"value":9221120237041090560}
+  ret(quiet)
+block finite(value:u64)
+  exponent:i64 = call(value) {"function":"_f64_exponent"}
+  significand:u64 = call(value) {"function":"_f64_significand"}
+  one:i64 = const() {"value":1}
+  zero:i64 = const() {"value":0}
+  two:i64 = const() {"value":2}
+  odd:i64 = bit.and(exponent,one)
+  is_odd:bool = compare.ne(odd,zero)
+  one_u:u64 = const() {"value":1}
+  doubled:u64 = int.shl.checked(significand,one_u)
+  normalized:u64 = select(is_odd,doubled,significand)
+  even:i64 = int.sub.wrap(exponent,odd)
+  half:i64 = int.div.checked(even,two)
+  ten:u64 = const() {"value":10}
+  shift:u64 = const() {"value":54}
+  high:u64 = int.shr.checked(normalized,ten)
+  low:u64 = int.shl.checked(normalized,shift)
+  zero_u:u64 = const() {"value":0}
+  jump loop(high,low,shift,zero_u,zero_u,half)
+block loop(high:u64,low:u64,left:u64,root:u64,remainder:u64,half:i64)
+  zero:u64 = const() {"value":0}
+  done:bool = compare.eq(left,zero)
+  branch done round(root,remainder,half) next(high,low,left,root,remainder,half)
+block next(high:u64,low:u64,left:u64,root:u64,remainder:u64,half:i64)
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  sixtyfour:u64 = const() {"value":64}
+  following:u64 = int.sub.wrap(left,one)
+  shift:u64 = int.mul.wrap(following,two)
+  upper:bool = compare.ge(shift,sixtyfour)
+  branch upper highpair(high,low,following,root,remainder,half,shift) lowpair(high,low,following,root,remainder,half,shift)
+block highpair(high:u64,low:u64,left:u64,root:u64,remainder:u64,half:i64,shift:u64)
+  sixtyfour:u64 = const() {"value":64}
+  offset:u64 = int.sub.wrap(shift,sixtyfour)
+  pair:u64 = int.shr.checked(high,offset)
+  jump step(high,low,left,root,remainder,half,pair)
+block lowpair(high:u64,low:u64,left:u64,root:u64,remainder:u64,half:i64,shift:u64)
+  pair:u64 = int.shr.checked(low,shift)
+  jump step(high,low,left,root,remainder,half,pair)
+block step(high:u64,low:u64,left:u64,root:u64,remainder:u64,half:i64,pair:u64)
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  digit:u64 = bit.and(pair,three)
+  shifted:u64 = int.shl.checked(remainder,two)
+  full:u64 = bit.or(shifted,digit)
+  root4:u64 = int.shl.checked(root,two)
+  trial:u64 = bit.or(root4,one)
+  enough:bool = compare.ge(full,trial)
+  subtracted:u64 = int.sub.wrap(full,trial)
+  remaining:u64 = select(enough,subtracted,full)
+  nextroot:u64 = int.shl.checked(root,one)
+  roundedroot:u64 = bit.or(nextroot,one)
+  selected:u64 = select(enough,roundedroot,nextroot)
+  jump loop(high,low,left,selected,remaining,half)
+block round(root:u64,remainder:u64,half:i64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  guard:u64 = bit.and(root,one)
+  integer:u64 = int.shr.checked(root,one)
+  odd:u64 = bit.and(integer,one)
+  guard_set:bool = compare.ne(guard,zero)
+  odd_set:bool = compare.ne(odd,zero)
+  sticky:bool = compare.ne(remainder,zero)
+  above:bool = bool.or(odd_set,sticky)
+  increment:bool = bool.and(guard_set,above)
+  plus:u64 = int.add.wrap(integer,one)
+  rounded:u64 = select(increment,plus,integer)
+  limit:u64 = const() {"value":9007199254740992}
+  carry:bool = compare.eq(rounded,limit)
+  branch carry carry(rounded,half) pack(rounded,half)
+block carry(integer:u64,half:i64)
+  one:u64 = const() {"value":1}
+  one_i:i64 = const() {"value":1}
+  shifted:u64 = int.shr.checked(integer,one)
+  higher:i64 = int.add.wrap(half,one_i)
+  jump pack(shifted,higher)
+block pack(integer:u64,half:i64)
+  bias:i64 = const() {"value":1023}
+  biased:i64 = int.add.wrap(half,bias)
+  exponent:u64 = int.cast(biased) {"mode":"wrap"}
+  shift:u64 = const() {"value":52}
+  expbits:u64 = int.shl.checked(exponent,shift)
+  mask:u64 = const() {"value":4503599627370495}
+  fraction:u64 = bit.and(integer,mask)
+  result:u64 = bit.or(expbits,fraction)
+  ret(result)
+end
