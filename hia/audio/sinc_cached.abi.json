@@ -1,0 +1,12 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "audio/sinc"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_sinc_cached_resample",
+      "max_extent": 1048576
+    }
+  ]
+}

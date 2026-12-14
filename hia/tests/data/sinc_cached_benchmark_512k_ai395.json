@@ -1,0 +1,74 @@
+{
+  "benchmark_script_sha256": "0cf7b6443ba6aaee93eedf8907bd4596e49d9e3402660c763052052895520e77",
+  "completed_utc": "2026-12-14T11:39:27.768835+00:00",
+  "environment": {
+    "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "libc": [
+      "glibc",
+      "2.43"
+    ],
+    "load_after": [
+      2.05712890625,
+      3.43408203125,
+      3.37451171875
+    ],
+    "load_before": [
+      3.41552734375,
+      4.0703125,
+      3.478515625
+    ],
+    "logical_cpus": 32,
+    "machine": "x86_64",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4"
+  },
+  "measurements": [
+    {
+      "cache_bytes": 36864,
+      "cached_median_seconds": 5.069822404533625,
+      "direct_median_seconds": 200.83406072016805,
+      "equal_pcm_bytes": true,
+      "input_audio_duration_seconds": 0.5,
+      "input_pcm_frames": 4000,
+      "input_rate": 8000,
+      "key": 0,
+      "observations": [
+        [
+          {
+            "kind": "direct",
+            "process_cpu_seconds": 200.860656926,
+            "wall_seconds": 200.83406072016805
+          },
+          {
+            "kind": "cached",
+            "process_cpu_seconds": 5.070229640999997,
+            "wall_seconds": 5.069822404533625
+          }
+        ]
+      ],
+      "output_pcm_frames": 256000,
+      "output_rate": 512000,
+      "pcm_sha256": "fb996791f97f4e789284f6ea502a15bc7540969fcf266f975d6acd2c81df0753",
+      "ratio_of_medians": 39.61362838678032,
+      "repetitions": 1
+    }
+  ],
+  "methodology": "One process, counterbalanced direct/cached pairs; each call includes native full-pack SHA256, selected WAV parse, output decision, cold phase-bank rebuild when enabled, and complete PCM rendering; caller allocations excluded; no streaming or all-platform real-time claim",
+  "native": {
+    "cached": {
+      "artifact_sha256": "31fc24a08d7827b2db38e1887cf8fa41c884c07e2e3afe6ce4c0cd47a2e8ce19",
+      "assembled_source_sha256": "980d1d4d0ef882b772a8887416861ee2c07df1ec6d6c8827f061e2b36e6ce3d9",
+      "module": "audio/dtmf_assets_cached",
+      "source_sha256": "e0816aedc2f0e41158c73c54827a0a1f8588d133c5160a89a2090e06e0486ad9"
+    },
+    "direct": {
+      "artifact_sha256": "afd3a701db3b83dee9a035e27198a7fb9a3dca0f916ca18e56df86df789066ee",
+      "assembled_source_sha256": "c1fe62753eb671d333787bf7d424c2f8a280f54d5c7a37b8559fcccc028322de",
+      "module": "audio/dtmf_assets",
+      "source_sha256": "f2b7eb5e101ad984cf90e8c824b8deec22f88e08cee4c0c01e1cb1af80f080e5"
+    }
+  },
+  "pack_sha256": "9a0f6c542afb0f382de4e725b958c51e069066bd9fde8a0671f326ff07c7d0d1",
+  "schema": "pipecat.hia.sinc-cached-benchmark.v1",
+  "started_utc": "2026-12-14T11:36:01.863064+00:00"
+}

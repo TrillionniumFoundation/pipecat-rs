@@ -1,0 +1,40 @@
+hia-asm.v1 hepta.hia.program.v8 pipecat_dtmf_assets_cached
+fn pc_dtmf_asset_cache_bytes(rate:u32) -> (u32) effects(read,write,trap) entry(entry)
+block entry(rate:u32)
+  v1:u32 = const() {"value":8000}
+  v2:u32 = call(v1,rate) {"function":"pc_sinc_cached_cache_bytes"}
+  ret(v2)
+end
+fn pc_dtmf_asset_load_cached(pack:readbuf,key:u32,rate:u32,cache:mutbuf,out:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(pack:readbuf,key:u32,rate:u32,cache:mutbuf,out:mutbuf,work:mutbuf)
+  v1:u32,v2:usize,v3:usize,v4:u32,v5:u32 = call(pack,key,rate) {"function":"_dtmf_assets_plan"}
+  v6:u32 = const() {"value":0}
+  v7:bool = compare.eq(v1,v6)
+  branch v7 capacity(pack,rate,cache,out,work,v3,v4) error(v1)
+block capacity(capacity__pack:readbuf,capacity__rate:u32,capacity__cache:mutbuf,capacity__out:mutbuf,capacity__work:mutbuf,capacity__pcm:usize,capacity__count:u32)
+  v8:usize = buffer.len(capacity__out)
+  v9:usize = int.cast(capacity__count) {"mode":"wrap"}
+  v10:bool = compare.ge(v8,v9)
+  v11:usize = buffer.len(capacity__work)
+  v12:usize = const() {"value":96}
+  v13:bool = compare.ge(v11,v12)
+  v14:bool = bool.and(v10,v13)
+  branch v14 hash(capacity__pack,capacity__rate,capacity__cache,capacity__out,capacity__work,capacity__pcm) small()
+block hash(hash__pack:readbuf,hash__rate:u32,hash__cache:mutbuf,hash__out:mutbuf,hash__work:mutbuf,hash__pcm:usize)
+  v15:bool = call(hash__pack,hash__work) {"function":"_dtmf_assets_hash"}
+  branch v15 render(hash__pack,hash__rate,hash__cache,hash__out,hash__pcm) invalid_pack()
+block render(render__pack:readbuf,render__rate:u32,render__cache:mutbuf,render__out:mutbuf,render__pcm:usize)
+  v16:usize = const() {"value":8000}
+  v17:u32 = const() {"value":8000}
+  v18:u16 = const() {"value":1}
+  v19:u32 = call(render__pack,render__pcm,v16,v17,render__rate,v18,render__cache,render__out) {"function":"_scc_resample_range"}
+  ret(v19)
+block error(error__status:u32)
+  ret(error__status)
+block small()
+  v20:u32 = const() {"value":2147483650}
+  ret(v20)
+block invalid_pack()
+  v21:u32 = const() {"value":2147483652}
+  ret(v21)
+end

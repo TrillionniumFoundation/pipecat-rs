@@ -1,0 +1,151 @@
+{
+  "benchmark_script_sha256": "0cf7b6443ba6aaee93eedf8907bd4596e49d9e3402660c763052052895520e77",
+  "completed_utc": "2026-12-14T11:36:01.814417+00:00",
+  "environment": {
+    "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "libc": [
+      "glibc",
+      "2.43"
+    ],
+    "load_after": [
+      3.41552734375,
+      4.0703125,
+      3.478515625
+    ],
+    "load_before": [
+      3.6533203125,
+      4.25390625,
+      3.4833984375
+    ],
+    "logical_cpus": 32,
+    "machine": "x86_64",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4"
+  },
+  "measurements": [
+    {
+      "cache_bytes": 1152,
+      "cached_median_seconds": 0.17193525843322277,
+      "direct_median_seconds": 6.010798845440149,
+      "equal_pcm_bytes": true,
+      "input_audio_duration_seconds": 0.5,
+      "input_pcm_frames": 4000,
+      "input_rate": 8000,
+      "key": 0,
+      "observations": [
+        [
+          {
+            "kind": "direct",
+            "process_cpu_seconds": 6.013287229,
+            "wall_seconds": 6.010798845440149
+          },
+          {
+            "kind": "cached",
+            "process_cpu_seconds": 0.17201732400000047,
+            "wall_seconds": 0.17193525843322277
+          }
+        ],
+        [
+          {
+            "kind": "cached",
+            "process_cpu_seconds": 0.17171052399999986,
+            "wall_seconds": 0.1716294465586543
+          },
+          {
+            "kind": "direct",
+            "process_cpu_seconds": 6.047512852,
+            "wall_seconds": 6.044910796917975
+          }
+        ],
+        [
+          {
+            "kind": "direct",
+            "process_cpu_seconds": 5.994494335999999,
+            "wall_seconds": 5.992092631757259
+          },
+          {
+            "kind": "cached",
+            "process_cpu_seconds": 0.17323214600000014,
+            "wall_seconds": 0.17315575387328863
+          }
+        ]
+      ],
+      "output_pcm_frames": 8000,
+      "output_rate": 16000,
+      "pcm_sha256": "7e3906526482c57964035cf6ce9bb2e28530e64fac7cd7bca3b3f19e501f5529",
+      "ratio_of_medians": 34.95966388868784,
+      "repetitions": 3
+    },
+    {
+      "cache_bytes": 3456,
+      "cached_median_seconds": 0.5092351362109184,
+      "direct_median_seconds": 18.341015269979835,
+      "equal_pcm_bytes": true,
+      "input_audio_duration_seconds": 0.5,
+      "input_pcm_frames": 4000,
+      "input_rate": 8000,
+      "key": 0,
+      "observations": [
+        [
+          {
+            "kind": "direct",
+            "process_cpu_seconds": 18.379663096,
+            "wall_seconds": 18.372901934199035
+          },
+          {
+            "kind": "cached",
+            "process_cpu_seconds": 0.5102446200000017,
+            "wall_seconds": 0.5100933574140072
+          }
+        ],
+        [
+          {
+            "kind": "cached",
+            "process_cpu_seconds": 0.5093112590000004,
+            "wall_seconds": 0.5091303093358874
+          },
+          {
+            "kind": "direct",
+            "process_cpu_seconds": 18.347016975000003,
+            "wall_seconds": 18.341015269979835
+          }
+        ],
+        [
+          {
+            "kind": "direct",
+            "process_cpu_seconds": 18.306846858,
+            "wall_seconds": 18.30140183120966
+          },
+          {
+            "kind": "cached",
+            "process_cpu_seconds": 0.5093643499999985,
+            "wall_seconds": 0.5092351362109184
+          }
+        ]
+      ],
+      "output_pcm_frames": 24000,
+      "output_rate": 48000,
+      "pcm_sha256": "ccd38e9041ea53b8fbbd22a63ac0f87908855923eaaccd50afa41aaae31253f5",
+      "ratio_of_medians": 36.01679060571192,
+      "repetitions": 3
+    }
+  ],
+  "methodology": "One process, counterbalanced direct/cached pairs; each call includes native full-pack SHA256, selected WAV parse, output decision, cold phase-bank rebuild when enabled, and complete PCM rendering; caller allocations excluded; no streaming or all-platform real-time claim",
+  "native": {
+    "cached": {
+      "artifact_sha256": "31fc24a08d7827b2db38e1887cf8fa41c884c07e2e3afe6ce4c0cd47a2e8ce19",
+      "assembled_source_sha256": "980d1d4d0ef882b772a8887416861ee2c07df1ec6d6c8827f061e2b36e6ce3d9",
+      "module": "audio/dtmf_assets_cached",
+      "source_sha256": "e0816aedc2f0e41158c73c54827a0a1f8588d133c5160a89a2090e06e0486ad9"
+    },
+    "direct": {
+      "artifact_sha256": "afd3a701db3b83dee9a035e27198a7fb9a3dca0f916ca18e56df86df789066ee",
+      "assembled_source_sha256": "c1fe62753eb671d333787bf7d424c2f8a280f54d5c7a37b8559fcccc028322de",
+      "module": "audio/dtmf_assets",
+      "source_sha256": "f2b7eb5e101ad984cf90e8c824b8deec22f88e08cee4c0c01e1cb1af80f080e5"
+    }
+  },
+  "pack_sha256": "9a0f6c542afb0f382de4e725b958c51e069066bd9fde8a0671f326ff07c7d0d1",
+  "schema": "pipecat.hia.sinc-cached-benchmark.v1",
+  "started_utc": "2026-12-14T11:34:46.704992+00:00"
+}

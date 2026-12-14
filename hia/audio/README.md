@@ -119,3 +119,14 @@ Arbitrary custom threshold exponentiation, real-time DSP throughput,
 model-based audio processing and device/network integration remain migration work. The backend
 has integer and boolean scalars; floating-point behavior is supplied by the
 explicitly qualified numeric implementations, rather than assumed float codegen.
+
+## Native phase caches
+
+The [complete-buffer cached resampler](../docs/sinc_cached.md) and
+[cached DTMF resource loader](../docs/dtmf_assets_cached.md) rebuild their
+phase tables inside HIA on each call. Original ordered floating operations
+and sample bytes are preserved; short caches fall back to native direct
+calculation. The observed 16 kHz resource median improves from 6.010799 to
+0.171935 seconds, and 48 kHz from 18.341015 to 0.509235 seconds for 0.5 seconds
+of source audio. These host-specific measurements do not close streaming or
+all-profile real-time acceptance.

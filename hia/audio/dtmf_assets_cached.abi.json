@@ -1,0 +1,13 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "audio/dtmf_assets",
+    "audio/sinc_cached"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_dtmf_asset_load_cached",
+      "max_extent": 1048576
+    }
+  ]
+}

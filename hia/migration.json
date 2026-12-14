@@ -26,7 +26,9 @@
       "audio/smoothing",
       "audio/dtmf",
       "audio/onset",
-      "audio/dtmf_assets"
+      "audio/dtmf_assets",
+      "audio/sinc_cached",
+      "audio/dtmf_assets_cached"
     ],
     "pipecat-core": [
       "core/frames",
@@ -141,7 +143,9 @@
         "audio/smoothing",
         "audio/dtmf",
         "audio/onset",
-        "audio/dtmf_assets"
+        "audio/dtmf_assets",
+        "audio/sinc_cached",
+        "audio/dtmf_assets_cached"
       ],
       "whole_crate_replaced": false
     },
@@ -1064,9 +1068,9 @@
       "area": "Remaining DSP, inference and physical audio",
       "status": "OPEN",
       "closure_criteria": "Port/qualify sinc resampling, onset, DTMF, smoothing, model inference and device integration; complete independent numerical and real-output acceptance.",
-      "evidence": "audio/README.md; audio/SINC.md; docs/smoothing.md; docs/dtmf.md; docs/onset.md; docs/dtmf_assets.md",
-      "qualified_slice": "Bounded streaming sinc resampling is implemented in HIA with integer-only binary64 arithmetic and bounded sin/cos. Fourteen native tests passed, including a freshly compiled original Rust oracle: 27,777 compared PCM samples, observed maximum 0 LSB and zero differing samples. The numerical qualification is finite and retains a <=1 LSB acceptance tolerance; it is not a proof over all inputs. Native exponential smoothing now preserves the original subtraction/multiplication/addition sequence, unclamped factors and binary64 behavior with canonical NaNs. All 43,296 freshly compiled original observations and 4,000 sequential independent controls passed. Bounded native DTMF keypad parsing and tone synthesis passed 9 tests, 3,668 fresh original calls and 1,805,833 PCM comparisons with maximum observed 1 LSB; mandatory retained Rust PCM remains in ordinary CI. Original resource loading/resampling is qualified separately below. Native default mean-removed RMS onset and its prepared-configuration kernel now execute PCM downmix with the original binary32 rounding, clamped windows, exact binary64 square root, strict gating and run tracking. Thirteen tests passed with 6,957 live original calls, including 200 detector cases, 6,746 default configurations and 71,686 downmix samples. The analyzed profile is at most 131,072 mono frames and 2,097,152 window work units; arbitrary threshold_db exponentiation is not implemented. Native loading of all twelve original DTMF WAV assets now selects, parses and authenticates the fixed 96,936-byte pack, then copies or resamples PCM entirely in HIA. Six tests passed with 57 paired original calls and 990,430 compared samples, observed maximum 0 LSB, including complete 125 Hz and 512,000 Hz renders. The loader is functionally qualified over an explicit bounded resource profile, but the measured 0.5-second/16 kHz render took about 5.93 seconds on the implementation host and is not real-time qualified.",
-      "remaining_work": "Arbitrary onset threshold_db exponentiation and full custom configuration preparation, real-time DSP throughput, inference/model integration, physical audio and network/device end-to-end acceptance; complete original unbounded configuration coverage is not established by bounded DSP profiles."
+      "evidence": "audio/README.md; audio/SINC.md; docs/smoothing.md; docs/dtmf.md; docs/onset.md; docs/dtmf_assets.md; docs/sinc_cached.md; docs/dtmf_assets_cached.md",
+      "qualified_slice": "Bounded streaming sinc resampling is implemented in HIA with integer-only binary64 arithmetic and bounded sin/cos. Fourteen native tests passed, including a freshly compiled original Rust oracle: 27,777 compared PCM samples, observed maximum 0 LSB and zero differing samples. The numerical qualification is finite and retains a <=1 LSB acceptance tolerance; it is not a proof over all inputs. Native exponential smoothing now preserves the original subtraction/multiplication/addition sequence, unclamped factors and binary64 behavior with canonical NaNs. All 43,296 freshly compiled original observations and 4,000 sequential independent controls passed. Bounded native DTMF keypad parsing and tone synthesis passed 9 tests, 3,668 fresh original calls and 1,805,833 PCM comparisons with maximum observed 1 LSB; mandatory retained Rust PCM remains in ordinary CI. Original resource loading/resampling is qualified separately below. Native default mean-removed RMS onset and its prepared-configuration kernel now execute PCM downmix with the original binary32 rounding, clamped windows, exact binary64 square root, strict gating and run tracking. Thirteen tests passed with 6,957 live original calls, including 200 detector cases, 6,746 default configurations and 71,686 downmix samples. The analyzed profile is at most 131,072 mono frames and 2,097,152 window work units; arbitrary threshold_db exponentiation is not implemented. Native loading of all twelve original DTMF WAV assets now selects, parses and authenticates the fixed 96,936-byte pack, then copies or resamples PCM entirely in HIA. Six tests passed with 57 paired original calls and 990,430 compared samples, observed maximum 0 LSB, including complete 125 Hz and 512,000 Hz renders. The loader is functionally qualified over an explicit bounded resource profile, but the measured 0.5-second/16 kHz render took about 5.93 seconds on the implementation host and is not real-time qualified. Complete-buffer sinc and DTMF loading now have native phase caches rebuilt on every call, with exact direct-HIA PCM equivalence and unchanged multiplication/addition order. Thirteen tests passed, including 261 live original calls, 2,160,769 PCM comparisons with observed maximum 0 LSB and 166 full direct-HIA byte comparisons. Counterbalanced AI MAX+ 395 observations for a 0.5-second mono resource measured medians of 0.171935 s at 16 kHz and 0.509235 s at 48 kHz, versus 6.010799 s and 18.341015 s for the direct path; the 512 kHz single observation was 5.069822 s versus 200.834061 s. The original <=1 LSB finite numerical envelope is retained.",
+      "remaining_work": "Arbitrary onset threshold_db exponentiation and full custom configuration preparation; cached streaming process/flush and real-time throughput across supported DSP profiles; inference/model integration, physical audio and network/device end-to-end acceptance; complete original unbounded configuration coverage is not established by bounded DSP profiles."
     },
     {
       "id": "PROTOCOL_AND_PROVIDER_PARITY",
