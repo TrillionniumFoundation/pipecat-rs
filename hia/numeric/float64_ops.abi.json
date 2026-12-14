@@ -1,0 +1,21 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "expected_exports": [
+    "_f64_nan",
+    "pc_f64_is_finite",
+    "_f64_shr_jam",
+    "_f64_significand",
+    "_f64_exponent",
+    "_f64_pack",
+    "pc_f64_add",
+    "pc_f64_sub",
+    "pc_f64_mul",
+    "pc_f64_div",
+    "pc_f64_from_u64",
+    "pc_f64_from_i64",
+    "pc_f64_to_u64",
+    "pc_f64_to_i64",
+    "pc_f64_compare"
+  ],
+  "borrowed_exports": []
+}

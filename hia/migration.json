@@ -29,7 +29,8 @@
       "core/speculation",
       "core/pipeline_lifecycle",
       "core/lifecycle_commit",
-      "core/composition_queue"
+      "core/composition_queue",
+      "core/owned_composition"
     ],
     "pipecat-protocol": [
       "protocol/base64",
@@ -232,7 +233,8 @@
         "core/speculation",
         "core/pipeline_lifecycle",
         "core/lifecycle_commit",
-        "core/composition_queue"
+        "core/composition_queue",
+        "core/owned_composition"
       ],
       "whole_crate_replaced": false
     },
@@ -1013,8 +1015,8 @@
       "area": "Complete frame payloads and pipeline lifecycle",
       "status": "OPEN",
       "closure_criteria": "Port all payload/value contracts, fanout/switching/task ownership and lifecycle behavior; compare original integration observations, not only kernel calls.",
-      "evidence": "docs/composition_queue.md; docs/payload_arena.md; docs/lifecycle_commit.md; core/README.md",
-      "qualified_slice": "Membership, graceful commit and actual HIA output queue publication/ACK; a separate immutable payload arena qualifies references and I/O leases. Joint ownership integration, full frame profiles and task effects remain open."
+      "evidence": "docs/owned_composition.md; docs/composition_queue.md; docs/payload_arena.md; docs/lifecycle_commit.md",
+      "qualified_slice": "Native membership, graceful commit, actual output queue publication/ACK and immutable payload references/leases are composed. Caller, staged and queued accounts transfer actual references; publication failure and retirement release inside HIA. Bounded root-plus-seven-child profile; full frame profiles, arbitrary processor execution and task effects remain open."
     },
     {
       "id": "AUDIO_AND_MODELS",
@@ -1058,5 +1060,8 @@
   "native_runtime_components": [
     "runtime/effect_owner",
     "runtime/payload_arena"
+  ],
+  "native_numeric_components": [
+    "numeric/float64_ops"
   ]
 }

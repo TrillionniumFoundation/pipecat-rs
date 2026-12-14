@@ -45,7 +45,8 @@ Tests compile sources and execute the emitted libraries.
   interruption epochs, health state and ordered turn-stop policy components,
   plus [composition membership](docs/pipeline_lifecycle.md) and the
   [staged graceful-commit owner](docs/lifecycle_commit.md), now composed with
-  [actual native output queues](docs/composition_queue.md).
+  [actual native output queues](docs/composition_queue.md) and
+  [owned payload/queue composition](docs/owned_composition.md).
 - [`turns/`](turns/README.md): default turn-controller deadlines and lifecycle,
   with a separate ordered [start-strategy profile](turns/START.md) and
   [WakePhrase gate](turns/WAKE.md) with exact pinned Unicode and regex-size admission,
@@ -56,6 +57,8 @@ Tests compile sources and execute the emitted libraries.
   with actual short-write, backpressure, cancellation, clock and retirement cases,
   plus a [native immutable payload arena](docs/payload_arena.md) with references
   and separately retained I/O leases.
+- `numeric/`: integer-only [binary64 operations](docs/float64_ops.md), including
+  nearest-even arithmetic, saturating integer conversion and comparison.
 - [`text/`](text/README.md): fragment and complete markup handling, original
   text-run grouping and Unicode scalar cursor operations.
 

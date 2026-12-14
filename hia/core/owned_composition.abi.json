@@ -1,0 +1,21 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "core/composition_queue",
+    "runtime/payload_arena"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "owned_ids_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "owned_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "owned_step",
+      "max_extent": 1048576
+    }
+  ]
+}
