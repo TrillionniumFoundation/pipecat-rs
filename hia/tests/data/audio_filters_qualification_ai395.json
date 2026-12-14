@@ -1,0 +1,1081 @@
+{
+  "build_sha256": "ad39457c75f0ffc8cadbd900bcdd0daedeb92fda7c8108a001067e006331f3fa",
+  "cases": 74,
+  "claims": {
+    "actual_static_ELF_executed": true,
+    "codebook_comparisons_exact": true,
+    "complete_input_collected_before_transform": true,
+    "incremental_audio_latency_qualified": false,
+    "production_activated": false,
+    "queued_worker_replaced": false,
+    "runtime_Python": false,
+    "runtime_libc": false,
+    "whole_project_rewritten": false
+  },
+  "cold": {
+    "cold_checks": 11,
+    "cold_elapsed_ns": 72395551063,
+    "cold_status": "COLD_SELFHOST_REPLAY_PASS",
+    "generation_sha256": [
+      "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+      "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+      "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e"
+    ],
+    "modified_generation_sha256": [
+      "3e3df79ae9915007949b4925ab841f686963d25d3ff00bcf328b77cb06372e32",
+      "b533bc415e7251a36d948e00dcd2ac22b04b9d472f928610d868f59bed15765f",
+      "b533bc415e7251a36d948e00dcd2ac22b04b9d472f928610d868f59bed15765f"
+    ],
+    "nested_report_sha256": "2b169dc4f0e1ed25a4e13943bf19b85a28a364ff533b578eb89d1c4622820038",
+    "qualification_checks": 5049,
+    "qualification_wall_limit_seconds": 180,
+    "report": "/home/qq/work/pipecat-hia-ff19bbe34e00/pipecat-selfhost-cold-v1.json",
+    "report_sha256": "88928b3f36bb87566503d952def56ddc2ecd7f5b58da2ae3a5fb84335f399059"
+  },
+  "compiler": {
+    "commit": "dafd797f12c3175241d5977166a243db51b2cea7",
+    "complete_upstream_checkout": false,
+    "lock_sha256": "72bc68fcbf79e81e962c3660eb73bf617f232547ad9b70f3bc8db38d567c05e5",
+    "source_byte_count": 6148698,
+    "source_file_count": 274,
+    "source_inventory_sha256": "6e773ecf4986279155fc93b66cc6ae7b76935648f4b64b6b98f0a9e9d3540e96",
+    "source_profile": "pinned-direct-compiler-package-and-named-resources",
+    "target": "x86_64-unknown-linux-gnu",
+    "tree": "37ab1fd742e3c487c79fc9bca0ef92bc1bb7fcf4"
+  },
+  "executables": {
+    "alaw-to-pcm": {
+      "bytes": 21059,
+      "dynamic_loader": false,
+      "elf_type": "ET_EXEC",
+      "entry": 4194480,
+      "interpreter": null,
+      "libc": false,
+      "machine": "EM_X86_64",
+      "program_headers": [
+        "PT_LOAD_RX",
+        "PT_GNU_STACK_RW"
+      ],
+      "sha256": "e22b2c824717e53db2938d7e25b8ca376ac34ada7af28dfc5043605456011501"
+    },
+    "pcm-to-alaw": {
+      "bytes": 21059,
+      "dynamic_loader": false,
+      "elf_type": "ET_EXEC",
+      "entry": 4194480,
+      "interpreter": null,
+      "libc": false,
+      "machine": "EM_X86_64",
+      "program_headers": [
+        "PT_LOAD_RX",
+        "PT_GNU_STACK_RW"
+      ],
+      "sha256": "66b53a77534b90cb4d37246a19f36582783bac18822344515e8e564163ea7fa4"
+    },
+    "pcm-to-ulaw": {
+      "bytes": 21059,
+      "dynamic_loader": false,
+      "elf_type": "ET_EXEC",
+      "entry": 4194480,
+      "interpreter": null,
+      "libc": false,
+      "machine": "EM_X86_64",
+      "program_headers": [
+        "PT_LOAD_RX",
+        "PT_GNU_STACK_RW"
+      ],
+      "sha256": "0ddf8ac32d48773caad19659c50d9e91cff37ce7327c427a8dac0aa64dbe9c49"
+    },
+    "ulaw-to-pcm": {
+      "bytes": 21059,
+      "dynamic_loader": false,
+      "elf_type": "ET_EXEC",
+      "entry": 4194480,
+      "interpreter": null,
+      "libc": false,
+      "machine": "EM_X86_64",
+      "program_headers": [
+        "PT_LOAD_RX",
+        "PT_GNU_STACK_RW"
+      ],
+      "sha256": "67d7831ff07447ac8b3870211840f2ef7c569c0069cf5a1b2f03ccf370808fe9"
+    }
+  },
+  "fixture_provenance": "tracked complete CPython 3.12.14 audioop G.711 codebooks",
+  "fixtures": {
+    "alaw-decode.pcm": "e04788d110e58ff8c70c93b8480190d973e3b67876b6119abbaec766cc75c174",
+    "alaw-encode.bin": "38488f6fd710f4686360edc4d38639f96c491595ef93f8eb8d62d5e07ca6ce7b",
+    "ulaw-decode.pcm": "3dab54339e520bb2c924826e3b72a917a2b612e9fd12fc867500f1d983a75827",
+    "ulaw-encode.bin": "81d633c9e6972a18c74a58720b96cb8ca0bdd096d4060b646dd708c3b846019a"
+  },
+  "input_sources": [
+    {
+      "abi_sha256": "b693a89468849e28b7de2bc5bf3ca152a01db4cffa6dbaadcf9155bd95763ab5",
+      "module": "audio/audio",
+      "source_sha256": "c338897c934b74d413d6822fd35724bbd1426cd39cceb74eeb84c9f6df2151c0"
+    },
+    {
+      "abi_sha256": "7ab568450a63726f1a8e56eab2e544f81c464459ceec0014844919336b396688",
+      "module": "audio/filters",
+      "source_sha256": "b4b6b5fd2e098bdf9f4de52896b21dd643b30cf9986040886ba26d20c1088a13"
+    }
+  ],
+  "observations": [
+    {
+      "case": "pcm-to-ulaw-codebook",
+      "executable_sha256": "0ddf8ac32d48773caad19659c50d9e91cff37ce7327c427a8dac0aa64dbe9c49",
+      "exit": 0,
+      "expected_sha256": "81d633c9e6972a18c74a58720b96cb8ca0bdd096d4060b646dd708c3b846019a",
+      "input_bytes": 131072,
+      "input_sha256": "697df5e3231fd569f25e5826e4aab08fe4526bb6730a7489aabeb4708e6efe5d",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 65536,
+      "output_sha256": "81d633c9e6972a18c74a58720b96cb8ca0bdd096d4060b646dd708c3b846019a",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-ulaw-empty",
+      "executable_sha256": "0ddf8ac32d48773caad19659c50d9e91cff37ce7327c427a8dac0aa64dbe9c49",
+      "exit": 0,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 0,
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-ulaw-exact-extent",
+      "executable_sha256": "0ddf8ac32d48773caad19659c50d9e91cff37ce7327c427a8dac0aa64dbe9c49",
+      "exit": 0,
+      "expected_sha256": "49c74af05c3ebb597a45cc2cb92a0d6344237cef5b8a23cd94d437e5e5c1fb85",
+      "input_bytes": 1048576,
+      "input_sha256": "5c7150e8889f3e5947b6a24aec118ed2827d7a945a31108ddc26e94ecb02fc56",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 524288,
+      "output_sha256": "49c74af05c3ebb597a45cc2cb92a0d6344237cef5b8a23cd94d437e5e5c1fb85",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-ulaw-random-2",
+      "executable_sha256": "0ddf8ac32d48773caad19659c50d9e91cff37ce7327c427a8dac0aa64dbe9c49",
+      "exit": 0,
+      "expected_sha256": "5ee0dd4d4840229fab4a86438efbcaf1b9571af94f5ace5acc94de19e98ea9ab",
+      "input_bytes": 2,
+      "input_sha256": "7f7bbc4ff56c716872688934bf29236dbcb27f63535091438308d529cd1752d1",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 1,
+      "output_sha256": "5ee0dd4d4840229fab4a86438efbcaf1b9571af94f5ace5acc94de19e98ea9ab",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-ulaw-random-18",
+      "executable_sha256": "0ddf8ac32d48773caad19659c50d9e91cff37ce7327c427a8dac0aa64dbe9c49",
+      "exit": 0,
+      "expected_sha256": "4f091d89ce2a36259aa05d19731234dfb2b67599e943b27f6bd9a4c30d62b6e2",
+      "input_bytes": 18,
+      "input_sha256": "189ddaa29d5d368c36fa9a3ea205e65bb4209d874789256d4928a08a2ac1cc54",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 9,
+      "output_sha256": "4f091d89ce2a36259aa05d19731234dfb2b67599e943b27f6bd9a4c30d62b6e2",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-ulaw-random-254",
+      "executable_sha256": "0ddf8ac32d48773caad19659c50d9e91cff37ce7327c427a8dac0aa64dbe9c49",
+      "exit": 0,
+      "expected_sha256": "14db11088d7752b21b3cf2e285ef5d1c61822203410b40ef4459e4a6d8cf8e54",
+      "input_bytes": 254,
+      "input_sha256": "26fe02583ff1a57b23d3f8ee7974177b9060c5813b5a0a61aa217f7800e97e78",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 127,
+      "output_sha256": "14db11088d7752b21b3cf2e285ef5d1c61822203410b40ef4459e4a6d8cf8e54",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-ulaw-random-2050",
+      "executable_sha256": "0ddf8ac32d48773caad19659c50d9e91cff37ce7327c427a8dac0aa64dbe9c49",
+      "exit": 0,
+      "expected_sha256": "b2106fa056ed8aa8863be12baede8ed66b17e6cb9f4b67db43b0150b832c5ea8",
+      "input_bytes": 2050,
+      "input_sha256": "119f9624f940da10b55234c42dd27890867b5edf00467b2623f31080aeae3774",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 1025,
+      "output_sha256": "b2106fa056ed8aa8863be12baede8ed66b17e6cb9f4b67db43b0150b832c5ea8",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-ulaw-random-16384",
+      "executable_sha256": "0ddf8ac32d48773caad19659c50d9e91cff37ce7327c427a8dac0aa64dbe9c49",
+      "exit": 0,
+      "expected_sha256": "dfa195134b1628d7f10fea5f809e2b293a177922a8315965b8fd5fa2deaedcf4",
+      "input_bytes": 16384,
+      "input_sha256": "45dd553ba2e6458e23cc0ce097511810289b1cbc82eebe3c1e3f361b1d01c244",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 8192,
+      "output_sha256": "dfa195134b1628d7f10fea5f809e2b293a177922a8315965b8fd5fa2deaedcf4",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-ulaw-odd-1",
+      "executable_sha256": "0ddf8ac32d48773caad19659c50d9e91cff37ce7327c427a8dac0aa64dbe9c49",
+      "exit": 2,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 1,
+      "input_sha256": "ca358758f6d27e6cf45272937977a748fd88391db679ceda7dc7bf1f005ee879",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-ulaw-odd-3",
+      "executable_sha256": "0ddf8ac32d48773caad19659c50d9e91cff37ce7327c427a8dac0aa64dbe9c49",
+      "exit": 2,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 3,
+      "input_sha256": "6a7dc6f4267242f01f6636a45c31da51c036da1e9879abce7e1d0aaa76aad876",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-ulaw-odd-1048575",
+      "executable_sha256": "0ddf8ac32d48773caad19659c50d9e91cff37ce7327c427a8dac0aa64dbe9c49",
+      "exit": 2,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 1048575,
+      "input_sha256": "4a258761212d25123b1b7f725b71768355e63c962e75762897ba31e92ba46770",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-ulaw-input-overflow",
+      "executable_sha256": "0ddf8ac32d48773caad19659c50d9e91cff37ce7327c427a8dac0aa64dbe9c49",
+      "exit": 3,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 1048577,
+      "input_sha256": "d34ca1319dd00d103ae8cff499899d5942b22e9c22137baf801c8a63ac21218b",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-ulaw-argument",
+      "executable_sha256": "0ddf8ac32d48773caad19659c50d9e91cff37ce7327c427a8dac0aa64dbe9c49",
+      "exit": 64,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 0,
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-ulaw-closed-stdin",
+      "executable_sha256": "0ddf8ac32d48773caad19659c50d9e91cff37ce7327c427a8dac0aa64dbe9c49",
+      "exit": 4,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 2,
+      "input_sha256": "a12871fee210fb8619291eaea194581cbd2531e4b23759d225f6806923f63222",
+      "mode": "closed-stdin",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-ulaw-full-stdout",
+      "executable_sha256": "0ddf8ac32d48773caad19659c50d9e91cff37ce7327c427a8dac0aa64dbe9c49",
+      "exit": 4,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 2,
+      "input_sha256": "a12871fee210fb8619291eaea194581cbd2531e4b23759d225f6806923f63222",
+      "mode": "full-stdout",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-ulaw-mmap-failure",
+      "executable_sha256": "0ddf8ac32d48773caad19659c50d9e91cff37ce7327c427a8dac0aa64dbe9c49",
+      "exit": 4,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 2,
+      "input_sha256": "a12871fee210fb8619291eaea194581cbd2531e4b23759d225f6806923f63222",
+      "mode": "mmap-failure",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-ulaw-fragmented-pipe",
+      "exit": 0,
+      "expected_sha256": "9568153286a78a23d235d8441ce9cb06270a505dc17d87f089583f0fb79297ab",
+      "input_bytes": 65536,
+      "input_sha256": "407fd3b7e0db3d0336514ad36f58e92f8cf5d8ac94f97051cb5a297f26f5413a",
+      "output_bytes": 32768,
+      "output_sha256": "9568153286a78a23d235d8441ce9cb06270a505dc17d87f089583f0fb79297ab",
+      "pipe": {
+        "child_short_write_syscalls_observed": false,
+        "elapsed_seconds": 0.003310217522084713,
+        "environment_PATH": "",
+        "parent_fragmentation_and_backpressure_exercised": true,
+        "parent_read_calls": 128,
+        "parent_write_calls": 68,
+        "pipe_capacities": [
+          4096,
+          4096
+        ],
+        "returncode": 0,
+        "stdin_bytes": 65536
+      }
+    },
+    {
+      "case": "pcm-to-ulaw-broken-pipe-False",
+      "signal_control": {
+        "inherited_SIGPIPE": "default",
+        "returncode": -13
+      }
+    },
+    {
+      "case": "pcm-to-ulaw-broken-pipe-True",
+      "signal_control": {
+        "inherited_SIGPIPE": "ignored",
+        "returncode": 4
+      }
+    },
+    {
+      "case": "ulaw-to-pcm-codebook",
+      "executable_sha256": "67d7831ff07447ac8b3870211840f2ef7c569c0069cf5a1b2f03ccf370808fe9",
+      "exit": 0,
+      "expected_sha256": "3dab54339e520bb2c924826e3b72a917a2b612e9fd12fc867500f1d983a75827",
+      "input_bytes": 256,
+      "input_sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 512,
+      "output_sha256": "3dab54339e520bb2c924826e3b72a917a2b612e9fd12fc867500f1d983a75827",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "ulaw-to-pcm-empty",
+      "executable_sha256": "67d7831ff07447ac8b3870211840f2ef7c569c0069cf5a1b2f03ccf370808fe9",
+      "exit": 0,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 0,
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "ulaw-to-pcm-exact-extent",
+      "executable_sha256": "67d7831ff07447ac8b3870211840f2ef7c569c0069cf5a1b2f03ccf370808fe9",
+      "exit": 0,
+      "expected_sha256": "8e46a39b0db808058c2d05aac0189d2753dcfbb67de1127e2d1d5f59ebbba5b9",
+      "input_bytes": 524288,
+      "input_sha256": "33bc8aab40703678c3ebe94d2dd8f2afff285dd901f9234e841e4679f8204fd5",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 1048576,
+      "output_sha256": "8e46a39b0db808058c2d05aac0189d2753dcfbb67de1127e2d1d5f59ebbba5b9",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "ulaw-to-pcm-random-2",
+      "executable_sha256": "67d7831ff07447ac8b3870211840f2ef7c569c0069cf5a1b2f03ccf370808fe9",
+      "exit": 0,
+      "expected_sha256": "ae508cea04429f5ad74e54b0cef48fce15671738738515c313c4c8487521e4c6",
+      "input_bytes": 2,
+      "input_sha256": "5b1f94750d53ab84b5f3fb4bf25b8bf15b162f800f004ae2709b56fdc53a5fb7",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 4,
+      "output_sha256": "ae508cea04429f5ad74e54b0cef48fce15671738738515c313c4c8487521e4c6",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "ulaw-to-pcm-random-18",
+      "executable_sha256": "67d7831ff07447ac8b3870211840f2ef7c569c0069cf5a1b2f03ccf370808fe9",
+      "exit": 0,
+      "expected_sha256": "1d26ac13c5ab1a1f52d94f5e41f678be264e23d71214431e26ae5edf7870eb35",
+      "input_bytes": 18,
+      "input_sha256": "680aef421d97b522a3a541e0be7ca58ec0f29349a38269e93c8bc1f7de7ef035",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 36,
+      "output_sha256": "1d26ac13c5ab1a1f52d94f5e41f678be264e23d71214431e26ae5edf7870eb35",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "ulaw-to-pcm-random-254",
+      "executable_sha256": "67d7831ff07447ac8b3870211840f2ef7c569c0069cf5a1b2f03ccf370808fe9",
+      "exit": 0,
+      "expected_sha256": "8e71986a7b85e90be676512320fa049889255752f435c4e6bc64edebebf0bdf2",
+      "input_bytes": 254,
+      "input_sha256": "8fc7d2608b64b4f8a6019a11d964df7b1b16e7fde67454714b2e130f320bb8c4",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 508,
+      "output_sha256": "8e71986a7b85e90be676512320fa049889255752f435c4e6bc64edebebf0bdf2",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "ulaw-to-pcm-random-2050",
+      "executable_sha256": "67d7831ff07447ac8b3870211840f2ef7c569c0069cf5a1b2f03ccf370808fe9",
+      "exit": 0,
+      "expected_sha256": "00d4ae35312500a5acca23f6d8e45d1ba3ced9eb88cf2ff52ae7fdb700f52ca1",
+      "input_bytes": 2050,
+      "input_sha256": "00e8dc3d01d2df0bf347fa41b41fb42b3c23def716e10a1f157314f0805f85a2",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 4100,
+      "output_sha256": "00d4ae35312500a5acca23f6d8e45d1ba3ced9eb88cf2ff52ae7fdb700f52ca1",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "ulaw-to-pcm-random-16384",
+      "executable_sha256": "67d7831ff07447ac8b3870211840f2ef7c569c0069cf5a1b2f03ccf370808fe9",
+      "exit": 0,
+      "expected_sha256": "d071088e4db67d9cda2839e59129e4f47f4be5f366af318b016f1a86b7f92e56",
+      "input_bytes": 16384,
+      "input_sha256": "0afbf07cf0eff8d7a01434d1a9344ea84e78525c6bc3e05ba681359087d06c27",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 32768,
+      "output_sha256": "d071088e4db67d9cda2839e59129e4f47f4be5f366af318b016f1a86b7f92e56",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "ulaw-to-pcm-short-output-524289",
+      "executable_sha256": "67d7831ff07447ac8b3870211840f2ef7c569c0069cf5a1b2f03ccf370808fe9",
+      "exit": 3,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 524289,
+      "input_sha256": "42b47b7a78c2a45c3ab9694e86574825450221fe25d23bf505b97af4ca20283b",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "ulaw-to-pcm-short-output-1048576",
+      "executable_sha256": "67d7831ff07447ac8b3870211840f2ef7c569c0069cf5a1b2f03ccf370808fe9",
+      "exit": 3,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 1048576,
+      "input_sha256": "51b12eb838732b786b4d45c660a974ddf3860ae09084fd293fa6e5df46581a6c",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "ulaw-to-pcm-input-overflow",
+      "executable_sha256": "67d7831ff07447ac8b3870211840f2ef7c569c0069cf5a1b2f03ccf370808fe9",
+      "exit": 3,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 1048577,
+      "input_sha256": "d34ca1319dd00d103ae8cff499899d5942b22e9c22137baf801c8a63ac21218b",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "ulaw-to-pcm-argument",
+      "executable_sha256": "67d7831ff07447ac8b3870211840f2ef7c569c0069cf5a1b2f03ccf370808fe9",
+      "exit": 64,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 0,
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "ulaw-to-pcm-closed-stdin",
+      "executable_sha256": "67d7831ff07447ac8b3870211840f2ef7c569c0069cf5a1b2f03ccf370808fe9",
+      "exit": 4,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 2,
+      "input_sha256": "a12871fee210fb8619291eaea194581cbd2531e4b23759d225f6806923f63222",
+      "mode": "closed-stdin",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "ulaw-to-pcm-full-stdout",
+      "executable_sha256": "67d7831ff07447ac8b3870211840f2ef7c569c0069cf5a1b2f03ccf370808fe9",
+      "exit": 4,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 2,
+      "input_sha256": "a12871fee210fb8619291eaea194581cbd2531e4b23759d225f6806923f63222",
+      "mode": "full-stdout",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "ulaw-to-pcm-mmap-failure",
+      "executable_sha256": "67d7831ff07447ac8b3870211840f2ef7c569c0069cf5a1b2f03ccf370808fe9",
+      "exit": 4,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 2,
+      "input_sha256": "a12871fee210fb8619291eaea194581cbd2531e4b23759d225f6806923f63222",
+      "mode": "mmap-failure",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "ulaw-to-pcm-fragmented-pipe",
+      "exit": 0,
+      "expected_sha256": "7b36028bcaf8b85cde543e25f35a8570af943f4c45cfae4bb1848914b2f7fdda",
+      "input_bytes": 65536,
+      "input_sha256": "55ed5539611f0fcf16be2ca6269cf3d84178be8ac54e64d57ebe7257c7d3612f",
+      "output_bytes": 131072,
+      "output_sha256": "7b36028bcaf8b85cde543e25f35a8570af943f4c45cfae4bb1848914b2f7fdda",
+      "pipe": {
+        "child_short_write_syscalls_observed": false,
+        "elapsed_seconds": 0.002351694740355015,
+        "environment_PATH": "",
+        "parent_fragmentation_and_backpressure_exercised": true,
+        "parent_read_calls": 512,
+        "parent_write_calls": 68,
+        "pipe_capacities": [
+          4096,
+          4096
+        ],
+        "returncode": 0,
+        "stdin_bytes": 65536
+      }
+    },
+    {
+      "case": "ulaw-to-pcm-broken-pipe-False",
+      "signal_control": {
+        "inherited_SIGPIPE": "default",
+        "returncode": -13
+      }
+    },
+    {
+      "case": "ulaw-to-pcm-broken-pipe-True",
+      "signal_control": {
+        "inherited_SIGPIPE": "ignored",
+        "returncode": 4
+      }
+    },
+    {
+      "case": "pcm-to-alaw-codebook",
+      "executable_sha256": "66b53a77534b90cb4d37246a19f36582783bac18822344515e8e564163ea7fa4",
+      "exit": 0,
+      "expected_sha256": "38488f6fd710f4686360edc4d38639f96c491595ef93f8eb8d62d5e07ca6ce7b",
+      "input_bytes": 131072,
+      "input_sha256": "697df5e3231fd569f25e5826e4aab08fe4526bb6730a7489aabeb4708e6efe5d",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 65536,
+      "output_sha256": "38488f6fd710f4686360edc4d38639f96c491595ef93f8eb8d62d5e07ca6ce7b",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-alaw-empty",
+      "executable_sha256": "66b53a77534b90cb4d37246a19f36582783bac18822344515e8e564163ea7fa4",
+      "exit": 0,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 0,
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-alaw-exact-extent",
+      "executable_sha256": "66b53a77534b90cb4d37246a19f36582783bac18822344515e8e564163ea7fa4",
+      "exit": 0,
+      "expected_sha256": "a3f5e1724c0cc4e1a5345741ef521741e17d511dfd24349c657eaba11f0cbe6c",
+      "input_bytes": 1048576,
+      "input_sha256": "5c7150e8889f3e5947b6a24aec118ed2827d7a945a31108ddc26e94ecb02fc56",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 524288,
+      "output_sha256": "a3f5e1724c0cc4e1a5345741ef521741e17d511dfd24349c657eaba11f0cbe6c",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-alaw-random-2",
+      "executable_sha256": "66b53a77534b90cb4d37246a19f36582783bac18822344515e8e564163ea7fa4",
+      "exit": 0,
+      "expected_sha256": "4d6a8e90039fc9782a1bbbd3cced923633e38eb83cf857d2e795e9ea13ef7d4d",
+      "input_bytes": 2,
+      "input_sha256": "3e727202db7e0c6959aabc2d1eb4cb78892fcb1c6881d29d6c66f29c43bbc0b4",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 1,
+      "output_sha256": "4d6a8e90039fc9782a1bbbd3cced923633e38eb83cf857d2e795e9ea13ef7d4d",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-alaw-random-18",
+      "executable_sha256": "66b53a77534b90cb4d37246a19f36582783bac18822344515e8e564163ea7fa4",
+      "exit": 0,
+      "expected_sha256": "b97ad4d561e64f4f83dd75e1ca97630bc53d8a8ca90447779b1428b1796e4f2a",
+      "input_bytes": 18,
+      "input_sha256": "14e4b4c6b4c2050acbbe77ad14388e92c6aeddc23c099d3d9230f421cc3a473c",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 9,
+      "output_sha256": "b97ad4d561e64f4f83dd75e1ca97630bc53d8a8ca90447779b1428b1796e4f2a",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-alaw-random-254",
+      "executable_sha256": "66b53a77534b90cb4d37246a19f36582783bac18822344515e8e564163ea7fa4",
+      "exit": 0,
+      "expected_sha256": "d4cf0445c9bc47136dcd3d633798459887b31b4660678f44f9f11fa18fd31e33",
+      "input_bytes": 254,
+      "input_sha256": "afd9b1392d7e43fd8831530e41ea209c73374de58981991a73b8af9f2d9194a8",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 127,
+      "output_sha256": "d4cf0445c9bc47136dcd3d633798459887b31b4660678f44f9f11fa18fd31e33",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-alaw-random-2050",
+      "executable_sha256": "66b53a77534b90cb4d37246a19f36582783bac18822344515e8e564163ea7fa4",
+      "exit": 0,
+      "expected_sha256": "0eba8f5b3046d7350f1bffb0a1430a6c81d6239463c20640c5c44e8aba7165b0",
+      "input_bytes": 2050,
+      "input_sha256": "3952e9ed265f5814e6956164d915116a3b29f7b90e4ecbf7a20e29438b986b9b",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 1025,
+      "output_sha256": "0eba8f5b3046d7350f1bffb0a1430a6c81d6239463c20640c5c44e8aba7165b0",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-alaw-random-16384",
+      "executable_sha256": "66b53a77534b90cb4d37246a19f36582783bac18822344515e8e564163ea7fa4",
+      "exit": 0,
+      "expected_sha256": "1d5f07b425d082405f4105cc9289567e761ceb2b57f08c15c6a6c566200cc7d2",
+      "input_bytes": 16384,
+      "input_sha256": "2eb7fef3d0390aafcdc4d3058aa81394067121cb13af8819551dab752cbf5569",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 8192,
+      "output_sha256": "1d5f07b425d082405f4105cc9289567e761ceb2b57f08c15c6a6c566200cc7d2",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-alaw-odd-1",
+      "executable_sha256": "66b53a77534b90cb4d37246a19f36582783bac18822344515e8e564163ea7fa4",
+      "exit": 2,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 1,
+      "input_sha256": "ca358758f6d27e6cf45272937977a748fd88391db679ceda7dc7bf1f005ee879",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-alaw-odd-3",
+      "executable_sha256": "66b53a77534b90cb4d37246a19f36582783bac18822344515e8e564163ea7fa4",
+      "exit": 2,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 3,
+      "input_sha256": "6a7dc6f4267242f01f6636a45c31da51c036da1e9879abce7e1d0aaa76aad876",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-alaw-odd-1048575",
+      "executable_sha256": "66b53a77534b90cb4d37246a19f36582783bac18822344515e8e564163ea7fa4",
+      "exit": 2,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 1048575,
+      "input_sha256": "4a258761212d25123b1b7f725b71768355e63c962e75762897ba31e92ba46770",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-alaw-input-overflow",
+      "executable_sha256": "66b53a77534b90cb4d37246a19f36582783bac18822344515e8e564163ea7fa4",
+      "exit": 3,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 1048577,
+      "input_sha256": "d34ca1319dd00d103ae8cff499899d5942b22e9c22137baf801c8a63ac21218b",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-alaw-argument",
+      "executable_sha256": "66b53a77534b90cb4d37246a19f36582783bac18822344515e8e564163ea7fa4",
+      "exit": 64,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 0,
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-alaw-closed-stdin",
+      "executable_sha256": "66b53a77534b90cb4d37246a19f36582783bac18822344515e8e564163ea7fa4",
+      "exit": 4,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 2,
+      "input_sha256": "a12871fee210fb8619291eaea194581cbd2531e4b23759d225f6806923f63222",
+      "mode": "closed-stdin",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-alaw-full-stdout",
+      "executable_sha256": "66b53a77534b90cb4d37246a19f36582783bac18822344515e8e564163ea7fa4",
+      "exit": 4,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 2,
+      "input_sha256": "a12871fee210fb8619291eaea194581cbd2531e4b23759d225f6806923f63222",
+      "mode": "full-stdout",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-alaw-mmap-failure",
+      "executable_sha256": "66b53a77534b90cb4d37246a19f36582783bac18822344515e8e564163ea7fa4",
+      "exit": 4,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 2,
+      "input_sha256": "a12871fee210fb8619291eaea194581cbd2531e4b23759d225f6806923f63222",
+      "mode": "mmap-failure",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "pcm-to-alaw-fragmented-pipe",
+      "exit": 0,
+      "expected_sha256": "c418e155e8c7da7921f02677157d6bc9edd5c12fe49d17183c35ec4cc4e12f5b",
+      "input_bytes": 65536,
+      "input_sha256": "919154282c680b3e6b8358c4e9faada6cc185db5f057c40183cc014ce43b9aae",
+      "output_bytes": 32768,
+      "output_sha256": "c418e155e8c7da7921f02677157d6bc9edd5c12fe49d17183c35ec4cc4e12f5b",
+      "pipe": {
+        "child_short_write_syscalls_observed": false,
+        "elapsed_seconds": 0.0034183310344815254,
+        "environment_PATH": "",
+        "parent_fragmentation_and_backpressure_exercised": true,
+        "parent_read_calls": 128,
+        "parent_write_calls": 68,
+        "pipe_capacities": [
+          4096,
+          4096
+        ],
+        "returncode": 0,
+        "stdin_bytes": 65536
+      }
+    },
+    {
+      "case": "pcm-to-alaw-broken-pipe-False",
+      "signal_control": {
+        "inherited_SIGPIPE": "default",
+        "returncode": -13
+      }
+    },
+    {
+      "case": "pcm-to-alaw-broken-pipe-True",
+      "signal_control": {
+        "inherited_SIGPIPE": "ignored",
+        "returncode": 4
+      }
+    },
+    {
+      "case": "alaw-to-pcm-codebook",
+      "executable_sha256": "e22b2c824717e53db2938d7e25b8ca376ac34ada7af28dfc5043605456011501",
+      "exit": 0,
+      "expected_sha256": "e04788d110e58ff8c70c93b8480190d973e3b67876b6119abbaec766cc75c174",
+      "input_bytes": 256,
+      "input_sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 512,
+      "output_sha256": "e04788d110e58ff8c70c93b8480190d973e3b67876b6119abbaec766cc75c174",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "alaw-to-pcm-empty",
+      "executable_sha256": "e22b2c824717e53db2938d7e25b8ca376ac34ada7af28dfc5043605456011501",
+      "exit": 0,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 0,
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "alaw-to-pcm-exact-extent",
+      "executable_sha256": "e22b2c824717e53db2938d7e25b8ca376ac34ada7af28dfc5043605456011501",
+      "exit": 0,
+      "expected_sha256": "663b6861a55b7d8616f8538f42aeb5ff5e404a824b7ec9afa5d37ff28f65da8e",
+      "input_bytes": 524288,
+      "input_sha256": "33bc8aab40703678c3ebe94d2dd8f2afff285dd901f9234e841e4679f8204fd5",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 1048576,
+      "output_sha256": "663b6861a55b7d8616f8538f42aeb5ff5e404a824b7ec9afa5d37ff28f65da8e",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "alaw-to-pcm-random-2",
+      "executable_sha256": "e22b2c824717e53db2938d7e25b8ca376ac34ada7af28dfc5043605456011501",
+      "exit": 0,
+      "expected_sha256": "6baec52a6b09390568ccf07c31b688839f6b9c42d9114fa7d1977d7cbbee87ae",
+      "input_bytes": 2,
+      "input_sha256": "c7f6fe7e6d73fb189454b491abfb12f07a92dbe07ff68159aa540d8cb824c58a",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 4,
+      "output_sha256": "6baec52a6b09390568ccf07c31b688839f6b9c42d9114fa7d1977d7cbbee87ae",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "alaw-to-pcm-random-18",
+      "executable_sha256": "e22b2c824717e53db2938d7e25b8ca376ac34ada7af28dfc5043605456011501",
+      "exit": 0,
+      "expected_sha256": "4ab1e798460044c841de7c69b39586e606ac0baa97104694b3f38b1cc1ceb317",
+      "input_bytes": 18,
+      "input_sha256": "7e4ef1e35a0b8d50cf6d54c4ecde38cbb63f276c2b7d15dbc67ca27df545dba7",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 36,
+      "output_sha256": "4ab1e798460044c841de7c69b39586e606ac0baa97104694b3f38b1cc1ceb317",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "alaw-to-pcm-random-254",
+      "executable_sha256": "e22b2c824717e53db2938d7e25b8ca376ac34ada7af28dfc5043605456011501",
+      "exit": 0,
+      "expected_sha256": "63e25c0317307e697d29fed1b36446a1878edb087fa59d3db51505df99ea7135",
+      "input_bytes": 254,
+      "input_sha256": "2a2048b6cc92ee53d99c1abec55d47737195ee4d1065c3f5b145f6c1502f961a",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 508,
+      "output_sha256": "63e25c0317307e697d29fed1b36446a1878edb087fa59d3db51505df99ea7135",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "alaw-to-pcm-random-2050",
+      "executable_sha256": "e22b2c824717e53db2938d7e25b8ca376ac34ada7af28dfc5043605456011501",
+      "exit": 0,
+      "expected_sha256": "2fd303f7f01bcfb9cdff261f5e79fcf3791511bd671634cf361b2d44b90d1ef5",
+      "input_bytes": 2050,
+      "input_sha256": "f363084e0ff3ea34fc0e39061e16d399ffb936dc90b6889184107f39cfc2a511",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 4100,
+      "output_sha256": "2fd303f7f01bcfb9cdff261f5e79fcf3791511bd671634cf361b2d44b90d1ef5",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "alaw-to-pcm-random-16384",
+      "executable_sha256": "e22b2c824717e53db2938d7e25b8ca376ac34ada7af28dfc5043605456011501",
+      "exit": 0,
+      "expected_sha256": "bb3a764ce509080a32978e6db7c75a50f70d41872a72bc24f3283ac9e4a4443a",
+      "input_bytes": 16384,
+      "input_sha256": "017bcdfca2eeb0a56713755e8202e31b0b670ffc75f4877935a5d8f920893f29",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 32768,
+      "output_sha256": "bb3a764ce509080a32978e6db7c75a50f70d41872a72bc24f3283ac9e4a4443a",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "alaw-to-pcm-short-output-524289",
+      "executable_sha256": "e22b2c824717e53db2938d7e25b8ca376ac34ada7af28dfc5043605456011501",
+      "exit": 3,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 524289,
+      "input_sha256": "42b47b7a78c2a45c3ab9694e86574825450221fe25d23bf505b97af4ca20283b",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "alaw-to-pcm-short-output-1048576",
+      "executable_sha256": "e22b2c824717e53db2938d7e25b8ca376ac34ada7af28dfc5043605456011501",
+      "exit": 3,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 1048576,
+      "input_sha256": "51b12eb838732b786b4d45c660a974ddf3860ae09084fd293fa6e5df46581a6c",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "alaw-to-pcm-input-overflow",
+      "executable_sha256": "e22b2c824717e53db2938d7e25b8ca376ac34ada7af28dfc5043605456011501",
+      "exit": 3,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 1048577,
+      "input_sha256": "d34ca1319dd00d103ae8cff499899d5942b22e9c22137baf801c8a63ac21218b",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "alaw-to-pcm-argument",
+      "executable_sha256": "e22b2c824717e53db2938d7e25b8ca376ac34ada7af28dfc5043605456011501",
+      "exit": 64,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 0,
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "ordinary",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "alaw-to-pcm-closed-stdin",
+      "executable_sha256": "e22b2c824717e53db2938d7e25b8ca376ac34ada7af28dfc5043605456011501",
+      "exit": 4,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 2,
+      "input_sha256": "a12871fee210fb8619291eaea194581cbd2531e4b23759d225f6806923f63222",
+      "mode": "closed-stdin",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "alaw-to-pcm-full-stdout",
+      "executable_sha256": "e22b2c824717e53db2938d7e25b8ca376ac34ada7af28dfc5043605456011501",
+      "exit": 4,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 2,
+      "input_sha256": "a12871fee210fb8619291eaea194581cbd2531e4b23759d225f6806923f63222",
+      "mode": "full-stdout",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "alaw-to-pcm-mmap-failure",
+      "executable_sha256": "e22b2c824717e53db2938d7e25b8ca376ac34ada7af28dfc5043605456011501",
+      "exit": 4,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 2,
+      "input_sha256": "a12871fee210fb8619291eaea194581cbd2531e4b23759d225f6806923f63222",
+      "mode": "mmap-failure",
+      "native_execution": "execve of kernel ELF; Python setup replaced, not a compiler/runtime dependency",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_cleanup_complete": true
+    },
+    {
+      "case": "alaw-to-pcm-fragmented-pipe",
+      "exit": 0,
+      "expected_sha256": "7ca35552bfd70191bc5bdffa2d7d14ee337d95f59c452dd7f8ee98a4bf60a967",
+      "input_bytes": 65536,
+      "input_sha256": "480763b5d7bff2b9256ffdb5639f5f3af91f82f97d5740a45042301d8147fbe7",
+      "output_bytes": 131072,
+      "output_sha256": "7ca35552bfd70191bc5bdffa2d7d14ee337d95f59c452dd7f8ee98a4bf60a967",
+      "pipe": {
+        "child_short_write_syscalls_observed": false,
+        "elapsed_seconds": 0.0034171948209404945,
+        "environment_PATH": "",
+        "parent_fragmentation_and_backpressure_exercised": true,
+        "parent_read_calls": 512,
+        "parent_write_calls": 68,
+        "pipe_capacities": [
+          4096,
+          4096
+        ],
+        "returncode": 0,
+        "stdin_bytes": 65536
+      }
+    },
+    {
+      "case": "alaw-to-pcm-broken-pipe-False",
+      "signal_control": {
+        "inherited_SIGPIPE": "default",
+        "returncode": -13
+      }
+    },
+    {
+      "case": "alaw-to-pcm-broken-pipe-True",
+      "signal_control": {
+        "inherited_SIGPIPE": "ignored",
+        "returncode": 4
+      }
+    }
+  ],
+  "schema": "pipecat.hia.audio-filters-qualification.v1",
+  "status": "PASS"
+}

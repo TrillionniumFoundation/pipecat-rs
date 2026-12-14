@@ -1,0 +1,24 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "audio/audio"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_filter_pcm_to_ulaw",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_filter_ulaw_to_pcm",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_filter_pcm_to_alaw",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_filter_alaw_to_pcm",
+      "max_extent": 1048576
+    }
+  ]
+}

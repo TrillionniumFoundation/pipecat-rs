@@ -1,0 +1,41 @@
+hia-asm.v1 hepta.hia.program.v8 pipecat_audio_filters
+fn pc_filter_pcm_to_ulaw(input:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,workspace:mutbuf)
+  result:u32 = call(input,output) {"function":"pc_pcm_to_ulaw"}
+  translated:u32 = call(result) {"function":"_pc_filter_status"}
+  ret(translated)
+end
+
+fn pc_filter_ulaw_to_pcm(input:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,workspace:mutbuf)
+  result:u32 = call(input,output) {"function":"pc_ulaw_to_pcm"}
+  translated:u32 = call(result) {"function":"_pc_filter_status"}
+  ret(translated)
+end
+
+fn pc_filter_pcm_to_alaw(input:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,workspace:mutbuf)
+  result:u32 = call(input,output) {"function":"pc_pcm_to_alaw"}
+  translated:u32 = call(result) {"function":"_pc_filter_status"}
+  ret(translated)
+end
+
+fn pc_filter_alaw_to_pcm(input:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,workspace:mutbuf)
+  result:u32 = call(input,output) {"function":"pc_alaw_to_pcm"}
+  translated:u32 = call(result) {"function":"_pc_filter_status"}
+  ret(translated)
+end
+
+fn _pc_filter_status(result:u32) -> (u32) effects(trap) entry(entry)
+block entry(result:u32)
+  incomplete:u32 = const() {"value":2147483649}
+  capacity:u32 = const() {"value":2147483650}
+  invalid:u32 = const() {"value":4294967295}
+  no_space:u32 = const() {"value":4294967294}
+  bad_input:bool = compare.eq(result,incomplete)
+  short_output:bool = compare.eq(result,capacity)
+  mapped:u32 = select(short_output,no_space,result)
+  status:u32 = select(bad_input,invalid,mapped)
+  ret(status)
+end

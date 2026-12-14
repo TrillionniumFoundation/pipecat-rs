@@ -140,3 +140,11 @@ invariant-field and scalar-accumulator optimization. The tested 8-to-16 kHz
 mono 5/10/20 ms configurations now stay below chunk duration in all 60 measured
 process calls per configuration.
 These observations do not establish all-profile or end-to-end audio acceptance.
+
+## Standalone audio programs
+
+The [four static G.711 filters](../docs/audio_filters.md) use the qualified native
+HIA compiler to emit complete stdin/stdout Linux ELF programs. All 74 process
+cases pass, including the complete codebooks, bounded input/output failures and
+real fragmented pipes. The programs collect complete input before conversion;
+queued asynchronous I/O and device/provider integration remain separate work.

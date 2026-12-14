@@ -2,10 +2,13 @@
 
 This tree contains HIA Core v8 source and independent execution tests for the
 migration from the Rust application. The current target is Linux x86-64.
-Algorithms in `.hia` files run as emitted machine code. Python drives the build
-and test references; `ld` links the emitted objects. The build is not self-hosted. The separately qualified native I/O executable
-uses an explicitly recorded Linux syscall assembly carrier; its HIA owner is
-directly emitted, while the complete executable is not yet whole-program HIA.
+Algorithms in `.hia` files run as emitted machine code. Shared-library builds
+use the hosted Python driver and direct HIA emitter; `ld` links those objects.
+The separately qualified [four static audio filters](docs/audio_filters.md) are
+emitted by the native HIA selfhost compiler and require only Linux at runtime.
+Their complete compiler cold replay and executable checks are retained.
+The queued asynchronous I/O worker still uses its explicitly recorded Linux
+syscall assembly carrier; that worker is not yet whole-program HIA.
 
 ## Reproduce
 

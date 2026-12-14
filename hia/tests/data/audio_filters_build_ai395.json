@@ -1,0 +1,356 @@
+{
+  "claims": {
+    "C_Rust_or_assembly_carrier_for_filter": false,
+    "HIA_parser_validator_codegen_for_filter": true,
+    "external_linker_for_filter": false,
+    "fallback_used": false,
+    "filter_execution_qualified": false,
+    "hosted_source_composition_and_build_driver": true,
+    "production_activated": false,
+    "runtime_Python": false,
+    "runtime_libc": false,
+    "streaming_worker_replaced": false,
+    "whole_project_rewritten": false
+  },
+  "cold": {
+    "cold_checks": 11,
+    "cold_elapsed_ns": 72395551063,
+    "cold_status": "COLD_SELFHOST_REPLAY_PASS",
+    "generation_sha256": [
+      "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+      "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+      "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e"
+    ],
+    "modified_generation_sha256": [
+      "3e3df79ae9915007949b4925ab841f686963d25d3ff00bcf328b77cb06372e32",
+      "b533bc415e7251a36d948e00dcd2ac22b04b9d472f928610d868f59bed15765f",
+      "b533bc415e7251a36d948e00dcd2ac22b04b9d472f928610d868f59bed15765f"
+    ],
+    "nested_report_sha256": "2b169dc4f0e1ed25a4e13943bf19b85a28a364ff533b578eb89d1c4622820038",
+    "qualification_checks": 5049,
+    "qualification_wall_limit_seconds": 180,
+    "report": "/home/qq/work/pipecat-hia-ff19bbe34e00/pipecat-selfhost-cold-v1.json",
+    "report_sha256": "88928b3f36bb87566503d952def56ddc2ecd7f5b58da2ae3a5fb84335f399059"
+  },
+  "compiler": {
+    "commit": "dafd797f12c3175241d5977166a243db51b2cea7",
+    "complete_upstream_checkout": false,
+    "lock_sha256": "72bc68fcbf79e81e962c3660eb73bf617f232547ad9b70f3bc8db38d567c05e5",
+    "source_byte_count": 6148698,
+    "source_file_count": 274,
+    "source_inventory_sha256": "6e773ecf4986279155fc93b66cc6ae7b76935648f4b64b6b98f0a9e9d3540e96",
+    "source_profile": "pinned-direct-compiler-package-and-named-resources",
+    "target": "x86_64-unknown-linux-gnu",
+    "tree": "37ab1fd742e3c487c79fc9bca0ef92bc1bb7fcf4"
+  },
+  "filters": [
+    {
+      "executable": "pcm-to-ulaw",
+      "executed": false,
+      "inspection": {
+        "bytes": 21059,
+        "dynamic_loader": false,
+        "elf_type": "ET_EXEC",
+        "entry": 4194480,
+        "interpreter": null,
+        "libc": false,
+        "machine": "EM_X86_64",
+        "program_headers": [
+          "PT_LOAD_RX",
+          "PT_GNU_STACK_RW"
+        ],
+        "sha256": "0ddf8ac32d48773caad19659c50d9e91cff37ce7327c427a8dac0aa64dbe9c49"
+      },
+      "native_compilation": {
+        "abi_status": 0,
+        "artifact_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+        "case": "pcm-to-ulaw",
+        "core_u32": 21059,
+        "forbidden_compiler_modules_loaded": [],
+        "format": "flat-x86-64",
+        "image_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+        "input_bytes": 23974,
+        "input_sha256": "05df8096baebc2884380cfae8a5bef84925b196112838268c07ac3e4cf0dc172",
+        "limits": {
+          "address_bytes": 268435456,
+          "core_dumpable": false,
+          "cpu_seconds": 10,
+          "output_capacity": 1048576,
+          "stack_bytes": 8388608,
+          "workspace_bytes": 1048576
+        },
+        "loader_operations": "copy; sealed shared loader or RW-to-RX mmap; fixed ABI call",
+        "native_elapsed_ns": 17356901,
+        "output_sha256": "11e2ce63179f1598e3aa1e1214fdea191e5543524638bc466bbc84f000eac48d",
+        "output_unchanged": false,
+        "produced_bytes": 21059,
+        "produced_image": "/home/qq/work/pipecat-hia-ff19bbe34e00/audio-filters-exec-v2/pcm-to-ulaw",
+        "produced_sha256": "0ddf8ac32d48773caad19659c50d9e91cff37ce7327c427a8dac0aa64dbe9c49",
+        "result_u64": 21059,
+        "return_encoding": "zero-extended-u32",
+        "runner_sha256": "1d298396e97b6d362bcd51121eff1d2f411305133fadb1c974477b2dd9052c29",
+        "source_sha256": "05df8096baebc2884380cfae8a5bef84925b196112838268c07ac3e4cf0dc172",
+        "source_unchanged": true,
+        "status": "returned",
+        "wall_elapsed_ns": 36431755,
+        "workspace_header": {
+          "0": 23974,
+          "8": 0,
+          "16": 0,
+          "24": 23974,
+          "40": 0,
+          "48": 2,
+          "56": 21059,
+          "64": 21,
+          "72": 20,
+          "80": 78,
+          "88": 77,
+          "96": 1,
+          "104": 0,
+          "112": 334,
+          "224": 95,
+          "248": 5187,
+          "1024": 21
+        }
+      },
+      "operation": "pcm_to_ulaw",
+      "source_sha256": "05df8096baebc2884380cfae8a5bef84925b196112838268c07ac3e4cf0dc172"
+    },
+    {
+      "executable": "ulaw-to-pcm",
+      "executed": false,
+      "inspection": {
+        "bytes": 21059,
+        "dynamic_loader": false,
+        "elf_type": "ET_EXEC",
+        "entry": 4194480,
+        "interpreter": null,
+        "libc": false,
+        "machine": "EM_X86_64",
+        "program_headers": [
+          "PT_LOAD_RX",
+          "PT_GNU_STACK_RW"
+        ],
+        "sha256": "67d7831ff07447ac8b3870211840f2ef7c569c0069cf5a1b2f03ccf370808fe9"
+      },
+      "native_compilation": {
+        "abi_status": 0,
+        "artifact_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+        "case": "ulaw-to-pcm",
+        "core_u32": 21059,
+        "forbidden_compiler_modules_loaded": [],
+        "format": "flat-x86-64",
+        "image_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+        "input_bytes": 23974,
+        "input_sha256": "f353fc1b603602b7cca1efaf053c304f4c1513c8fd8d2e943b16fd52adf9c610",
+        "limits": {
+          "address_bytes": 268435456,
+          "core_dumpable": false,
+          "cpu_seconds": 10,
+          "output_capacity": 1048576,
+          "stack_bytes": 8388608,
+          "workspace_bytes": 1048576
+        },
+        "loader_operations": "copy; sealed shared loader or RW-to-RX mmap; fixed ABI call",
+        "native_elapsed_ns": 17418875,
+        "output_sha256": "428a1e2cbbee6593fa64815163e1f5533b78357d02aeb117f1868119512b23ce",
+        "output_unchanged": false,
+        "produced_bytes": 21059,
+        "produced_image": "/home/qq/work/pipecat-hia-ff19bbe34e00/audio-filters-exec-v2/ulaw-to-pcm",
+        "produced_sha256": "67d7831ff07447ac8b3870211840f2ef7c569c0069cf5a1b2f03ccf370808fe9",
+        "result_u64": 21059,
+        "return_encoding": "zero-extended-u32",
+        "runner_sha256": "1d298396e97b6d362bcd51121eff1d2f411305133fadb1c974477b2dd9052c29",
+        "source_sha256": "f353fc1b603602b7cca1efaf053c304f4c1513c8fd8d2e943b16fd52adf9c610",
+        "source_unchanged": true,
+        "status": "returned",
+        "wall_elapsed_ns": 38271945,
+        "workspace_header": {
+          "0": 23974,
+          "8": 0,
+          "16": 0,
+          "24": 23974,
+          "40": 0,
+          "48": 2,
+          "56": 21059,
+          "64": 21,
+          "72": 20,
+          "80": 78,
+          "88": 77,
+          "96": 1,
+          "104": 0,
+          "112": 334,
+          "224": 95,
+          "248": 5187,
+          "1024": 21
+        }
+      },
+      "operation": "ulaw_to_pcm",
+      "source_sha256": "f353fc1b603602b7cca1efaf053c304f4c1513c8fd8d2e943b16fd52adf9c610"
+    },
+    {
+      "executable": "pcm-to-alaw",
+      "executed": false,
+      "inspection": {
+        "bytes": 21059,
+        "dynamic_loader": false,
+        "elf_type": "ET_EXEC",
+        "entry": 4194480,
+        "interpreter": null,
+        "libc": false,
+        "machine": "EM_X86_64",
+        "program_headers": [
+          "PT_LOAD_RX",
+          "PT_GNU_STACK_RW"
+        ],
+        "sha256": "66b53a77534b90cb4d37246a19f36582783bac18822344515e8e564163ea7fa4"
+      },
+      "native_compilation": {
+        "abi_status": 0,
+        "artifact_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+        "case": "pcm-to-alaw",
+        "core_u32": 21059,
+        "forbidden_compiler_modules_loaded": [],
+        "format": "flat-x86-64",
+        "image_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+        "input_bytes": 23974,
+        "input_sha256": "3df8b2de4b8ae96b1faf591ce6e0e92521f03438543e3ac9dba89a40fb2a8336",
+        "limits": {
+          "address_bytes": 268435456,
+          "core_dumpable": false,
+          "cpu_seconds": 10,
+          "output_capacity": 1048576,
+          "stack_bytes": 8388608,
+          "workspace_bytes": 1048576
+        },
+        "loader_operations": "copy; sealed shared loader or RW-to-RX mmap; fixed ABI call",
+        "native_elapsed_ns": 16481696,
+        "output_sha256": "73833d255a578abc1adf49eb1b6c0d2b5e273731bd4d25b58e2285ca6e1e2fd0",
+        "output_unchanged": false,
+        "produced_bytes": 21059,
+        "produced_image": "/home/qq/work/pipecat-hia-ff19bbe34e00/audio-filters-exec-v2/pcm-to-alaw",
+        "produced_sha256": "66b53a77534b90cb4d37246a19f36582783bac18822344515e8e564163ea7fa4",
+        "result_u64": 21059,
+        "return_encoding": "zero-extended-u32",
+        "runner_sha256": "1d298396e97b6d362bcd51121eff1d2f411305133fadb1c974477b2dd9052c29",
+        "source_sha256": "3df8b2de4b8ae96b1faf591ce6e0e92521f03438543e3ac9dba89a40fb2a8336",
+        "source_unchanged": true,
+        "status": "returned",
+        "wall_elapsed_ns": 39907178,
+        "workspace_header": {
+          "0": 23974,
+          "8": 0,
+          "16": 0,
+          "24": 23974,
+          "40": 0,
+          "48": 2,
+          "56": 21059,
+          "64": 21,
+          "72": 20,
+          "80": 78,
+          "88": 77,
+          "96": 1,
+          "104": 0,
+          "112": 334,
+          "224": 95,
+          "248": 5187,
+          "1024": 21
+        }
+      },
+      "operation": "pcm_to_alaw",
+      "source_sha256": "3df8b2de4b8ae96b1faf591ce6e0e92521f03438543e3ac9dba89a40fb2a8336"
+    },
+    {
+      "executable": "alaw-to-pcm",
+      "executed": false,
+      "inspection": {
+        "bytes": 21059,
+        "dynamic_loader": false,
+        "elf_type": "ET_EXEC",
+        "entry": 4194480,
+        "interpreter": null,
+        "libc": false,
+        "machine": "EM_X86_64",
+        "program_headers": [
+          "PT_LOAD_RX",
+          "PT_GNU_STACK_RW"
+        ],
+        "sha256": "e22b2c824717e53db2938d7e25b8ca376ac34ada7af28dfc5043605456011501"
+      },
+      "native_compilation": {
+        "abi_status": 0,
+        "artifact_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+        "case": "alaw-to-pcm",
+        "core_u32": 21059,
+        "forbidden_compiler_modules_loaded": [],
+        "format": "flat-x86-64",
+        "image_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+        "input_bytes": 23974,
+        "input_sha256": "8849e07d54c019914f608b818808e0275409969c7614d740a0282d2459794acf",
+        "limits": {
+          "address_bytes": 268435456,
+          "core_dumpable": false,
+          "cpu_seconds": 10,
+          "output_capacity": 1048576,
+          "stack_bytes": 8388608,
+          "workspace_bytes": 1048576
+        },
+        "loader_operations": "copy; sealed shared loader or RW-to-RX mmap; fixed ABI call",
+        "native_elapsed_ns": 16587440,
+        "output_sha256": "a5bd26cc50b10f51c18f38ca8c0891d91df356bf868d3b639360212c120aff29",
+        "output_unchanged": false,
+        "produced_bytes": 21059,
+        "produced_image": "/home/qq/work/pipecat-hia-ff19bbe34e00/audio-filters-exec-v2/alaw-to-pcm",
+        "produced_sha256": "e22b2c824717e53db2938d7e25b8ca376ac34ada7af28dfc5043605456011501",
+        "result_u64": 21059,
+        "return_encoding": "zero-extended-u32",
+        "runner_sha256": "1d298396e97b6d362bcd51121eff1d2f411305133fadb1c974477b2dd9052c29",
+        "source_sha256": "8849e07d54c019914f608b818808e0275409969c7614d740a0282d2459794acf",
+        "source_unchanged": true,
+        "status": "returned",
+        "wall_elapsed_ns": 38448303,
+        "workspace_header": {
+          "0": 23974,
+          "8": 0,
+          "16": 0,
+          "24": 23974,
+          "40": 0,
+          "48": 2,
+          "56": 21059,
+          "64": 21,
+          "72": 20,
+          "80": 78,
+          "88": 77,
+          "96": 1,
+          "104": 0,
+          "112": 334,
+          "224": 95,
+          "248": 5187,
+          "1024": 21
+        }
+      },
+      "operation": "alaw_to_pcm",
+      "source_sha256": "8849e07d54c019914f608b818808e0275409969c7614d740a0282d2459794acf"
+    }
+  ],
+  "input_capacity": 1048576,
+  "inputs": [
+    {
+      "abi_sha256": "b693a89468849e28b7de2bc5bf3ca152a01db4cffa6dbaadcf9155bd95763ab5",
+      "module": "audio/audio",
+      "source_sha256": "c338897c934b74d413d6822fd35724bbd1426cd39cceb74eeb84c9f6df2151c0"
+    },
+    {
+      "abi_sha256": "7ab568450a63726f1a8e56eab2e544f81c464459ceec0014844919336b396688",
+      "module": "audio/filters",
+      "source_sha256": "b4b6b5fd2e098bdf9f4de52896b21dd643b30cf9986040886ba26d20c1088a13"
+    }
+  ],
+  "output_capacity": 1048576,
+  "runtime_dependencies": [
+    "Linux kernel"
+  ],
+  "schema": "pipecat.hia.audio-filters-build.v1",
+  "status": "NATIVE_EMITTED",
+  "target": "x86_64-unknown-linux-gnu"
+}
