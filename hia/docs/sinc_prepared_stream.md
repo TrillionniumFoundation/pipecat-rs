@@ -182,7 +182,7 @@ and ordered weight sum as the direct calculation. Rates and remainders fit
 `u32`, so their conversion to binary64 is exact.
 
 Per channel, the prepared kernel preserves the original offset order, frozen
-bit-exact `pc_f64_mul_i16` products and `pc_f64_add` accumulation. Negative
+bit-exact `pc_f64_mul_i16` products and `pc_f64_add_fast` accumulation, preserving the complete `pc_f64_add` contract. Negative
 indices read the original first frame; nonnegative indices use the original
 clamping and absolute ring slot rule. The hoisted scalar accumulator writes
 the same final work bits. State retirement, pending-byte decoding, frame
@@ -326,7 +326,7 @@ Reproduction command for the same matrix:
 python3 -B hia/tests/benchmark_sinc_prepared_stream.py --build NATIVE_TREE --output OBSERVATIONS.json
 ```
 
-Qualification artifact identities:
+Original prepared-bank qualification artifact identities, before exact-add wiring:
 
 | Artifact | SHA-256 |
 | --- | --- |
@@ -344,3 +344,92 @@ precondition.
 The [retained live qualification receipt](../tests/data/sinc_prepared_stream_qualification_ai395.json)
 contains the complete native build and original-Rust identities, test output,
 source readback hashes and all comparison counts for the 14-test gate.
+
+## Exact-add integration
+
+The kernel now calls `numeric/float64_accum.pc_f64_add_fast` at its inner
+sample-accumulation site. This is the only changed production call site.
+The weight builder retains `pc_f64_add`; coefficients, bank format/version,
+public API, state layout, traversal, product rounding, PCM rounding and error
+order remain unchanged. The helper's complete binary64 contract and
+3,358,012-pair qualification are documented in `hia/docs/float64_accum.md`.
+
+The original prepared artifact is preserved with all 15 source/ABI/lock inputs.
+`hia/tests/sinc_prepared_baseline.py` checks and captures those inputs against
+its original native receipt, then loads the old artifact with an isolated
+source-bound loader. Baseline source, ABI and assembled-source identities are
+pinned, so the previous implementation cannot silently become the new one.
+
+The integrated gate passed **14/14 tests, zero skips, in 61.388 seconds**,
+with another freshly compiled original Rust resampler. All 124 original
+scenarios and 609 operations passed, including 23,349 PCM samples with
+**0 LSB** maximum observed error. The extended matrix made **3,451 exact
+comparisons against direct HIA** and **3,451 exact comparisons against the
+previous prepared artifact**, covering complete state, work, snapshots and
+PCM. Unchanged native coefficient construction and complete table-byte
+comparisons establish version-1 bank compatibility for this integration.
+
+Set `PIPECAT_SINC_PREPARED_BASELINE_BUILD` to the previous build tree to add
+old-prepared comparisons to the suite. Its default snapshot is
+`BUILD/source_snapshot`; `PIPECAT_SINC_PREPARED_BASELINE_SNAPSHOT` overrides
+that location. Original live Rust replay uses `PIPECAT_SINC_PREPARED_ORACLE`.
+Without the baseline variable, mandatory recorded original and direct-HIA
+controls still run, but no additional previous-artifact replay is claimed.
+
+`hia/tests/benchmark_sinc_prepared_fastadd.py` pairs old/new prepared calls
+inside one process with alternating order, using the same eight configurations.
+Both versions natively initialize independent, byte-identical banks.
+Preparation and state attachment are timed separately. All native owner,
+state, descriptor, configuration and capacity checks remain inside measured
+process/flush calls. Allocation, queries and verification are excluded.
+Every pair compares complete PCM, state and work and checks bank immutability.
+
+```text
+python3 -B hia/tests/benchmark_sinc_prepared_fastadd.py --build CURRENT_NATIVE_TREE --baseline-build PREVIOUS_NATIVE_TREE --output OBSERVATIONS.json
+```
+
+### Paired full-stream observations
+
+Recorded on ai395 before the subsequent full-repository regression:
+2026-12-14T13:24:48.724384+00:00 to 2026-12-14T13:24:56.863784+00:00. The host was AMD RYZEN AI MAX+ 395,
+32 logical CPUs, Linux 7.0.0-38, glibc 2.43, Python 3.14.4.
+All **504 paired process/flush operations** matched complete PCM, state and
+work, and all banks remained byte-identical and immutable. Each row contains
+60 process calls including startup; preparation is excluded and separately
+reported in the JSON.
+
+| Rates (Hz) | ch | Chunk ms | Previous p50 ms | Fast-add p50 ms | Fast p95 ms | Fast max ms | Fast calls above duration |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 8000 → 16000 | 1 | 5 | 1.351 | 1.045 | 1.128 | 1.355 | 0/60 |
+| 8000 → 16000 | 1 | 10 | 2.730 | 2.106 | 2.125 | 2.286 | 0/60 |
+| 8000 → 16000 | 1 | 20 | 5.451 | 4.199 | 4.241 | 4.251 | 0/60 |
+| 8000 → 48000 | 1 | 5 | 3.955 | 3.042 | 3.068 | 3.076 | 0/60 |
+| 8000 → 48000 | 1 | 10 | 7.909 | 6.072 | 6.103 | 6.798 | 0/60 |
+| 8000 → 48000 | 1 | 20 | 15.854 | 12.165 | 12.187 | 12.207 | 0/60 |
+| 44100 → 48000 | 2 | 10 | 16.430 | 12.754 | 12.834 | 12.866 | 60/60 |
+| 48000 → 8000 | 2 | 10 | 14.623 | 10.923 | 11.011 | 11.279 | 57/60 |
+
+This is an observed 1.288x–1.339x median improvement for complete native
+streaming calls, distinct from the scalar helper measurements. Both stereo
+10 ms configurations still exceed their input duration: 44.1 kHz → 48 kHz
+takes 12.754 ms median, and 48 kHz → 8 kHz takes 10.923 ms.
+The remaining gaps are not claimed closed. All six mono rows remain below
+their measured chunk duration. These are service-time observations on this
+host, not an all-platform or device/scheduler real-time guarantee.
+
+Full observations, including both versions' individual wall/CPU times,
+separate init/attach distributions, flush timings and output hashes:
+`hia/tests/data/sinc_prepared_fastadd_benchmark_ai395.json`.
+
+| Integrated artifact | SHA-256 |
+| --- | --- |
+| HIA source | `2c6f6f112479e35e2d344c3f475df4aaa693d085dd98837581dc99baf6c7fcfe` |
+| ABI | `8ef9701d115ee7e4a4c3a4e1cbd5b311e5ec0b73352089ced3ad7e8c97edbb3d` |
+| Assembled source | `9acff62c36f732f224e37206ea1e54da3858e6e6e678f7723f9e9a66fcd3d535` |
+| Native library | `defa5e695ad232053fdb88aa9a86cf335142b26a45c114a82542e8caac17e06d` |
+| Fresh original Rust oracle | `26345d76ae04e36e288bce8824bf8a0e91d03a4c459c3dcfed912daf60c8a47e` |
+| Paired benchmark JSON | `44b7411dbac2b9fb98980b7351755c7df2e02dd1875d4f9957b0e4bbe72f0dd0` |
+
+The integrated native closure has 113 functions,
+within the existing 128-function gate. Future timing runs acquire the shared
+ai395 `native-timing.lock` so repository-wide regression cannot overlap them.

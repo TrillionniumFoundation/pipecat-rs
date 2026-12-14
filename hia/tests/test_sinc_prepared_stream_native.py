@@ -14,6 +14,7 @@ import build_sinc_oracle as original
 from generate_sinc_golden import observe_case
 from test_sinc_native import Resampler,MAX_TOTAL
 from test_sinc_cached_native import controls
+from sinc_prepared_baseline import load_baseline
 from test_sinc_cached_stream_native import CachedResampler as RebuildResampler, CachedModule as RebuildModule
 
 ERROR=0x80000000
@@ -71,6 +72,9 @@ class SincPreparedStreamNativeTests(unittest.TestCase):
         cls.native=load_module("audio/sinc_prepared_stream")
         cls.direct=load_module("audio/sinc")
         cls.rebuild=load_module("audio/sinc_cached_stream")
+        baseline=os.environ.get("PIPECAT_SINC_PREPARED_BASELINE_BUILD")
+        cls.baseline=load_baseline(baseline,os.environ.get("PIPECAT_SINC_PREPARED_BASELINE_SNAPSHOT")) if baseline else None
+        cls.previous_prepared_operations=0
         controls()
         cls.rows=json.loads(DATA.read_text())["cases"]
         path=os.environ.get("PIPECAT_SINC_PREPARED_ORACLE")
@@ -82,6 +86,8 @@ class SincPreparedStreamNativeTests(unittest.TestCase):
         print(json.dumps(dict(sinc_prepared_live_original=cls.oracle is not None,
               live_original_operations=cls.live_operations,compared_original_samples=cls.compared,
               max_pcm_lsb_error=cls.max_error,direct_hia_exact_operations=cls.exact_operations,
+              previous_prepared_exact_operations=cls.previous_prepared_operations,
+              previous_prepared_baseline=cls.baseline is not None,
               mandatory_original_cases=len(cls.rows),mandatory_original_steps=sum(len(r["steps"]) for r in cls.rows)),
               sort_keys=True),flush=True)
 
@@ -93,7 +99,19 @@ class SincPreparedStreamNativeTests(unittest.TestCase):
         type(self).compared+=len(actual)//2
 
     def compare_step(self,cached,direct,op,raw=b"",expected=None):
+        previous=None
+        if self.baseline:
+            previous=PreparedResampler(self.baseline,self.direct,cached.config,bank=cached.bank)
+            previous.state=Buffer(cached.state.bytes())
+            previous.work=Buffer(cached.work.bytes())
         a=cached.operation(op,raw);b=direct.operation(op,raw)
+        if previous is not None:
+            p=previous.operation(op,raw)
+            self.assertEqual(a,p,(cached.config,op,"previous prepared"))
+            self.assertEqual(cached.state.bytes(),previous.state.bytes())
+            self.assertEqual(cached.work.bytes(),previous.work.bytes())
+            self.assertEqual(cached.snapshot(),previous.snapshot())
+            type(self).previous_prepared_operations+=1
         self.assertEqual(a,b,(cached.config,op,len(raw)))
         self.assertEqual(cached.snapshot(),direct.snapshot())
         self.assertEqual(cached.state.bytes(),direct.state.bytes())
