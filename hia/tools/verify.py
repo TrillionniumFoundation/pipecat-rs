@@ -20,8 +20,9 @@ def write(path, value):
 
 def inventory():
     result = {}
-    for path in sorted(HIA.rglob('*')):
-        if not path.is_file() or any(part.startswith('.') or part == '__pycache__' for part in path.relative_to(HIA).parts):
+    paths = list(HIA.rglob('*')) + list((ROOT / 'rust/crates').glob('*/Cargo.toml'))
+    for path in sorted(paths):
+        if not path.is_file() or any(part.startswith('.') or part == '__pycache__' for part in path.relative_to(ROOT).parts):
             continue
         result[path.relative_to(ROOT).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
     return result
@@ -64,13 +65,15 @@ def main():
     write(output / 'source_hashes.json', before)
     env = dict(os.environ, PIPECAT_HEPTA_ROOT=str(args.hepta.resolve()),
                PIPECAT_HIA_BUILD_DIR=str(output / 'native'), PYTHONDONTWRITEBYTECODE='1')
-    commands = [[sys.executable, '-I', '-B', str(HIA / 'tools/build.py'),
+    commands = [[sys.executable, '-I', '-B', str(HIA / 'tools/check_migration.py'),
+                 '--root', str(ROOT), '--output', str(output / 'migration-check.json')],
+                [sys.executable, '-I', '-B', str(HIA / 'tools/build.py'),
                  '--hepta', str(args.hepta.resolve()), '--output', str(output / 'native'),
                  '--jobs', str(args.jobs)],
                 [sys.executable, '-I', '-B', str(Path(__file__).resolve()),
                  '--tests-child', '--output', str(output)]]
     codes = []
-    for label, command in zip(('build', 'execution'), commands):
+    for label, command in zip(('migration', 'build', 'execution'), commands):
         with (output / (label + '.stdout.log')).open('wb') as out, (output / (label + '.stderr.log')).open('wb') as err:
             try:
                 process = subprocess.run(command, cwd=ROOT, env=env, stdout=out, stderr=err, timeout=600)
@@ -82,13 +85,17 @@ def main():
             break
     after = inventory()
     unchanged = before == after
+    migration = json.loads((output / 'migration-check.json').read_text()) if (output / 'migration-check.json').is_file() else {}
     build = json.loads((output / 'native/build.json').read_text()) if (output / 'native/build.json').is_file() else {}
     test_report = json.loads((output / 'tests.json').read_text()) if (output / 'tests.json').is_file() else {}
-    passed = codes == [0, 0] and unchanged and build.get('status') == 'PASS' and test_report.get('status') == 'PASS'
+    passed = (codes == [0, 0, 0] and unchanged and migration.get('status') == 'PASS'
+              and build.get('status') == 'PASS' and test_report.get('status') == 'PASS')
     report = dict(schema='pipecat.hia.validation.v1', status='PASS' if passed else 'FAIL',
                   source_tree=args.source_tree, source_unchanged=unchanged, source_files=before,
                   target=platform.platform(), python=sys.version.split()[0],
                   compiler=build.get('compiler'), tests_run=test_report.get('tests_run', 0),
+                  migration_status=migration.get('status', 'FAIL'),
+                  migration_registration_consistency_only=True,
                   module_count=len(build.get('modules', [])),
                   modules=[dict(module=m['module'], source_sha256=m.get('source_sha256'),
                                 inputs=m.get('inputs'), exports=m.get('exports'),
@@ -100,8 +107,9 @@ def main():
     write(output / 'validation.json', report)
     print(json.dumps({key: report[key] for key in ('status', 'module_count', 'tests_run', 'source_unchanged', 'elapsed_seconds')}))
     if not passed:
-        print('See build/execution logs and tests.json in ' + str(output), file=sys.stderr)
+        print('See migration-check.json, migration/build/execution logs and tests.json in ' + str(output), file=sys.stderr)
     return 0 if passed else 1
 
 if __name__ == '__main__':
     raise SystemExit(main())
+

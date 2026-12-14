@@ -114,7 +114,12 @@ For a complete build and execution record, use a new output directory:
 python3 -B hia/tools/verify.py --output /tmp/pipecat-hia-validation
 ```
 
-This builds all committed HIA modules, executes the contract suite, checks that
+This first checks the migration registry against actual Cargo packages, native
+sources, ABI dependencies and completion flags. Missing or unregistered modules,
+conflicting crate status and premature retirement claims stop the run before
+building. This registry check establishes consistency, not semantic acceptance.
+
+It then builds all committed HIA modules, executes the contract suite, checks that
 the tested source has not changed, and writes source hashes, build receipts,
 artifacts, test logs and `validation.json`. The GitHub `HIA native contracts`
 workflow runs the same entry on pushes and pull requests. CI run success must be
