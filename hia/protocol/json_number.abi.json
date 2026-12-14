@@ -1,0 +1,17 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "numeric/float64_ops",
+    "protocol/json_value"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_json_number_parse_range",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_json_number_parse",
+      "max_extent": 1048576
+    }
+  ]
+}

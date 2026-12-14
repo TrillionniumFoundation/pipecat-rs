@@ -52,7 +52,9 @@
       "protocol/telephony_audio",
       "protocol/telephony_parse",
       "protocol/telephony_receive",
-      "protocol/audiohook_position"
+      "protocol/audiohook_position",
+      "protocol/json_number",
+      "protocol/audiohook_control"
     ],
     "pipecat-turns": [
       "core/turn_stop",
@@ -626,7 +628,9 @@
         "protocol/telephony_audio",
         "protocol/telephony_parse",
         "protocol/telephony_receive",
-        "protocol/audiohook_position"
+        "protocol/audiohook_position",
+        "protocol/json_number",
+        "protocol/audiohook_control"
       ],
       "whole_crate_replaced": false
     },
@@ -1032,7 +1036,8 @@
       "area": "Whole codecs and service/provider state",
       "status": "OPEN",
       "closure_criteria": "Integrate validated borrowed Frame decoding and default-serde JSON admission with typed payload ownership; port all provider-specific HTTP, WebSocket, streaming, retries and cancellation behavior with explicit local and live qualifications.",
-      "evidence": "docs/frame_decode.md"
+      "evidence": "docs/frame_decode.md; docs/json_number.md; docs/audiohook_control.md",
+      "qualified_slice": "Borrowed Frame decoding, exact default-serde_json 1.0.151 Number representation/accessors, and the original AudioHook typed ControlMessage object/array contracts now execute in native HIA. JSON Number has 58,350 freshly compiled original Rust comparisons; AudioHook retains mandatory original fixtures and fresh original execution. Full provider sessions, ownership integration, transport and lifecycle parity remain open."
     },
     {
       "id": "TRANSPORTS_AND_WORKERS",

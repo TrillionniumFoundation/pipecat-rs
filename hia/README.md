@@ -41,7 +41,9 @@ Tests compile sources and execute the emitted libraries.
   [audio encoding](docs/telephony_audio.md), plus all five providers'
   [borrowed incoming event schemas](docs/telephony_parse.md) and the
   [atomic receive owner](docs/telephony_receive.md), plus
-  exact [AudioHook position fields](docs/audiohook_position.md).
+  exact [AudioHook position fields](docs/audiohook_position.md), typed
+  [AudioHook controls](docs/audiohook_control.md), and exact default-serde
+  [JSON Number representation and accessors](docs/json_number.md).
 - [`core/`](core/README.md): all 179 frame classifications, synchronous queue,
   interruption epochs, health state and ordered turn-stop policy components,
   plus [composition membership](docs/pipeline_lifecycle.md) and the

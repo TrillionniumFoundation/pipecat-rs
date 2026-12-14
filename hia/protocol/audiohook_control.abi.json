@@ -1,0 +1,14 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/rtvi_envelope",
+    "protocol/json_access",
+    "numeric/decimal64"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_audiohook_control_parse",
+      "max_extent": 1048576
+    }
+  ]
+}
