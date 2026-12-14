@@ -1,0 +1,26 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/telephony_control",
+    "protocol/base64",
+    "audio/audio"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_telephony_audio_len",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_telephony_audio_encode",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_telephony_pcm16_len",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_telephony_pcm16_encode",
+      "max_extent": 1048576
+    }
+  ]
+}

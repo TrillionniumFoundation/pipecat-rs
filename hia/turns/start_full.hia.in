@@ -1,0 +1,1110 @@
+fn pc_full_get(state:mutbuf,base:usize,slot:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(state:mutbuf,base:usize,slot:u64)
+  eight:usize = const() {"value":8}
+  index:usize = int.cast(slot) {"mode":"wrap"}
+  offset:usize = int.mul.wrap(index,eight)
+  at:usize = int.add.wrap(base,offset)
+  value:u64 = call(state,at) {"function":"pc_wake_support_turn_read"}
+  ret(value)
+end
+
+fn pc_full_put(state:mutbuf,base:usize,slot:u64,value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(state:mutbuf,base:usize,slot:u64,value:u64)
+  eight:usize = const() {"value":8}
+  index:usize = int.cast(slot) {"mode":"wrap"}
+  offset:usize = int.mul.wrap(index,eight)
+  at:usize = int.add.wrap(base,offset)
+  result:u32 = call(state,at,value) {"function":"pc_wake_support_turn_write"}
+  ret(result)
+end
+
+fn pc_full_cfg(config:readbuf,base:usize,slot:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(config:readbuf,base:usize,slot:u64)
+  eight:usize = const() {"value":8}
+  index:usize = int.cast(slot) {"mode":"wrap"}
+  offset:usize = int.mul.wrap(index,eight)
+  at:usize = int.add.wrap(base,offset)
+  value:u64 = call(config,at) {"function":"pc_wake_support_turn_config_read"}
+  ret(value)
+end
+
+fn pc_full_row(index:u64) -> (usize) effects() entry(entry)
+block entry(index:u64)
+  size:usize = const() {"value":64}
+  header:usize = const() {"value":48}
+  n:usize = int.cast(index) {"mode":"wrap"}
+  offset:usize = int.mul.wrap(n,size)
+  result:usize = int.add.wrap(header,offset)
+  ret(result)
+end
+
+fn pc_full_wake_flags(flags:u64) -> (u64) effects(trap) entry(entry)
+block entry(flags:u64)
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  four:u64 = const() {"value":4}
+  single:u64 = bit.and(flags,four)
+  interruption:u64 = bit.and(flags,one)
+  low:u64 = int.shr.checked(single,two)
+  high:u64 = int.shl.checked(interruption,one)
+  result:u64 = bit.or(low,high)
+  ret(result)
+end
+
+fn pc_full_start_init(state:mutbuf,config:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,config:readbuf)
+  status:u32,required:u64 = call(config) {"function":"pc_full_config_check"}
+  zero:u32 = const() {"value":0}
+  valid:bool = compare.eq(status,zero)
+  branch valid capacity(state,config,required) error(status)
+block capacity(state:mutbuf,config:readbuf,required:u64)
+  length:usize = buffer.len(state)
+  used:usize = int.cast(required) {"mode":"wrap"}
+  enough:bool = compare.ge(length,used)
+  zero:usize = const() {"value":0}
+  branch enough zero(state,config,used,zero) insufficient()
+block zero(state:mutbuf,config:readbuf,used:usize,at:usize)
+  more:bool = compare.lt(at,used)
+  branch more clear(state,config,used,at) header(state,config,used)
+block clear(state:mutbuf,config:readbuf,used:usize,at:usize)
+  zero:u8 = const() {"value":0}
+  _ = buffer.store(state,at,zero)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(at,one)
+  jump zero(state,config,used,next)
+block header(state:mutbuf,config:readbuf,used:usize)
+  origin:usize = const() {"value":0}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  magic:u64 = const() {"value":6075990677706393928}
+  count:u64 = call(config,origin) {"function":"pc_wake_support_turn_config_read"}
+  payload:usize = call(count) {"function":"pc_full_row"}
+  payload64:u64 = int.cast(payload) {"mode":"wrap"}
+  used64:u64 = int.cast(used) {"mode":"wrap"}
+  _ = call(state,origin,zero,magic) {"function":"pc_full_put"}
+  _ = call(state,origin,one,count) {"function":"pc_full_put"}
+  _ = call(state,origin,three,payload64) {"function":"pc_full_put"}
+  _ = call(state,origin,four,used64) {"function":"pc_full_put"}
+  at:usize = const() {"value":8}
+  jump loop(state,config,count,zero,at,payload)
+block loop(state:mutbuf,config:readbuf,count:u64,index:u64,at:usize,payload:usize)
+  more:bool = compare.lt(index,count)
+  branch more record(state,config,count,index,at,payload) done()
+block record(state:mutbuf,config:readbuf,count:u64,index:u64,at:usize,payload:usize)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  five:u64 = const() {"value":5}
+  row:usize = call(index) {"function":"pc_full_row"}
+  kind:u64 = call(config,at,zero) {"function":"pc_full_cfg"}
+  flags:u64 = call(config,at,one) {"function":"pc_full_cfg"}
+  words:u64 = call(config,at,two) {"function":"pc_full_cfg"}
+  _ = call(state,row,zero,kind) {"function":"pc_full_put"}
+  _ = call(state,row,one,flags) {"function":"pc_full_put"}
+  _ = call(state,row,two,words) {"function":"pc_full_put"}
+  forty:usize = const() {"value":40}
+  next_at:usize = int.add.wrap(at,forty)
+  wake:bool = compare.eq(kind,five)
+  branch wake wake(state,config,count,index,at,next_at,payload,row,flags) next(state,config,count,index,next_at,payload)
+block wake(state:mutbuf,config:readbuf,count:u64,index:u64,at:usize,next_at:usize,payload:usize,row:usize,flags:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  seven:u64 = const() {"value":7}
+  timeout:u64 = call(config,at,three) {"function":"pc_full_cfg"}
+  phrases:u64 = call(config,at,four) {"function":"pc_full_cfg"}
+  prefix:u64 = const() {"value":2080}
+  stride:u64 = const() {"value":3032}
+  records:u64 = int.mul.wrap(phrases,stride)
+  extent64:u64 = int.add.wrap(records,prefix)
+  extent:usize = int.cast(extent64) {"mode":"wrap"}
+  payload64:u64 = int.cast(payload) {"mode":"wrap"}
+  wake_flags:u64 = call(flags) {"function":"pc_full_wake_flags"}
+  magic:u64 = const() {"value":3544409096261683528}
+  _ = call(state,row,three,payload64) {"function":"pc_full_put"}
+  _ = call(state,row,four,extent64) {"function":"pc_full_put"}
+  _ = call(state,payload,zero,magic) {"function":"pc_full_put"}
+  _ = call(state,payload,one,timeout) {"function":"pc_full_put"}
+  _ = call(state,payload,two,wake_flags) {"function":"pc_full_put"}
+  _ = call(state,payload,seven,phrases) {"function":"pc_full_put"}
+  stop:usize = call(state,payload,extent,config,next_at,phrases) {"function":"pc_full_init_phrases"}
+  next_payload:usize = int.add.wrap(payload,extent)
+  jump next(state,config,count,index,stop,next_payload)
+block next(state:mutbuf,config:readbuf,count:u64,index:u64,at:usize,payload:usize)
+  one:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(index,one)
+  jump loop(state,config,count,next,at,payload)
+block done()
+  zero:u32 = const() {"value":0}
+  ret(zero)
+block insufficient()
+  status:u32 = const() {"value":2147483651}
+  ret(status)
+block error(status:u32)
+  ret(status)
+end
+
+fn pc_full_init_phrases(state:mutbuf,origin:usize,extent:usize,config:readbuf,at:usize,count:u64) -> (usize) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,origin:usize,extent:usize,config:readbuf,at:usize,count:u64)
+  zero:u64 = const() {"value":0}
+  jump loop(state,origin,extent,config,at,count,zero)
+block loop(state:mutbuf,origin:usize,extent:usize,config:readbuf,at:usize,count:u64,index:u64)
+  more:bool = compare.lt(index,count)
+  branch more phrase(state,origin,extent,config,at,count,index) done(at)
+block phrase(state:mutbuf,origin:usize,extent:usize,config:readbuf,at:usize,count:u64,index:u64)
+  length:u64 = call(config,at) {"function":"pc_wake_support_turn_config_read"}
+  bytes:usize = int.cast(length) {"mode":"wrap"}
+  eight:usize = const() {"value":8}
+  start:usize = int.add.wrap(at,eight)
+  stop:usize = int.add.wrap(start,bytes)
+  n:usize = int.cast(index) {"mode":"wrap"}
+  stride:usize = const() {"value":3032}
+  prefix:usize = const() {"value":2080}
+  relative:usize = int.mul.wrap(n,stride)
+  base:usize = int.add.wrap(prefix,relative)
+  _ = call(state,origin,extent,base,config,start,stop) {"function":"pc_full_wake_write_phrase"}
+  one:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(index,one)
+  jump loop(state,origin,extent,config,stop,count,next)
+block done(at:usize)
+  ret(at)
+end
+
+fn pc_full_start_init_default(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  length:usize = buffer.len(state)
+  required:usize = const() {"value":176}
+  enough:bool = compare.ge(length,required)
+  zero:usize = const() {"value":0}
+  branch enough loop(state,zero,required) insufficient()
+block loop(state:mutbuf,at:usize,required:usize)
+  more:bool = compare.lt(at,required)
+  branch more clear(state,at,required) header(state)
+block clear(state:mutbuf,at:usize,required:usize)
+  zero:u8 = const() {"value":0}
+  one:usize = const() {"value":1}
+  _ = buffer.store(state,at,zero)
+  next:usize = int.add.wrap(at,one)
+  jump loop(state,next,required)
+block header(state:mutbuf)
+  origin:usize = const() {"value":0}
+  first:usize = const() {"value":48}
+  second:usize = const() {"value":112}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  required:u64 = const() {"value":176}
+  magic:u64 = const() {"value":6075990677706393928}
+  _ = call(state,origin,zero,magic) {"function":"pc_full_put"}
+  _ = call(state,origin,one,two) {"function":"pc_full_put"}
+  _ = call(state,origin,three,required) {"function":"pc_full_put"}
+  _ = call(state,origin,four,required) {"function":"pc_full_put"}
+  _ = call(state,first,zero,one) {"function":"pc_full_put"}
+  _ = call(state,first,one,one) {"function":"pc_full_put"}
+  _ = call(state,second,zero,two) {"function":"pc_full_put"}
+  _ = call(state,second,one,three) {"function":"pc_full_put"}
+  result:u32 = const() {"value":0}
+  ret(result)
+block insufficient()
+  status:u32 = const() {"value":2147483651}
+  ret(status)
+end
+
+fn pc_full_tick(state:mutbuf,now:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,now:u64)
+  origin:usize = const() {"value":0}
+  two:u64 = const() {"value":2}
+  previous:u64 = call(state,origin,two) {"function":"pc_full_get"}
+  later:bool = compare.gt(now,previous)
+  clock:u64 = select(later,now,previous)
+  _ = call(state,origin,two,clock) {"function":"pc_full_put"}
+  ret(clock)
+end
+
+fn pc_full_gate(state:mutbuf,row:usize) -> (usize,usize) effects(read,trap) entry(entry)
+block entry(state:mutbuf,row:usize)
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  origin:u64 = call(state,row,three) {"function":"pc_full_get"}
+  extent:u64 = call(state,row,four) {"function":"pc_full_get"}
+  offset:usize = int.cast(origin) {"mode":"wrap"}
+  size:usize = int.cast(extent) {"mode":"wrap"}
+  ret(offset,size)
+end
+
+fn pc_full_emit(events:mutbuf,kind:u64,strategy:u64,phrase:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(events:mutbuf,kind:u64,strategy:u64,phrase:u64)
+  origin:usize = const() {"value":0}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  count:u64 = call(events,origin,zero) {"function":"pc_full_get"}
+  n:usize = int.cast(count) {"mode":"wrap"}
+  row:usize = const() {"value":24}
+  header:usize = const() {"value":8}
+  relative:usize = int.mul.wrap(n,row)
+  base:usize = int.add.wrap(header,relative)
+  _ = call(events,base,zero,kind) {"function":"pc_full_put"}
+  _ = call(events,base,one,strategy) {"function":"pc_full_put"}
+  _ = call(events,base,two,phrase) {"function":"pc_full_put"}
+  next:u64 = int.add.wrap(count,one)
+  result:u32 = call(events,origin,zero,next) {"function":"pc_full_put"}
+  ret(result)
+end
+
+fn pc_full_advance_inner(state:mutbuf,now:u64,events:mutbuf) -> (u64) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,now:u64,events:mutbuf)
+  clock:u64 = call(state,now) {"function":"pc_full_tick"}
+  origin:usize = const() {"value":0}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  count:u64 = call(state,origin,one) {"function":"pc_full_get"}
+  _ = call(events,origin,zero,zero) {"function":"pc_full_put"}
+  jump loop(state,clock,events,count,zero)
+block loop(state:mutbuf,clock:u64,events:mutbuf,count:u64,index:u64)
+  more:bool = compare.lt(index,count)
+  branch more record(state,clock,events,count,index) done(clock)
+block record(state:mutbuf,clock:u64,events:mutbuf,count:u64,index:u64)
+  row:usize = call(index) {"function":"pc_full_row"}
+  zero:u64 = const() {"value":0}
+  five:u64 = const() {"value":5}
+  kind:u64 = call(state,row,zero) {"function":"pc_full_get"}
+  wake:bool = compare.eq(kind,five)
+  branch wake gate(state,clock,events,count,index,row) next(state,clock,events,count,index)
+block gate(state:mutbuf,clock:u64,events:mutbuf,count:u64,index:u64,row:usize)
+  origin:usize,extent:usize = call(state,row) {"function":"pc_full_gate"}
+  _ = call(state,origin,extent,clock) {"function":"pc_full_wake_tick"}
+  result:u32 = call(state,origin,extent) {"function":"pc_full_wake_advance_inner"}
+  zero:u32 = const() {"value":0}
+  expired:bool = compare.ne(result,zero)
+  branch expired emit(state,clock,events,count,index) next(state,clock,events,count,index)
+block emit(state:mutbuf,clock:u64,events:mutbuf,count:u64,index:u64)
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  _ = call(events,one,index,zero) {"function":"pc_full_emit"}
+  jump next(state,clock,events,count,index)
+block next(state:mutbuf,clock:u64,events:mutbuf,count:u64,index:u64)
+  one:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(index,one)
+  jump loop(state,clock,events,count,next)
+block done(clock:u64)
+  ret(clock)
+end
+
+fn pc_full_start_advance(state:mutbuf,now:u64,events:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,now:u64,events:mutbuf)
+  valid:bool = call(state) {"function":"pc_full_valid"}
+  branch valid capacity(state,now,events) invalid()
+block capacity(state:mutbuf,now:u64,events:mutbuf)
+  length:usize = buffer.len(events)
+  required:usize = const() {"value":1568}
+  enough:bool = compare.ge(length,required)
+  branch enough advance(state,now,events) insufficient()
+block advance(state:mutbuf,now:u64,events:mutbuf)
+  _ = call(state,now,events) {"function":"pc_full_advance_inner"}
+  zero:u32 = const() {"value":0}
+  ret(zero)
+block invalid()
+  status:u32 = const() {"value":2147483649}
+  ret(status)
+block insufficient()
+  status:u32 = const() {"value":2147483651}
+  ret(status)
+end
+
+fn pc_full_words(text:readbuf) -> (u32,u64) effects(read,write,trap) entry(entry)
+block entry(text:readbuf)
+  status:u32 = call(text) {"function":"pc_utf8_validate"}
+  zero:u32 = const() {"value":0}
+  valid:bool = compare.eq(status,zero)
+  branch valid begin(text) invalid()
+block begin(text:readbuf)
+  length:usize = buffer.len(text)
+  at:usize = const() {"value":0}
+  zero:u64 = const() {"value":0}
+  no:bool = const() {"value":false}
+  jump loop(text,at,length,zero,no)
+block loop(text:readbuf,at:usize,length:usize,count:u64,inside:bool)
+  more:bool = compare.lt(at,length)
+  branch more character(text,at,length,count,inside) done(count)
+block character(text:readbuf,at:usize,length:usize,count:u64,inside:bool)
+  cp:u64,next:usize = call(text,at) {"function":"pc_wake_support_start_decode"}
+  space:bool = call(cp) {"function":"pc_wake_support_start_whitespace"}
+  word:bool = bool.not(space)
+  outside:bool = bool.not(inside)
+  begins:bool = bool.and(word,outside)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  addition:u64 = select(begins,one,zero)
+  updated:u64 = int.add.wrap(count,addition)
+  jump loop(text,next,length,updated,word)
+block done(count:u64)
+  zero:u32 = const() {"value":0}
+  ret(zero,count)
+block invalid()
+  status:u32 = const() {"value":2147483652}
+  zero:u64 = const() {"value":0}
+  ret(status,zero)
+end
+
+fn pc_full_transcript(event:u32,flags:u64) -> (bool) effects() entry(entry)
+block entry(event:u32,flags:u64)
+  final_kind:u32 = const() {"value":2}
+  interim_kind:u32 = const() {"value":3}
+  two:u64 = const() {"value":2}
+  final:bool = compare.eq(event,final_kind)
+  interim:bool = compare.eq(event,interim_kind)
+  raw:u64 = bit.and(flags,two)
+  use_interim:bool = compare.eq(raw,two)
+  accepted:bool = bool.and(interim,use_interim)
+  result:bool = bool.or(final,accepted)
+  ret(result)
+end
+
+fn pc_full_policy(state:mutbuf,row:usize,event:u32,text:readbuf,now:u64,words:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,row:usize,event:u32,text:readbuf,now:u64,words:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  five:u64 = const() {"value":5}
+  kind:u64 = call(state,row,zero) {"function":"pc_full_get"}
+  flags:u64 = call(state,row,one) {"function":"pc_full_get"}
+  wake:bool = compare.eq(kind,five)
+  branch wake gate(state,row,event,text,now) classify(state,row,event,words,kind,flags)
+block gate(state:mutbuf,row:usize,event:u32,text:readbuf,now:u64)
+  origin:usize,extent:usize = call(state,row) {"function":"pc_full_gate"}
+  result:u32 = call(state,origin,extent,event,text,now) {"function":"pc_full_wake_process"}
+  ret(result)
+block classify(state:mutbuf,row:usize,event:u32,words:u64,kind:u64,flags:u64)
+  one:u64 = const() {"value":1}
+  vad:bool = compare.eq(kind,one)
+  branch vad vad(event,flags) text_kind(state,row,event,words,kind,flags)
+block vad(event:u32,flags:u64)
+  one:u32 = const() {"value":1}
+  trigger:bool = compare.eq(event,one)
+  branch trigger trigger(flags) none()
+block text_kind(state:mutbuf,row:usize,event:u32,words:u64,kind:u64,flags:u64)
+  two:u64 = const() {"value":2}
+  transcription:bool = compare.eq(kind,two)
+  branch transcription transcription(event,flags) external_kind(state,row,event,words,kind,flags)
+block transcription(event:u32,flags:u64)
+  trigger:bool = call(event,flags) {"function":"pc_full_transcript"}
+  branch trigger trigger(flags) none()
+block external_kind(state:mutbuf,row:usize,event:u32,words:u64,kind:u64,flags:u64)
+  three:u64 = const() {"value":3}
+  external:bool = compare.eq(kind,three)
+  branch external external(event,flags) bot(state,row,event,words,flags)
+block external(event:u32,flags:u64)
+  four:u32 = const() {"value":4}
+  adopted:bool = compare.eq(event,four)
+  branch adopted adopt() proposal(event,flags)
+block proposal(event:u32,flags:u64)
+  five:u32 = const() {"value":5}
+  trigger:bool = compare.eq(event,five)
+  branch trigger trigger(flags) none()
+block bot(state:mutbuf,row:usize,event:u32,words:u64,flags:u64)
+  six:u64 = const() {"value":6}
+  previous:u64 = call(state,row,six) {"function":"pc_full_get"}
+  started:u32 = const() {"value":6}
+  stopped:u32 = const() {"value":7}
+  start:bool = compare.eq(event,started)
+  stop:bool = compare.eq(event,stopped)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  after_start:u64 = select(start,one,previous)
+  speaking:u64 = select(stop,zero,after_start)
+  _ = call(state,row,six,speaking) {"function":"pc_full_put"}
+  accepted:bool = call(event,flags) {"function":"pc_full_transcript"}
+  branch accepted words(state,row,words,flags,speaking) none()
+block words(state:mutbuf,row:usize,words:u64,flags:u64,speaking:u64)
+  two:u64 = const() {"value":2}
+  one:u64 = const() {"value":1}
+  configured:u64 = call(state,row,two) {"function":"pc_full_get"}
+  bot:bool = compare.eq(speaking,one)
+  threshold:u64 = select(bot,configured,one)
+  trigger:bool = compare.ge(words,threshold)
+  branch trigger trigger(flags) rejected()
+block trigger(flags:u64)
+  one:u64 = const() {"value":1}
+  raw:u64 = bit.and(flags,one)
+  interrupt:bool = compare.eq(raw,one)
+  plain:u32 = const() {"value":3}
+  enabled:u32 = const() {"value":7}
+  result:u32 = select(interrupt,enabled,plain)
+  ret(result)
+block rejected()
+  result:u32 = const() {"value":8}
+  ret(result)
+block adopt()
+  one:u32 = const() {"value":1}
+  ret(one)
+block none()
+  zero:u32 = const() {"value":0}
+  ret(zero)
+end
+
+fn pc_full_start_process(state:mutbuf,event:u32,text:readbuf,now:u64,events:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,event:u32,text:readbuf,now:u64,events:mutbuf)
+  valid:bool = call(state) {"function":"pc_full_valid"}
+  branch valid capacity(state,event,text,now,events) invalid_state()
+block capacity(state:mutbuf,event:u32,text:readbuf,now:u64,events:mutbuf)
+  length:usize = buffer.len(events)
+  required:usize = const() {"value":1568}
+  enough:bool = compare.ge(length,required)
+  branch enough event_check(state,event,text,now,events) insufficient()
+block event_check(state:mutbuf,event:u32,text:readbuf,now:u64,events:mutbuf)
+  maximum:u32 = const() {"value":9}
+  valid:bool = compare.le(event,maximum)
+  branch valid text_check(state,event,text,now,events) invalid_argument()
+block text_check(state:mutbuf,event:u32,text:readbuf,now:u64,events:mutbuf)
+  two:u32 = const() {"value":2}
+  three:u32 = const() {"value":3}
+  final:bool = compare.eq(event,two)
+  interim:bool = compare.eq(event,three)
+  transcript:bool = bool.or(final,interim)
+  zero:u64 = const() {"value":0}
+  branch transcript words(state,event,text,now,events) begin(state,event,text,now,events,zero)
+block words(state:mutbuf,event:u32,text:readbuf,now:u64,events:mutbuf)
+  status:u32,count:u64 = call(text) {"function":"pc_full_words"}
+  zero:u32 = const() {"value":0}
+  valid:bool = compare.eq(status,zero)
+  branch valid begin(state,event,text,now,events,count) error(status)
+block begin(state:mutbuf,event:u32,text:readbuf,now:u64,events:mutbuf,words:u64)
+  clock:u64 = call(state,now,events) {"function":"pc_full_advance_inner"}
+  origin:usize = const() {"value":0}
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  count:u64 = call(state,origin,one) {"function":"pc_full_get"}
+  reset:u32 = const() {"value":0}
+  jump loop(state,event,text,clock,events,words,count,zero,reset)
+block loop(state:mutbuf,event:u32,text:readbuf,now:u64,events:mutbuf,words:u64,count:u64,index:u64,reset:u32)
+  more:bool = compare.lt(index,count)
+  branch more policy(state,event,text,now,events,words,count,index,reset) done(reset)
+block policy(state:mutbuf,event:u32,text:readbuf,now:u64,events:mutbuf,words:u64,count:u64,index:u64,reset:u32)
+  row:usize = call(index) {"function":"pc_full_row"}
+  result:u32 = call(state,row,event,text,now,words) {"function":"pc_full_policy"}
+  one:u32 = const() {"value":1}
+  eight:u32 = const() {"value":8}
+  raw_reset:u32 = bit.and(result,eight)
+  updated:u32 = bit.or(reset,raw_reset)
+  raw_start:u32 = bit.and(result,one)
+  trigger:bool = compare.eq(raw_start,one)
+  branch trigger detected(events,index,updated,result) continued(state,event,text,now,events,words,count,index,updated,result)
+block detected(events:mutbuf,index:u64,reset:u32,result:u32)
+  mask:u32 = const() {"value":32}
+  raw:u32 = bit.and(result,mask)
+  wake:bool = compare.eq(raw,mask)
+  branch wake emit(events,index,reset,result) triggered(index,reset,result)
+block emit(events:mutbuf,index:u64,reset:u32,result:u32)
+  eight:u32 = const() {"value":8}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  ordinal:u32 = int.shr.checked(result,eight)
+  ordinal64:u64 = int.cast(ordinal) {"mode":"wrap"}
+  phrase:u64 = int.sub.wrap(ordinal64,one)
+  _ = call(events,two,index,phrase) {"function":"pc_full_emit"}
+  jump triggered(index,reset,result)
+block triggered(index:u64,reset:u32,result:u32)
+  one:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(index,one)
+  n:u32 = int.cast(next) {"mode":"wrap"}
+  eight:u32 = const() {"value":8}
+  encoded:u32 = int.shl.checked(n,eight)
+  mask:u32 = const() {"value":7}
+  start:u32 = bit.and(result,mask)
+  effects:u32 = bit.or(start,reset)
+  output:u32 = bit.or(effects,encoded)
+  ret(output)
+block continued(state:mutbuf,event:u32,text:readbuf,now:u64,events:mutbuf,words:u64,count:u64,index:u64,reset:u32,result:u32)
+  block_bit:u32 = const() {"value":16}
+  raw:u32 = bit.and(result,block_bit)
+  blocked:bool = compare.eq(raw,block_bit)
+  one:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(index,one)
+  branch blocked done(reset) loop(state,event,text,now,events,words,count,next,reset)
+block done(reset:u32)
+  ret(reset)
+block invalid_state()
+  status:u32 = const() {"value":2147483649}
+  ret(status)
+block invalid_argument()
+  status:u32 = const() {"value":2147483650}
+  ret(status)
+block insufficient()
+  status:u32 = const() {"value":2147483651}
+  ret(status)
+block error(status:u32)
+  ret(status)
+end
+
+fn pc_full_lifecycle(state:mutbuf,now:u64,reset:bool) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,now:u64,reset:bool)
+  valid:bool = call(state) {"function":"pc_full_valid"}
+  branch valid clock(state,now,reset) invalid()
+block clock(state:mutbuf,now:u64,reset:bool)
+  updated:u64 = call(state,now) {"function":"pc_full_tick"}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  origin:usize = const() {"value":0}
+  clock:u64 = select(reset,zero,updated)
+  _ = call(state,origin,two,clock) {"function":"pc_full_put"}
+  count:u64 = call(state,origin,one) {"function":"pc_full_get"}
+  jump loop(state,clock,reset,count,zero)
+block loop(state:mutbuf,now:u64,reset:bool,count:u64,index:u64)
+  more:bool = compare.lt(index,count)
+  branch more record(state,now,reset,count,index) done()
+block record(state:mutbuf,now:u64,reset:bool,count:u64,index:u64)
+  row:usize = call(index) {"function":"pc_full_row"}
+  zero:u64 = const() {"value":0}
+  five:u64 = const() {"value":5}
+  six:u64 = const() {"value":6}
+  kind:u64 = call(state,row,zero) {"function":"pc_full_get"}
+  _ = call(state,row,six,zero) {"function":"pc_full_put"}
+  wake:bool = compare.eq(kind,five)
+  branch wake gate(state,now,reset,count,index,row) next(state,now,reset,count,index)
+block gate(state:mutbuf,now:u64,reset:bool,count:u64,index:u64,row:usize)
+  origin:usize,extent:usize = call(state,row) {"function":"pc_full_gate"}
+  branch reset clear(state,now,count,index,origin,extent) refresh(state,now,count,index,origin,extent)
+block clear(state:mutbuf,now:u64,count:u64,index:u64,origin:usize,extent:usize)
+  _ = call(state,origin,extent) {"function":"pc_full_wake_reset"}
+  yes:bool = const() {"value":true}
+  jump next(state,now,yes,count,index)
+block refresh(state:mutbuf,now:u64,count:u64,index:u64,origin:usize,extent:usize)
+  _ = call(state,origin,extent,now) {"function":"pc_full_wake_notify_started"}
+  no:bool = const() {"value":false}
+  jump next(state,now,no,count,index)
+block next(state:mutbuf,now:u64,reset:bool,count:u64,index:u64)
+  one:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(index,one)
+  jump loop(state,now,reset,count,next)
+block done()
+  zero:u32 = const() {"value":0}
+  ret(zero)
+block invalid()
+  status:u32 = const() {"value":2147483649}
+  ret(status)
+end
+
+fn pc_full_start_notify_started(state:mutbuf,now:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,now:u64)
+  no:bool = const() {"value":false}
+  result:u32 = call(state,now,no) {"function":"pc_full_lifecycle"}
+  ret(result)
+end
+
+fn pc_full_start_reset(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  yes:bool = const() {"value":true}
+  zero:u64 = const() {"value":0}
+  result:u32 = call(state,zero,yes) {"function":"pc_full_lifecycle"}
+  ret(result)
+end
+
+fn pc_full_start_cleanup(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  result:u32 = call(state) {"function":"pc_full_start_reset"}
+  ret(result)
+end
+
+fn pc_full_start_notify_stopped(state:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(state:mutbuf)
+  valid:bool = call(state) {"function":"pc_full_valid"}
+  zero:u32 = const() {"value":0}
+  error:u32 = const() {"value":2147483649}
+  result:u32 = select(valid,zero,error)
+  ret(result)
+end
+
+fn pc_full_start_remove_transcription(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  valid:bool = call(state) {"function":"pc_full_valid"}
+  branch valid begin(state) invalid()
+block begin(state:mutbuf)
+  origin:usize = const() {"value":0}
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  count:u64 = call(state,origin,one) {"function":"pc_full_get"}
+  jump loop(state,count,zero,zero)
+block loop(state:mutbuf,count:u64,index:u64,kept:u64)
+  more:bool = compare.lt(index,count)
+  branch more record(state,count,index,kept) done(state,kept)
+block record(state:mutbuf,count:u64,index:u64,kept:u64)
+  row:usize = call(index) {"function":"pc_full_row"}
+  zero:u64 = const() {"value":0}
+  two:u64 = const() {"value":2}
+  kind:u64 = call(state,row,zero) {"function":"pc_full_get"}
+  remove:bool = compare.eq(kind,two)
+  branch remove next(state,count,index,kept) keep(state,count,index,kept,row)
+block keep(state:mutbuf,count:u64,index:u64,kept:u64,row:usize)
+  destination:usize = call(kept) {"function":"pc_full_row"}
+  zero:usize = const() {"value":0}
+  jump copy(state,count,index,kept,row,destination,zero)
+block copy(state:mutbuf,count:u64,index:u64,kept:u64,row:usize,destination:usize,offset:usize)
+  sixty_four:usize = const() {"value":64}
+  more:bool = compare.lt(offset,sixty_four)
+  branch more byte(state,count,index,kept,row,destination,offset) copied(state,count,index,kept)
+block byte(state:mutbuf,count:u64,index:u64,kept:u64,row:usize,destination:usize,offset:usize)
+  source:usize = int.add.wrap(row,offset)
+  target:usize = int.add.wrap(destination,offset)
+  value:u8 = buffer.load(state,source)
+  _ = buffer.store(state,target,value)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(offset,one)
+  jump copy(state,count,index,kept,row,destination,next)
+block copied(state:mutbuf,count:u64,index:u64,kept:u64)
+  one:u64 = const() {"value":1}
+  updated:u64 = int.add.wrap(kept,one)
+  jump next(state,count,index,updated)
+block next(state:mutbuf,count:u64,index:u64,kept:u64)
+  one:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(index,one)
+  jump loop(state,count,next,kept)
+block done(state:mutbuf,kept:u64)
+  origin:usize = const() {"value":0}
+  one:u64 = const() {"value":1}
+  result:u32 = call(state,origin,one,kept) {"function":"pc_full_put"}
+  ret(result)
+block invalid()
+  status:u32 = const() {"value":2147483649}
+  ret(status)
+end
+
+fn pc_full_start_resolves_proposals(state:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(state:mutbuf)
+  valid:bool = call(state) {"function":"pc_full_valid"}
+  branch valid begin(state) invalid()
+block begin(state:mutbuf)
+  origin:usize = const() {"value":0}
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  count:u64 = call(state,origin,one) {"function":"pc_full_get"}
+  jump loop(state,count,zero)
+block loop(state:mutbuf,count:u64,index:u64)
+  more:bool = compare.lt(index,count)
+  branch more record(state,count,index) absent()
+block record(state:mutbuf,count:u64,index:u64)
+  row:usize = call(index) {"function":"pc_full_row"}
+  zero:u64 = const() {"value":0}
+  three:u64 = const() {"value":3}
+  one:u64 = const() {"value":1}
+  kind:u64 = call(state,row,zero) {"function":"pc_full_get"}
+  found:bool = compare.eq(kind,three)
+  next:u64 = int.add.wrap(index,one)
+  branch found present() loop(state,count,next)
+block present()
+  one:u32 = const() {"value":1}
+  ret(one)
+block absent()
+  zero:u32 = const() {"value":0}
+  ret(zero)
+block invalid()
+  status:u32 = const() {"value":2147483649}
+  ret(status)
+end
+
+fn pc_full_start_deadline(state:mutbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,output:mutbuf)
+  valid:bool = call(state) {"function":"pc_full_valid"}
+  branch valid capacity(state,output) invalid()
+block capacity(state:mutbuf,output:mutbuf)
+  length:usize = buffer.len(output)
+  required:usize = const() {"value":16}
+  enough:bool = compare.ge(length,required)
+  branch enough begin(state,output) insufficient()
+block begin(state:mutbuf,output:mutbuf)
+  origin:usize = const() {"value":0}
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  no:bool = const() {"value":false}
+  count:u64 = call(state,origin,one) {"function":"pc_full_get"}
+  jump loop(state,output,count,zero,no,zero)
+block loop(state:mutbuf,output:mutbuf,count:u64,index:u64,present:bool,value:u64)
+  more:bool = compare.lt(index,count)
+  branch more record(state,output,count,index,present,value) done(output,present,value)
+block record(state:mutbuf,output:mutbuf,count:u64,index:u64,present:bool,value:u64)
+  row:usize = call(index) {"function":"pc_full_row"}
+  zero:u64 = const() {"value":0}
+  five:u64 = const() {"value":5}
+  kind:u64 = call(state,row,zero) {"function":"pc_full_get"}
+  wake:bool = compare.eq(kind,five)
+  branch wake gate(state,output,count,index,present,value,row) next(state,output,count,index,present,value)
+block gate(state:mutbuf,output:mutbuf,count:u64,index:u64,present:bool,value:u64,row:usize)
+  origin:usize,extent:usize = call(state,row) {"function":"pc_full_gate"}
+  four:u64 = const() {"value":4}
+  five:u64 = const() {"value":5}
+  one:u64 = const() {"value":1}
+  active:u64 = call(state,origin,four) {"function":"pc_full_get"}
+  deadline:u64 = call(state,origin,five) {"function":"pc_full_get"}
+  armed:bool = compare.eq(active,one)
+  absent:bool = bool.not(present)
+  earlier:bool = compare.lt(deadline,value)
+  choose:bool = bool.or(absent,earlier)
+  replace:bool = bool.and(armed,choose)
+  updated:u64 = select(replace,deadline,value)
+  found:bool = bool.or(present,armed)
+  jump next(state,output,count,index,found,updated)
+block next(state:mutbuf,output:mutbuf,count:u64,index:u64,present:bool,value:u64)
+  one:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(index,one)
+  jump loop(state,output,count,next,present,value)
+block done(output:mutbuf,present:bool,value:u64)
+  origin:usize = const() {"value":0}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  exists:u64 = select(present,one,zero)
+  _ = call(output,origin,zero,exists) {"function":"pc_full_put"}
+  result:u32 = call(output,origin,one,value) {"function":"pc_full_put"}
+  ret(result)
+block invalid()
+  status:u32 = const() {"value":2147483649}
+  ret(status)
+block insufficient()
+  status:u32 = const() {"value":2147483651}
+  ret(status)
+end
+
+fn pc_full_start_phrase(state:mutbuf,strategy:u32,phrase:u32,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,strategy:u32,phrase:u32,output:mutbuf)
+  valid:bool = call(state) {"function":"pc_full_valid"}
+  branch valid index(state,strategy,phrase,output) invalid_state()
+block index(state:mutbuf,strategy:u32,phrase:u32,output:mutbuf)
+  origin:usize = const() {"value":0}
+  one:u64 = const() {"value":1}
+  count:u64 = call(state,origin,one) {"function":"pc_full_get"}
+  n:u64 = int.cast(strategy) {"mode":"wrap"}
+  bounded:bool = compare.lt(n,count)
+  branch bounded record(state,n,phrase,output) invalid_argument()
+block record(state:mutbuf,index:u64,phrase:u32,output:mutbuf)
+  row:usize = call(index) {"function":"pc_full_row"}
+  zero:u64 = const() {"value":0}
+  five:u64 = const() {"value":5}
+  kind:u64 = call(state,row,zero) {"function":"pc_full_get"}
+  wake:bool = compare.eq(kind,five)
+  branch wake copy(state,row,phrase,output) invalid_argument()
+block copy(state:mutbuf,row:usize,phrase:u32,output:mutbuf)
+  origin:usize,extent:usize = call(state,row) {"function":"pc_full_gate"}
+  result:u32 = call(state,origin,extent,phrase,output) {"function":"pc_full_wake_phrase"}
+  ret(result)
+block invalid_state()
+  status:u32 = const() {"value":2147483649}
+  ret(status)
+block invalid_argument()
+  status:u32 = const() {"value":2147483650}
+  ret(status)
+end
+
+fn pc_full_valid(state:mutbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(state:mutbuf)
+  length:usize = buffer.len(state)
+  minimum:usize = const() {"value":48}
+  enough:bool = compare.ge(length,minimum)
+  branch enough header(state,length) invalid()
+block header(state:mutbuf,length:usize)
+  origin:usize = const() {"value":0}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  five:u64 = const() {"value":5}
+  magic:u64 = call(state,origin,zero) {"function":"pc_full_get"}
+  count:u64 = call(state,origin,one) {"function":"pc_full_get"}
+  now:u64 = call(state,origin,two) {"function":"pc_full_get"}
+  payload:u64 = call(state,origin,three) {"function":"pc_full_get"}
+  used:u64 = call(state,origin,four) {"function":"pc_full_get"}
+  reserved:u64 = call(state,origin,five) {"function":"pc_full_get"}
+  expected:u64 = const() {"value":6075990677706393928}
+  maximum:u64 = const() {"value":64}
+  prefix:u64 = const() {"value":48}
+  last:u64 = const() {"value":4144}
+  largest:u64 = const() {"value":331312}
+  mask:u64 = const() {"value":63}
+  minimum:usize = call(count) {"function":"pc_full_row"}
+  minimum64:u64 = int.cast(minimum) {"mode":"wrap"}
+  available:u64 = int.cast(length) {"mode":"wrap"}
+  records:u64 = int.sub.wrap(payload,prefix)
+  residue:u64 = bit.and(records,mask)
+  a:bool = compare.eq(magic,expected)
+  b:bool = compare.le(count,maximum)
+  c:bool = compare.ge(payload,prefix)
+  d:bool = compare.le(payload,last)
+  e:bool = compare.ge(payload,minimum64)
+  f:bool = compare.eq(residue,zero)
+  g:bool = compare.ge(used,payload)
+  h:bool = compare.le(used,available)
+  i:bool = compare.le(used,largest)
+  j:bool = compare.eq(reserved,zero)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ef:bool = bool.and(e,f)
+  gh:bool = bool.and(g,h)
+  ij:bool = bool.and(i,j)
+  abcd:bool = bool.and(ab,cd)
+  efgh:bool = bool.and(ef,gh)
+  first:bool = bool.and(abcd,efgh)
+  valid:bool = bool.and(first,ij)
+  branch valid loop(state,count,now,used,zero,payload,zero) invalid()
+block loop(state:mutbuf,count:u64,now:u64,used:u64,index:u64,cursor:u64,phrases:u64)
+  more:bool = compare.lt(index,count)
+  branch more record(state,count,now,used,index,cursor,phrases) done(used,cursor)
+block record(state:mutbuf,count:u64,now:u64,used:u64,index:u64,cursor:u64,phrases:u64)
+  row:usize = call(index) {"function":"pc_full_row"}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  five:u64 = const() {"value":5}
+  six:u64 = const() {"value":6}
+  seven:u64 = const() {"value":7}
+  kind:u64 = call(state,row,zero) {"function":"pc_full_get"}
+  flags:u64 = call(state,row,one) {"function":"pc_full_get"}
+  offset:u64 = call(state,row,three) {"function":"pc_full_get"}
+  extent:u64 = call(state,row,four) {"function":"pc_full_get"}
+  reserved:u64 = call(state,row,five) {"function":"pc_full_get"}
+  bot:u64 = call(state,row,six) {"function":"pc_full_get"}
+  tail:u64 = call(state,row,seven) {"function":"pc_full_get"}
+  a:bool = compare.ge(kind,one)
+  b:bool = compare.le(kind,five)
+  c:bool = compare.le(flags,seven)
+  d:bool = compare.eq(reserved,zero)
+  e:bool = compare.le(bot,one)
+  f:bool = compare.eq(tail,zero)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ef:bool = bool.and(e,f)
+  abcd:bool = bool.and(ab,cd)
+  valid:bool = bool.and(abcd,ef)
+  wake:bool = compare.eq(kind,five)
+  branch valid classify(state,count,now,used,index,cursor,phrases,flags,offset,extent,wake) invalid()
+block classify(state:mutbuf,count:u64,now:u64,used:u64,index:u64,cursor:u64,phrases:u64,flags:u64,offset:u64,extent:u64,wake:bool)
+  branch wake range(state,count,now,used,index,cursor,phrases,flags,offset,extent) ordinary(state,count,now,used,index,cursor,phrases,offset,extent)
+block ordinary(state:mutbuf,count:u64,now:u64,used:u64,index:u64,cursor:u64,phrases:u64,offset:u64,extent:u64)
+  zero:u64 = const() {"value":0}
+  a:bool = compare.eq(offset,zero)
+  b:bool = compare.eq(extent,zero)
+  valid:bool = bool.and(a,b)
+  branch valid next(state,count,now,used,index,cursor,phrases) invalid()
+block range(state:mutbuf,count:u64,now:u64,used:u64,index:u64,cursor:u64,phrases:u64,flags:u64,offset:u64,extent:u64)
+  minimum:u64 = const() {"value":5112}
+  maximum:u64 = const() {"value":196128}
+  a:bool = compare.eq(offset,cursor)
+  b:bool = compare.ge(extent,minimum)
+  c:bool = compare.le(extent,maximum)
+  ab:bool = bool.and(a,b)
+  valid:bool = bool.and(ab,c)
+  branch valid capacity(state,count,now,used,index,cursor,phrases,flags,extent) invalid()
+block capacity(state:mutbuf,count:u64,now:u64,used:u64,index:u64,cursor:u64,phrases:u64,flags:u64,extent:u64)
+  stop:u64 = int.add.wrap(cursor,extent)
+  enough:bool = compare.le(stop,used)
+  origin:usize = int.cast(cursor) {"mode":"wrap"}
+  size:usize = int.cast(extent) {"mode":"wrap"}
+  branch enough gate(state,count,now,used,index,stop,phrases,flags,origin,size) invalid()
+block gate(state:mutbuf,count:u64,now:u64,used:u64,index:u64,stop:u64,phrases:u64,flags:u64,origin:usize,size:usize)
+  valid:bool = call(state,origin,size) {"function":"pc_full_wake_valid"}
+  branch valid metadata(state,count,now,used,index,stop,phrases,flags,origin,size) invalid()
+block metadata(state:mutbuf,count:u64,now:u64,used:u64,index:u64,stop:u64,phrases:u64,flags:u64,origin:usize,size:usize)
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  seven:u64 = const() {"value":7}
+  gate_flags:u64 = call(state,origin,two) {"function":"pc_full_get"}
+  gate_now:u64 = call(state,origin,three) {"function":"pc_full_get"}
+  gate_count:u64 = call(state,origin,seven) {"function":"pc_full_get"}
+  expected_flags:u64 = call(flags) {"function":"pc_full_wake_flags"}
+  row:u64 = const() {"value":3032}
+  header:u64 = const() {"value":2080}
+  maximum:u64 = const() {"value":64}
+  records:u64 = int.mul.wrap(gate_count,row)
+  expected_size:u64 = int.add.wrap(header,records)
+  size64:u64 = int.cast(size) {"mode":"wrap"}
+  total:u64 = int.add.wrap(phrases,gate_count)
+  a:bool = compare.eq(gate_flags,expected_flags)
+  b:bool = compare.eq(gate_now,now)
+  c:bool = compare.eq(expected_size,size64)
+  d:bool = compare.le(total,maximum)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  valid:bool = bool.and(ab,cd)
+  branch valid next(state,count,now,used,index,stop,total) invalid()
+block next(state:mutbuf,count:u64,now:u64,used:u64,index:u64,cursor:u64,phrases:u64)
+  one:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(index,one)
+  jump loop(state,count,now,used,next,cursor,phrases)
+block done(used:u64,cursor:u64)
+  exact:bool = compare.eq(used,cursor)
+  ret(exact)
+block invalid()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn pc_full_start_required(config:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(config:readbuf)
+  status:u32,required:u64 = call(config) {"function":"pc_full_config_check"}
+  zero:u32 = const() {"value":0}
+  valid:bool = compare.eq(status,zero)
+  branch valid size(required) invalid(status)
+block size(required:u64)
+  result:u32 = int.cast(required) {"mode":"wrap"}
+  ret(result)
+block invalid(status:u32)
+  ret(status)
+end
+
+fn pc_full_check_phrases(config:readbuf,start:usize,count:u64) -> (u32,usize) effects(read,write,trap) entry(entry)
+block entry(config:readbuf,start:usize,count:u64)
+  length:usize = buffer.len(config)
+  zero:u64 = const() {"value":0}
+  jump loop(config,length,start,count,zero)
+block loop(config:readbuf,length:usize,at:usize,count:u64,index:u64)
+  more:bool = compare.lt(index,count)
+  branch more header(config,length,at,count,index) done(at)
+block header(config:readbuf,length:usize,at:usize,count:u64,index:u64)
+  eight:usize = const() {"value":8}
+  start:usize = int.add.wrap(at,eight)
+  enough:bool = compare.le(start,length)
+  branch enough size(config,length,at,count,index,start) invalid()
+block size(config:readbuf,length:usize,at:usize,count:u64,index:u64,start:usize)
+  bytes:u64 = call(config,at) {"function":"pc_wake_support_turn_config_read"}
+  maximum:u64 = const() {"value":1000}
+  bounded:bool = compare.le(bytes,maximum)
+  branch bounded range(config,length,count,index,start,bytes) invalid()
+block range(config:readbuf,length:usize,count:u64,index:u64,start:usize,bytes:u64)
+  size:usize = int.cast(bytes) {"mode":"wrap"}
+  stop:usize = int.add.wrap(start,size)
+  enough:bool = compare.le(stop,length)
+  branch enough utf8(config,length,count,index,start,stop) invalid()
+block utf8(config:readbuf,length:usize,count:u64,index:u64,start:usize,stop:usize)
+  status:u32 = call(config,start,stop) {"function":"pc_utf8_validate_range"}
+  zero:u32 = const() {"value":0}
+  valid:bool = compare.eq(status,zero)
+  branch valid traits(config,length,count,index,start,stop) malformed()
+block traits(config:readbuf,length:usize,count:u64,index:u64,start:usize,stop:usize)
+  chars:u64,tokens:u64 = call(config,start,stop) {"function":"pc_full_wake_traits"}
+  cost:u64 = call(config,start,stop) {"function":"pc_full_wake_pattern_cost"}
+  maximum:u64 = const() {"value":250}
+  limit:u64 = const() {"value":65536}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  bounded:bool = compare.le(chars,maximum)
+  nonblank:bool = compare.ne(tokens,zero)
+  admitted:bool = compare.le(cost,limit)
+  shape:bool = bool.and(bounded,nonblank)
+  valid:bool = bool.and(shape,admitted)
+  next:u64 = int.add.wrap(index,one)
+  branch valid loop(config,length,stop,count,next) invalid()
+block done(at:usize)
+  zero:u32 = const() {"value":0}
+  ret(zero,at)
+block invalid()
+  status:u32 = const() {"value":2147483650}
+  zero:usize = const() {"value":0}
+  ret(status,zero)
+block malformed()
+  status:u32 = const() {"value":2147483652}
+  zero:usize = const() {"value":0}
+  ret(status,zero)
+end
+
+fn pc_full_config_check(config:readbuf) -> (u32,u64) effects(read,write,trap) entry(entry)
+block entry(config:readbuf)
+  length:usize = buffer.len(config)
+  eight:usize = const() {"value":8}
+  enough:bool = compare.ge(length,eight)
+  branch enough count(config,length) invalid()
+block count(config:readbuf,length:usize)
+  zero:usize = const() {"value":0}
+  count:u64 = call(config,zero) {"function":"pc_wake_support_turn_config_read"}
+  maximum:u64 = const() {"value":64}
+  bounded:bool = compare.le(count,maximum)
+  row:u64 = const() {"value":64}
+  header:u64 = const() {"value":48}
+  entries:u64 = int.mul.wrap(count,row)
+  required:u64 = int.add.wrap(header,entries)
+  first:u64 = const() {"value":0}
+  eight:usize = const() {"value":8}
+  branch bounded loop(config,length,count,first,eight,first,required) invalid()
+block loop(config:readbuf,length:usize,count:u64,index:u64,at:usize,phrases:u64,required:u64)
+  more:bool = compare.lt(index,count)
+  branch more header(config,length,count,index,at,phrases,required) done(length,at,required)
+block header(config:readbuf,length:usize,count:u64,index:u64,at:usize,phrases:u64,required:u64)
+  forty:usize = const() {"value":40}
+  start:usize = int.add.wrap(at,forty)
+  enough:bool = compare.le(start,length)
+  branch enough record(config,length,count,index,at,start,phrases,required) invalid()
+block record(config:readbuf,length:usize,count:u64,index:u64,at:usize,start:usize,phrases:u64,required:u64)
+  kind:u64 = call(config,at) {"function":"pc_wake_support_turn_config_read"}
+  eight:usize = const() {"value":8}
+  thirty_two:usize = const() {"value":32}
+  flags_at:usize = int.add.wrap(at,eight)
+  count_at:usize = int.add.wrap(at,thirty_two)
+  flags:u64 = call(config,flags_at) {"function":"pc_wake_support_turn_config_read"}
+  phrase_count:u64 = call(config,count_at) {"function":"pc_wake_support_turn_config_read"}
+  one:u64 = const() {"value":1}
+  five:u64 = const() {"value":5}
+  seven:u64 = const() {"value":7}
+  lower:bool = compare.ge(kind,one)
+  upper:bool = compare.le(kind,five)
+  flags_valid:bool = compare.le(flags,seven)
+  typed:bool = bool.and(lower,upper)
+  valid:bool = bool.and(typed,flags_valid)
+  branch valid classify(config,length,count,index,at,start,phrases,required,kind,phrase_count) invalid()
+block classify(config:readbuf,length:usize,count:u64,index:u64,at:usize,start:usize,phrases:u64,required:u64,kind:u64,phrase_count:u64)
+  five:u64 = const() {"value":5}
+  wake:bool = compare.eq(kind,five)
+  branch wake wake(config,length,count,index,at,start,phrases,required,phrase_count) ordinary(config,length,count,index,start,phrases,required,phrase_count)
+block ordinary(config:readbuf,length:usize,count:u64,index:u64,start:usize,phrases:u64,required:u64,phrase_count:u64)
+  zero:u64 = const() {"value":0}
+  empty:bool = compare.eq(phrase_count,zero)
+  one:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(index,one)
+  branch empty loop(config,length,count,next,start,phrases,required) invalid()
+block wake(config:readbuf,length:usize,count:u64,index:u64,at:usize,start:usize,phrases:u64,required:u64,phrase_count:u64)
+  twenty_four:usize = const() {"value":24}
+  timeout_at:usize = int.add.wrap(at,twenty_four)
+  timeout:u64 = call(config,timeout_at) {"function":"pc_wake_support_turn_config_read"}
+  one:u64 = const() {"value":1}
+  maximum:u64 = const() {"value":64}
+  day:u64 = const() {"value":86400000000000}
+  positive:bool = compare.ge(phrase_count,one)
+  bounded:bool = compare.le(phrase_count,maximum)
+  total:u64 = int.add.wrap(phrases,phrase_count)
+  total_valid:bool = compare.le(total,maximum)
+  positive_time:bool = compare.ge(timeout,one)
+  bounded_time:bool = compare.le(timeout,day)
+  a:bool = bool.and(positive,bounded)
+  b:bool = bool.and(a,total_valid)
+  c:bool = bool.and(positive_time,bounded_time)
+  valid:bool = bool.and(b,c)
+  branch valid parse(config,length,count,index,start,total,required,phrase_count) invalid()
+block parse(config:readbuf,length:usize,count:u64,index:u64,start:usize,total:u64,required:u64,phrase_count:u64)
+  status:u32,next_at:usize = call(config,start,phrase_count) {"function":"pc_full_check_phrases"}
+  zero:u32 = const() {"value":0}
+  valid:bool = compare.eq(status,zero)
+  row:u64 = const() {"value":3032}
+  header:u64 = const() {"value":2080}
+  entries:u64 = int.mul.wrap(phrase_count,row)
+  extent:u64 = int.add.wrap(entries,header)
+  next_required:u64 = int.add.wrap(required,extent)
+  one:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(index,one)
+  branch valid loop(config,length,count,next,next_at,total,next_required) error(status)
+block done(length:usize,at:usize,required:u64)
+  exact:bool = compare.eq(at,length)
+  branch exact success(required) invalid()
+block success(required:u64)
+  zero:u32 = const() {"value":0}
+  ret(zero,required)
+block invalid()
+  status:u32 = const() {"value":2147483650}
+  zero:u64 = const() {"value":0}
+  ret(status,zero)
+block error(status:u32)
+  zero:u64 = const() {"value":0}
+  ret(status,zero)
+end

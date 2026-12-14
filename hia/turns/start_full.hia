@@ -1,0 +1,1954 @@
+hia-asm.v1 hepta.hia.program.v8 pipecat_full_start
+
+fn pc_full_get(state:mutbuf,base:usize,slot:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(state:mutbuf,base:usize,slot:u64)
+  eight:usize = const() {"value":8}
+  index:usize = int.cast(slot) {"mode":"wrap"}
+  offset:usize = int.mul.wrap(index,eight)
+  at:usize = int.add.wrap(base,offset)
+  value:u64 = call(state,at) {"function":"pc_wake_support_turn_read"}
+  ret(value)
+end
+
+fn pc_full_put(state:mutbuf,base:usize,slot:u64,value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(state:mutbuf,base:usize,slot:u64,value:u64)
+  eight:usize = const() {"value":8}
+  index:usize = int.cast(slot) {"mode":"wrap"}
+  offset:usize = int.mul.wrap(index,eight)
+  at:usize = int.add.wrap(base,offset)
+  result:u32 = call(state,at,value) {"function":"pc_wake_support_turn_write"}
+  ret(result)
+end
+
+fn pc_full_cfg(config:readbuf,base:usize,slot:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(config:readbuf,base:usize,slot:u64)
+  eight:usize = const() {"value":8}
+  index:usize = int.cast(slot) {"mode":"wrap"}
+  offset:usize = int.mul.wrap(index,eight)
+  at:usize = int.add.wrap(base,offset)
+  value:u64 = call(config,at) {"function":"pc_wake_support_turn_config_read"}
+  ret(value)
+end
+
+fn pc_full_row(index:u64) -> (usize) effects() entry(entry)
+block entry(index:u64)
+  size:usize = const() {"value":64}
+  header:usize = const() {"value":48}
+  n:usize = int.cast(index) {"mode":"wrap"}
+  offset:usize = int.mul.wrap(n,size)
+  result:usize = int.add.wrap(header,offset)
+  ret(result)
+end
+
+fn pc_full_wake_flags(flags:u64) -> (u64) effects(trap) entry(entry)
+block entry(flags:u64)
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  four:u64 = const() {"value":4}
+  single:u64 = bit.and(flags,four)
+  interruption:u64 = bit.and(flags,one)
+  low:u64 = int.shr.checked(single,two)
+  high:u64 = int.shl.checked(interruption,one)
+  result:u64 = bit.or(low,high)
+  ret(result)
+end
+
+fn pc_full_start_init(state:mutbuf,config:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,config:readbuf)
+  status:u32,required:u64 = call(config) {"function":"pc_full_config_check"}
+  zero:u32 = const() {"value":0}
+  valid:bool = compare.eq(status,zero)
+  branch valid capacity(state,config,required) error(status)
+block capacity(capacity__state:mutbuf,capacity__config:readbuf,capacity__required:u64)
+  capacity__length:usize = buffer.len(capacity__state)
+  capacity__used:usize = int.cast(capacity__required) {"mode":"wrap"}
+  capacity__enough:bool = compare.ge(capacity__length,capacity__used)
+  capacity__zero:usize = const() {"value":0}
+  branch capacity__enough zero(capacity__state,capacity__config,capacity__used,capacity__zero) insufficient()
+block zero(zero__state:mutbuf,zero__config:readbuf,zero__used:usize,zero__at:usize)
+  zero__more:bool = compare.lt(zero__at,zero__used)
+  branch zero__more clear(zero__state,zero__config,zero__used,zero__at) header(zero__state,zero__config,zero__used)
+block clear(clear__state:mutbuf,clear__config:readbuf,clear__used:usize,clear__at:usize)
+  clear__zero:u8 = const() {"value":0}
+  _ = buffer.store(clear__state,clear__at,clear__zero)
+  clear__one:usize = const() {"value":1}
+  clear__next:usize = int.add.wrap(clear__at,clear__one)
+  jump zero(clear__state,clear__config,clear__used,clear__next)
+block header(header__state:mutbuf,header__config:readbuf,header__used:usize)
+  header__origin:usize = const() {"value":0}
+  header__zero:u64 = const() {"value":0}
+  header__one:u64 = const() {"value":1}
+  header__three:u64 = const() {"value":3}
+  header__four:u64 = const() {"value":4}
+  header__magic:u64 = const() {"value":6075990677706393928}
+  header__count:u64 = call(header__config,header__origin) {"function":"pc_wake_support_turn_config_read"}
+  header__payload:usize = call(header__count) {"function":"pc_full_row"}
+  header__payload64:u64 = int.cast(header__payload) {"mode":"wrap"}
+  header__used64:u64 = int.cast(header__used) {"mode":"wrap"}
+  header__discard_1:u32 = call(header__state,header__origin,header__zero,header__magic) {"function":"pc_full_put"}
+  header__discard_2:u32 = call(header__state,header__origin,header__one,header__count) {"function":"pc_full_put"}
+  header__discard_3:u32 = call(header__state,header__origin,header__three,header__payload64) {"function":"pc_full_put"}
+  header__discard_4:u32 = call(header__state,header__origin,header__four,header__used64) {"function":"pc_full_put"}
+  header__at:usize = const() {"value":8}
+  jump loop(header__state,header__config,header__count,header__zero,header__at,header__payload)
+block loop(loop__state:mutbuf,loop__config:readbuf,loop__count:u64,loop__index:u64,loop__at:usize,loop__payload:usize)
+  loop__more:bool = compare.lt(loop__index,loop__count)
+  branch loop__more record(loop__state,loop__config,loop__count,loop__index,loop__at,loop__payload) done()
+block record(record__state:mutbuf,record__config:readbuf,record__count:u64,record__index:u64,record__at:usize,record__payload:usize)
+  record__zero:u64 = const() {"value":0}
+  record__one:u64 = const() {"value":1}
+  record__two:u64 = const() {"value":2}
+  record__five:u64 = const() {"value":5}
+  record__row:usize = call(record__index) {"function":"pc_full_row"}
+  record__kind:u64 = call(record__config,record__at,record__zero) {"function":"pc_full_cfg"}
+  record__flags:u64 = call(record__config,record__at,record__one) {"function":"pc_full_cfg"}
+  record__words:u64 = call(record__config,record__at,record__two) {"function":"pc_full_cfg"}
+  record__discard_5:u32 = call(record__state,record__row,record__zero,record__kind) {"function":"pc_full_put"}
+  record__discard_6:u32 = call(record__state,record__row,record__one,record__flags) {"function":"pc_full_put"}
+  record__discard_7:u32 = call(record__state,record__row,record__two,record__words) {"function":"pc_full_put"}
+  record__forty:usize = const() {"value":40}
+  record__next_at:usize = int.add.wrap(record__at,record__forty)
+  record__wake:bool = compare.eq(record__kind,record__five)
+  branch record__wake wake(record__state,record__config,record__count,record__index,record__at,record__next_at,record__payload,record__row,record__flags) next(record__state,record__config,record__count,record__index,record__next_at,record__payload)
+block wake(wake__state:mutbuf,wake__config:readbuf,wake__count:u64,wake__index:u64,wake__at:usize,wake__next_at:usize,wake__payload:usize,wake__row:usize,wake__flags:u64)
+  wake__zero:u64 = const() {"value":0}
+  wake__one:u64 = const() {"value":1}
+  wake__two:u64 = const() {"value":2}
+  wake__three:u64 = const() {"value":3}
+  wake__four:u64 = const() {"value":4}
+  wake__seven:u64 = const() {"value":7}
+  wake__timeout:u64 = call(wake__config,wake__at,wake__three) {"function":"pc_full_cfg"}
+  wake__phrases:u64 = call(wake__config,wake__at,wake__four) {"function":"pc_full_cfg"}
+  wake__prefix:u64 = const() {"value":2080}
+  wake__stride:u64 = const() {"value":3032}
+  wake__records:u64 = int.mul.wrap(wake__phrases,wake__stride)
+  wake__extent64:u64 = int.add.wrap(wake__records,wake__prefix)
+  wake__extent:usize = int.cast(wake__extent64) {"mode":"wrap"}
+  wake__payload64:u64 = int.cast(wake__payload) {"mode":"wrap"}
+  wake__wake_flags:u64 = call(wake__flags) {"function":"pc_full_wake_flags"}
+  wake__magic:u64 = const() {"value":3544409096261683528}
+  wake__discard_8:u32 = call(wake__state,wake__row,wake__three,wake__payload64) {"function":"pc_full_put"}
+  wake__discard_9:u32 = call(wake__state,wake__row,wake__four,wake__extent64) {"function":"pc_full_put"}
+  wake__discard_10:u32 = call(wake__state,wake__payload,wake__zero,wake__magic) {"function":"pc_full_put"}
+  wake__discard_11:u32 = call(wake__state,wake__payload,wake__one,wake__timeout) {"function":"pc_full_put"}
+  wake__discard_12:u32 = call(wake__state,wake__payload,wake__two,wake__wake_flags) {"function":"pc_full_put"}
+  wake__discard_13:u32 = call(wake__state,wake__payload,wake__seven,wake__phrases) {"function":"pc_full_put"}
+  wake__stop:usize = call(wake__state,wake__payload,wake__extent,wake__config,wake__next_at,wake__phrases) {"function":"pc_full_init_phrases"}
+  wake__next_payload:usize = int.add.wrap(wake__payload,wake__extent)
+  jump next(wake__state,wake__config,wake__count,wake__index,wake__stop,wake__next_payload)
+block next(next__state:mutbuf,next__config:readbuf,next__count:u64,next__index:u64,next__at:usize,next__payload:usize)
+  next__one:u64 = const() {"value":1}
+  next__next:u64 = int.add.wrap(next__index,next__one)
+  jump loop(next__state,next__config,next__count,next__next,next__at,next__payload)
+block done()
+  done__zero:u32 = const() {"value":0}
+  ret(done__zero)
+block insufficient()
+  insufficient__status:u32 = const() {"value":2147483651}
+  ret(insufficient__status)
+block error(error__status:u32)
+  ret(error__status)
+end
+
+fn pc_full_init_phrases(state:mutbuf,origin:usize,extent:usize,config:readbuf,at:usize,count:u64) -> (usize) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,origin:usize,extent:usize,config:readbuf,at:usize,count:u64)
+  zero:u64 = const() {"value":0}
+  jump loop(state,origin,extent,config,at,count,zero)
+block loop(loop__state:mutbuf,loop__origin:usize,loop__extent:usize,loop__config:readbuf,loop__at:usize,loop__count:u64,loop__index:u64)
+  loop__more:bool = compare.lt(loop__index,loop__count)
+  branch loop__more phrase(loop__state,loop__origin,loop__extent,loop__config,loop__at,loop__count,loop__index) done(loop__at)
+block phrase(phrase__state:mutbuf,phrase__origin:usize,phrase__extent:usize,phrase__config:readbuf,phrase__at:usize,phrase__count:u64,phrase__index:u64)
+  phrase__length:u64 = call(phrase__config,phrase__at) {"function":"pc_wake_support_turn_config_read"}
+  phrase__bytes:usize = int.cast(phrase__length) {"mode":"wrap"}
+  phrase__eight:usize = const() {"value":8}
+  phrase__start:usize = int.add.wrap(phrase__at,phrase__eight)
+  phrase__stop:usize = int.add.wrap(phrase__start,phrase__bytes)
+  phrase__n:usize = int.cast(phrase__index) {"mode":"wrap"}
+  phrase__stride:usize = const() {"value":3032}
+  phrase__prefix:usize = const() {"value":2080}
+  phrase__relative:usize = int.mul.wrap(phrase__n,phrase__stride)
+  phrase__base:usize = int.add.wrap(phrase__prefix,phrase__relative)
+  phrase__discard_1:u32 = call(phrase__state,phrase__origin,phrase__extent,phrase__base,phrase__config,phrase__start,phrase__stop) {"function":"pc_full_wake_write_phrase"}
+  phrase__one:u64 = const() {"value":1}
+  phrase__next:u64 = int.add.wrap(phrase__index,phrase__one)
+  jump loop(phrase__state,phrase__origin,phrase__extent,phrase__config,phrase__stop,phrase__count,phrase__next)
+block done(done__at:usize)
+  ret(done__at)
+end
+
+fn pc_full_start_init_default(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  length:usize = buffer.len(state)
+  required:usize = const() {"value":176}
+  enough:bool = compare.ge(length,required)
+  zero:usize = const() {"value":0}
+  branch enough loop(state,zero,required) insufficient()
+block loop(loop__state:mutbuf,loop__at:usize,loop__required:usize)
+  loop__more:bool = compare.lt(loop__at,loop__required)
+  branch loop__more clear(loop__state,loop__at,loop__required) header(loop__state)
+block clear(clear__state:mutbuf,clear__at:usize,clear__required:usize)
+  clear__zero:u8 = const() {"value":0}
+  clear__one:usize = const() {"value":1}
+  _ = buffer.store(clear__state,clear__at,clear__zero)
+  clear__next:usize = int.add.wrap(clear__at,clear__one)
+  jump loop(clear__state,clear__next,clear__required)
+block header(header__state:mutbuf)
+  header__origin:usize = const() {"value":0}
+  header__first:usize = const() {"value":48}
+  header__second:usize = const() {"value":112}
+  header__zero:u64 = const() {"value":0}
+  header__one:u64 = const() {"value":1}
+  header__two:u64 = const() {"value":2}
+  header__three:u64 = const() {"value":3}
+  header__four:u64 = const() {"value":4}
+  header__required:u64 = const() {"value":176}
+  header__magic:u64 = const() {"value":6075990677706393928}
+  header__discard_1:u32 = call(header__state,header__origin,header__zero,header__magic) {"function":"pc_full_put"}
+  header__discard_2:u32 = call(header__state,header__origin,header__one,header__two) {"function":"pc_full_put"}
+  header__discard_3:u32 = call(header__state,header__origin,header__three,header__required) {"function":"pc_full_put"}
+  header__discard_4:u32 = call(header__state,header__origin,header__four,header__required) {"function":"pc_full_put"}
+  header__discard_5:u32 = call(header__state,header__first,header__zero,header__one) {"function":"pc_full_put"}
+  header__discard_6:u32 = call(header__state,header__first,header__one,header__one) {"function":"pc_full_put"}
+  header__discard_7:u32 = call(header__state,header__second,header__zero,header__two) {"function":"pc_full_put"}
+  header__discard_8:u32 = call(header__state,header__second,header__one,header__three) {"function":"pc_full_put"}
+  header__result:u32 = const() {"value":0}
+  ret(header__result)
+block insufficient()
+  insufficient__status:u32 = const() {"value":2147483651}
+  ret(insufficient__status)
+end
+
+fn pc_full_tick(state:mutbuf,now:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,now:u64)
+  origin:usize = const() {"value":0}
+  two:u64 = const() {"value":2}
+  previous:u64 = call(state,origin,two) {"function":"pc_full_get"}
+  later:bool = compare.gt(now,previous)
+  clock:u64 = select(later,now,previous)
+  discard_1:u32 = call(state,origin,two,clock) {"function":"pc_full_put"}
+  ret(clock)
+end
+
+fn pc_full_gate(state:mutbuf,row:usize) -> (usize,usize) effects(read,trap) entry(entry)
+block entry(state:mutbuf,row:usize)
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  origin:u64 = call(state,row,three) {"function":"pc_full_get"}
+  extent:u64 = call(state,row,four) {"function":"pc_full_get"}
+  offset:usize = int.cast(origin) {"mode":"wrap"}
+  size:usize = int.cast(extent) {"mode":"wrap"}
+  ret(offset,size)
+end
+
+fn pc_full_emit(events:mutbuf,kind:u64,strategy:u64,phrase:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(events:mutbuf,kind:u64,strategy:u64,phrase:u64)
+  origin:usize = const() {"value":0}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  count:u64 = call(events,origin,zero) {"function":"pc_full_get"}
+  n:usize = int.cast(count) {"mode":"wrap"}
+  row:usize = const() {"value":24}
+  header:usize = const() {"value":8}
+  relative:usize = int.mul.wrap(n,row)
+  base:usize = int.add.wrap(header,relative)
+  discard_1:u32 = call(events,base,zero,kind) {"function":"pc_full_put"}
+  discard_2:u32 = call(events,base,one,strategy) {"function":"pc_full_put"}
+  discard_3:u32 = call(events,base,two,phrase) {"function":"pc_full_put"}
+  next:u64 = int.add.wrap(count,one)
+  result:u32 = call(events,origin,zero,next) {"function":"pc_full_put"}
+  ret(result)
+end
+
+fn pc_full_advance_inner(state:mutbuf,now:u64,events:mutbuf) -> (u64) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,now:u64,events:mutbuf)
+  clock:u64 = call(state,now) {"function":"pc_full_tick"}
+  origin:usize = const() {"value":0}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  count:u64 = call(state,origin,one) {"function":"pc_full_get"}
+  discard_1:u32 = call(events,origin,zero,zero) {"function":"pc_full_put"}
+  jump loop(state,clock,events,count,zero)
+block loop(loop__state:mutbuf,loop__clock:u64,loop__events:mutbuf,loop__count:u64,loop__index:u64)
+  loop__more:bool = compare.lt(loop__index,loop__count)
+  branch loop__more record(loop__state,loop__clock,loop__events,loop__count,loop__index) done(loop__clock)
+block record(record__state:mutbuf,record__clock:u64,record__events:mutbuf,record__count:u64,record__index:u64)
+  record__row:usize = call(record__index) {"function":"pc_full_row"}
+  record__zero:u64 = const() {"value":0}
+  record__five:u64 = const() {"value":5}
+  record__kind:u64 = call(record__state,record__row,record__zero) {"function":"pc_full_get"}
+  record__wake:bool = compare.eq(record__kind,record__five)
+  branch record__wake gate(record__state,record__clock,record__events,record__count,record__index,record__row) next(record__state,record__clock,record__events,record__count,record__index)
+block gate(gate__state:mutbuf,gate__clock:u64,gate__events:mutbuf,gate__count:u64,gate__index:u64,gate__row:usize)
+  gate__origin:usize,gate__extent:usize = call(gate__state,gate__row) {"function":"pc_full_gate"}
+  gate__discard_2:u32 = call(gate__state,gate__origin,gate__extent,gate__clock) {"function":"pc_full_wake_tick"}
+  gate__result:u32 = call(gate__state,gate__origin,gate__extent) {"function":"pc_full_wake_advance_inner"}
+  gate__zero:u32 = const() {"value":0}
+  gate__expired:bool = compare.ne(gate__result,gate__zero)
+  branch gate__expired emit(gate__state,gate__clock,gate__events,gate__count,gate__index) next(gate__state,gate__clock,gate__events,gate__count,gate__index)
+block emit(emit__state:mutbuf,emit__clock:u64,emit__events:mutbuf,emit__count:u64,emit__index:u64)
+  emit__one:u64 = const() {"value":1}
+  emit__zero:u64 = const() {"value":0}
+  emit__discard_3:u32 = call(emit__events,emit__one,emit__index,emit__zero) {"function":"pc_full_emit"}
+  jump next(emit__state,emit__clock,emit__events,emit__count,emit__index)
+block next(next__state:mutbuf,next__clock:u64,next__events:mutbuf,next__count:u64,next__index:u64)
+  next__one:u64 = const() {"value":1}
+  next__next:u64 = int.add.wrap(next__index,next__one)
+  jump loop(next__state,next__clock,next__events,next__count,next__next)
+block done(done__clock:u64)
+  ret(done__clock)
+end
+
+fn pc_full_start_advance(state:mutbuf,now:u64,events:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,now:u64,events:mutbuf)
+  valid:bool = call(state) {"function":"pc_full_valid"}
+  branch valid capacity(state,now,events) invalid()
+block capacity(capacity__state:mutbuf,capacity__now:u64,capacity__events:mutbuf)
+  capacity__length:usize = buffer.len(capacity__events)
+  capacity__required:usize = const() {"value":1568}
+  capacity__enough:bool = compare.ge(capacity__length,capacity__required)
+  branch capacity__enough advance(capacity__state,capacity__now,capacity__events) insufficient()
+block advance(advance__state:mutbuf,advance__now:u64,advance__events:mutbuf)
+  advance__discard_1:u64 = call(advance__state,advance__now,advance__events) {"function":"pc_full_advance_inner"}
+  advance__zero:u32 = const() {"value":0}
+  ret(advance__zero)
+block invalid()
+  invalid__status:u32 = const() {"value":2147483649}
+  ret(invalid__status)
+block insufficient()
+  insufficient__status:u32 = const() {"value":2147483651}
+  ret(insufficient__status)
+end
+
+fn pc_full_words(text:readbuf) -> (u32,u64) effects(read,write,trap) entry(entry)
+block entry(text:readbuf)
+  status:u32 = call(text) {"function":"pc_utf8_validate"}
+  zero:u32 = const() {"value":0}
+  valid:bool = compare.eq(status,zero)
+  branch valid begin(text) invalid()
+block begin(begin__text:readbuf)
+  begin__length:usize = buffer.len(begin__text)
+  begin__at:usize = const() {"value":0}
+  begin__zero:u64 = const() {"value":0}
+  begin__no:bool = const() {"value":false}
+  jump loop(begin__text,begin__at,begin__length,begin__zero,begin__no)
+block loop(loop__text:readbuf,loop__at:usize,loop__length:usize,loop__count:u64,loop__inside:bool)
+  loop__more:bool = compare.lt(loop__at,loop__length)
+  branch loop__more character(loop__text,loop__at,loop__length,loop__count,loop__inside) done(loop__count)
+block character(character__text:readbuf,character__at:usize,character__length:usize,character__count:u64,character__inside:bool)
+  character__cp:u64,character__next:usize = call(character__text,character__at) {"function":"pc_wake_support_start_decode"}
+  character__space:bool = call(character__cp) {"function":"pc_wake_support_start_whitespace"}
+  character__word:bool = bool.not(character__space)
+  character__outside:bool = bool.not(character__inside)
+  character__begins:bool = bool.and(character__word,character__outside)
+  character__zero:u64 = const() {"value":0}
+  character__one:u64 = const() {"value":1}
+  character__addition:u64 = select(character__begins,character__one,character__zero)
+  character__updated:u64 = int.add.wrap(character__count,character__addition)
+  jump loop(character__text,character__next,character__length,character__updated,character__word)
+block done(done__count:u64)
+  done__zero:u32 = const() {"value":0}
+  ret(done__zero,done__count)
+block invalid()
+  invalid__status:u32 = const() {"value":2147483652}
+  invalid__zero:u64 = const() {"value":0}
+  ret(invalid__status,invalid__zero)
+end
+
+fn pc_full_transcript(event:u32,flags:u64) -> (bool) effects() entry(entry)
+block entry(event:u32,flags:u64)
+  final_kind:u32 = const() {"value":2}
+  interim_kind:u32 = const() {"value":3}
+  two:u64 = const() {"value":2}
+  final:bool = compare.eq(event,final_kind)
+  interim:bool = compare.eq(event,interim_kind)
+  raw:u64 = bit.and(flags,two)
+  use_interim:bool = compare.eq(raw,two)
+  accepted:bool = bool.and(interim,use_interim)
+  result:bool = bool.or(final,accepted)
+  ret(result)
+end
+
+fn pc_full_policy(state:mutbuf,row:usize,event:u32,text:readbuf,now:u64,words:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,row:usize,event:u32,text:readbuf,now:u64,words:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  five:u64 = const() {"value":5}
+  kind:u64 = call(state,row,zero) {"function":"pc_full_get"}
+  flags:u64 = call(state,row,one) {"function":"pc_full_get"}
+  wake:bool = compare.eq(kind,five)
+  branch wake gate(state,row,event,text,now) classify(state,row,event,words,kind,flags)
+block gate(gate__state:mutbuf,gate__row:usize,gate__event:u32,gate__text:readbuf,gate__now:u64)
+  gate__origin:usize,gate__extent:usize = call(gate__state,gate__row) {"function":"pc_full_gate"}
+  gate__result:u32 = call(gate__state,gate__origin,gate__extent,gate__event,gate__text,gate__now) {"function":"pc_full_wake_process"}
+  ret(gate__result)
+block classify(classify__state:mutbuf,classify__row:usize,classify__event:u32,classify__words:u64,classify__kind:u64,classify__flags:u64)
+  classify__one:u64 = const() {"value":1}
+  classify__vad:bool = compare.eq(classify__kind,classify__one)
+  branch classify__vad vad(classify__event,classify__flags) text_kind(classify__state,classify__row,classify__event,classify__words,classify__kind,classify__flags)
+block vad(vad__event:u32,vad__flags:u64)
+  vad__one:u32 = const() {"value":1}
+  vad__trigger:bool = compare.eq(vad__event,vad__one)
+  branch vad__trigger trigger(vad__flags) none()
+block text_kind(text_kind__state:mutbuf,text_kind__row:usize,text_kind__event:u32,text_kind__words:u64,text_kind__kind:u64,text_kind__flags:u64)
+  text_kind__two:u64 = const() {"value":2}
+  text_kind__transcription:bool = compare.eq(text_kind__kind,text_kind__two)
+  branch text_kind__transcription transcription(text_kind__event,text_kind__flags) external_kind(text_kind__state,text_kind__row,text_kind__event,text_kind__words,text_kind__kind,text_kind__flags)
+block transcription(transcription__event:u32,transcription__flags:u64)
+  transcription__trigger:bool = call(transcription__event,transcription__flags) {"function":"pc_full_transcript"}
+  branch transcription__trigger trigger(transcription__flags) none()
+block external_kind(external_kind__state:mutbuf,external_kind__row:usize,external_kind__event:u32,external_kind__words:u64,external_kind__kind:u64,external_kind__flags:u64)
+  external_kind__three:u64 = const() {"value":3}
+  external_kind__external:bool = compare.eq(external_kind__kind,external_kind__three)
+  branch external_kind__external external(external_kind__event,external_kind__flags) bot(external_kind__state,external_kind__row,external_kind__event,external_kind__words,external_kind__flags)
+block external(external__event:u32,external__flags:u64)
+  external__four:u32 = const() {"value":4}
+  external__adopted:bool = compare.eq(external__event,external__four)
+  branch external__adopted adopt() proposal(external__event,external__flags)
+block proposal(proposal__event:u32,proposal__flags:u64)
+  proposal__five:u32 = const() {"value":5}
+  proposal__trigger:bool = compare.eq(proposal__event,proposal__five)
+  branch proposal__trigger trigger(proposal__flags) none()
+block bot(bot__state:mutbuf,bot__row:usize,bot__event:u32,bot__words:u64,bot__flags:u64)
+  bot__six:u64 = const() {"value":6}
+  bot__previous:u64 = call(bot__state,bot__row,bot__six) {"function":"pc_full_get"}
+  bot__started:u32 = const() {"value":6}
+  bot__stopped:u32 = const() {"value":7}
+  bot__start:bool = compare.eq(bot__event,bot__started)
+  bot__stop:bool = compare.eq(bot__event,bot__stopped)
+  bot__zero:u64 = const() {"value":0}
+  bot__one:u64 = const() {"value":1}
+  bot__after_start:u64 = select(bot__start,bot__one,bot__previous)
+  bot__speaking:u64 = select(bot__stop,bot__zero,bot__after_start)
+  bot__discard_1:u32 = call(bot__state,bot__row,bot__six,bot__speaking) {"function":"pc_full_put"}
+  bot__accepted:bool = call(bot__event,bot__flags) {"function":"pc_full_transcript"}
+  branch bot__accepted words(bot__state,bot__row,bot__words,bot__flags,bot__speaking) none()
+block words(words__state:mutbuf,words__row:usize,words__words:u64,words__flags:u64,words__speaking:u64)
+  words__two:u64 = const() {"value":2}
+  words__one:u64 = const() {"value":1}
+  words__configured:u64 = call(words__state,words__row,words__two) {"function":"pc_full_get"}
+  words__bot:bool = compare.eq(words__speaking,words__one)
+  words__threshold:u64 = select(words__bot,words__configured,words__one)
+  words__trigger:bool = compare.ge(words__words,words__threshold)
+  branch words__trigger trigger(words__flags) rejected()
+block trigger(trigger__flags:u64)
+  trigger__one:u64 = const() {"value":1}
+  trigger__raw:u64 = bit.and(trigger__flags,trigger__one)
+  trigger__interrupt:bool = compare.eq(trigger__raw,trigger__one)
+  trigger__plain:u32 = const() {"value":3}
+  trigger__enabled:u32 = const() {"value":7}
+  trigger__result:u32 = select(trigger__interrupt,trigger__enabled,trigger__plain)
+  ret(trigger__result)
+block rejected()
+  rejected__result:u32 = const() {"value":8}
+  ret(rejected__result)
+block adopt()
+  adopt__one:u32 = const() {"value":1}
+  ret(adopt__one)
+block none()
+  none__zero:u32 = const() {"value":0}
+  ret(none__zero)
+end
+
+fn pc_full_start_process(state:mutbuf,event:u32,text:readbuf,now:u64,events:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,event:u32,text:readbuf,now:u64,events:mutbuf)
+  valid:bool = call(state) {"function":"pc_full_valid"}
+  branch valid capacity(state,event,text,now,events) invalid_state()
+block capacity(capacity__state:mutbuf,capacity__event:u32,capacity__text:readbuf,capacity__now:u64,capacity__events:mutbuf)
+  capacity__length:usize = buffer.len(capacity__events)
+  capacity__required:usize = const() {"value":1568}
+  capacity__enough:bool = compare.ge(capacity__length,capacity__required)
+  branch capacity__enough event_check(capacity__state,capacity__event,capacity__text,capacity__now,capacity__events) insufficient()
+block event_check(event_check__state:mutbuf,event_check__event:u32,event_check__text:readbuf,event_check__now:u64,event_check__events:mutbuf)
+  event_check__maximum:u32 = const() {"value":9}
+  event_check__valid:bool = compare.le(event_check__event,event_check__maximum)
+  branch event_check__valid text_check(event_check__state,event_check__event,event_check__text,event_check__now,event_check__events) invalid_argument()
+block text_check(text_check__state:mutbuf,text_check__event:u32,text_check__text:readbuf,text_check__now:u64,text_check__events:mutbuf)
+  text_check__two:u32 = const() {"value":2}
+  text_check__three:u32 = const() {"value":3}
+  text_check__final:bool = compare.eq(text_check__event,text_check__two)
+  text_check__interim:bool = compare.eq(text_check__event,text_check__three)
+  text_check__transcript:bool = bool.or(text_check__final,text_check__interim)
+  text_check__zero:u64 = const() {"value":0}
+  branch text_check__transcript words(text_check__state,text_check__event,text_check__text,text_check__now,text_check__events) begin(text_check__state,text_check__event,text_check__text,text_check__now,text_check__events,text_check__zero)
+block words(words__state:mutbuf,words__event:u32,words__text:readbuf,words__now:u64,words__events:mutbuf)
+  words__status:u32,words__count:u64 = call(words__text) {"function":"pc_full_words"}
+  words__zero:u32 = const() {"value":0}
+  words__valid:bool = compare.eq(words__status,words__zero)
+  branch words__valid begin(words__state,words__event,words__text,words__now,words__events,words__count) error(words__status)
+block begin(begin__state:mutbuf,begin__event:u32,begin__text:readbuf,begin__now:u64,begin__events:mutbuf,begin__words:u64)
+  begin__clock:u64 = call(begin__state,begin__now,begin__events) {"function":"pc_full_advance_inner"}
+  begin__origin:usize = const() {"value":0}
+  begin__one:u64 = const() {"value":1}
+  begin__zero:u64 = const() {"value":0}
+  begin__count:u64 = call(begin__state,begin__origin,begin__one) {"function":"pc_full_get"}
+  begin__reset:u32 = const() {"value":0}
+  jump loop(begin__state,begin__event,begin__text,begin__clock,begin__events,begin__words,begin__count,begin__zero,begin__reset)
+block loop(loop__state:mutbuf,loop__event:u32,loop__text:readbuf,loop__now:u64,loop__events:mutbuf,loop__words:u64,loop__count:u64,loop__index:u64,loop__reset:u32)
+  loop__more:bool = compare.lt(loop__index,loop__count)
+  branch loop__more policy(loop__state,loop__event,loop__text,loop__now,loop__events,loop__words,loop__count,loop__index,loop__reset) done(loop__reset)
+block policy(policy__state:mutbuf,policy__event:u32,policy__text:readbuf,policy__now:u64,policy__events:mutbuf,policy__words:u64,policy__count:u64,policy__index:u64,policy__reset:u32)
+  policy__row:usize = call(policy__index) {"function":"pc_full_row"}
+  policy__result:u32 = call(policy__state,policy__row,policy__event,policy__text,policy__now,policy__words) {"function":"pc_full_policy"}
+  policy__one:u32 = const() {"value":1}
+  policy__eight:u32 = const() {"value":8}
+  policy__raw_reset:u32 = bit.and(policy__result,policy__eight)
+  policy__updated:u32 = bit.or(policy__reset,policy__raw_reset)
+  policy__raw_start:u32 = bit.and(policy__result,policy__one)
+  policy__trigger:bool = compare.eq(policy__raw_start,policy__one)
+  branch policy__trigger detected(policy__events,policy__index,policy__updated,policy__result) continued(policy__state,policy__event,policy__text,policy__now,policy__events,policy__words,policy__count,policy__index,policy__updated,policy__result)
+block detected(detected__events:mutbuf,detected__index:u64,detected__reset:u32,detected__result:u32)
+  detected__mask:u32 = const() {"value":32}
+  detected__raw:u32 = bit.and(detected__result,detected__mask)
+  detected__wake:bool = compare.eq(detected__raw,detected__mask)
+  branch detected__wake emit(detected__events,detected__index,detected__reset,detected__result) triggered(detected__index,detected__reset,detected__result)
+block emit(emit__events:mutbuf,emit__index:u64,emit__reset:u32,emit__result:u32)
+  emit__eight:u32 = const() {"value":8}
+  emit__one:u64 = const() {"value":1}
+  emit__two:u64 = const() {"value":2}
+  emit__ordinal:u32 = int.shr.checked(emit__result,emit__eight)
+  emit__ordinal64:u64 = int.cast(emit__ordinal) {"mode":"wrap"}
+  emit__phrase:u64 = int.sub.wrap(emit__ordinal64,emit__one)
+  emit__discard_1:u32 = call(emit__events,emit__two,emit__index,emit__phrase) {"function":"pc_full_emit"}
+  jump triggered(emit__index,emit__reset,emit__result)
+block triggered(triggered__index:u64,triggered__reset:u32,triggered__result:u32)
+  triggered__one:u64 = const() {"value":1}
+  triggered__next:u64 = int.add.wrap(triggered__index,triggered__one)
+  triggered__n:u32 = int.cast(triggered__next) {"mode":"wrap"}
+  triggered__eight:u32 = const() {"value":8}
+  triggered__encoded:u32 = int.shl.checked(triggered__n,triggered__eight)
+  triggered__mask:u32 = const() {"value":7}
+  triggered__start:u32 = bit.and(triggered__result,triggered__mask)
+  triggered__effects:u32 = bit.or(triggered__start,triggered__reset)
+  triggered__output:u32 = bit.or(triggered__effects,triggered__encoded)
+  ret(triggered__output)
+block continued(continued__state:mutbuf,continued__event:u32,continued__text:readbuf,continued__now:u64,continued__events:mutbuf,continued__words:u64,continued__count:u64,continued__index:u64,continued__reset:u32,continued__result:u32)
+  continued__block_bit:u32 = const() {"value":16}
+  continued__raw:u32 = bit.and(continued__result,continued__block_bit)
+  continued__blocked:bool = compare.eq(continued__raw,continued__block_bit)
+  continued__one:u64 = const() {"value":1}
+  continued__next:u64 = int.add.wrap(continued__index,continued__one)
+  branch continued__blocked done(continued__reset) loop(continued__state,continued__event,continued__text,continued__now,continued__events,continued__words,continued__count,continued__next,continued__reset)
+block done(done__reset:u32)
+  ret(done__reset)
+block invalid_state()
+  invalid_state__status:u32 = const() {"value":2147483649}
+  ret(invalid_state__status)
+block invalid_argument()
+  invalid_argument__status:u32 = const() {"value":2147483650}
+  ret(invalid_argument__status)
+block insufficient()
+  insufficient__status:u32 = const() {"value":2147483651}
+  ret(insufficient__status)
+block error(error__status:u32)
+  ret(error__status)
+end
+
+fn pc_full_lifecycle(state:mutbuf,now:u64,reset:bool) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,now:u64,reset:bool)
+  valid:bool = call(state) {"function":"pc_full_valid"}
+  branch valid clock(state,now,reset) invalid()
+block clock(clock__state:mutbuf,clock__now:u64,clock__reset:bool)
+  clock__updated:u64 = call(clock__state,clock__now) {"function":"pc_full_tick"}
+  clock__zero:u64 = const() {"value":0}
+  clock__one:u64 = const() {"value":1}
+  clock__two:u64 = const() {"value":2}
+  clock__origin:usize = const() {"value":0}
+  clock__clock:u64 = select(clock__reset,clock__zero,clock__updated)
+  clock__discard_1:u32 = call(clock__state,clock__origin,clock__two,clock__clock) {"function":"pc_full_put"}
+  clock__count:u64 = call(clock__state,clock__origin,clock__one) {"function":"pc_full_get"}
+  jump loop(clock__state,clock__clock,clock__reset,clock__count,clock__zero)
+block loop(loop__state:mutbuf,loop__now:u64,loop__reset:bool,loop__count:u64,loop__index:u64)
+  loop__more:bool = compare.lt(loop__index,loop__count)
+  branch loop__more record(loop__state,loop__now,loop__reset,loop__count,loop__index) done()
+block record(record__state:mutbuf,record__now:u64,record__reset:bool,record__count:u64,record__index:u64)
+  record__row:usize = call(record__index) {"function":"pc_full_row"}
+  record__zero:u64 = const() {"value":0}
+  record__five:u64 = const() {"value":5}
+  record__six:u64 = const() {"value":6}
+  record__kind:u64 = call(record__state,record__row,record__zero) {"function":"pc_full_get"}
+  record__discard_2:u32 = call(record__state,record__row,record__six,record__zero) {"function":"pc_full_put"}
+  record__wake:bool = compare.eq(record__kind,record__five)
+  branch record__wake gate(record__state,record__now,record__reset,record__count,record__index,record__row) next(record__state,record__now,record__reset,record__count,record__index)
+block gate(gate__state:mutbuf,gate__now:u64,gate__reset:bool,gate__count:u64,gate__index:u64,gate__row:usize)
+  gate__origin:usize,gate__extent:usize = call(gate__state,gate__row) {"function":"pc_full_gate"}
+  branch gate__reset clear(gate__state,gate__now,gate__count,gate__index,gate__origin,gate__extent) refresh(gate__state,gate__now,gate__count,gate__index,gate__origin,gate__extent)
+block clear(clear__state:mutbuf,clear__now:u64,clear__count:u64,clear__index:u64,clear__origin:usize,clear__extent:usize)
+  clear__discard_3:u32 = call(clear__state,clear__origin,clear__extent) {"function":"pc_full_wake_reset"}
+  clear__yes:bool = const() {"value":true}
+  jump next(clear__state,clear__now,clear__yes,clear__count,clear__index)
+block refresh(refresh__state:mutbuf,refresh__now:u64,refresh__count:u64,refresh__index:u64,refresh__origin:usize,refresh__extent:usize)
+  refresh__discard_4:u32 = call(refresh__state,refresh__origin,refresh__extent,refresh__now) {"function":"pc_full_wake_notify_started"}
+  refresh__no:bool = const() {"value":false}
+  jump next(refresh__state,refresh__now,refresh__no,refresh__count,refresh__index)
+block next(next__state:mutbuf,next__now:u64,next__reset:bool,next__count:u64,next__index:u64)
+  next__one:u64 = const() {"value":1}
+  next__next:u64 = int.add.wrap(next__index,next__one)
+  jump loop(next__state,next__now,next__reset,next__count,next__next)
+block done()
+  done__zero:u32 = const() {"value":0}
+  ret(done__zero)
+block invalid()
+  invalid__status:u32 = const() {"value":2147483649}
+  ret(invalid__status)
+end
+
+fn pc_full_start_notify_started(state:mutbuf,now:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,now:u64)
+  no:bool = const() {"value":false}
+  result:u32 = call(state,now,no) {"function":"pc_full_lifecycle"}
+  ret(result)
+end
+
+fn pc_full_start_reset(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  yes:bool = const() {"value":true}
+  zero:u64 = const() {"value":0}
+  result:u32 = call(state,zero,yes) {"function":"pc_full_lifecycle"}
+  ret(result)
+end
+
+fn pc_full_start_cleanup(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  result:u32 = call(state) {"function":"pc_full_start_reset"}
+  ret(result)
+end
+
+fn pc_full_start_notify_stopped(state:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(state:mutbuf)
+  valid:bool = call(state) {"function":"pc_full_valid"}
+  zero:u32 = const() {"value":0}
+  error:u32 = const() {"value":2147483649}
+  result:u32 = select(valid,zero,error)
+  ret(result)
+end
+
+fn pc_full_start_remove_transcription(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  valid:bool = call(state) {"function":"pc_full_valid"}
+  branch valid begin(state) invalid()
+block begin(begin__state:mutbuf)
+  begin__origin:usize = const() {"value":0}
+  begin__one:u64 = const() {"value":1}
+  begin__zero:u64 = const() {"value":0}
+  begin__count:u64 = call(begin__state,begin__origin,begin__one) {"function":"pc_full_get"}
+  jump loop(begin__state,begin__count,begin__zero,begin__zero)
+block loop(loop__state:mutbuf,loop__count:u64,loop__index:u64,loop__kept:u64)
+  loop__more:bool = compare.lt(loop__index,loop__count)
+  branch loop__more record(loop__state,loop__count,loop__index,loop__kept) done(loop__state,loop__kept)
+block record(record__state:mutbuf,record__count:u64,record__index:u64,record__kept:u64)
+  record__row:usize = call(record__index) {"function":"pc_full_row"}
+  record__zero:u64 = const() {"value":0}
+  record__two:u64 = const() {"value":2}
+  record__kind:u64 = call(record__state,record__row,record__zero) {"function":"pc_full_get"}
+  record__remove:bool = compare.eq(record__kind,record__two)
+  branch record__remove next(record__state,record__count,record__index,record__kept) keep(record__state,record__count,record__index,record__kept,record__row)
+block keep(keep__state:mutbuf,keep__count:u64,keep__index:u64,keep__kept:u64,keep__row:usize)
+  keep__destination:usize = call(keep__kept) {"function":"pc_full_row"}
+  keep__zero:usize = const() {"value":0}
+  jump copy(keep__state,keep__count,keep__index,keep__kept,keep__row,keep__destination,keep__zero)
+block copy(copy__state:mutbuf,copy__count:u64,copy__index:u64,copy__kept:u64,copy__row:usize,copy__destination:usize,copy__offset:usize)
+  copy__sixty_four:usize = const() {"value":64}
+  copy__more:bool = compare.lt(copy__offset,copy__sixty_four)
+  branch copy__more byte(copy__state,copy__count,copy__index,copy__kept,copy__row,copy__destination,copy__offset) copied(copy__state,copy__count,copy__index,copy__kept)
+block byte(byte__state:mutbuf,byte__count:u64,byte__index:u64,byte__kept:u64,byte__row:usize,byte__destination:usize,byte__offset:usize)
+  byte__source:usize = int.add.wrap(byte__row,byte__offset)
+  byte__target:usize = int.add.wrap(byte__destination,byte__offset)
+  byte__value:u8 = buffer.load(byte__state,byte__source)
+  _ = buffer.store(byte__state,byte__target,byte__value)
+  byte__one:usize = const() {"value":1}
+  byte__next:usize = int.add.wrap(byte__offset,byte__one)
+  jump copy(byte__state,byte__count,byte__index,byte__kept,byte__row,byte__destination,byte__next)
+block copied(copied__state:mutbuf,copied__count:u64,copied__index:u64,copied__kept:u64)
+  copied__one:u64 = const() {"value":1}
+  copied__updated:u64 = int.add.wrap(copied__kept,copied__one)
+  jump next(copied__state,copied__count,copied__index,copied__updated)
+block next(next__state:mutbuf,next__count:u64,next__index:u64,next__kept:u64)
+  next__one:u64 = const() {"value":1}
+  next__next:u64 = int.add.wrap(next__index,next__one)
+  jump loop(next__state,next__count,next__next,next__kept)
+block done(done__state:mutbuf,done__kept:u64)
+  done__origin:usize = const() {"value":0}
+  done__one:u64 = const() {"value":1}
+  done__result:u32 = call(done__state,done__origin,done__one,done__kept) {"function":"pc_full_put"}
+  ret(done__result)
+block invalid()
+  invalid__status:u32 = const() {"value":2147483649}
+  ret(invalid__status)
+end
+
+fn pc_full_start_resolves_proposals(state:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(state:mutbuf)
+  valid:bool = call(state) {"function":"pc_full_valid"}
+  branch valid begin(state) invalid()
+block begin(begin__state:mutbuf)
+  begin__origin:usize = const() {"value":0}
+  begin__one:u64 = const() {"value":1}
+  begin__zero:u64 = const() {"value":0}
+  begin__count:u64 = call(begin__state,begin__origin,begin__one) {"function":"pc_full_get"}
+  jump loop(begin__state,begin__count,begin__zero)
+block loop(loop__state:mutbuf,loop__count:u64,loop__index:u64)
+  loop__more:bool = compare.lt(loop__index,loop__count)
+  branch loop__more record(loop__state,loop__count,loop__index) absent()
+block record(record__state:mutbuf,record__count:u64,record__index:u64)
+  record__row:usize = call(record__index) {"function":"pc_full_row"}
+  record__zero:u64 = const() {"value":0}
+  record__three:u64 = const() {"value":3}
+  record__one:u64 = const() {"value":1}
+  record__kind:u64 = call(record__state,record__row,record__zero) {"function":"pc_full_get"}
+  record__found:bool = compare.eq(record__kind,record__three)
+  record__next:u64 = int.add.wrap(record__index,record__one)
+  branch record__found present() loop(record__state,record__count,record__next)
+block present()
+  present__one:u32 = const() {"value":1}
+  ret(present__one)
+block absent()
+  absent__zero:u32 = const() {"value":0}
+  ret(absent__zero)
+block invalid()
+  invalid__status:u32 = const() {"value":2147483649}
+  ret(invalid__status)
+end
+
+fn pc_full_start_deadline(state:mutbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,output:mutbuf)
+  valid:bool = call(state) {"function":"pc_full_valid"}
+  branch valid capacity(state,output) invalid()
+block capacity(capacity__state:mutbuf,capacity__output:mutbuf)
+  capacity__length:usize = buffer.len(capacity__output)
+  capacity__required:usize = const() {"value":16}
+  capacity__enough:bool = compare.ge(capacity__length,capacity__required)
+  branch capacity__enough begin(capacity__state,capacity__output) insufficient()
+block begin(begin__state:mutbuf,begin__output:mutbuf)
+  begin__origin:usize = const() {"value":0}
+  begin__one:u64 = const() {"value":1}
+  begin__zero:u64 = const() {"value":0}
+  begin__no:bool = const() {"value":false}
+  begin__count:u64 = call(begin__state,begin__origin,begin__one) {"function":"pc_full_get"}
+  jump loop(begin__state,begin__output,begin__count,begin__zero,begin__no,begin__zero)
+block loop(loop__state:mutbuf,loop__output:mutbuf,loop__count:u64,loop__index:u64,loop__present:bool,loop__value:u64)
+  loop__more:bool = compare.lt(loop__index,loop__count)
+  branch loop__more record(loop__state,loop__output,loop__count,loop__index,loop__present,loop__value) done(loop__output,loop__present,loop__value)
+block record(record__state:mutbuf,record__output:mutbuf,record__count:u64,record__index:u64,record__present:bool,record__value:u64)
+  record__row:usize = call(record__index) {"function":"pc_full_row"}
+  record__zero:u64 = const() {"value":0}
+  record__five:u64 = const() {"value":5}
+  record__kind:u64 = call(record__state,record__row,record__zero) {"function":"pc_full_get"}
+  record__wake:bool = compare.eq(record__kind,record__five)
+  branch record__wake gate(record__state,record__output,record__count,record__index,record__present,record__value,record__row) next(record__state,record__output,record__count,record__index,record__present,record__value)
+block gate(gate__state:mutbuf,gate__output:mutbuf,gate__count:u64,gate__index:u64,gate__present:bool,gate__value:u64,gate__row:usize)
+  gate__origin:usize,gate__extent:usize = call(gate__state,gate__row) {"function":"pc_full_gate"}
+  gate__four:u64 = const() {"value":4}
+  gate__five:u64 = const() {"value":5}
+  gate__one:u64 = const() {"value":1}
+  gate__active:u64 = call(gate__state,gate__origin,gate__four) {"function":"pc_full_get"}
+  gate__deadline:u64 = call(gate__state,gate__origin,gate__five) {"function":"pc_full_get"}
+  gate__armed:bool = compare.eq(gate__active,gate__one)
+  gate__absent:bool = bool.not(gate__present)
+  gate__earlier:bool = compare.lt(gate__deadline,gate__value)
+  gate__choose:bool = bool.or(gate__absent,gate__earlier)
+  gate__replace:bool = bool.and(gate__armed,gate__choose)
+  gate__updated:u64 = select(gate__replace,gate__deadline,gate__value)
+  gate__found:bool = bool.or(gate__present,gate__armed)
+  jump next(gate__state,gate__output,gate__count,gate__index,gate__found,gate__updated)
+block next(next__state:mutbuf,next__output:mutbuf,next__count:u64,next__index:u64,next__present:bool,next__value:u64)
+  next__one:u64 = const() {"value":1}
+  next__next:u64 = int.add.wrap(next__index,next__one)
+  jump loop(next__state,next__output,next__count,next__next,next__present,next__value)
+block done(done__output:mutbuf,done__present:bool,done__value:u64)
+  done__origin:usize = const() {"value":0}
+  done__zero:u64 = const() {"value":0}
+  done__one:u64 = const() {"value":1}
+  done__exists:u64 = select(done__present,done__one,done__zero)
+  done__discard_1:u32 = call(done__output,done__origin,done__zero,done__exists) {"function":"pc_full_put"}
+  done__result:u32 = call(done__output,done__origin,done__one,done__value) {"function":"pc_full_put"}
+  ret(done__result)
+block invalid()
+  invalid__status:u32 = const() {"value":2147483649}
+  ret(invalid__status)
+block insufficient()
+  insufficient__status:u32 = const() {"value":2147483651}
+  ret(insufficient__status)
+end
+
+fn pc_full_start_phrase(state:mutbuf,strategy:u32,phrase:u32,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,strategy:u32,phrase:u32,output:mutbuf)
+  valid:bool = call(state) {"function":"pc_full_valid"}
+  branch valid index(state,strategy,phrase,output) invalid_state()
+block index(index__state:mutbuf,index__strategy:u32,index__phrase:u32,index__output:mutbuf)
+  index__origin:usize = const() {"value":0}
+  index__one:u64 = const() {"value":1}
+  index__count:u64 = call(index__state,index__origin,index__one) {"function":"pc_full_get"}
+  index__n:u64 = int.cast(index__strategy) {"mode":"wrap"}
+  index__bounded:bool = compare.lt(index__n,index__count)
+  branch index__bounded record(index__state,index__n,index__phrase,index__output) invalid_argument()
+block record(record__state:mutbuf,record__index:u64,record__phrase:u32,record__output:mutbuf)
+  record__row:usize = call(record__index) {"function":"pc_full_row"}
+  record__zero:u64 = const() {"value":0}
+  record__five:u64 = const() {"value":5}
+  record__kind:u64 = call(record__state,record__row,record__zero) {"function":"pc_full_get"}
+  record__wake:bool = compare.eq(record__kind,record__five)
+  branch record__wake copy(record__state,record__row,record__phrase,record__output) invalid_argument()
+block copy(copy__state:mutbuf,copy__row:usize,copy__phrase:u32,copy__output:mutbuf)
+  copy__origin:usize,copy__extent:usize = call(copy__state,copy__row) {"function":"pc_full_gate"}
+  copy__result:u32 = call(copy__state,copy__origin,copy__extent,copy__phrase,copy__output) {"function":"pc_full_wake_phrase"}
+  ret(copy__result)
+block invalid_state()
+  invalid_state__status:u32 = const() {"value":2147483649}
+  ret(invalid_state__status)
+block invalid_argument()
+  invalid_argument__status:u32 = const() {"value":2147483650}
+  ret(invalid_argument__status)
+end
+
+fn pc_full_valid(state:mutbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(state:mutbuf)
+  length:usize = buffer.len(state)
+  minimum:usize = const() {"value":48}
+  enough:bool = compare.ge(length,minimum)
+  branch enough header(state,length) invalid()
+block header(header__state:mutbuf,header__length:usize)
+  header__origin:usize = const() {"value":0}
+  header__zero:u64 = const() {"value":0}
+  header__one:u64 = const() {"value":1}
+  header__two:u64 = const() {"value":2}
+  header__three:u64 = const() {"value":3}
+  header__four:u64 = const() {"value":4}
+  header__five:u64 = const() {"value":5}
+  header__magic:u64 = call(header__state,header__origin,header__zero) {"function":"pc_full_get"}
+  header__count:u64 = call(header__state,header__origin,header__one) {"function":"pc_full_get"}
+  header__now:u64 = call(header__state,header__origin,header__two) {"function":"pc_full_get"}
+  header__payload:u64 = call(header__state,header__origin,header__three) {"function":"pc_full_get"}
+  header__used:u64 = call(header__state,header__origin,header__four) {"function":"pc_full_get"}
+  header__reserved:u64 = call(header__state,header__origin,header__five) {"function":"pc_full_get"}
+  header__expected:u64 = const() {"value":6075990677706393928}
+  header__maximum:u64 = const() {"value":64}
+  header__prefix:u64 = const() {"value":48}
+  header__last:u64 = const() {"value":4144}
+  header__largest:u64 = const() {"value":331312}
+  header__mask:u64 = const() {"value":63}
+  header__minimum:usize = call(header__count) {"function":"pc_full_row"}
+  header__minimum64:u64 = int.cast(header__minimum) {"mode":"wrap"}
+  header__available:u64 = int.cast(header__length) {"mode":"wrap"}
+  header__records:u64 = int.sub.wrap(header__payload,header__prefix)
+  header__residue:u64 = bit.and(header__records,header__mask)
+  header__a:bool = compare.eq(header__magic,header__expected)
+  header__b:bool = compare.le(header__count,header__maximum)
+  header__c:bool = compare.ge(header__payload,header__prefix)
+  header__d:bool = compare.le(header__payload,header__last)
+  header__e:bool = compare.ge(header__payload,header__minimum64)
+  header__f:bool = compare.eq(header__residue,header__zero)
+  header__g:bool = compare.ge(header__used,header__payload)
+  header__h:bool = compare.le(header__used,header__available)
+  header__i:bool = compare.le(header__used,header__largest)
+  header__j:bool = compare.eq(header__reserved,header__zero)
+  header__ab:bool = bool.and(header__a,header__b)
+  header__cd:bool = bool.and(header__c,header__d)
+  header__ef:bool = bool.and(header__e,header__f)
+  header__gh:bool = bool.and(header__g,header__h)
+  header__ij:bool = bool.and(header__i,header__j)
+  header__abcd:bool = bool.and(header__ab,header__cd)
+  header__efgh:bool = bool.and(header__ef,header__gh)
+  header__first:bool = bool.and(header__abcd,header__efgh)
+  header__valid:bool = bool.and(header__first,header__ij)
+  branch header__valid loop(header__state,header__count,header__now,header__used,header__zero,header__payload,header__zero) invalid()
+block loop(loop__state:mutbuf,loop__count:u64,loop__now:u64,loop__used:u64,loop__index:u64,loop__cursor:u64,loop__phrases:u64)
+  loop__more:bool = compare.lt(loop__index,loop__count)
+  branch loop__more record(loop__state,loop__count,loop__now,loop__used,loop__index,loop__cursor,loop__phrases) done(loop__used,loop__cursor)
+block record(record__state:mutbuf,record__count:u64,record__now:u64,record__used:u64,record__index:u64,record__cursor:u64,record__phrases:u64)
+  record__row:usize = call(record__index) {"function":"pc_full_row"}
+  record__zero:u64 = const() {"value":0}
+  record__one:u64 = const() {"value":1}
+  record__three:u64 = const() {"value":3}
+  record__four:u64 = const() {"value":4}
+  record__five:u64 = const() {"value":5}
+  record__six:u64 = const() {"value":6}
+  record__seven:u64 = const() {"value":7}
+  record__kind:u64 = call(record__state,record__row,record__zero) {"function":"pc_full_get"}
+  record__flags:u64 = call(record__state,record__row,record__one) {"function":"pc_full_get"}
+  record__offset:u64 = call(record__state,record__row,record__three) {"function":"pc_full_get"}
+  record__extent:u64 = call(record__state,record__row,record__four) {"function":"pc_full_get"}
+  record__reserved:u64 = call(record__state,record__row,record__five) {"function":"pc_full_get"}
+  record__bot:u64 = call(record__state,record__row,record__six) {"function":"pc_full_get"}
+  record__tail:u64 = call(record__state,record__row,record__seven) {"function":"pc_full_get"}
+  record__a:bool = compare.ge(record__kind,record__one)
+  record__b:bool = compare.le(record__kind,record__five)
+  record__c:bool = compare.le(record__flags,record__seven)
+  record__d:bool = compare.eq(record__reserved,record__zero)
+  record__e:bool = compare.le(record__bot,record__one)
+  record__f:bool = compare.eq(record__tail,record__zero)
+  record__ab:bool = bool.and(record__a,record__b)
+  record__cd:bool = bool.and(record__c,record__d)
+  record__ef:bool = bool.and(record__e,record__f)
+  record__abcd:bool = bool.and(record__ab,record__cd)
+  record__valid:bool = bool.and(record__abcd,record__ef)
+  record__wake:bool = compare.eq(record__kind,record__five)
+  branch record__valid classify(record__state,record__count,record__now,record__used,record__index,record__cursor,record__phrases,record__flags,record__offset,record__extent,record__wake) invalid()
+block classify(classify__state:mutbuf,classify__count:u64,classify__now:u64,classify__used:u64,classify__index:u64,classify__cursor:u64,classify__phrases:u64,classify__flags:u64,classify__offset:u64,classify__extent:u64,classify__wake:bool)
+  branch classify__wake range(classify__state,classify__count,classify__now,classify__used,classify__index,classify__cursor,classify__phrases,classify__flags,classify__offset,classify__extent) ordinary(classify__state,classify__count,classify__now,classify__used,classify__index,classify__cursor,classify__phrases,classify__offset,classify__extent)
+block ordinary(ordinary__state:mutbuf,ordinary__count:u64,ordinary__now:u64,ordinary__used:u64,ordinary__index:u64,ordinary__cursor:u64,ordinary__phrases:u64,ordinary__offset:u64,ordinary__extent:u64)
+  ordinary__zero:u64 = const() {"value":0}
+  ordinary__a:bool = compare.eq(ordinary__offset,ordinary__zero)
+  ordinary__b:bool = compare.eq(ordinary__extent,ordinary__zero)
+  ordinary__valid:bool = bool.and(ordinary__a,ordinary__b)
+  branch ordinary__valid next(ordinary__state,ordinary__count,ordinary__now,ordinary__used,ordinary__index,ordinary__cursor,ordinary__phrases) invalid()
+block range(range__state:mutbuf,range__count:u64,range__now:u64,range__used:u64,range__index:u64,range__cursor:u64,range__phrases:u64,range__flags:u64,range__offset:u64,range__extent:u64)
+  range__minimum:u64 = const() {"value":5112}
+  range__maximum:u64 = const() {"value":196128}
+  range__a:bool = compare.eq(range__offset,range__cursor)
+  range__b:bool = compare.ge(range__extent,range__minimum)
+  range__c:bool = compare.le(range__extent,range__maximum)
+  range__ab:bool = bool.and(range__a,range__b)
+  range__valid:bool = bool.and(range__ab,range__c)
+  branch range__valid capacity(range__state,range__count,range__now,range__used,range__index,range__cursor,range__phrases,range__flags,range__extent) invalid()
+block capacity(capacity__state:mutbuf,capacity__count:u64,capacity__now:u64,capacity__used:u64,capacity__index:u64,capacity__cursor:u64,capacity__phrases:u64,capacity__flags:u64,capacity__extent:u64)
+  capacity__stop:u64 = int.add.wrap(capacity__cursor,capacity__extent)
+  capacity__enough:bool = compare.le(capacity__stop,capacity__used)
+  capacity__origin:usize = int.cast(capacity__cursor) {"mode":"wrap"}
+  capacity__size:usize = int.cast(capacity__extent) {"mode":"wrap"}
+  branch capacity__enough gate(capacity__state,capacity__count,capacity__now,capacity__used,capacity__index,capacity__stop,capacity__phrases,capacity__flags,capacity__origin,capacity__size) invalid()
+block gate(gate__state:mutbuf,gate__count:u64,gate__now:u64,gate__used:u64,gate__index:u64,gate__stop:u64,gate__phrases:u64,gate__flags:u64,gate__origin:usize,gate__size:usize)
+  gate__valid:bool = call(gate__state,gate__origin,gate__size) {"function":"pc_full_wake_valid"}
+  branch gate__valid metadata(gate__state,gate__count,gate__now,gate__used,gate__index,gate__stop,gate__phrases,gate__flags,gate__origin,gate__size) invalid()
+block metadata(metadata__state:mutbuf,metadata__count:u64,metadata__now:u64,metadata__used:u64,metadata__index:u64,metadata__stop:u64,metadata__phrases:u64,metadata__flags:u64,metadata__origin:usize,metadata__size:usize)
+  metadata__two:u64 = const() {"value":2}
+  metadata__three:u64 = const() {"value":3}
+  metadata__seven:u64 = const() {"value":7}
+  metadata__gate_flags:u64 = call(metadata__state,metadata__origin,metadata__two) {"function":"pc_full_get"}
+  metadata__gate_now:u64 = call(metadata__state,metadata__origin,metadata__three) {"function":"pc_full_get"}
+  metadata__gate_count:u64 = call(metadata__state,metadata__origin,metadata__seven) {"function":"pc_full_get"}
+  metadata__expected_flags:u64 = call(metadata__flags) {"function":"pc_full_wake_flags"}
+  metadata__row:u64 = const() {"value":3032}
+  metadata__header:u64 = const() {"value":2080}
+  metadata__maximum:u64 = const() {"value":64}
+  metadata__records:u64 = int.mul.wrap(metadata__gate_count,metadata__row)
+  metadata__expected_size:u64 = int.add.wrap(metadata__header,metadata__records)
+  metadata__size64:u64 = int.cast(metadata__size) {"mode":"wrap"}
+  metadata__total:u64 = int.add.wrap(metadata__phrases,metadata__gate_count)
+  metadata__a:bool = compare.eq(metadata__gate_flags,metadata__expected_flags)
+  metadata__b:bool = compare.eq(metadata__gate_now,metadata__now)
+  metadata__c:bool = compare.eq(metadata__expected_size,metadata__size64)
+  metadata__d:bool = compare.le(metadata__total,metadata__maximum)
+  metadata__ab:bool = bool.and(metadata__a,metadata__b)
+  metadata__cd:bool = bool.and(metadata__c,metadata__d)
+  metadata__valid:bool = bool.and(metadata__ab,metadata__cd)
+  branch metadata__valid next(metadata__state,metadata__count,metadata__now,metadata__used,metadata__index,metadata__stop,metadata__total) invalid()
+block next(next__state:mutbuf,next__count:u64,next__now:u64,next__used:u64,next__index:u64,next__cursor:u64,next__phrases:u64)
+  next__one:u64 = const() {"value":1}
+  next__next:u64 = int.add.wrap(next__index,next__one)
+  jump loop(next__state,next__count,next__now,next__used,next__next,next__cursor,next__phrases)
+block done(done__used:u64,done__cursor:u64)
+  done__exact:bool = compare.eq(done__used,done__cursor)
+  ret(done__exact)
+block invalid()
+  invalid__no:bool = const() {"value":false}
+  ret(invalid__no)
+end
+
+fn pc_full_start_required(config:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(config:readbuf)
+  status:u32,required:u64 = call(config) {"function":"pc_full_config_check"}
+  zero:u32 = const() {"value":0}
+  valid:bool = compare.eq(status,zero)
+  branch valid size(required) invalid(status)
+block size(size__required:u64)
+  size__result:u32 = int.cast(size__required) {"mode":"wrap"}
+  ret(size__result)
+block invalid(invalid__status:u32)
+  ret(invalid__status)
+end
+
+fn pc_full_check_phrases(config:readbuf,start:usize,count:u64) -> (u32,usize) effects(read,write,trap) entry(entry)
+block entry(config:readbuf,start:usize,count:u64)
+  length:usize = buffer.len(config)
+  zero:u64 = const() {"value":0}
+  jump loop(config,length,start,count,zero)
+block loop(loop__config:readbuf,loop__length:usize,loop__at:usize,loop__count:u64,loop__index:u64)
+  loop__more:bool = compare.lt(loop__index,loop__count)
+  branch loop__more header(loop__config,loop__length,loop__at,loop__count,loop__index) done(loop__at)
+block header(header__config:readbuf,header__length:usize,header__at:usize,header__count:u64,header__index:u64)
+  header__eight:usize = const() {"value":8}
+  header__start:usize = int.add.wrap(header__at,header__eight)
+  header__enough:bool = compare.le(header__start,header__length)
+  branch header__enough size(header__config,header__length,header__at,header__count,header__index,header__start) invalid()
+block size(size__config:readbuf,size__length:usize,size__at:usize,size__count:u64,size__index:u64,size__start:usize)
+  size__bytes:u64 = call(size__config,size__at) {"function":"pc_wake_support_turn_config_read"}
+  size__maximum:u64 = const() {"value":1000}
+  size__bounded:bool = compare.le(size__bytes,size__maximum)
+  branch size__bounded range(size__config,size__length,size__count,size__index,size__start,size__bytes) invalid()
+block range(range__config:readbuf,range__length:usize,range__count:u64,range__index:u64,range__start:usize,range__bytes:u64)
+  range__size:usize = int.cast(range__bytes) {"mode":"wrap"}
+  range__stop:usize = int.add.wrap(range__start,range__size)
+  range__enough:bool = compare.le(range__stop,range__length)
+  branch range__enough utf8(range__config,range__length,range__count,range__index,range__start,range__stop) invalid()
+block utf8(utf8__config:readbuf,utf8__length:usize,utf8__count:u64,utf8__index:u64,utf8__start:usize,utf8__stop:usize)
+  utf8__status:u32 = call(utf8__config,utf8__start,utf8__stop) {"function":"pc_utf8_validate_range"}
+  utf8__zero:u32 = const() {"value":0}
+  utf8__valid:bool = compare.eq(utf8__status,utf8__zero)
+  branch utf8__valid traits(utf8__config,utf8__length,utf8__count,utf8__index,utf8__start,utf8__stop) malformed()
+block traits(traits__config:readbuf,traits__length:usize,traits__count:u64,traits__index:u64,traits__start:usize,traits__stop:usize)
+  traits__chars:u64,traits__tokens:u64 = call(traits__config,traits__start,traits__stop) {"function":"pc_full_wake_traits"}
+  traits__cost:u64 = call(traits__config,traits__start,traits__stop) {"function":"pc_full_wake_pattern_cost"}
+  traits__maximum:u64 = const() {"value":250}
+  traits__limit:u64 = const() {"value":65536}
+  traits__zero:u64 = const() {"value":0}
+  traits__one:u64 = const() {"value":1}
+  traits__bounded:bool = compare.le(traits__chars,traits__maximum)
+  traits__nonblank:bool = compare.ne(traits__tokens,traits__zero)
+  traits__admitted:bool = compare.le(traits__cost,traits__limit)
+  traits__shape:bool = bool.and(traits__bounded,traits__nonblank)
+  traits__valid:bool = bool.and(traits__shape,traits__admitted)
+  traits__next:u64 = int.add.wrap(traits__index,traits__one)
+  branch traits__valid loop(traits__config,traits__length,traits__stop,traits__count,traits__next) invalid()
+block done(done__at:usize)
+  done__zero:u32 = const() {"value":0}
+  ret(done__zero,done__at)
+block invalid()
+  invalid__status:u32 = const() {"value":2147483650}
+  invalid__zero:usize = const() {"value":0}
+  ret(invalid__status,invalid__zero)
+block malformed()
+  malformed__status:u32 = const() {"value":2147483652}
+  malformed__zero:usize = const() {"value":0}
+  ret(malformed__status,malformed__zero)
+end
+
+fn pc_full_config_check(config:readbuf) -> (u32,u64) effects(read,write,trap) entry(entry)
+block entry(config:readbuf)
+  length:usize = buffer.len(config)
+  eight:usize = const() {"value":8}
+  enough:bool = compare.ge(length,eight)
+  branch enough count(config,length) invalid()
+block count(count__config:readbuf,count__length:usize)
+  count__zero:usize = const() {"value":0}
+  count__count:u64 = call(count__config,count__zero) {"function":"pc_wake_support_turn_config_read"}
+  count__maximum:u64 = const() {"value":64}
+  count__bounded:bool = compare.le(count__count,count__maximum)
+  count__row:u64 = const() {"value":64}
+  count__header:u64 = const() {"value":48}
+  count__entries:u64 = int.mul.wrap(count__count,count__row)
+  count__required:u64 = int.add.wrap(count__header,count__entries)
+  count__first:u64 = const() {"value":0}
+  count__eight:usize = const() {"value":8}
+  branch count__bounded loop(count__config,count__length,count__count,count__first,count__eight,count__first,count__required) invalid()
+block loop(loop__config:readbuf,loop__length:usize,loop__count:u64,loop__index:u64,loop__at:usize,loop__phrases:u64,loop__required:u64)
+  loop__more:bool = compare.lt(loop__index,loop__count)
+  branch loop__more header(loop__config,loop__length,loop__count,loop__index,loop__at,loop__phrases,loop__required) done(loop__length,loop__at,loop__required)
+block header(header__config:readbuf,header__length:usize,header__count:u64,header__index:u64,header__at:usize,header__phrases:u64,header__required:u64)
+  header__forty:usize = const() {"value":40}
+  header__start:usize = int.add.wrap(header__at,header__forty)
+  header__enough:bool = compare.le(header__start,header__length)
+  branch header__enough record(header__config,header__length,header__count,header__index,header__at,header__start,header__phrases,header__required) invalid()
+block record(record__config:readbuf,record__length:usize,record__count:u64,record__index:u64,record__at:usize,record__start:usize,record__phrases:u64,record__required:u64)
+  record__kind:u64 = call(record__config,record__at) {"function":"pc_wake_support_turn_config_read"}
+  record__eight:usize = const() {"value":8}
+  record__thirty_two:usize = const() {"value":32}
+  record__flags_at:usize = int.add.wrap(record__at,record__eight)
+  record__count_at:usize = int.add.wrap(record__at,record__thirty_two)
+  record__flags:u64 = call(record__config,record__flags_at) {"function":"pc_wake_support_turn_config_read"}
+  record__phrase_count:u64 = call(record__config,record__count_at) {"function":"pc_wake_support_turn_config_read"}
+  record__one:u64 = const() {"value":1}
+  record__five:u64 = const() {"value":5}
+  record__seven:u64 = const() {"value":7}
+  record__lower:bool = compare.ge(record__kind,record__one)
+  record__upper:bool = compare.le(record__kind,record__five)
+  record__flags_valid:bool = compare.le(record__flags,record__seven)
+  record__typed:bool = bool.and(record__lower,record__upper)
+  record__valid:bool = bool.and(record__typed,record__flags_valid)
+  branch record__valid classify(record__config,record__length,record__count,record__index,record__at,record__start,record__phrases,record__required,record__kind,record__phrase_count) invalid()
+block classify(classify__config:readbuf,classify__length:usize,classify__count:u64,classify__index:u64,classify__at:usize,classify__start:usize,classify__phrases:u64,classify__required:u64,classify__kind:u64,classify__phrase_count:u64)
+  classify__five:u64 = const() {"value":5}
+  classify__wake:bool = compare.eq(classify__kind,classify__five)
+  branch classify__wake wake(classify__config,classify__length,classify__count,classify__index,classify__at,classify__start,classify__phrases,classify__required,classify__phrase_count) ordinary(classify__config,classify__length,classify__count,classify__index,classify__start,classify__phrases,classify__required,classify__phrase_count)
+block ordinary(ordinary__config:readbuf,ordinary__length:usize,ordinary__count:u64,ordinary__index:u64,ordinary__start:usize,ordinary__phrases:u64,ordinary__required:u64,ordinary__phrase_count:u64)
+  ordinary__zero:u64 = const() {"value":0}
+  ordinary__empty:bool = compare.eq(ordinary__phrase_count,ordinary__zero)
+  ordinary__one:u64 = const() {"value":1}
+  ordinary__next:u64 = int.add.wrap(ordinary__index,ordinary__one)
+  branch ordinary__empty loop(ordinary__config,ordinary__length,ordinary__count,ordinary__next,ordinary__start,ordinary__phrases,ordinary__required) invalid()
+block wake(wake__config:readbuf,wake__length:usize,wake__count:u64,wake__index:u64,wake__at:usize,wake__start:usize,wake__phrases:u64,wake__required:u64,wake__phrase_count:u64)
+  wake__twenty_four:usize = const() {"value":24}
+  wake__timeout_at:usize = int.add.wrap(wake__at,wake__twenty_four)
+  wake__timeout:u64 = call(wake__config,wake__timeout_at) {"function":"pc_wake_support_turn_config_read"}
+  wake__one:u64 = const() {"value":1}
+  wake__maximum:u64 = const() {"value":64}
+  wake__day:u64 = const() {"value":86400000000000}
+  wake__positive:bool = compare.ge(wake__phrase_count,wake__one)
+  wake__bounded:bool = compare.le(wake__phrase_count,wake__maximum)
+  wake__total:u64 = int.add.wrap(wake__phrases,wake__phrase_count)
+  wake__total_valid:bool = compare.le(wake__total,wake__maximum)
+  wake__positive_time:bool = compare.ge(wake__timeout,wake__one)
+  wake__bounded_time:bool = compare.le(wake__timeout,wake__day)
+  wake__a:bool = bool.and(wake__positive,wake__bounded)
+  wake__b:bool = bool.and(wake__a,wake__total_valid)
+  wake__c:bool = bool.and(wake__positive_time,wake__bounded_time)
+  wake__valid:bool = bool.and(wake__b,wake__c)
+  branch wake__valid parse(wake__config,wake__length,wake__count,wake__index,wake__start,wake__total,wake__required,wake__phrase_count) invalid()
+block parse(parse__config:readbuf,parse__length:usize,parse__count:u64,parse__index:u64,parse__start:usize,parse__total:u64,parse__required:u64,parse__phrase_count:u64)
+  parse__status:u32,parse__next_at:usize = call(parse__config,parse__start,parse__phrase_count) {"function":"pc_full_check_phrases"}
+  parse__zero:u32 = const() {"value":0}
+  parse__valid:bool = compare.eq(parse__status,parse__zero)
+  parse__row:u64 = const() {"value":3032}
+  parse__header:u64 = const() {"value":2080}
+  parse__entries:u64 = int.mul.wrap(parse__phrase_count,parse__row)
+  parse__extent:u64 = int.add.wrap(parse__entries,parse__header)
+  parse__next_required:u64 = int.add.wrap(parse__required,parse__extent)
+  parse__one:u64 = const() {"value":1}
+  parse__next:u64 = int.add.wrap(parse__index,parse__one)
+  branch parse__valid loop(parse__config,parse__length,parse__count,parse__next,parse__next_at,parse__total,parse__next_required) error(parse__status)
+block done(done__length:usize,done__at:usize,done__required:u64)
+  done__exact:bool = compare.eq(done__at,done__length)
+  branch done__exact success(done__required) invalid()
+block success(success__required:u64)
+  success__zero:u32 = const() {"value":0}
+  ret(success__zero,success__required)
+block invalid()
+  invalid__status:u32 = const() {"value":2147483650}
+  invalid__zero:u64 = const() {"value":0}
+  ret(invalid__status,invalid__zero)
+block error(error__status:u32)
+  error__zero:u64 = const() {"value":0}
+  ret(error__status,error__zero)
+end
+
+fn pc_full_wake_acc_cp(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize,index:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize,index:u64)
+  at_head:usize = const() {"value":64}
+  arena_offset_1:usize = int.add.wrap(entry___arena_base,at_head)
+  head:u64 = call(state,arena_offset_1) {"function":"pc_wake_support_turn_read"}
+  logical:u64 = int.add.wrap(head,index)
+  capacity:u64 = const() {"value":250}
+  slot:u64 = int.rem.checked(logical,capacity)
+  n:usize = int.cast(slot) {"mode":"wrap"}
+  eight:usize = const() {"value":8}
+  prefix:usize = const() {"value":80}
+  offset:usize = int.mul.wrap(n,eight)
+  at:usize = int.add.wrap(prefix,offset)
+  arena_offset_2:usize = int.add.wrap(entry___arena_base,at)
+  cp:u64 = call(state,arena_offset_2) {"function":"pc_wake_support_turn_read"}
+  ret(cp)
+end
+
+fn pc_full_wake_accumulate(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize,text:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize,text:readbuf)
+  space:u64 = const() {"value":32}
+  appended:u32 = call(state,entry___arena_base,entry___arena_size,space) {"function":"pc_full_wake_append"}
+  zero:usize = const() {"value":0}
+  length:usize = buffer.len(text)
+  jump loop(state,entry___arena_base,entry___arena_size,text,zero,length)
+block loop(loop__state:mutbuf,loop___arena_base:usize,loop___arena_size:usize,loop__text:readbuf,loop__at:usize,loop__length:usize)
+  loop__more:bool = compare.lt(loop__at,loop__length)
+  branch loop__more character(loop__state,loop___arena_base,loop___arena_size,loop__text,loop__at,loop__length) done()
+block character(character__state:mutbuf,character___arena_base:usize,character___arena_size:usize,character__text:readbuf,character__at:usize,character__length:usize)
+  character__cp:u64,character__next:usize = call(character__text,character__at) {"function":"pc_wake_support_start_decode"}
+  character__word:bool = call(character__cp) {"function":"pc_wake_word_char"}
+  character__whitespace:bool = call(character__cp) {"function":"pc_wake_support_start_whitespace"}
+  character__keep:bool = bool.or(character__word,character__whitespace)
+  branch character__keep append(character__state,character___arena_base,character___arena_size,character__text,character__next,character__length,character__cp) loop(character__state,character___arena_base,character___arena_size,character__text,character__next,character__length)
+block append(append__state:mutbuf,append___arena_base:usize,append___arena_size:usize,append__text:readbuf,append__at:usize,append__length:usize,append__cp:u64)
+  append__dotted:u64 = const() {"value":304}
+  append__dotless:u64 = const() {"value":305}
+  append__a:bool = compare.eq(append__cp,append__dotted)
+  append__b:bool = compare.eq(append__cp,append__dotless)
+  append__turkic:bool = bool.or(append__a,append__b)
+  append__i:u64 = const() {"value":105}
+  append__folded:u64 = select(append__turkic,append__i,append__cp)
+  append__appended:u32 = call(append__state,append___arena_base,append___arena_size,append__folded) {"function":"pc_full_wake_append"}
+  jump loop(append__state,append___arena_base,append___arena_size,append__text,append__at,append__length)
+block done()
+  done__zero:u32 = const() {"value":0}
+  ret(done__zero)
+end
+
+fn pc_full_wake_advance_inner(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize)
+  at_active:usize = const() {"value":32}
+  arena_offset_1:usize = int.add.wrap(entry___arena_base,at_active)
+  active:u64 = call(state,arena_offset_1) {"function":"pc_wake_support_turn_read"}
+  one:u64 = const() {"value":1}
+  armed:bool = compare.eq(active,one)
+  branch armed inspect(state,entry___arena_base,entry___arena_size) none()
+block inspect(inspect__state:mutbuf,inspect___arena_base:usize,inspect___arena_size:usize)
+  inspect__at_now:usize = const() {"value":24}
+  inspect__at_deadline:usize = const() {"value":40}
+  arena_offset_2:usize = int.add.wrap(inspect___arena_base,inspect__at_now)
+  inspect__now:u64 = call(inspect__state,arena_offset_2) {"function":"pc_wake_support_turn_read"}
+  arena_offset_3:usize = int.add.wrap(inspect___arena_base,inspect__at_deadline)
+  inspect__deadline:u64 = call(inspect__state,arena_offset_3) {"function":"pc_wake_support_turn_read"}
+  inspect__expired:bool = compare.ge(inspect__now,inspect__deadline)
+  branch inspect__expired expire(inspect__state,inspect___arena_base,inspect___arena_size) none()
+block expire(expire__state:mutbuf,expire___arena_base:usize,expire___arena_size:usize)
+  expire__cleared:u32 = call(expire__state,expire___arena_base,expire___arena_size) {"function":"pc_full_wake_clear"}
+  expire__event:u32 = const() {"value":64}
+  ret(expire__event)
+block none()
+  none__zero:u32 = const() {"value":0}
+  ret(none__zero)
+end
+
+fn pc_full_wake_append(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize,cp:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize,cp:u64)
+  at_head:usize = const() {"value":64}
+  at_count:usize = const() {"value":48}
+  arena_offset_1:usize = int.add.wrap(entry___arena_base,at_head)
+  head:u64 = call(state,arena_offset_1) {"function":"pc_wake_support_turn_read"}
+  arena_offset_2:usize = int.add.wrap(entry___arena_base,at_count)
+  count:u64 = call(state,arena_offset_2) {"function":"pc_wake_support_turn_read"}
+  capacity:u64 = const() {"value":250}
+  one:u64 = const() {"value":1}
+  logical:u64 = int.add.wrap(head,count)
+  slot:u64 = int.rem.checked(logical,capacity)
+  n:usize = int.cast(slot) {"mode":"wrap"}
+  eight:usize = const() {"value":8}
+  prefix:usize = const() {"value":80}
+  offset:usize = int.mul.wrap(n,eight)
+  at:usize = int.add.wrap(prefix,offset)
+  full:bool = compare.eq(count,capacity)
+  incremented:u64 = int.add.wrap(count,one)
+  updated_count:u64 = select(full,capacity,incremented)
+  next_head:u64 = int.add.wrap(head,one)
+  wrapped_head:u64 = int.rem.checked(next_head,capacity)
+  updated_head:u64 = select(full,wrapped_head,head)
+  arena_offset_3:usize = int.add.wrap(entry___arena_base,at)
+  a:u32 = call(state,arena_offset_3,cp) {"function":"pc_wake_support_turn_write"}
+  arena_offset_4:usize = int.add.wrap(entry___arena_base,at_count)
+  b:u32 = call(state,arena_offset_4,updated_count) {"function":"pc_wake_support_turn_write"}
+  arena_offset_5:usize = int.add.wrap(entry___arena_base,at_head)
+  result:u32 = call(state,arena_offset_5,updated_head) {"function":"pc_wake_support_turn_write"}
+  ret(result)
+end
+
+fn pc_full_wake_arm(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize)
+  at_timeout:usize = const() {"value":8}
+  at_now:usize = const() {"value":24}
+  at_active:usize = const() {"value":32}
+  at_deadline:usize = const() {"value":40}
+  at_count:usize = const() {"value":48}
+  at_head:usize = const() {"value":64}
+  arena_offset_1:usize = int.add.wrap(entry___arena_base,at_timeout)
+  timeout:u64 = call(state,arena_offset_1) {"function":"pc_wake_support_turn_read"}
+  arena_offset_2:usize = int.add.wrap(entry___arena_base,at_now)
+  now:u64 = call(state,arena_offset_2) {"function":"pc_wake_support_turn_read"}
+  deadline:u64 = call(now,timeout) {"function":"pc_wake_support_turn_saturating_add"}
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  arena_offset_3:usize = int.add.wrap(entry___arena_base,at_active)
+  a:u32 = call(state,arena_offset_3,one) {"function":"pc_wake_support_turn_write"}
+  arena_offset_4:usize = int.add.wrap(entry___arena_base,at_deadline)
+  b:u32 = call(state,arena_offset_4,deadline) {"function":"pc_wake_support_turn_write"}
+  arena_offset_5:usize = int.add.wrap(entry___arena_base,at_count)
+  c:u32 = call(state,arena_offset_5,zero) {"function":"pc_wake_support_turn_write"}
+  arena_offset_6:usize = int.add.wrap(entry___arena_base,at_head)
+  result:u32 = call(state,arena_offset_6,zero) {"function":"pc_wake_support_turn_write"}
+  ret(result)
+end
+
+fn pc_full_wake_clear(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize) -> (u32) effects(write,trap) entry(entry)
+block entry(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize)
+  at_active:usize = const() {"value":32}
+  at_count:usize = const() {"value":48}
+  at_head:usize = const() {"value":64}
+  zero:u64 = const() {"value":0}
+  arena_offset_1:usize = int.add.wrap(entry___arena_base,at_active)
+  a:u32 = call(state,arena_offset_1,zero) {"function":"pc_wake_support_turn_write"}
+  arena_offset_2:usize = int.add.wrap(entry___arena_base,at_count)
+  b:u32 = call(state,arena_offset_2,zero) {"function":"pc_wake_support_turn_write"}
+  arena_offset_3:usize = int.add.wrap(entry___arena_base,at_head)
+  result:u32 = call(state,arena_offset_3,zero) {"function":"pc_wake_support_turn_write"}
+  ret(result)
+end
+
+fn pc_full_wake_decode_previous(input:readbuf,stop:usize) -> (u64,usize) effects(read,trap) entry(entry)
+block entry(input:readbuf,stop:usize)
+  one:usize = const() {"value":1}
+  previous:usize = int.sub.wrap(stop,one)
+  jump find(input,previous)
+block find(find__input:readbuf,find__at:usize)
+  find__byte:u8 = buffer.load(find__input,find__at)
+  find__mask:u8 = const() {"value":192}
+  find__continuation:u8 = const() {"value":128}
+  find__kind:u8 = bit.and(find__byte,find__mask)
+  find__more:bool = compare.eq(find__kind,find__continuation)
+  branch find__more previous(find__input,find__at) decode(find__input,find__at)
+block previous(previous__input:readbuf,previous__at:usize)
+  previous__one:usize = const() {"value":1}
+  previous__previous:usize = int.sub.wrap(previous__at,previous__one)
+  jump find(previous__input,previous__previous)
+block decode(decode__input:readbuf,decode__at:usize)
+  decode__cp:u64,decode__next:usize = call(decode__input,decode__at) {"function":"pc_wake_support_start_decode"}
+  ret(decode__cp,decode__at)
+end
+
+fn pc_full_wake_find(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize)
+  at_count:usize = const() {"value":56}
+  at_length:usize = const() {"value":48}
+  arena_offset_1:usize = int.add.wrap(entry___arena_base,at_count)
+  count:u64 = call(state,arena_offset_1) {"function":"pc_wake_support_turn_read"}
+  arena_offset_2:usize = int.add.wrap(entry___arena_base,at_length)
+  length:u64 = call(state,arena_offset_2) {"function":"pc_wake_support_turn_read"}
+  zero:u64 = const() {"value":0}
+  jump phrase(state,entry___arena_base,entry___arena_size,count,length,zero)
+block phrase(phrase__state:mutbuf,phrase___arena_base:usize,phrase___arena_size:usize,phrase__count:u64,phrase__length:u64,phrase__index:u64)
+  phrase__more:bool = compare.lt(phrase__index,phrase__count)
+  branch phrase__more begin(phrase__state,phrase___arena_base,phrase___arena_size,phrase__count,phrase__length,phrase__index) none()
+block begin(begin__state:mutbuf,begin___arena_base:usize,begin___arena_size:usize,begin__count:u64,begin__length:u64,begin__index:u64)
+  begin__n:usize = int.cast(begin__index) {"mode":"wrap"}
+  begin__row:usize = const() {"value":3032}
+  begin__prefix:usize = const() {"value":2080}
+  begin__offset:usize = int.mul.wrap(begin__n,begin__row)
+  begin__base:usize = int.add.wrap(begin__prefix,begin__offset)
+  begin__zero:u64 = const() {"value":0}
+  begin__no:bool = const() {"value":false}
+  jump scan(begin__state,begin___arena_base,begin___arena_size,begin__count,begin__length,begin__index,begin__base,begin__zero,begin__no)
+block scan(scan__state:mutbuf,scan___arena_base:usize,scan___arena_size:usize,scan__count:u64,scan__length:u64,scan__index:u64,scan__base:usize,scan__text_at:u64,scan__previous:bool)
+  scan__more:bool = compare.lt(scan__text_at,scan__length)
+  branch scan__more boundary(scan__state,scan___arena_base,scan___arena_size,scan__count,scan__length,scan__index,scan__base,scan__text_at,scan__previous) next_phrase(scan__state,scan___arena_base,scan___arena_size,scan__count,scan__length,scan__index)
+block boundary(boundary__state:mutbuf,boundary___arena_base:usize,boundary___arena_size:usize,boundary__count:u64,boundary__length:u64,boundary__index:u64,boundary__base:usize,boundary__text_at:u64,boundary__previous:bool)
+  boundary__cp:u64 = call(boundary__state,boundary___arena_base,boundary___arena_size,boundary__text_at) {"function":"pc_full_wake_acc_cp"}
+  boundary__word:bool = call(boundary__cp) {"function":"pc_wake_word_char"}
+  boundary__changed:bool = compare.ne(boundary__word,boundary__previous)
+  branch boundary__changed attempt(boundary__state,boundary___arena_base,boundary___arena_size,boundary__count,boundary__length,boundary__index,boundary__base,boundary__text_at,boundary__word) next_text(boundary__state,boundary___arena_base,boundary___arena_size,boundary__count,boundary__length,boundary__index,boundary__base,boundary__text_at,boundary__word)
+block attempt(attempt__state:mutbuf,attempt___arena_base:usize,attempt___arena_size:usize,attempt__count:u64,attempt__length:u64,attempt__index:u64,attempt__base:usize,attempt__text_at:u64,attempt__word:bool)
+  attempt__matches:bool = call(attempt__state,attempt___arena_base,attempt___arena_size,attempt__base,attempt__text_at) {"function":"pc_full_wake_match_at"}
+  branch attempt__matches found(attempt__index) next_text(attempt__state,attempt___arena_base,attempt___arena_size,attempt__count,attempt__length,attempt__index,attempt__base,attempt__text_at,attempt__word)
+block next_text(next_text__state:mutbuf,next_text___arena_base:usize,next_text___arena_size:usize,next_text__count:u64,next_text__length:u64,next_text__index:u64,next_text__base:usize,next_text__text_at:u64,next_text__word:bool)
+  next_text__one:u64 = const() {"value":1}
+  next_text__next:u64 = int.add.wrap(next_text__text_at,next_text__one)
+  jump scan(next_text__state,next_text___arena_base,next_text___arena_size,next_text__count,next_text__length,next_text__index,next_text__base,next_text__next,next_text__word)
+block next_phrase(next_phrase__state:mutbuf,next_phrase___arena_base:usize,next_phrase___arena_size:usize,next_phrase__count:u64,next_phrase__length:u64,next_phrase__index:u64)
+  next_phrase__one:u64 = const() {"value":1}
+  next_phrase__next:u64 = int.add.wrap(next_phrase__index,next_phrase__one)
+  jump phrase(next_phrase__state,next_phrase___arena_base,next_phrase___arena_size,next_phrase__count,next_phrase__length,next_phrase__next)
+block found(found__index:u64)
+  found__one:u64 = const() {"value":1}
+  found__position:u64 = int.add.wrap(found__index,found__one)
+  found__result:u32 = int.cast(found__position) {"mode":"wrap"}
+  ret(found__result)
+block none()
+  none__zero:u32 = const() {"value":0}
+  ret(none__zero)
+end
+
+fn pc_full_wake_match_at(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize,base:usize,start:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize,base:usize,start:u64)
+  eight:usize = const() {"value":8}
+  prefix:usize = const() {"value":1032}
+  at_tokens:usize = int.add.wrap(base,eight)
+  data:usize = int.add.wrap(base,prefix)
+  arena_offset_1:usize = int.add.wrap(entry___arena_base,at_tokens)
+  tokens:u64 = call(state,arena_offset_1) {"function":"pc_wake_support_turn_read"}
+  at_count:usize = const() {"value":48}
+  arena_offset_2:usize = int.add.wrap(entry___arena_base,at_count)
+  length:u64 = call(state,arena_offset_2) {"function":"pc_wake_support_turn_read"}
+  zero:u64 = const() {"value":0}
+  jump loop(state,entry___arena_base,entry___arena_size,data,tokens,length,start,zero)
+block loop(loop__state:mutbuf,loop___arena_base:usize,loop___arena_size:usize,loop__data:usize,loop__tokens:u64,loop__length:u64,loop__text_at:u64,loop__pattern_at:u64)
+  loop__complete:bool = compare.ge(loop__pattern_at,loop__tokens)
+  branch loop__complete boundary(loop__state,loop___arena_base,loop___arena_size,loop__length,loop__text_at) token(loop__state,loop___arena_base,loop___arena_size,loop__data,loop__tokens,loop__length,loop__text_at,loop__pattern_at)
+block token(token__state:mutbuf,token___arena_base:usize,token___arena_size:usize,token__data:usize,token__tokens:u64,token__length:u64,token__text_at:u64,token__pattern_at:u64)
+  token__n:usize = int.cast(token__pattern_at) {"mode":"wrap"}
+  token__eight:usize = const() {"value":8}
+  token__offset:usize = int.mul.wrap(token__n,token__eight)
+  token__at:usize = int.add.wrap(token__data,token__offset)
+  arena_offset_3:usize = int.add.wrap(token___arena_base,token__at)
+  token__token:u64 = call(token__state,arena_offset_3) {"function":"pc_wake_support_turn_read"}
+  token__wildcard:u64 = const() {"value":1114112}
+  token__is_space:bool = compare.eq(token__token,token__wildcard)
+  branch token__is_space whitespace(token__state,token___arena_base,token___arena_size,token__data,token__tokens,token__length,token__text_at,token__pattern_at) literal(token__state,token___arena_base,token___arena_size,token__data,token__tokens,token__length,token__text_at,token__pattern_at,token__token)
+block whitespace(whitespace__state:mutbuf,whitespace___arena_base:usize,whitespace___arena_size:usize,whitespace__data:usize,whitespace__tokens:u64,whitespace__length:u64,whitespace__text_at:u64,whitespace__pattern_at:u64)
+  whitespace__more:bool = compare.lt(whitespace__text_at,whitespace__length)
+  branch whitespace__more skip_check(whitespace__state,whitespace___arena_base,whitespace___arena_size,whitespace__data,whitespace__tokens,whitespace__length,whitespace__text_at,whitespace__pattern_at) skipped(whitespace__state,whitespace___arena_base,whitespace___arena_size,whitespace__data,whitespace__tokens,whitespace__length,whitespace__text_at,whitespace__pattern_at)
+block skip_check(skip_check__state:mutbuf,skip_check___arena_base:usize,skip_check___arena_size:usize,skip_check__data:usize,skip_check__tokens:u64,skip_check__length:u64,skip_check__text_at:u64,skip_check__pattern_at:u64)
+  skip_check__cp:u64 = call(skip_check__state,skip_check___arena_base,skip_check___arena_size,skip_check__text_at) {"function":"pc_full_wake_acc_cp"}
+  skip_check__space:bool = call(skip_check__cp) {"function":"pc_wake_support_start_whitespace"}
+  skip_check__one:u64 = const() {"value":1}
+  skip_check__next:u64 = int.add.wrap(skip_check__text_at,skip_check__one)
+  branch skip_check__space whitespace(skip_check__state,skip_check___arena_base,skip_check___arena_size,skip_check__data,skip_check__tokens,skip_check__length,skip_check__next,skip_check__pattern_at) skipped(skip_check__state,skip_check___arena_base,skip_check___arena_size,skip_check__data,skip_check__tokens,skip_check__length,skip_check__text_at,skip_check__pattern_at)
+block skipped(skipped__state:mutbuf,skipped___arena_base:usize,skipped___arena_size:usize,skipped__data:usize,skipped__tokens:u64,skipped__length:u64,skipped__text_at:u64,skipped__pattern_at:u64)
+  skipped__one:u64 = const() {"value":1}
+  skipped__next:u64 = int.add.wrap(skipped__pattern_at,skipped__one)
+  jump loop(skipped__state,skipped___arena_base,skipped___arena_size,skipped__data,skipped__tokens,skipped__length,skipped__text_at,skipped__next)
+block literal(literal__state:mutbuf,literal___arena_base:usize,literal___arena_size:usize,literal__data:usize,literal__tokens:u64,literal__length:u64,literal__text_at:u64,literal__pattern_at:u64,literal__token:u64)
+  literal__more:bool = compare.lt(literal__text_at,literal__length)
+  branch literal__more compare(literal__state,literal___arena_base,literal___arena_size,literal__data,literal__tokens,literal__length,literal__text_at,literal__pattern_at,literal__token) no()
+block compare(compare__state:mutbuf,compare___arena_base:usize,compare___arena_size:usize,compare__data:usize,compare__tokens:u64,compare__length:u64,compare__text_at:u64,compare__pattern_at:u64,compare__token:u64)
+  compare__cp:u64 = call(compare__state,compare___arena_base,compare___arena_size,compare__text_at) {"function":"pc_full_wake_acc_cp"}
+  compare__folded:u64 = call(compare__cp) {"function":"pc_wake_simple_fold"}
+  compare__equal:bool = compare.eq(compare__folded,compare__token)
+  compare__one:u64 = const() {"value":1}
+  compare__next_text:u64 = int.add.wrap(compare__text_at,compare__one)
+  compare__next_pattern:u64 = int.add.wrap(compare__pattern_at,compare__one)
+  branch compare__equal loop(compare__state,compare___arena_base,compare___arena_size,compare__data,compare__tokens,compare__length,compare__next_text,compare__next_pattern) no()
+block boundary(boundary__state:mutbuf,boundary___arena_base:usize,boundary___arena_size:usize,boundary__length:u64,boundary__text_at:u64)
+  boundary__zero:u64 = const() {"value":0}
+  boundary__consumed:bool = compare.gt(boundary__text_at,boundary__zero)
+  branch boundary__consumed previous(boundary__state,boundary___arena_base,boundary___arena_size,boundary__length,boundary__text_at) no()
+block previous(previous__state:mutbuf,previous___arena_base:usize,previous___arena_size:usize,previous__length:u64,previous__text_at:u64)
+  previous__one:u64 = const() {"value":1}
+  previous__at:u64 = int.sub.wrap(previous__text_at,previous__one)
+  previous__cp:u64 = call(previous__state,previous___arena_base,previous___arena_size,previous__at) {"function":"pc_full_wake_acc_cp"}
+  previous__before:bool = call(previous__cp) {"function":"pc_wake_word_char"}
+  previous__more:bool = compare.lt(previous__text_at,previous__length)
+  previous__false:bool = const() {"value":false}
+  branch previous__more following(previous__state,previous___arena_base,previous___arena_size,previous__text_at,previous__before) result(previous__before,previous__false)
+block following(following__state:mutbuf,following___arena_base:usize,following___arena_size:usize,following__text_at:u64,following__before:bool)
+  following__cp:u64 = call(following__state,following___arena_base,following___arena_size,following__text_at) {"function":"pc_full_wake_acc_cp"}
+  following__after:bool = call(following__cp) {"function":"pc_wake_word_char"}
+  jump result(following__before,following__after)
+block result(result__before:bool,result__after:bool)
+  result__changed:bool = compare.ne(result__before,result__after)
+  ret(result__changed)
+block no()
+  no__result:bool = const() {"value":false}
+  ret(no__result)
+end
+
+fn pc_full_wake_notify_started(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize,now:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize,now:u64)
+  valid:bool = call(state,entry___arena_base,entry___arena_size) {"function":"pc_full_wake_valid"}
+  branch valid tick(state,entry___arena_base,entry___arena_size,now) invalid_state()
+block tick(tick__state:mutbuf,tick___arena_base:usize,tick___arena_size:usize,tick__now:u64)
+  tick__tick:u32 = call(tick__state,tick___arena_base,tick___arena_size,tick__now) {"function":"pc_full_wake_tick"}
+  tick__at_active:usize = const() {"value":32}
+  tick__at_flags:usize = const() {"value":16}
+  arena_offset_1:usize = int.add.wrap(tick___arena_base,tick__at_active)
+  tick__active:u64 = call(tick__state,arena_offset_1) {"function":"pc_wake_support_turn_read"}
+  arena_offset_2:usize = int.add.wrap(tick___arena_base,tick__at_flags)
+  tick__flags:u64 = call(tick__state,arena_offset_2) {"function":"pc_wake_support_turn_read"}
+  tick__one:u64 = const() {"value":1}
+  tick__zero:u64 = const() {"value":0}
+  tick__armed:bool = compare.eq(tick__active,tick__one)
+  tick__single_bit:u64 = bit.and(tick__flags,tick__one)
+  tick__ordinary:bool = compare.eq(tick__single_bit,tick__zero)
+  tick__refresh:bool = bool.and(tick__armed,tick__ordinary)
+  branch tick__refresh arm(tick__state,tick___arena_base,tick___arena_size) done()
+block arm(arm__state:mutbuf,arm___arena_base:usize,arm___arena_size:usize)
+  arm__result:u32 = call(arm__state,arm___arena_base,arm___arena_size) {"function":"pc_full_wake_arm"}
+  ret(arm__result)
+block done()
+  done__zero:u32 = const() {"value":0}
+  ret(done__zero)
+block invalid_state()
+  invalid_state__error:u32 = const() {"value":2147483649}
+  ret(invalid_state__error)
+end
+
+fn pc_full_wake_pattern_cost(input:readbuf,start:usize,stop:usize) -> (u64) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,start:usize,stop:usize)
+  base:u64 = const() {"value":176}
+  initial_states:u64 = const() {"value":3}
+  no:bool = const() {"value":false}
+  jump loop(input,start,stop,base,initial_states,no)
+block loop(loop__input:readbuf,loop__start:usize,loop__at:usize,loop__cost:u64,loop__states:u64,loop__pending:bool)
+  loop__remaining:bool = compare.gt(loop__at,loop__start)
+  loop__limit:u64 = const() {"value":65536}
+  loop__admitted:bool = compare.le(loop__cost,loop__limit)
+  loop__more:bool = bool.and(loop__remaining,loop__admitted)
+  branch loop__more character(loop__input,loop__start,loop__at,loop__cost,loop__states,loop__pending) done(loop__cost)
+block character(character__input:readbuf,character__start:usize,character__at:usize,character__cost:u64,character__states:u64,character__pending:bool)
+  character__cp:u64,character__previous:usize = call(character__input,character__at) {"function":"pc_full_wake_decode_previous"}
+  character__whitespace:bool = call(character__cp) {"function":"pc_wake_support_start_whitespace"}
+  branch character__whitespace space(character__input,character__start,character__previous,character__cost,character__states) separator(character__input,character__start,character__previous,character__cost,character__states,character__pending,character__cp)
+block space(space__input:readbuf,space__start:usize,space__at:usize,space__cost:u64,space__states:u64)
+  space__base:u64 = const() {"value":176}
+  space__pending:bool = compare.gt(space__cost,space__base)
+  jump loop(space__input,space__start,space__at,space__cost,space__states,space__pending)
+block separator(separator__input:readbuf,separator__start:usize,separator__at:usize,separator__cost:u64,separator__states:u64,separator__pending:bool,separator__cp:u64)
+  branch separator__pending gap(separator__input,separator__start,separator__at,separator__cost,separator__states,separator__cp) literal(separator__input,separator__start,separator__at,separator__cost,separator__states,separator__cp)
+block gap(gap__input:readbuf,gap__start:usize,gap__at:usize,gap__cost:u64,gap__states:u64,gap__cp:u64)
+  gap__one:u64 = const() {"value":1}
+  gap__class_base:u64 = int.add.wrap(gap__states,gap__one)
+  gap__extra:u64 = call(gap__class_base) {"function":"pc_wake_gap_extra"}
+  gap__baseline_states:u64 = const() {"value":21}
+  gap__baseline_cost:u64 = const() {"value":720}
+  gap__per_state:u64 = const() {"value":32}
+  gap__added_states:u64 = int.add.wrap(gap__baseline_states,gap__extra)
+  gap__extra_cost:u64 = int.mul.wrap(gap__extra,gap__per_state)
+  gap__added_cost:u64 = int.add.wrap(gap__baseline_cost,gap__extra_cost)
+  gap__next_states:u64 = int.add.wrap(gap__states,gap__added_states)
+  gap__next_cost:u64 = int.add.wrap(gap__cost,gap__added_cost)
+  jump literal(gap__input,gap__start,gap__at,gap__next_cost,gap__next_states,gap__cp)
+block literal(literal__input:readbuf,literal__start:usize,literal__at:usize,literal__cost:u64,literal__states:u64,literal__cp:u64)
+  literal__baseline:u64 = call(literal__cp) {"function":"pc_wake_literal_cost"}
+  literal__profile:u64 = call(literal__cp) {"function":"pc_wake_cache_profile"}
+  literal__extra:u64 = call(literal__profile,literal__states) {"function":"pc_wake_cache_extra"}
+  literal__five:u64 = const() {"value":5}
+  literal__per_state:u64 = const() {"value":32}
+  literal__baseline_states:u64 = int.shr.checked(literal__baseline,literal__five)
+  literal__added_states:u64 = int.add.wrap(literal__baseline_states,literal__extra)
+  literal__extra_cost:u64 = int.mul.wrap(literal__extra,literal__per_state)
+  literal__added_cost:u64 = int.add.wrap(literal__baseline,literal__extra_cost)
+  literal__next_states:u64 = int.add.wrap(literal__states,literal__added_states)
+  literal__next_cost:u64 = int.add.wrap(literal__cost,literal__added_cost)
+  literal__no:bool = const() {"value":false}
+  jump loop(literal__input,literal__start,literal__at,literal__next_cost,literal__next_states,literal__no)
+block done(done__cost:u64)
+  ret(done__cost)
+end
+
+fn pc_full_wake_phrase(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize,index:u32,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize,index:u32,output:mutbuf)
+  valid:bool = call(state,entry___arena_base,entry___arena_size) {"function":"pc_full_wake_valid"}
+  branch valid bounds(state,entry___arena_base,entry___arena_size,index,output) invalid_state()
+block bounds(bounds__state:mutbuf,bounds___arena_base:usize,bounds___arena_size:usize,bounds__index:u32,bounds__output:mutbuf)
+  bounds__at_count:usize = const() {"value":56}
+  arena_offset_1:usize = int.add.wrap(bounds___arena_base,bounds__at_count)
+  bounds__count:u64 = call(bounds__state,arena_offset_1) {"function":"pc_wake_support_turn_read"}
+  bounds__n:u64 = int.cast(bounds__index) {"mode":"wrap"}
+  bounds__valid:bool = compare.lt(bounds__n,bounds__count)
+  branch bounds__valid capacity(bounds__state,bounds___arena_base,bounds___arena_size,bounds__index,bounds__output) invalid_argument()
+block capacity(capacity__state:mutbuf,capacity___arena_base:usize,capacity___arena_size:usize,capacity__index:u32,capacity__output:mutbuf)
+  capacity__n:usize = int.cast(capacity__index) {"mode":"wrap"}
+  capacity__row:usize = const() {"value":3032}
+  capacity__prefix:usize = const() {"value":2080}
+  capacity__offset:usize = int.mul.wrap(capacity__n,capacity__row)
+  capacity__base:usize = int.add.wrap(capacity__prefix,capacity__offset)
+  arena_offset_2:usize = int.add.wrap(capacity___arena_base,capacity__base)
+  capacity__bytes:u64 = call(capacity__state,arena_offset_2) {"function":"pc_wake_support_turn_read"}
+  capacity__required:usize = int.cast(capacity__bytes) {"mode":"wrap"}
+  capacity__capacity:usize = buffer.len(capacity__output)
+  capacity__enough:bool = compare.ge(capacity__capacity,capacity__required)
+  capacity__raw_prefix:usize = const() {"value":32}
+  capacity__raw:usize = int.add.wrap(capacity__base,capacity__raw_prefix)
+  capacity__zero:usize = const() {"value":0}
+  branch capacity__enough copy(capacity__state,capacity___arena_base,capacity___arena_size,capacity__output,capacity__raw,capacity__required,capacity__zero) insufficient()
+block copy(copy__state:mutbuf,copy___arena_base:usize,copy___arena_size:usize,copy__output:mutbuf,copy__raw:usize,copy__length:usize,copy__index:usize)
+  copy__more:bool = compare.lt(copy__index,copy__length)
+  branch copy__more byte(copy__state,copy___arena_base,copy___arena_size,copy__output,copy__raw,copy__length,copy__index) done(copy__length)
+block byte(byte__state:mutbuf,byte___arena_base:usize,byte___arena_size:usize,byte__output:mutbuf,byte__raw:usize,byte__length:usize,byte__index:usize)
+  byte__at:usize = int.add.wrap(byte__raw,byte__index)
+  arena_offset_3:usize = int.add.wrap(byte___arena_base,byte__at)
+  byte__value:u8 = buffer.load(byte__state,arena_offset_3)
+  _ = buffer.store(byte__output,byte__index,byte__value)
+  byte__one:usize = const() {"value":1}
+  byte__next:usize = int.add.wrap(byte__index,byte__one)
+  jump copy(byte__state,byte___arena_base,byte___arena_size,byte__output,byte__raw,byte__length,byte__next)
+block done(done__length:usize)
+  done__result:u32 = int.cast(done__length) {"mode":"wrap"}
+  ret(done__result)
+block invalid_state()
+  invalid_state__error:u32 = const() {"value":2147483649}
+  ret(invalid_state__error)
+block invalid_argument()
+  invalid_argument__error:u32 = const() {"value":2147483650}
+  ret(invalid_argument__error)
+block insufficient()
+  insufficient__error:u32 = const() {"value":2147483651}
+  ret(insufficient__error)
+end
+
+fn pc_full_wake_process(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize,event:u32,text:readbuf,now:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize,event:u32,text:readbuf,now:u64)
+  valid:bool = call(state,entry___arena_base,entry___arena_size) {"function":"pc_full_wake_valid"}
+  branch valid event_check(state,entry___arena_base,entry___arena_size,event,text,now) invalid_state()
+block event_check(event_check__state:mutbuf,event_check___arena_base:usize,event_check___arena_size:usize,event_check__event:u32,event_check__text:readbuf,event_check__now:u64)
+  event_check__maximum:u32 = const() {"value":9}
+  event_check__valid:bool = compare.le(event_check__event,event_check__maximum)
+  branch event_check__valid text_check(event_check__state,event_check___arena_base,event_check___arena_size,event_check__event,event_check__text,event_check__now) invalid_argument()
+block text_check(text_check__state:mutbuf,text_check___arena_base:usize,text_check___arena_size:usize,text_check__event:u32,text_check__text:readbuf,text_check__now:u64)
+  text_check__final_kind:u32 = const() {"value":2}
+  text_check__final:bool = compare.eq(text_check__event,text_check__final_kind)
+  branch text_check__final validate(text_check__state,text_check___arena_base,text_check___arena_size,text_check__event,text_check__text,text_check__now) begin(text_check__state,text_check___arena_base,text_check___arena_size,text_check__event,text_check__text,text_check__now)
+block validate(validate__state:mutbuf,validate___arena_base:usize,validate___arena_size:usize,validate__event:u32,validate__text:readbuf,validate__now:u64)
+  validate__status:u32 = call(validate__text) {"function":"pc_utf8_validate"}
+  validate__zero:u32 = const() {"value":0}
+  validate__valid:bool = compare.eq(validate__status,validate__zero)
+  branch validate__valid begin(validate__state,validate___arena_base,validate___arena_size,validate__event,validate__text,validate__now) invalid_text()
+block begin(begin__state:mutbuf,begin___arena_base:usize,begin___arena_size:usize,begin__event:u32,begin__text:readbuf,begin__now:u64)
+  begin__tick:u32 = call(begin__state,begin___arena_base,begin___arena_size,begin__now) {"function":"pc_full_wake_tick"}
+  begin__events:u32 = call(begin__state,begin___arena_base,begin___arena_size) {"function":"pc_full_wake_advance_inner"}
+  begin__at_active:usize = const() {"value":32}
+  arena_offset_1:usize = int.add.wrap(begin___arena_base,begin__at_active)
+  begin__active:u64 = call(begin__state,arena_offset_1) {"function":"pc_wake_support_turn_read"}
+  begin__one:u64 = const() {"value":1}
+  begin__armed:bool = compare.eq(begin__active,begin__one)
+  branch begin__armed keepalive(begin__state,begin___arena_base,begin___arena_size,begin__event,begin__events) inactive(begin__state,begin___arena_base,begin___arena_size,begin__event,begin__text,begin__events)
+block keepalive(keepalive__state:mutbuf,keepalive___arena_base:usize,keepalive___arena_size:usize,keepalive__event:u32,keepalive__events:u32)
+  keepalive__at_flags:usize = const() {"value":16}
+  arena_offset_2:usize = int.add.wrap(keepalive___arena_base,keepalive__at_flags)
+  keepalive__flags:u64 = call(keepalive__state,arena_offset_2) {"function":"pc_wake_support_turn_read"}
+  keepalive__one:u64 = const() {"value":1}
+  keepalive__zero:u64 = const() {"value":0}
+  keepalive__single_bit:u64 = bit.and(keepalive__flags,keepalive__one)
+  keepalive__ordinary:bool = compare.eq(keepalive__single_bit,keepalive__zero)
+  keepalive__final_kind:u32 = const() {"value":2}
+  keepalive__vad_kind:u32 = const() {"value":1}
+  keepalive__user_kind:u32 = const() {"value":8}
+  keepalive__bot_kind:u32 = const() {"value":9}
+  keepalive__final:bool = compare.eq(keepalive__event,keepalive__final_kind)
+  keepalive__vad:bool = compare.eq(keepalive__event,keepalive__vad_kind)
+  keepalive__user:bool = compare.eq(keepalive__event,keepalive__user_kind)
+  keepalive__bot:bool = compare.eq(keepalive__event,keepalive__bot_kind)
+  keepalive__a:bool = bool.or(keepalive__final,keepalive__vad)
+  keepalive__b:bool = bool.or(keepalive__user,keepalive__bot)
+  keepalive__activity:bool = bool.or(keepalive__a,keepalive__b)
+  keepalive__refresh:bool = bool.and(keepalive__ordinary,keepalive__activity)
+  branch keepalive__refresh arm(keepalive__state,keepalive___arena_base,keepalive___arena_size,keepalive__events) done(keepalive__events)
+block arm(arm__state:mutbuf,arm___arena_base:usize,arm___arena_size:usize,arm__events:u32)
+  arm__armed:u32 = call(arm__state,arm___arena_base,arm___arena_size) {"function":"pc_full_wake_arm"}
+  ret(arm__events)
+block inactive(inactive__state:mutbuf,inactive___arena_base:usize,inactive___arena_size:usize,inactive__event:u32,inactive__text:readbuf,inactive__events:u32)
+  inactive__final_kind:u32 = const() {"value":2}
+  inactive__final:bool = compare.eq(inactive__event,inactive__final_kind)
+  branch inactive__final accumulate(inactive__state,inactive___arena_base,inactive___arena_size,inactive__text,inactive__events) blocked(inactive__events)
+block accumulate(accumulate__state:mutbuf,accumulate___arena_base:usize,accumulate___arena_size:usize,accumulate__text:readbuf,accumulate__events:u32)
+  accumulate__appended:u32 = call(accumulate__state,accumulate___arena_base,accumulate___arena_size,accumulate__text) {"function":"pc_full_wake_accumulate"}
+  accumulate__position:u32 = call(accumulate__state,accumulate___arena_base,accumulate___arena_size) {"function":"pc_full_wake_find"}
+  accumulate__zero:u32 = const() {"value":0}
+  accumulate__found:bool = compare.ne(accumulate__position,accumulate__zero)
+  branch accumulate__found detected(accumulate__state,accumulate___arena_base,accumulate___arena_size,accumulate__events,accumulate__position) rejected(accumulate__events)
+block detected(detected__state:mutbuf,detected___arena_base:usize,detected___arena_size:usize,detected__events:u32,detected__position:u32)
+  detected__armed:u32 = call(detected__state,detected___arena_base,detected___arena_size) {"function":"pc_full_wake_arm"}
+  detected__at_flags:usize = const() {"value":16}
+  arena_offset_3:usize = int.add.wrap(detected___arena_base,detected__at_flags)
+  detected__flags:u64 = call(detected__state,arena_offset_3) {"function":"pc_wake_support_turn_read"}
+  detected__mask:u64 = const() {"value":2}
+  detected__raw:u64 = bit.and(detected__flags,detected__mask)
+  detected__interrupt:bool = compare.eq(detected__raw,detected__mask)
+  detected__plain:u32 = const() {"value":35}
+  detected__with_interrupt:u32 = const() {"value":39}
+  detected__event_bits:u32 = select(detected__interrupt,detected__with_interrupt,detected__plain)
+  detected__eight:u32 = const() {"value":8}
+  detected__phrase:u32 = int.shl.checked(detected__position,detected__eight)
+  detected__a:u32 = bit.or(detected__event_bits,detected__phrase)
+  detected__result:u32 = bit.or(detected__a,detected__events)
+  ret(detected__result)
+block blocked(blocked__events:u32)
+  blocked__block_bit:u32 = const() {"value":16}
+  blocked__result:u32 = bit.or(blocked__events,blocked__block_bit)
+  ret(blocked__result)
+block rejected(rejected__events:u32)
+  rejected__bits:u32 = const() {"value":24}
+  rejected__result:u32 = bit.or(rejected__events,rejected__bits)
+  ret(rejected__result)
+block done(done__events:u32)
+  ret(done__events)
+block invalid_state()
+  invalid_state__error:u32 = const() {"value":2147483649}
+  ret(invalid_state__error)
+block invalid_argument()
+  invalid_argument__error:u32 = const() {"value":2147483650}
+  ret(invalid_argument__error)
+block invalid_text()
+  invalid_text__error:u32 = const() {"value":2147483652}
+  ret(invalid_text__error)
+end
+
+fn pc_full_wake_reset(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize)
+  valid:bool = call(state,entry___arena_base,entry___arena_size) {"function":"pc_full_wake_valid"}
+  branch valid clear(state,entry___arena_base,entry___arena_size) invalid_state()
+block clear(clear__state:mutbuf,clear___arena_base:usize,clear___arena_size:usize)
+  clear__cleared:u32 = call(clear__state,clear___arena_base,clear___arena_size) {"function":"pc_full_wake_clear"}
+  clear__at_now:usize = const() {"value":24}
+  clear__at_deadline:usize = const() {"value":40}
+  clear__zero:u64 = const() {"value":0}
+  arena_offset_1:usize = int.add.wrap(clear___arena_base,clear__at_now)
+  clear__a:u32 = call(clear__state,arena_offset_1,clear__zero) {"function":"pc_wake_support_turn_write"}
+  arena_offset_2:usize = int.add.wrap(clear___arena_base,clear__at_deadline)
+  clear__result:u32 = call(clear__state,arena_offset_2,clear__zero) {"function":"pc_wake_support_turn_write"}
+  ret(clear__result)
+block invalid_state()
+  invalid_state__error:u32 = const() {"value":2147483649}
+  ret(invalid_state__error)
+end
+
+fn pc_full_wake_tick(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize,now:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize,now:u64)
+  at:usize = const() {"value":24}
+  arena_offset_1:usize = int.add.wrap(entry___arena_base,at)
+  previous:u64 = call(state,arena_offset_1) {"function":"pc_wake_support_turn_read"}
+  later:bool = compare.gt(now,previous)
+  current:u64 = select(later,now,previous)
+  arena_offset_2:usize = int.add.wrap(entry___arena_base,at)
+  result:u32 = call(state,arena_offset_2,current) {"function":"pc_wake_support_turn_write"}
+  ret(result)
+end
+
+fn pc_full_wake_traits(input:readbuf,start:usize,stop:usize) -> (u64,u64) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,start:usize,stop:usize)
+  zero:u64 = const() {"value":0}
+  no:bool = const() {"value":false}
+  jump loop(input,start,stop,zero,zero,no)
+block loop(loop__input:readbuf,loop__at:usize,loop__stop:usize,loop__chars:u64,loop__tokens:u64,loop__pending:bool)
+  loop__more:bool = compare.lt(loop__at,loop__stop)
+  branch loop__more character(loop__input,loop__at,loop__stop,loop__chars,loop__tokens,loop__pending) done(loop__chars,loop__tokens)
+block character(character__input:readbuf,character__at:usize,character__stop:usize,character__chars:u64,character__tokens:u64,character__pending:bool)
+  character__cp:u64,character__next:usize = call(character__input,character__at) {"function":"pc_wake_support_start_decode"}
+  character__whitespace:bool = call(character__cp) {"function":"pc_wake_support_start_whitespace"}
+  character__one:u64 = const() {"value":1}
+  character__count:u64 = int.add.wrap(character__chars,character__one)
+  branch character__whitespace space(character__input,character__next,character__stop,character__count,character__tokens) literal(character__input,character__next,character__stop,character__count,character__tokens,character__pending)
+block space(space__input:readbuf,space__at:usize,space__stop:usize,space__chars:u64,space__tokens:u64)
+  space__zero:u64 = const() {"value":0}
+  space__pending:bool = compare.ne(space__tokens,space__zero)
+  jump loop(space__input,space__at,space__stop,space__chars,space__tokens,space__pending)
+block literal(literal__input:readbuf,literal__at:usize,literal__stop:usize,literal__chars:u64,literal__tokens:u64,literal__pending:bool)
+  literal__one:u64 = const() {"value":1}
+  literal__two:u64 = const() {"value":2}
+  literal__increment:u64 = select(literal__pending,literal__two,literal__one)
+  literal__updated:u64 = int.add.wrap(literal__tokens,literal__increment)
+  literal__no:bool = const() {"value":false}
+  jump loop(literal__input,literal__at,literal__stop,literal__chars,literal__updated,literal__no)
+block done(done__chars:u64,done__tokens:u64)
+  ret(done__chars,done__tokens)
+end
+
+fn pc_full_wake_valid(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize)
+  arena_zero_1:usize = const() {"value":0}
+  length:usize = int.add.wrap(entry___arena_size,arena_zero_1)
+  minimum:usize = const() {"value":2080}
+  enough:bool = compare.ge(length,minimum)
+  branch enough header(state,entry___arena_base,entry___arena_size,length) invalid()
+block header(header__state:mutbuf,header___arena_base:usize,header___arena_size:usize,header__length:usize)
+  header__at_magic:usize = const() {"value":0}
+  header__at_timeout:usize = const() {"value":8}
+  header__at_flags:usize = const() {"value":16}
+  header__at_active:usize = const() {"value":32}
+  header__at_accum:usize = const() {"value":48}
+  header__at_count:usize = const() {"value":56}
+  header__at_head:usize = const() {"value":64}
+  header__at_reserved:usize = const() {"value":72}
+  arena_offset_2:usize = int.add.wrap(header___arena_base,header__at_magic)
+  header__magic:u64 = call(header__state,arena_offset_2) {"function":"pc_wake_support_turn_read"}
+  arena_offset_3:usize = int.add.wrap(header___arena_base,header__at_timeout)
+  header__timeout:u64 = call(header__state,arena_offset_3) {"function":"pc_wake_support_turn_read"}
+  arena_offset_4:usize = int.add.wrap(header___arena_base,header__at_flags)
+  header__flags:u64 = call(header__state,arena_offset_4) {"function":"pc_wake_support_turn_read"}
+  arena_offset_5:usize = int.add.wrap(header___arena_base,header__at_active)
+  header__active:u64 = call(header__state,arena_offset_5) {"function":"pc_wake_support_turn_read"}
+  arena_offset_6:usize = int.add.wrap(header___arena_base,header__at_accum)
+  header__accumulated:u64 = call(header__state,arena_offset_6) {"function":"pc_wake_support_turn_read"}
+  arena_offset_7:usize = int.add.wrap(header___arena_base,header__at_count)
+  header__count:u64 = call(header__state,arena_offset_7) {"function":"pc_wake_support_turn_read"}
+  arena_offset_8:usize = int.add.wrap(header___arena_base,header__at_head)
+  header__head:u64 = call(header__state,arena_offset_8) {"function":"pc_wake_support_turn_read"}
+  arena_offset_9:usize = int.add.wrap(header___arena_base,header__at_reserved)
+  header__reserved:u64 = call(header__state,arena_offset_9) {"function":"pc_wake_support_turn_read"}
+  header__expected:u64 = const() {"value":3544409096261683528}
+  header__day:u64 = const() {"value":86400000000000}
+  header__one:u64 = const() {"value":1}
+  header__zero:u64 = const() {"value":0}
+  header__three:u64 = const() {"value":3}
+  header__maximum:u64 = const() {"value":64}
+  header__tail_limit:u64 = const() {"value":250}
+  header__correct:bool = compare.eq(header__magic,header__expected)
+  header__positive:bool = compare.ge(header__timeout,header__one)
+  header__bounded_time:bool = compare.le(header__timeout,header__day)
+  header__bounded_flags:bool = compare.le(header__flags,header__three)
+  header__bounded_active:bool = compare.le(header__active,header__one)
+  header__bounded_tail:bool = compare.le(header__accumulated,header__tail_limit)
+  header__positive_count:bool = compare.ge(header__count,header__one)
+  header__bounded_count:bool = compare.le(header__count,header__maximum)
+  header__bounded_head:bool = compare.lt(header__head,header__tail_limit)
+  header__clear:bool = compare.eq(header__reserved,header__zero)
+  header__a:bool = bool.and(header__correct,header__positive)
+  header__b:bool = bool.and(header__a,header__bounded_time)
+  header__c:bool = bool.and(header__b,header__bounded_flags)
+  header__d:bool = bool.and(header__c,header__bounded_active)
+  header__e:bool = bool.and(header__d,header__bounded_tail)
+  header__f:bool = bool.and(header__e,header__positive_count)
+  header__g:bool = bool.and(header__f,header__bounded_count)
+  header__h:bool = bool.and(header__g,header__bounded_head)
+  header__valid:bool = bool.and(header__h,header__clear)
+  branch header__valid capacity(header__state,header___arena_base,header___arena_size,header__length,header__count,header__accumulated) invalid()
+block capacity(capacity__state:mutbuf,capacity___arena_base:usize,capacity___arena_size:usize,capacity__length:usize,capacity__count:u64,capacity__accumulated:u64)
+  capacity__n:usize = int.cast(capacity__count) {"mode":"wrap"}
+  capacity__row:usize = const() {"value":3032}
+  capacity__header:usize = const() {"value":2080}
+  capacity__records:usize = int.mul.wrap(capacity__n,capacity__row)
+  capacity__required:usize = int.add.wrap(capacity__records,capacity__header)
+  capacity__enough:bool = compare.ge(capacity__length,capacity__required)
+  capacity__zero:u64 = const() {"value":0}
+  branch capacity__enough phrases(capacity__state,capacity___arena_base,capacity___arena_size,capacity__count,capacity__accumulated,capacity__zero) invalid()
+block phrases(phrases__state:mutbuf,phrases___arena_base:usize,phrases___arena_size:usize,phrases__count:u64,phrases__accumulated:u64,phrases__index:u64)
+  phrases__more:bool = compare.lt(phrases__index,phrases__count)
+  branch phrases__more phrase(phrases__state,phrases___arena_base,phrases___arena_size,phrases__count,phrases__accumulated,phrases__index) tail_begin(phrases__state,phrases___arena_base,phrases___arena_size,phrases__accumulated)
+block phrase(phrase__state:mutbuf,phrase___arena_base:usize,phrase___arena_size:usize,phrase__count:u64,phrase__accumulated:u64,phrase__index:u64)
+  phrase__n:usize = int.cast(phrase__index) {"mode":"wrap"}
+  phrase__row:usize = const() {"value":3032}
+  phrase__header:usize = const() {"value":2080}
+  phrase__offset:usize = int.mul.wrap(phrase__n,phrase__row)
+  phrase__base:usize = int.add.wrap(phrase__offset,phrase__header)
+  phrase__eight:usize = const() {"value":8}
+  phrase__sixteen:usize = const() {"value":16}
+  phrase__twenty_four:usize = const() {"value":24}
+  phrase__at_tokens:usize = int.add.wrap(phrase__base,phrase__eight)
+  phrase__at_chars:usize = int.add.wrap(phrase__base,phrase__sixteen)
+  phrase__at_reserved:usize = int.add.wrap(phrase__base,phrase__twenty_four)
+  arena_offset_10:usize = int.add.wrap(phrase___arena_base,phrase__base)
+  phrase__bytes:u64 = call(phrase__state,arena_offset_10) {"function":"pc_wake_support_turn_read"}
+  arena_offset_11:usize = int.add.wrap(phrase___arena_base,phrase__at_tokens)
+  phrase__tokens:u64 = call(phrase__state,arena_offset_11) {"function":"pc_wake_support_turn_read"}
+  arena_offset_12:usize = int.add.wrap(phrase___arena_base,phrase__at_chars)
+  phrase__chars:u64 = call(phrase__state,arena_offset_12) {"function":"pc_wake_support_turn_read"}
+  arena_offset_13:usize = int.add.wrap(phrase___arena_base,phrase__at_reserved)
+  phrase__reserved:u64 = call(phrase__state,arena_offset_13) {"function":"pc_wake_support_turn_read"}
+  phrase__one:u64 = const() {"value":1}
+  phrase__max_bytes:u64 = const() {"value":1000}
+  phrase__max_chars:u64 = const() {"value":250}
+  phrase__zero:u64 = const() {"value":0}
+  phrase__a:bool = compare.ge(phrase__bytes,phrase__one)
+  phrase__b:bool = compare.le(phrase__bytes,phrase__max_bytes)
+  phrase__c:bool = compare.ge(phrase__tokens,phrase__one)
+  phrase__d:bool = compare.le(phrase__tokens,phrase__max_chars)
+  phrase__e:bool = compare.ge(phrase__chars,phrase__tokens)
+  phrase__f:bool = compare.le(phrase__chars,phrase__max_chars)
+  phrase__g:bool = compare.eq(phrase__reserved,phrase__zero)
+  phrase__ab:bool = bool.and(phrase__a,phrase__b)
+  phrase__cd:bool = bool.and(phrase__c,phrase__d)
+  phrase__ef:bool = bool.and(phrase__e,phrase__f)
+  phrase__first:bool = bool.and(phrase__ab,phrase__cd)
+  phrase__second:bool = bool.and(phrase__ef,phrase__g)
+  phrase__valid:bool = bool.and(phrase__first,phrase__second)
+  branch phrase__valid token_begin(phrase__state,phrase___arena_base,phrase___arena_size,phrase__count,phrase__accumulated,phrase__index,phrase__base,phrase__tokens) invalid()
+block token_begin(token_begin__state:mutbuf,token_begin___arena_base:usize,token_begin___arena_size:usize,token_begin__count:u64,token_begin__accumulated:u64,token_begin__index:u64,token_begin__base:usize,token_begin__tokens:u64)
+  token_begin__zero:u64 = const() {"value":0}
+  jump token_loop(token_begin__state,token_begin___arena_base,token_begin___arena_size,token_begin__count,token_begin__accumulated,token_begin__index,token_begin__base,token_begin__tokens,token_begin__zero)
+block token_loop(token_loop__state:mutbuf,token_loop___arena_base:usize,token_loop___arena_size:usize,token_loop__count:u64,token_loop__accumulated:u64,token_loop__index:u64,token_loop__base:usize,token_loop__tokens:u64,token_loop__token:u64)
+  token_loop__more:bool = compare.lt(token_loop__token,token_loop__tokens)
+  branch token_loop__more token_value(token_loop__state,token_loop___arena_base,token_loop___arena_size,token_loop__count,token_loop__accumulated,token_loop__index,token_loop__base,token_loop__tokens,token_loop__token) next_phrase(token_loop__state,token_loop___arena_base,token_loop___arena_size,token_loop__count,token_loop__accumulated,token_loop__index)
+block token_value(token_value__state:mutbuf,token_value___arena_base:usize,token_value___arena_size:usize,token_value__count:u64,token_value__accumulated:u64,token_value__index:u64,token_value__base:usize,token_value__tokens:u64,token_value__token:u64)
+  token_value__n:usize = int.cast(token_value__token) {"mode":"wrap"}
+  token_value__eight:usize = const() {"value":8}
+  token_value__prefix:usize = const() {"value":1032}
+  token_value__offset:usize = int.mul.wrap(token_value__n,token_value__eight)
+  token_value__data:usize = int.add.wrap(token_value__base,token_value__prefix)
+  token_value__at:usize = int.add.wrap(token_value__data,token_value__offset)
+  arena_offset_14:usize = int.add.wrap(token_value___arena_base,token_value__at)
+  token_value__cp:u64 = call(token_value__state,arena_offset_14) {"function":"pc_wake_support_turn_read"}
+  token_value__maximum:u64 = const() {"value":1114112}
+  token_value__lower:u64 = const() {"value":55296}
+  token_value__upper:u64 = const() {"value":57343}
+  token_value__below:bool = compare.lt(token_value__cp,token_value__lower)
+  token_value__above:bool = compare.gt(token_value__cp,token_value__upper)
+  token_value__scalar:bool = bool.or(token_value__below,token_value__above)
+  token_value__bounded:bool = compare.le(token_value__cp,token_value__maximum)
+  token_value__wildcard:bool = compare.eq(token_value__cp,token_value__maximum)
+  token_value__zero:u64 = const() {"value":0}
+  token_value__one:u64 = const() {"value":1}
+  token_value__next:u64 = int.add.wrap(token_value__token,token_value__one)
+  token_value__first:bool = compare.eq(token_value__token,token_value__zero)
+  token_value__last:bool = compare.eq(token_value__next,token_value__tokens)
+  token_value__edge:bool = bool.or(token_value__first,token_value__last)
+  token_value__bad_edge:bool = bool.and(token_value__wildcard,token_value__edge)
+  token_value__good_edge:bool = bool.not(token_value__bad_edge)
+  token_value__a:bool = bool.and(token_value__scalar,token_value__bounded)
+  token_value__valid:bool = bool.and(token_value__a,token_value__good_edge)
+  branch token_value__valid token_loop(token_value__state,token_value___arena_base,token_value___arena_size,token_value__count,token_value__accumulated,token_value__index,token_value__base,token_value__tokens,token_value__next) invalid()
+block next_phrase(next_phrase__state:mutbuf,next_phrase___arena_base:usize,next_phrase___arena_size:usize,next_phrase__count:u64,next_phrase__accumulated:u64,next_phrase__index:u64)
+  next_phrase__one:u64 = const() {"value":1}
+  next_phrase__next:u64 = int.add.wrap(next_phrase__index,next_phrase__one)
+  jump phrases(next_phrase__state,next_phrase___arena_base,next_phrase___arena_size,next_phrase__count,next_phrase__accumulated,next_phrase__next)
+block tail_begin(tail_begin__state:mutbuf,tail_begin___arena_base:usize,tail_begin___arena_size:usize,tail_begin__accumulated:u64)
+  tail_begin__zero:u64 = const() {"value":0}
+  jump tail(tail_begin__state,tail_begin___arena_base,tail_begin___arena_size,tail_begin__accumulated,tail_begin__zero)
+block tail(tail__state:mutbuf,tail___arena_base:usize,tail___arena_size:usize,tail__accumulated:u64,tail__index:u64)
+  tail__more:bool = compare.lt(tail__index,tail__accumulated)
+  branch tail__more tail_value(tail__state,tail___arena_base,tail___arena_size,tail__accumulated,tail__index) valid()
+block tail_value(tail_value__state:mutbuf,tail_value___arena_base:usize,tail_value___arena_size:usize,tail_value__accumulated:u64,tail_value__index:u64)
+  tail_value__cp:u64 = call(tail_value__state,tail_value___arena_base,tail_value___arena_size,tail_value__index) {"function":"pc_full_wake_acc_cp"}
+  tail_value__maximum:u64 = const() {"value":1114111}
+  tail_value__lower:u64 = const() {"value":55296}
+  tail_value__upper:u64 = const() {"value":57343}
+  tail_value__below:bool = compare.lt(tail_value__cp,tail_value__lower)
+  tail_value__above:bool = compare.gt(tail_value__cp,tail_value__upper)
+  tail_value__scalar:bool = bool.or(tail_value__below,tail_value__above)
+  tail_value__bounded:bool = compare.le(tail_value__cp,tail_value__maximum)
+  tail_value__valid:bool = bool.and(tail_value__scalar,tail_value__bounded)
+  tail_value__one:u64 = const() {"value":1}
+  tail_value__next:u64 = int.add.wrap(tail_value__index,tail_value__one)
+  branch tail_value__valid tail(tail_value__state,tail_value___arena_base,tail_value___arena_size,tail_value__accumulated,tail_value__next) invalid()
+block valid()
+  valid__yes:bool = const() {"value":true}
+  ret(valid__yes)
+block invalid()
+  invalid__no:bool = const() {"value":false}
+  ret(invalid__no)
+end
+
+fn pc_full_wake_write_phrase(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize,base:usize,input:readbuf,start:usize,stop:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,entry___arena_base:usize,entry___arena_size:usize,base:usize,input:readbuf,start:usize,stop:usize)
+  chars:u64,tokens:u64 = call(input,start,stop) {"function":"pc_full_wake_traits"}
+  length:usize = int.sub.wrap(stop,start)
+  bytes:u64 = int.cast(length) {"mode":"wrap"}
+  eight:usize = const() {"value":8}
+  sixteen:usize = const() {"value":16}
+  twenty_four:usize = const() {"value":24}
+  at_tokens:usize = int.add.wrap(base,eight)
+  at_chars:usize = int.add.wrap(base,sixteen)
+  at_reserved:usize = int.add.wrap(base,twenty_four)
+  zero:u64 = const() {"value":0}
+  arena_offset_1:usize = int.add.wrap(entry___arena_base,base)
+  a:u32 = call(state,arena_offset_1,bytes) {"function":"pc_wake_support_turn_write"}
+  arena_offset_2:usize = int.add.wrap(entry___arena_base,at_tokens)
+  b:u32 = call(state,arena_offset_2,tokens) {"function":"pc_wake_support_turn_write"}
+  arena_offset_3:usize = int.add.wrap(entry___arena_base,at_chars)
+  c:u32 = call(state,arena_offset_3,chars) {"function":"pc_wake_support_turn_write"}
+  arena_offset_4:usize = int.add.wrap(entry___arena_base,at_reserved)
+  d:u32 = call(state,arena_offset_4,zero) {"function":"pc_wake_support_turn_write"}
+  raw_prefix:usize = const() {"value":32}
+  raw:usize = int.add.wrap(base,raw_prefix)
+  first:usize = const() {"value":0}
+  jump copy(state,entry___arena_base,entry___arena_size,base,input,start,stop,raw,length,first)
+block copy(copy__state:mutbuf,copy___arena_base:usize,copy___arena_size:usize,copy__base:usize,copy__input:readbuf,copy__start:usize,copy__stop:usize,copy__raw:usize,copy__length:usize,copy__index:usize)
+  copy__more:bool = compare.lt(copy__index,copy__length)
+  branch copy__more byte(copy__state,copy___arena_base,copy___arena_size,copy__base,copy__input,copy__start,copy__stop,copy__raw,copy__length,copy__index) normalize(copy__state,copy___arena_base,copy___arena_size,copy__base,copy__input,copy__start,copy__stop)
+block byte(byte__state:mutbuf,byte___arena_base:usize,byte___arena_size:usize,byte__base:usize,byte__input:readbuf,byte__start:usize,byte__stop:usize,byte__raw:usize,byte__length:usize,byte__index:usize)
+  byte__source:usize = int.add.wrap(byte__start,byte__index)
+  byte__target:usize = int.add.wrap(byte__raw,byte__index)
+  byte__value:u8 = buffer.load(byte__input,byte__source)
+  arena_offset_5:usize = int.add.wrap(byte___arena_base,byte__target)
+  _ = buffer.store(byte__state,arena_offset_5,byte__value)
+  byte__one:usize = const() {"value":1}
+  byte__next:usize = int.add.wrap(byte__index,byte__one)
+  jump copy(byte__state,byte___arena_base,byte___arena_size,byte__base,byte__input,byte__start,byte__stop,byte__raw,byte__length,byte__next)
+block normalize(normalize__state:mutbuf,normalize___arena_base:usize,normalize___arena_size:usize,normalize__base:usize,normalize__input:readbuf,normalize__start:usize,normalize__stop:usize)
+  normalize__prefix:usize = const() {"value":1032}
+  normalize__data:usize = int.add.wrap(normalize__base,normalize__prefix)
+  normalize__zero:u64 = const() {"value":0}
+  normalize__no:bool = const() {"value":false}
+  jump loop(normalize__state,normalize___arena_base,normalize___arena_size,normalize__data,normalize__input,normalize__start,normalize__stop,normalize__zero,normalize__no)
+block loop(loop__state:mutbuf,loop___arena_base:usize,loop___arena_size:usize,loop__data:usize,loop__input:readbuf,loop__at:usize,loop__stop:usize,loop__tokens:u64,loop__pending:bool)
+  loop__more:bool = compare.lt(loop__at,loop__stop)
+  branch loop__more character(loop__state,loop___arena_base,loop___arena_size,loop__data,loop__input,loop__at,loop__stop,loop__tokens,loop__pending) done()
+block character(character__state:mutbuf,character___arena_base:usize,character___arena_size:usize,character__data:usize,character__input:readbuf,character__at:usize,character__stop:usize,character__tokens:u64,character__pending:bool)
+  character__cp:u64,character__next:usize = call(character__input,character__at) {"function":"pc_wake_support_start_decode"}
+  character__whitespace:bool = call(character__cp) {"function":"pc_wake_support_start_whitespace"}
+  branch character__whitespace space(character__state,character___arena_base,character___arena_size,character__data,character__input,character__next,character__stop,character__tokens) literal(character__state,character___arena_base,character___arena_size,character__data,character__input,character__next,character__stop,character__tokens,character__pending,character__cp)
+block space(space__state:mutbuf,space___arena_base:usize,space___arena_size:usize,space__data:usize,space__input:readbuf,space__at:usize,space__stop:usize,space__tokens:u64)
+  space__zero:u64 = const() {"value":0}
+  space__pending:bool = compare.ne(space__tokens,space__zero)
+  jump loop(space__state,space___arena_base,space___arena_size,space__data,space__input,space__at,space__stop,space__tokens,space__pending)
+block literal(literal__state:mutbuf,literal___arena_base:usize,literal___arena_size:usize,literal__data:usize,literal__input:readbuf,literal__at:usize,literal__stop:usize,literal__tokens:u64,literal__pending:bool,literal__cp:u64)
+  branch literal__pending separator(literal__state,literal___arena_base,literal___arena_size,literal__data,literal__input,literal__at,literal__stop,literal__tokens,literal__cp) write(literal__state,literal___arena_base,literal___arena_size,literal__data,literal__input,literal__at,literal__stop,literal__tokens,literal__cp)
+block separator(separator__state:mutbuf,separator___arena_base:usize,separator___arena_size:usize,separator__data:usize,separator__input:readbuf,separator__at:usize,separator__stop:usize,separator__tokens:u64,separator__cp:u64)
+  separator__n:usize = int.cast(separator__tokens) {"mode":"wrap"}
+  separator__eight:usize = const() {"value":8}
+  separator__offset:usize = int.mul.wrap(separator__n,separator__eight)
+  separator__target:usize = int.add.wrap(separator__data,separator__offset)
+  separator__wildcard:u64 = const() {"value":1114112}
+  arena_offset_6:usize = int.add.wrap(separator___arena_base,separator__target)
+  separator__stored:u32 = call(separator__state,arena_offset_6,separator__wildcard) {"function":"pc_wake_support_turn_write"}
+  separator__one:u64 = const() {"value":1}
+  separator__next:u64 = int.add.wrap(separator__tokens,separator__one)
+  jump write(separator__state,separator___arena_base,separator___arena_size,separator__data,separator__input,separator__at,separator__stop,separator__next,separator__cp)
+block write(write__state:mutbuf,write___arena_base:usize,write___arena_size:usize,write__data:usize,write__input:readbuf,write__at:usize,write__stop:usize,write__tokens:u64,write__cp:u64)
+  write__n:usize = int.cast(write__tokens) {"mode":"wrap"}
+  write__eight:usize = const() {"value":8}
+  write__offset:usize = int.mul.wrap(write__n,write__eight)
+  write__target:usize = int.add.wrap(write__data,write__offset)
+  write__folded:u64 = call(write__cp) {"function":"pc_wake_simple_fold"}
+  arena_offset_7:usize = int.add.wrap(write___arena_base,write__target)
+  write__stored:u32 = call(write__state,arena_offset_7,write__folded) {"function":"pc_wake_support_turn_write"}
+  write__one:u64 = const() {"value":1}
+  write__next:u64 = int.add.wrap(write__tokens,write__one)
+  write__no:bool = const() {"value":false}
+  jump loop(write__state,write___arena_base,write___arena_size,write__data,write__input,write__at,write__stop,write__next,write__no)
+block done()
+  done__zero:u32 = const() {"value":0}
+  ret(done__zero)
+end

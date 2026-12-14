@@ -44,7 +44,8 @@
       "protocol/rtvi_envelope",
       "protocol/telephony_session",
       "protocol/rtvi_client",
-      "protocol/telephony_control"
+      "protocol/telephony_control",
+      "protocol/telephony_audio"
     ],
     "pipecat-turns": [
       "core/turn_stop",
@@ -52,7 +53,8 @@
       "turns/start",
       "turns/wake",
       "turns/wake_support",
-      "turns/wake_unicode"
+      "turns/wake_unicode",
+      "turns/start_full"
     ],
     "pipecat-text": [
       "text/markup"
@@ -607,7 +609,8 @@
         "protocol/rtvi_envelope",
         "protocol/telephony_session",
         "protocol/rtvi_client",
-        "protocol/telephony_control"
+        "protocol/telephony_control",
+        "protocol/telephony_audio"
       ],
       "whole_crate_replaced": false
     },
@@ -839,7 +842,8 @@
         "turns/start",
         "turns/wake",
         "turns/wake_support",
-        "turns/wake_unicode"
+        "turns/wake_unicode",
+        "turns/start_full"
       ],
       "whole_crate_replaced": false
     },

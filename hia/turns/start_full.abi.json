@@ -1,0 +1,62 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "turns/wake_support",
+    "turns/wake_unicode",
+    "protocol/utf8"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_full_start_required",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_full_start_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_full_start_init_default",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_full_start_advance",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_full_start_process",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_full_start_notify_started",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_full_start_notify_stopped",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_full_start_reset",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_full_start_cleanup",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_full_start_remove_transcription",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_full_start_resolves_proposals",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_full_start_deadline",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_full_start_phrase",
+      "max_extent": 1048576
+    }
+  ]
+}
