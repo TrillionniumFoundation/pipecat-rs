@@ -32,6 +32,8 @@ Tests compile sources and execute the emitted libraries.
   interruption epochs, health state and ordered turn-stop policy components.
 - [`turns/`](turns/README.md): default turn-controller deadlines and lifecycle,
   with a separate ordered [start-strategy profile](turns/START.md).
+- [`text/`](text/README.md): fragment and complete markup handling, original
+  text-run grouping and Unicode scalar cursor operations.
 
 These native boundaries do not yet establish HTTP/WebSocket sessions or an
 asynchronous application runtime. Each module documents its exact ownership,

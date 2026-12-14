@@ -11,6 +11,12 @@ stable interruption filtering. The native tests execute both modules.
 `turn_stop.hia` implements the ordered four-kind stop-policy engine described
 in [turn_stop.md](turn_stop.md).
 
+`speculation.hia` implements the eager prediction transition and admission
+kernel: one inference claim, context confirmation, boundary release,
+causal/health rechecks, tool-intent withdrawal and explicit retained-resource
+release events. Its private ABI and integration limits are documented in
+[speculation.md](speculation.md).
+
 This is a port of these core behaviors. It does not implement typed frame
 payloads, allocation and reference counting of frames, Tokio tasks, locking,
 notifications, async waits, or the complete pipeline lifecycle. A caller owns

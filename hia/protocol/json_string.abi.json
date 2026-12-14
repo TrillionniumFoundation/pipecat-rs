@@ -1,0 +1,33 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/json",
+    "protocol/utf8"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_json_string_quote_len",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_json_string_quote",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_json_string_unquote_range_len",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_json_string_unquote_len",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_json_string_unquote_range",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_json_string_unquote",
+      "max_extent": 1048576
+    }
+  ]
+}

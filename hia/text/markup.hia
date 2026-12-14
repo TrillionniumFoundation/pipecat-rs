@@ -1,0 +1,510 @@
+hia-asm.v1 hepta.hia.program.v8 pipecat_text_markup
+fn _pc_text_next(src:readbuf,at:usize) -> (u32,usize) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,at:usize)
+  v1:u8 = buffer.load(src,at)
+  v2:usize = const() {"value":1}
+  v3:usize = int.add.wrap(at,v2)
+  v4:u32 = int.cast(v1) {"mode":"wrap"}
+  v5:u8 = const() {"value":128}
+  v6:bool = compare.lt(v1,v5)
+  branch v6 ascii(v4,v3) multi(src,v1,v4,v3)
+block ascii(a_cp:u32,a_next:usize)
+  ret(a_cp,a_next)
+block multi(m_src:readbuf,m_b:u8,m_cp:u32,m_next:usize)
+  v7:u8 = const() {"value":224}
+  v8:bool = compare.lt(m_b,v7)
+  v9:u8 = const() {"value":240}
+  v10:bool = compare.lt(m_b,v9)
+  v11:usize = const() {"value":1}
+  v12:usize = const() {"value":2}
+  v13:usize = const() {"value":3}
+  v14:usize = select(v10,v12,v13)
+  v15:usize = select(v8,v11,v14)
+  v16:u32 = const() {"value":31}
+  v17:u32 = const() {"value":15}
+  v18:u32 = const() {"value":7}
+  v19:u32 = select(v10,v17,v18)
+  v20:u32 = select(v8,v16,v19)
+  v21:u32 = bit.and(m_cp,v20)
+  jump loop(m_src,m_next,v21,v15)
+block loop(loop_s:readbuf,loop_i:usize,loop_cp:u32,loop_left:usize)
+  v22:usize = const() {"value":0}
+  v23:bool = compare.eq(loop_left,v22)
+  branch v23 done(loop_cp,loop_i) body(loop_s,loop_i,loop_cp,loop_left)
+block body(body_s:readbuf,body_i:usize,body_cp:u32,body_left:usize)
+  v24:u8 = buffer.load(body_s,body_i)
+  v25:u32 = int.cast(v24) {"mode":"wrap"}
+  v26:u32 = const() {"value":6}
+  v27:u32 = int.shl.checked(body_cp,v26)
+  v28:u32 = const() {"value":63}
+  v29:u32 = bit.and(v25,v28)
+  v30:u32 = bit.or(v27,v29)
+  v31:usize = const() {"value":1}
+  v32:usize = int.add.wrap(body_i,v31)
+  v33:usize = const() {"value":1}
+  v34:usize = int.sub.wrap(body_left,v33)
+  jump loop(body_s,v32,v30,v34)
+block done(d_cp:u32,d_next:usize)
+  ret(d_cp,d_next)
+end
+fn pc_text_markup_whitespace(cp:u32) -> (bool) effects(read,write,trap) entry(entry)
+block entry(cp:u32)
+  v1:u32 = const() {"value":9}
+  v2:bool = compare.ge(cp,v1)
+  v3:u32 = const() {"value":13}
+  v4:bool = compare.le(cp,v3)
+  v5:bool = bool.and(v2,v4)
+  v6:u32 = const() {"value":28}
+  v7:bool = compare.ge(cp,v6)
+  v8:u32 = const() {"value":32}
+  v9:bool = compare.le(cp,v8)
+  v10:bool = bool.and(v7,v9)
+  v11:u32 = const() {"value":133}
+  v12:bool = compare.ge(cp,v11)
+  v13:u32 = const() {"value":133}
+  v14:bool = compare.le(cp,v13)
+  v15:bool = bool.and(v12,v14)
+  v16:u32 = const() {"value":160}
+  v17:bool = compare.ge(cp,v16)
+  v18:u32 = const() {"value":160}
+  v19:bool = compare.le(cp,v18)
+  v20:bool = bool.and(v17,v19)
+  v21:u32 = const() {"value":5760}
+  v22:bool = compare.ge(cp,v21)
+  v23:u32 = const() {"value":5760}
+  v24:bool = compare.le(cp,v23)
+  v25:bool = bool.and(v22,v24)
+  v26:u32 = const() {"value":8192}
+  v27:bool = compare.ge(cp,v26)
+  v28:u32 = const() {"value":8202}
+  v29:bool = compare.le(cp,v28)
+  v30:bool = bool.and(v27,v29)
+  v31:u32 = const() {"value":8232}
+  v32:bool = compare.ge(cp,v31)
+  v33:u32 = const() {"value":8233}
+  v34:bool = compare.le(cp,v33)
+  v35:bool = bool.and(v32,v34)
+  v36:u32 = const() {"value":8239}
+  v37:bool = compare.ge(cp,v36)
+  v38:u32 = const() {"value":8239}
+  v39:bool = compare.le(cp,v38)
+  v40:bool = bool.and(v37,v39)
+  v41:u32 = const() {"value":8287}
+  v42:bool = compare.ge(cp,v41)
+  v43:u32 = const() {"value":8287}
+  v44:bool = compare.le(cp,v43)
+  v45:bool = bool.and(v42,v44)
+  v46:u32 = const() {"value":12288}
+  v47:bool = compare.ge(cp,v46)
+  v48:u32 = const() {"value":12288}
+  v49:bool = compare.le(cp,v48)
+  v50:bool = bool.and(v47,v49)
+  v51:bool = bool.or(v5,v10)
+  v52:bool = bool.or(v51,v15)
+  v53:bool = bool.or(v52,v20)
+  v54:bool = bool.or(v53,v25)
+  v55:bool = bool.or(v54,v30)
+  v56:bool = bool.or(v55,v35)
+  v57:bool = bool.or(v56,v40)
+  v58:bool = bool.or(v57,v45)
+  v59:bool = bool.or(v58,v50)
+  ret(v59)
+end
+fn _pc_markup_next_tag(src:readbuf,at:usize) -> (usize,usize,bool) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,at:usize)
+  v1:usize = buffer.len(src)
+  jump seek(src,v1,at)
+block seek(seek_s:readbuf,seek_n:usize,seek_i:usize)
+  v2:bool = compare.lt(seek_i,seek_n)
+  branch v2 read(seek_s,seek_n,seek_i) none(seek_n)
+block read(read_s:readbuf,read_n:usize,read_i:usize)
+  v3:u8 = buffer.load(read_s,read_i)
+  v4:usize = const() {"value":1}
+  v5:usize = int.add.wrap(read_i,v4)
+  v6:u8 = const() {"value":60}
+  v7:bool = compare.eq(v3,v6)
+  branch v7 scan(read_s,read_n,read_i,v5) seek(read_s,read_n,v5)
+block scan(scan_s:readbuf,scan_n:usize,scan_i:usize,scan_j:usize)
+  v8:bool = compare.lt(scan_j,scan_n)
+  branch v8 scanbyte(scan_s,scan_n,scan_i,scan_j) none(scan_n)
+block scanbyte(scanbyte_s:readbuf,scanbyte_n:usize,scanbyte_i:usize,scanbyte_j:usize)
+  v9:u8 = buffer.load(scanbyte_s,scanbyte_j)
+  v10:u8 = const() {"value":62}
+  v11:bool = compare.eq(v9,v10)
+  v12:usize = const() {"value":1}
+  v13:usize = int.add.wrap(scanbyte_j,v12)
+  branch v11 close(scanbyte_s,scanbyte_n,scanbyte_i,scanbyte_j) scan(scanbyte_s,scanbyte_n,scanbyte_i,v13)
+block close(close_s:readbuf,close_n:usize,close_i:usize,close_j:usize)
+  v14:usize = const() {"value":1}
+  v15:usize = int.add.wrap(close_j,v14)
+  v16:usize = const() {"value":1}
+  v17:usize = int.add.wrap(close_i,v16)
+  v18:bool = compare.gt(close_j,v17)
+  branch v18 found(close_i,v15) seek(close_s,close_n,v15)
+block found(f_start:usize,f_end:usize)
+  v19:bool = const() {"value":true}
+  ret(f_start,f_end,v19)
+block none(n_len:usize)
+  v20:bool = const() {"value":false}
+  ret(n_len,n_len,v20)
+end
+fn _pc_text_copy(src:readbuf,out:mutbuf,at:usize,stop:usize,dest:usize,emit:bool) -> (usize) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,out:mutbuf,at:usize,stop:usize,dest:usize,emit:bool)
+  v1:usize = int.sub.wrap(stop,at)
+  v2:usize = int.add.wrap(dest,v1)
+  branch emit write(src,out,at,dest,v1,v2) done(v2)
+block write(w_src:readbuf,w_out:mutbuf,w_at:usize,w_dest:usize,w_len:usize,w_end:usize)
+  _ = buffer.copy_range(w_out,w_src,w_dest,w_at,w_len)
+  jump done(w_end)
+block done(d_end:usize)
+  ret(d_end)
+end
+fn _pc_markup_strip_complete(src:readbuf,out:mutbuf,emit:bool) -> (usize) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,out:mutbuf,emit:bool)
+  v1:usize = const() {"value":0}
+  jump loop(src,out,emit,v1,v1)
+block loop(loop_s:readbuf,loop_o:mutbuf,loop_emit:bool,loop_at:usize,loop_dest:usize)
+  v2:usize,v3:usize,v4:bool = call(loop_s,loop_at) {"function":"_pc_markup_next_tag"}
+  v5:usize = call(loop_s,loop_o,loop_at,v2,loop_dest,loop_emit) {"function":"_pc_text_copy"}
+  branch v4 loop(loop_s,loop_o,loop_emit,v3,v5) done(v5)
+block done(d_len:usize)
+  ret(d_len)
+end
+fn _pc_markup_strip_fragment(src:readbuf,out:mutbuf,emit:bool) -> (usize) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,out:mutbuf,emit:bool)
+  v1:usize = buffer.len(src)
+  v2:usize = const() {"value":0}
+  v3:bool = const() {"value":false}
+  jump loop(src,out,emit,v1,v2,v2,v3)
+block loop(loop_s:readbuf,loop_o:mutbuf,loop_emit:bool,loop_n:usize,loop_at:usize,loop_dest:usize,loop_tag:bool)
+  v4:bool = compare.lt(loop_at,loop_n)
+  branch v4 byte(loop_s,loop_o,loop_emit,loop_n,loop_at,loop_dest,loop_tag) done(loop_dest)
+block byte(byte_s:readbuf,byte_o:mutbuf,byte_emit:bool,byte_n:usize,byte_at:usize,byte_dest:usize,byte_tag:bool)
+  v5:u8 = buffer.load(byte_s,byte_at)
+  v6:usize = const() {"value":1}
+  v7:usize = int.add.wrap(byte_at,v6)
+  v8:u8 = const() {"value":60}
+  v9:bool = compare.eq(v5,v8)
+  v10:u8 = const() {"value":62}
+  v11:bool = compare.eq(v5,v10)
+  v12:bool = bool.not(v11)
+  v13:bool = select(byte_tag,v12,v9)
+  v14:bool = bool.or(byte_tag,v9)
+  v15:bool = bool.not(v14)
+  branch v15 keep(byte_s,byte_o,byte_emit,byte_n,byte_at,v7,byte_dest,v13) loop(byte_s,byte_o,byte_emit,byte_n,v7,byte_dest,v13)
+block keep(k_s:readbuf,k_o:mutbuf,k_emit:bool,k_n:usize,k_at:usize,k_next:usize,k_dest:usize,k_tag:bool)
+  v16:usize = call(k_s,k_o,k_at,k_next,k_dest,k_emit) {"function":"_pc_text_copy"}
+  jump loop(k_s,k_o,k_emit,k_n,k_next,v16,k_tag)
+block done(d_len:usize)
+  ret(d_len)
+end
+fn pc_text_strip_markup(src:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,out:mutbuf)
+  v1:u32 = call(src) {"function":"pc_utf8_validate"}
+  v2:u32 = const() {"value":0}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 size(src,out) invalid()
+block size(s_src:readbuf,s_out:mutbuf)
+  v4:bool = const() {"value":false}
+  v5:usize = call(s_src,s_out,v4) {"function":"_pc_markup_strip_fragment"}
+  v6:usize = buffer.len(s_out)
+  v7:bool = compare.le(v5,v6)
+  branch v7 write(s_src,s_out) small()
+block write(w_src:readbuf,w_out:mutbuf)
+  v8:bool = const() {"value":true}
+  v9:usize = call(w_src,w_out,v8) {"function":"_pc_markup_strip_fragment"}
+  v10:u32 = int.cast(v9) {"mode":"wrap"}
+  ret(v10)
+block invalid()
+  v11:u32 = const() {"value":2147483649}
+  ret(v11)
+block small()
+  v12:u32 = const() {"value":2147483650}
+  ret(v12)
+end
+fn pc_text_strip_complete_markup(src:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,out:mutbuf)
+  v1:u32 = call(src) {"function":"pc_utf8_validate"}
+  v2:u32 = const() {"value":0}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 size(src,out) invalid()
+block size(s_src:readbuf,s_out:mutbuf)
+  v4:bool = const() {"value":false}
+  v5:usize = call(s_src,s_out,v4) {"function":"_pc_markup_strip_complete"}
+  v6:usize = buffer.len(s_out)
+  v7:bool = compare.le(v5,v6)
+  branch v7 write(s_src,s_out) small()
+block write(w_src:readbuf,w_out:mutbuf)
+  v8:bool = const() {"value":true}
+  v9:usize = call(w_src,w_out,v8) {"function":"_pc_markup_strip_complete"}
+  v10:u32 = int.cast(v9) {"mode":"wrap"}
+  ret(v10)
+block invalid()
+  v11:u32 = const() {"value":2147483649}
+  ret(v11)
+block small()
+  v12:u32 = const() {"value":2147483650}
+  ret(v12)
+end
+fn pc_text_scalar_count(src:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf)
+  v1:u32 = call(src) {"function":"pc_utf8_validate"}
+  v2:usize = buffer.len(src)
+  v3:usize = const() {"value":0}
+  v4:u32 = const() {"value":0}
+  v5:bool = compare.eq(v1,v4)
+  branch v5 loop(src,v2,v3,v3,v2) invalid()
+block loop(loop_s:readbuf,loop_n:usize,loop_at:usize,loop_count:usize,loop_limit:usize)
+  v6:bool = compare.lt(loop_at,loop_n)
+  v7:bool = compare.lt(loop_count,loop_limit)
+  v8:bool = bool.and(v6,v7)
+  branch v8 step(loop_s,loop_n,loop_at,loop_count,loop_limit) done(loop_count)
+block step(step_s:readbuf,step_n:usize,step_at:usize,step_count:usize,step_limit:usize)
+  v9:u32,v10:usize = call(step_s,step_at) {"function":"_pc_text_next"}
+  v11:usize = const() {"value":1}
+  v12:usize = int.add.wrap(step_count,v11)
+  jump loop(step_s,step_n,v10,v12,step_limit)
+block done(d_value:usize)
+  v13:u32 = int.cast(d_value) {"mode":"wrap"}
+  ret(v13)
+block invalid()
+  v14:u32 = const() {"value":2147483649}
+  ret(v14)
+end
+fn pc_text_char_to_byte(src:readbuf,offset:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,offset:usize)
+  v1:u32 = call(src) {"function":"pc_utf8_validate"}
+  v2:usize = buffer.len(src)
+  v3:usize = const() {"value":0}
+  v4:u32 = const() {"value":0}
+  v5:bool = compare.eq(v1,v4)
+  branch v5 loop(src,v2,v3,v3,offset) invalid()
+block loop(loop_s:readbuf,loop_n:usize,loop_at:usize,loop_count:usize,loop_limit:usize)
+  v6:bool = compare.lt(loop_at,loop_n)
+  v7:bool = compare.lt(loop_count,loop_limit)
+  v8:bool = bool.and(v6,v7)
+  branch v8 step(loop_s,loop_n,loop_at,loop_count,loop_limit) done(loop_at)
+block step(step_s:readbuf,step_n:usize,step_at:usize,step_count:usize,step_limit:usize)
+  v9:u32,v10:usize = call(step_s,step_at) {"function":"_pc_text_next"}
+  v11:usize = const() {"value":1}
+  v12:usize = int.add.wrap(step_count,v11)
+  jump loop(step_s,step_n,v10,v12,step_limit)
+block done(d_value:usize)
+  v13:u32 = int.cast(d_value) {"mode":"wrap"}
+  ret(v13)
+block invalid()
+  v14:u32 = const() {"value":2147483649}
+  ret(v14)
+end
+fn pc_text_raw_offset_after_clean_chars(src:readbuf,wanted:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,wanted:usize)
+  v1:u32 = call(src) {"function":"pc_utf8_validate"}
+  v2:usize = buffer.len(src)
+  v3:usize = const() {"value":0}
+  v4:u32 = const() {"value":0}
+  v5:bool = compare.eq(v1,v4)
+  v6:bool = const() {"value":false}
+  branch v5 loop(src,v2,v3,v3,v3,wanted,v6) invalid()
+block loop(loop_s:readbuf,loop_n:usize,loop_at:usize,loop_raw:usize,loop_seen:usize,loop_wanted:usize,loop_tag:bool)
+  v7:bool = compare.lt(loop_at,loop_n)
+  v8:bool = compare.lt(loop_seen,loop_wanted)
+  v9:bool = bool.and(v7,v8)
+  branch v9 step(loop_s,loop_n,loop_at,loop_raw,loop_seen,loop_wanted,loop_tag) done(loop_raw)
+block step(step_s:readbuf,step_n:usize,step_at:usize,step_raw:usize,step_seen:usize,step_wanted:usize,step_tag:bool)
+  v10:u32,v11:usize = call(step_s,step_at) {"function":"_pc_text_next"}
+  v12:u32 = const() {"value":60}
+  v13:bool = compare.eq(v10,v12)
+  v14:u32 = const() {"value":62}
+  v15:bool = compare.eq(v10,v14)
+  v16:bool = bool.not(v15)
+  v17:bool = select(step_tag,v16,v13)
+  v18:bool = bool.or(step_tag,v13)
+  v19:bool = bool.not(v18)
+  v20:usize = const() {"value":1}
+  v21:usize = int.add.wrap(step_seen,v20)
+  v22:usize = select(v19,v21,step_seen)
+  v23:usize = const() {"value":1}
+  v24:usize = int.add.wrap(step_raw,v23)
+  jump loop(step_s,step_n,v11,v24,v22,step_wanted,v17)
+block done(d_value:usize)
+  v25:u32 = int.cast(d_value) {"mode":"wrap"}
+  ret(v25)
+block invalid()
+  v26:u32 = const() {"value":2147483649}
+  ret(v26)
+end
+fn _pc_text_token_end(src:readbuf,at:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,at:usize)
+  v1:usize = buffer.len(src)
+  v2:u32,v3:usize = call(src,at) {"function":"_pc_text_next"}
+  v4:bool = call(v2) {"function":"pc_text_markup_whitespace"}
+  jump loop(src,v1,v3,v4)
+block loop(loop_s:readbuf,loop_n:usize,loop_at:usize,loop_ws:bool)
+  v5:bool = compare.lt(loop_at,loop_n)
+  branch v5 step(loop_s,loop_n,loop_at,loop_ws) done(loop_at)
+block step(step_s:readbuf,step_n:usize,step_at:usize,step_ws:bool)
+  v6:u32,v7:usize = call(step_s,step_at) {"function":"_pc_text_next"}
+  v8:bool = call(v6) {"function":"pc_text_markup_whitespace"}
+  v9:bool = compare.eq(step_ws,v8)
+  branch v9 loop(step_s,step_n,v7,step_ws) done(step_at)
+block done(d_end:usize)
+  ret(d_end)
+end
+fn _pc_markup_token_tag(src:readbuf,begin:usize,end:usize,tag_start:usize,tag_end:usize) -> (bool,usize,usize) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,begin:usize,end:usize,tag_start:usize,tag_end:usize)
+  jump loop(src,begin,end,tag_start,tag_end)
+block loop(loop_s:readbuf,loop_begin:usize,loop_end:usize,loop_tag_start:usize,loop_tag_end:usize)
+  v1:bool = compare.le(loop_tag_end,loop_begin)
+  branch v1 next(loop_s,loop_begin,loop_end,loop_tag_end) check(loop_begin,loop_end,loop_tag_start,loop_tag_end)
+block next(n_s:readbuf,n_begin:usize,n_end:usize,n_tag_end:usize)
+  v2:usize,v3:usize,v4:bool = call(n_s,n_tag_end) {"function":"_pc_markup_next_tag"}
+  branch v4 loop(n_s,n_begin,n_end,v2,v3) none(v2,v3)
+block check(c_begin:usize,c_end:usize,c_start:usize,c_stop:usize)
+  v5:bool = compare.lt(c_start,c_end)
+  v6:bool = compare.lt(c_begin,c_stop)
+  v7:bool = bool.and(v5,v6)
+  ret(v7,c_start,c_stop)
+block none(n_start:usize,n_stop:usize)
+  v8:bool = const() {"value":false}
+  ret(v8,n_start,n_stop)
+end
+fn _pc_text_store64(out:mutbuf,at:usize,value:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(out:mutbuf,at:usize,value:u64)
+  v1:u8 = int.cast(value) {"mode":"wrap"}
+  v2:usize = const() {"value":0}
+  v3:usize = int.add.wrap(at,v2)
+  _ = buffer.store(out,v3,v1)
+  v4:u64 = const() {"value":8}
+  v5:u64 = int.shr.checked(value,v4)
+  v6:u8 = int.cast(v5) {"mode":"wrap"}
+  v7:usize = const() {"value":1}
+  v8:usize = int.add.wrap(at,v7)
+  _ = buffer.store(out,v8,v6)
+  v9:u64 = const() {"value":16}
+  v10:u64 = int.shr.checked(value,v9)
+  v11:u8 = int.cast(v10) {"mode":"wrap"}
+  v12:usize = const() {"value":2}
+  v13:usize = int.add.wrap(at,v12)
+  _ = buffer.store(out,v13,v11)
+  v14:u64 = const() {"value":24}
+  v15:u64 = int.shr.checked(value,v14)
+  v16:u8 = int.cast(v15) {"mode":"wrap"}
+  v17:usize = const() {"value":3}
+  v18:usize = int.add.wrap(at,v17)
+  _ = buffer.store(out,v18,v16)
+  v19:u64 = const() {"value":32}
+  v20:u64 = int.shr.checked(value,v19)
+  v21:u8 = int.cast(v20) {"mode":"wrap"}
+  v22:usize = const() {"value":4}
+  v23:usize = int.add.wrap(at,v22)
+  _ = buffer.store(out,v23,v21)
+  v24:u64 = const() {"value":40}
+  v25:u64 = int.shr.checked(value,v24)
+  v26:u8 = int.cast(v25) {"mode":"wrap"}
+  v27:usize = const() {"value":5}
+  v28:usize = int.add.wrap(at,v27)
+  _ = buffer.store(out,v28,v26)
+  v29:u64 = const() {"value":48}
+  v30:u64 = int.shr.checked(value,v29)
+  v31:u8 = int.cast(v30) {"mode":"wrap"}
+  v32:usize = const() {"value":6}
+  v33:usize = int.add.wrap(at,v32)
+  _ = buffer.store(out,v33,v31)
+  v34:u64 = const() {"value":56}
+  v35:u64 = int.shr.checked(value,v34)
+  v36:u8 = int.cast(v35) {"mode":"wrap"}
+  v37:usize = const() {"value":7}
+  v38:usize = int.add.wrap(at,v37)
+  _ = buffer.store(out,v38,v36)
+  v39:u32 = const() {"value":0}
+  ret(v39)
+end
+fn _pc_markup_emit_run(out:mutbuf,index:usize,start:usize,stop:usize,emit:bool) -> (usize) effects(read,write,trap) entry(entry)
+block entry(out:mutbuf,index:usize,start:usize,stop:usize,emit:bool)
+  v1:usize = const() {"value":1}
+  v2:usize = int.add.wrap(index,v1)
+  branch emit write(out,index,start,stop,v2) done(v2)
+block write(w_out:mutbuf,w_index:usize,w_start:usize,w_stop:usize,w_next:usize)
+  v3:usize = const() {"value":16}
+  v4:usize = int.mul.wrap(w_index,v3)
+  v5:usize = int.sub.wrap(w_stop,w_start)
+  v6:u64 = int.cast(w_start) {"mode":"wrap"}
+  v7:u32 = call(w_out,v4,v6) {"function":"_pc_text_store64"}
+  v8:usize = const() {"value":8}
+  v9:usize = int.add.wrap(v4,v8)
+  v10:u64 = int.cast(v5) {"mode":"wrap"}
+  v11:u32 = call(w_out,v9,v10) {"function":"_pc_text_store64"}
+  jump done(w_next)
+block done(d_index:usize)
+  ret(d_index)
+end
+fn _pc_markup_runs(src:readbuf,out:mutbuf,emit:bool) -> (usize) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,out:mutbuf,emit:bool)
+  v1:usize = buffer.len(src)
+  v2:usize = const() {"value":0}
+  v3:usize,v4:usize,v5:bool = call(src,v2) {"function":"_pc_markup_next_tag"}
+  v6:bool = const() {"value":false}
+  v7:bool = const() {"value":false}
+  branch v5 loop(src,out,emit,v1,v2,v2,v2,v6,v7,v3,v4) plain(out,emit,v1)
+block plain(p_out:mutbuf,p_emit:bool,p_len:usize)
+  v8:usize = const() {"value":0}
+  v9:bool = compare.eq(p_len,v8)
+  branch v9 empty() one(p_out,p_emit,p_len)
+block empty()
+  v10:usize = const() {"value":0}
+  ret(v10)
+block one(o_out:mutbuf,o_emit:bool,o_len:usize)
+  v11:usize = const() {"value":0}
+  v12:usize = const() {"value":0}
+  v13:usize = call(o_out,v11,v12,o_len,o_emit) {"function":"_pc_markup_emit_run"}
+  ret(v13)
+block loop(loop_s:readbuf,loop_out:mutbuf,loop_emit:bool,loop_n:usize,loop_at:usize,loop_group:usize,loop_count:usize,loop_have:bool,loop_last:bool,loop_tag_start:usize,loop_tag_end:usize)
+  v14:bool = compare.lt(loop_at,loop_n)
+  branch v14 token(loop_s,loop_out,loop_emit,loop_n,loop_at,loop_group,loop_count,loop_have,loop_last,loop_tag_start,loop_tag_end) finish(loop_out,loop_emit,loop_n,loop_group,loop_count,loop_have)
+block token(token_s:readbuf,token_out:mutbuf,token_emit:bool,token_n:usize,token_at:usize,token_group:usize,token_count:usize,token_have:bool,token_last:bool,token_tag_start:usize,token_tag_end:usize)
+  v15:usize = call(token_s,token_at) {"function":"_pc_text_token_end"}
+  v16:bool,v17:usize,v18:usize = call(token_s,token_at,v15,token_tag_start,token_tag_end) {"function":"_pc_markup_token_tag"}
+  v19:bool = compare.ne(token_last,v16)
+  v20:bool = bool.and(token_have,v19)
+  branch v20 boundary(token_s,token_out,token_emit,token_n,token_at,v15,token_group,token_count,v16,v17,v18) keep(token_s,token_out,token_emit,token_n,v15,token_group,token_count,v16,v17,v18)
+block boundary(b_s:readbuf,b_o:mutbuf,b_emit:bool,b_n:usize,b_at:usize,b_end:usize,b_group:usize,b_count:usize,b_tagged:bool,b_ts:usize,b_te:usize)
+  v21:usize = call(b_o,b_count,b_group,b_at,b_emit) {"function":"_pc_markup_emit_run"}
+  v22:bool = const() {"value":true}
+  jump loop(b_s,b_o,b_emit,b_n,b_end,b_at,v21,v22,b_tagged,b_ts,b_te)
+block keep(k_s:readbuf,k_o:mutbuf,k_emit:bool,k_n:usize,k_end:usize,k_group:usize,k_count:usize,k_tagged:bool,k_ts:usize,k_te:usize)
+  v23:bool = const() {"value":true}
+  jump loop(k_s,k_o,k_emit,k_n,k_end,k_group,k_count,v23,k_tagged,k_ts,k_te)
+block finish(f_out:mutbuf,f_emit:bool,f_n:usize,f_group:usize,f_count:usize,f_have:bool)
+  branch f_have last(f_out,f_emit,f_n,f_group,f_count) done(f_count)
+block last(l_out:mutbuf,l_emit:bool,l_n:usize,l_group:usize,l_count:usize)
+  v24:usize = call(l_out,l_count,l_group,l_n,l_emit) {"function":"_pc_markup_emit_run"}
+  jump done(v24)
+block done(d_count:usize)
+  ret(d_count)
+end
+fn pc_text_split_markup_runs(src:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,out:mutbuf)
+  v1:u32 = call(src) {"function":"pc_utf8_validate"}
+  v2:u32 = const() {"value":0}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 size(src,out) invalid()
+block size(s_src:readbuf,s_out:mutbuf)
+  v4:bool = const() {"value":false}
+  v5:usize = call(s_src,s_out,v4) {"function":"_pc_markup_runs"}
+  v6:usize = const() {"value":16}
+  v7:usize = int.mul.wrap(v5,v6)
+  v8:usize = buffer.len(s_out)
+  v9:bool = compare.le(v7,v8)
+  branch v9 write(s_src,s_out) small()
+block write(w_src:readbuf,w_out:mutbuf)
+  v10:bool = const() {"value":true}
+  v11:usize = call(w_src,w_out,v10) {"function":"_pc_markup_runs"}
+  v12:u32 = int.cast(v11) {"mode":"wrap"}
+  ret(v12)
+block invalid()
+  v13:u32 = const() {"value":2147483649}
+  ret(v13)
+block small()
+  v14:u32 = const() {"value":2147483650}
+  ret(v14)
+end

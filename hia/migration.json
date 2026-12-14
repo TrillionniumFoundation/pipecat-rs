@@ -4,8 +4,8 @@
   "inventory_kind": "fixed Rust source baseline plus explicit component mapping; not a completion percentage",
   "crate_count": 52,
   "complete_crates": 0,
-  "partial_crates": 4,
-  "not_started_crates": 48,
+  "partial_crates": 5,
+  "not_started_crates": 47,
   "first_party_crate_src_files": 395,
   "first_party_crate_src_lines": 155538,
   "all_tracked_rust_files": 1035,
@@ -25,7 +25,8 @@
     "pipecat-core": [
       "core/frames",
       "core/queue",
-      "core/health"
+      "core/health",
+      "core/speculation"
     ],
     "pipecat-protocol": [
       "protocol/base64",
@@ -34,12 +35,16 @@
       "protocol/json",
       "protocol/frame_encode",
       "protocol/json_value",
-      "protocol/frame_decode"
+      "protocol/frame_decode",
+      "protocol/json_string"
     ],
     "pipecat-turns": [
       "core/turn_stop",
       "turns/controller",
       "turns/start"
+    ],
+    "pipecat-text": [
+      "text/markup"
     ]
   },
   "crates": [
@@ -203,7 +208,8 @@
       "native_modules": [
         "core/frames",
         "core/queue",
-        "core/health"
+        "core/health",
+        "core/speculation"
       ],
       "whole_crate_replaced": false
     },
@@ -581,7 +587,8 @@
         "protocol/json",
         "protocol/frame_encode",
         "protocol/json_value",
-        "protocol/frame_decode"
+        "protocol/frame_decode",
+        "protocol/json_string"
       ],
       "whole_crate_replaced": false
     },
@@ -775,8 +782,10 @@
       "local_dependencies": [
         "pipecat-core"
       ],
-      "status": "NOT_STARTED",
-      "native_modules": [],
+      "status": "PARTIAL_NATIVE_COMPONENTS",
+      "native_modules": [
+        "text/markup"
+      ],
       "whole_crate_replaced": false
     },
     {

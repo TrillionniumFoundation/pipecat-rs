@@ -1,0 +1,32 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/utf8"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_text_strip_markup",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_text_strip_complete_markup",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_text_scalar_count",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_text_char_to_byte",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_text_raw_offset_after_clean_chars",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_text_split_markup_runs",
+      "max_extent": 1048576
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "borrowed_exports": [
+    {
+      "name": "speculation_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "speculation_step",
+      "max_extent": 1048576
+    }
+  ]
+}

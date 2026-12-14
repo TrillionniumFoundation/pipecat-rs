@@ -940,5 +940,281 @@ class TurnStopNativeTests(unittest.TestCase):
                     self.assertEqual(native.step(request, text), reference.step(request, text))
 
 
+class NativeSpeculation:
+    """FFI allocation/transport; every transition and decision executes in HIA."""
+    def __init__(self):
+        self.module = load_module("core/speculation")
+        self.state = Buffer(self.module.speculation_state_bytes() + 16, fill=0xA5)
+        assert self.module.speculation_init(self.state.ptr, self.state.size) == 0
+        assert self.state.bytes()[1664:] == b"\xA5" * 16
+
+    def step(self, values, records=(), *, source_bytes=None, request_bytes=None, response_size=112):
+        payload = words(values) if request_bytes is None else request_bytes
+        source_raw = words([value for record in records for value in record], len(records) * 3) if source_bytes is None else source_bytes
+        request, source = Buffer(payload), Buffer(source_raw)
+        response = Buffer(response_size, fill=0xCC)
+        result = self.module.speculation_step(request.ptr, request.size, source.ptr, source.size,
+                                               self.state.ptr, self.state.size, response.ptr, response.size)
+        assert request.bytes() == payload and source.bytes() == source_raw
+        for buffer in (request, source, self.state, response):
+            buffer.assert_canaries()
+        self.last_response = response.bytes()
+        if result:
+            assert self.last_response == b"\xCC" * response_size
+            return result, None
+        assert self.last_response[96:] == b"\xCC" * (response_size - 96)
+        assert self.state.bytes()[1664:] == b"\xA5" * 16
+        return result, struct.unpack("<12Q", self.last_response[:96])
+
+    def bind(self, *, context=123, runtime=10, index=2, epoch=4, health=(1, 0, 0), origins=()):
+        return self.step([5, 0, 0, context, runtime, index, int(epoch is not None), epoch or 0,
+                          *health, len(origins)], origins)
+
+    def confirm(self, payload=None, *, health=(1, 0, 0), observations=()):
+        return self.step([1, int(payload is not None), payload or 0, 0, 0, 0, 0, 0, *health], observations)
+
+    def effect(self, *, health=(1, 0, 0), observations=()):
+        return self.step([7, 0, 0, 0, 0, 0, 0, 0, *health], observations)
+
+
+class ReferenceSpeculation:
+    """Object model of speculation.rs; it does not use the HIA buffer layout."""
+    def __init__(self):
+        self.status = "pending"
+        self.claimed = False
+        self.context = None
+        self.admission = None
+
+    def current(self, health, observed):
+        admission = self.admission
+        if health != admission["health"]:
+            return False
+        if admission["epoch"] is None:
+            return True
+        epochs = [admission["epoch"]] + [entry[2] for entry in admission["origins"]]
+        return all(now[2] <= captured for now, captured in zip(observed, epochs))
+
+    def cancel(self):
+        changed = self.status != "cancelled"
+        self.status = "cancelled"
+        self.context = None
+        self.admission = None
+        return changed
+
+    def step(self, values, records=()):
+        request = list(values) + [0] * (12 - len(values))
+        op = request[0]
+        previous_context, previous_admission = self.context, self.admission
+        accepted = notification = False
+        if op == 1:
+            if self.status == "pending":
+                if self.admission is not None and not self.current(tuple(request[8:11]), records):
+                    notification = self.cancel()
+                else:
+                    self.context = request[2] if request[1] else None
+                    self.status = "confirmed"
+                    accepted = notification = True
+        elif op in (2, 9):
+            accepted = notification = self.cancel()
+        elif op == 3:
+            if self.status == "confirmed":
+                self.status = "released"
+                accepted = notification = True
+        elif op == 4:
+            if not self.claimed and self.status != "cancelled":
+                self.claimed = accepted = True
+        elif op == 5:
+            if self.claimed and self.admission is None and self.status != "cancelled":
+                self.admission = dict(context=request[3], runtime=request[4], index=request[5],
+                                      epoch=request[7] if request[6] else None,
+                                      health=tuple(request[8:11]), origins=list(records))
+                accepted = True
+        elif op == 6:
+            if self.status == "pending":
+                notification = self.cancel()
+            elif self.status in ("confirmed", "released"):
+                accepted = True
+        elif op == 7:
+            accepted = (self.status == "released" and self.admission is not None and
+                        self.current(tuple(request[8:11]), records) and bool(self.admission["health"][0]))
+        elif op == 8:
+            accepted = True
+        released_admission = previous_admission is not None and self.admission is None
+        released_context = previous_context is not None and self.context is None
+        response = (int(accepted), {"pending": 0, "confirmed": 1, "released": 2, "cancelled": 3}[self.status],
+                    int(self.claimed), int(self.admission is not None),
+                    self.admission["context"] if self.admission else 0,
+                    int(self.context is not None), self.context if self.context is not None else 0,
+                    int(notification), int(released_admission),
+                    previous_admission["context"] if released_admission else 0,
+                    int(released_context), previous_context if released_context else 0)
+        return 0, response
+
+
+class SpeculationNativeTests(unittest.TestCase):
+    def test_single_claim_confirmation_release_and_retained_ownership(self):
+        s = NativeSpeculation()
+        self.assertEqual(s.step([8]), (0, (1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)))
+        self.assertEqual(s.bind()[1][0], 0)
+        self.assertEqual(s.step([3])[1][0], 0)
+        self.assertEqual(s.step([4])[1][:3], (1, 0, 1))
+        self.assertEqual(s.step([4])[1][0], 0)
+        self.assertEqual(s.bind()[1][3:5], (1, 123))
+        self.assertEqual(s.bind(context=999)[1][0], 0)
+        self.assertEqual(s.confirm(44, observations=[(10, 2, 4)])[1][:8], (1, 1, 1, 1, 123, 1, 44, 1))
+        self.assertEqual(s.confirm(55)[1][0:8], (0, 1, 1, 1, 123, 1, 44, 0))
+        self.assertEqual(s.effect()[1][0], 0)
+        self.assertEqual(s.step([6])[1][0], 1)
+        self.assertEqual(s.step([3])[1][0:2], (1, 2))
+        self.assertEqual(s.effect(observations=[(10, 2, 4)])[1][0], 1)
+        self.assertEqual(s.step([2])[1], (1, 3, 1, 0, 0, 0, 0, 1, 1, 123, 1, 44))
+        for operation in (1, 2, 3, 4, 5, 6, 7, 9):
+            self.assertEqual(s.step([operation])[1][:8], (0, 3, 1, 0, 0, 0, 0, 0))
+
+    def test_confirmation_can_overtake_context_and_binding(self):
+        s = NativeSpeculation()
+        self.assertEqual(s.confirm(0)[1][5:8], (1, 0, 1))
+        self.assertEqual(s.step([3])[1][0:2], (1, 2))
+        self.assertEqual(s.effect()[1][0], 0)
+        self.assertEqual(s.step([4])[1][0], 1)
+        self.assertEqual(s.bind(epoch=None, context=0)[1][3:5], (1, 0))
+        self.assertEqual(s.effect()[1][0], 1)
+        self.assertEqual(s.step([9])[1][8:12], (1, 0, 1, 0))
+
+    def test_pending_tool_intent_withdraws_prediction_and_drop_is_terminal(self):
+        s = NativeSpeculation()
+        s.step([4]); s.bind()
+        self.assertEqual(s.step([6])[1], (0, 3, 1, 0, 0, 0, 0, 1, 1, 123, 0, 0))
+        self.assertEqual(s.confirm(99)[1][0], 0)
+        for release in (False, True):
+            s = NativeSpeculation(); s.confirm(888)
+            if release:
+                s.step([3])
+            self.assertEqual(s.step([6])[1][0], 1)
+            self.assertEqual(s.step([9])[1][10:12], (1, 888))
+            self.assertEqual(s.effect()[1][0], 0)
+
+    def test_health_generation_rechecked_at_confirmation_and_every_effect(self):
+        captured = (1, 9, 17)
+        for current in ((0, 9, 17), (1, 10, 17), (1, 9, 18)):
+            s = NativeSpeculation(); s.step([4]); s.bind(health=captured)
+            result = s.confirm(77, health=current, observations=[(10, 2, 4)])[1]
+            self.assertEqual(result, (0, 3, 1, 0, 0, 0, 0, 1, 1, 123, 0, 0))
+            s = NativeSpeculation(); s.step([4]); s.bind(health=captured)
+            s.confirm(77, health=captured, observations=[(10, 2, 4)]); s.step([3])
+            before = s.state.bytes()
+            self.assertEqual(s.effect(health=current, observations=[(10, 2, 4)])[1][0], 0)
+            self.assertEqual(s.state.bytes(), before)
+            self.assertEqual(s.effect(health=captured, observations=[(10, 2, 4)])[1][0], 1)
+        s = NativeSpeculation(); s.step([4]); s.bind(health=(0, 2, 7))
+        self.assertEqual(s.confirm(health=(0, 2, 7), observations=[(10, 2, 4)])[1][0], 1)
+        s.step([3])
+        self.assertEqual(s.effect(health=(0, 2, 7), observations=[(10, 2, 4)])[1][0], 0)
+        self.assertEqual(s.effect(health=(1, 2, 7), observations=[(10, 2, 4)])[1][0], 0)
+
+    def test_local_epoch_and_ordered_origins_including_absent_generation(self):
+        origins = [(40, 1, 8), (50, 2, 16), (40, 2, 9)]
+        current = [(10, 2, 4), *origins]
+        for stale_index in range(len(current)):
+            s = NativeSpeculation(); s.step([4]); s.bind(origins=origins)
+            changed = list(current)
+            runtime, node, epoch = changed[stale_index]
+            changed[stale_index] = (runtime, node, epoch + 1)
+            self.assertEqual(s.confirm(observations=changed)[1][:2], (0, 3))
+        s = NativeSpeculation(); s.step([4]); s.bind(origins=origins)
+        self.assertEqual(s.confirm(observations=current)[1][0], 1)
+        s.step([3])
+        self.assertEqual(s.effect(observations=current)[1][0], 1)
+        before = s.state.bytes()
+        bad = current[:-1] + [(40, 2, 10)]
+        self.assertEqual(s.effect(observations=bad)[1][:2], (0, 2))
+        self.assertEqual(s.state.bytes(), before)
+        # source_is_stale(None) deliberately ignores inherited epochs too.
+        s = NativeSpeculation(); s.step([4]); s.bind(epoch=None, origins=origins)
+        self.assertEqual(s.confirm(observations=[])[1][0], 1)
+        s.step([3])
+        self.assertEqual(s.effect(observations=[])[1][0], 1)
+
+    def test_shared_native_handle_preserves_single_inference_claim(self):
+        first = NativeSpeculation()
+        second = object.__new__(NativeSpeculation)
+        second.module, second.state = first.module, first.state
+        self.assertEqual(first.step([4])[1][0], 1)
+        self.assertEqual(second.step([4])[1][0], 0)
+        second.confirm(101)
+        self.assertEqual(first.step([8])[1][5:7], (1, 101))
+        self.assertEqual(second.step([9])[1][1], 3)
+        self.assertEqual(first.confirm(102)[1][0], 0)
+
+    def test_sixty_four_origins_and_full_width_epochs(self):
+        origins = [(i + 100, i, U64_MAX - i) for i in range(64)]
+        observations = [(U64_MAX, U64_MAX, U64_MAX), *origins]
+        s = NativeSpeculation(); s.step([4])
+        s.bind(runtime=U64_MAX, index=U64_MAX, epoch=U64_MAX,
+               context=U64_MAX, health=(1, U64_MAX, U64_MAX), origins=origins)
+        self.assertEqual(s.confirm(U64_MAX, health=(1, U64_MAX, U64_MAX), observations=observations)[1][0], 1)
+        s.step([3])
+        self.assertEqual(s.effect(health=(1, U64_MAX, U64_MAX), observations=observations)[1][0], 1)
+        self.assertEqual(s.step([2])[1][8:12], (1, U64_MAX, 1, U64_MAX))
+
+    def test_bad_requests_observation_identity_and_state_preserve_all_bytes(self):
+        s = NativeSpeculation(); s.step([4]); s.bind(origins=[(30, 4, 19)])
+        before = s.state.bytes()
+        invalid_requests = ([0], [10], [1, 2], [7, 0, 0, 0, 0, 0, 0, 0, 2],
+                            [5, 0, 0, 0, 0, 0, 2], [5, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 65])
+        for request in invalid_requests:
+            self.assertEqual(s.step(request)[0], 4)
+            self.assertEqual(s.state.bytes(), before)
+        for observations in ([], [(10, 2, 4)], [(11, 2, 4), (30, 4, 19)],
+                             [(10, 2, 4), (31, 4, 19)], [(10, 2, 4), (30, 5, 19)]):
+            self.assertEqual(s.confirm(health=(1, 0, 0), observations=observations)[0], 4)
+            self.assertEqual(s.state.bytes(), before)
+        self.assertEqual(s.step([8], response_size=95)[0], 4)
+        self.assertEqual(s.step([8], request_bytes=b'\0' * 95)[0], 4)
+        for word, value in ((0, 0), (1, 4), (2, 2), (3, 2), (4, 2), (9, 2), (11, 2), (14, 65), (2, 0), (1, 3), (4, 1)):
+            damaged = bytearray(before)
+            struct.pack_into('<Q', damaged, word * 8, value)
+            s.state = Buffer(damaged)
+            self.assertEqual(s.step([8])[0], 5)
+            self.assertEqual(s.state.bytes(), bytes(damaged))
+        s.state = Buffer(before)
+        module = s.module
+        small = Buffer(1663, fill=0xA5)
+        self.assertEqual(module.speculation_init(small.ptr, small.size), 4)
+        self.assertEqual(small.bytes(), b'\xA5' * 1663)
+
+    def test_randomized_admission_and_owner_lifetimes(self):
+        rng = random.Random(0x53504543)
+        total = 0
+        for session in range(160):
+            native, model = NativeSpeculation(), ReferenceSpeculation()
+            health = (rng.randrange(2), rng.getrandbits(8), rng.getrandbits(8))
+            for _ in range(50):
+                op = rng.choices(range(1, 10), (12, 1, 12, 15, 16, 2, 20, 10, 1))[0]
+                if rng.randrange(10) == 0:
+                    field = rng.randrange(3)
+                    changed = list(health)
+                    changed[field] = 1 - changed[field] if field == 0 else changed[field] + 1
+                    health = tuple(changed)
+                request = [op, rng.randrange(2), rng.getrandbits(64), 0, 0, 0, 0, 0, *health, 0]
+                records = []
+                if op == 5:
+                    origins = [(rng.randrange(20), rng.randrange(4), rng.randrange(50)) for _ in range(rng.randrange(6))]
+                    request[3:8] = [rng.getrandbits(64), rng.randrange(20), rng.randrange(4), rng.randrange(2), rng.randrange(50)]
+                    request[11] = len(origins)
+                    records = origins
+                elif model.admission is not None:
+                    admission = model.admission
+                    records = [(admission['runtime'], admission['index'], admission['epoch'] or 0), *admission['origins']]
+                    if records and rng.randrange(4) == 0:
+                        at = rng.randrange(len(records))
+                        r, n, epoch = records[at]
+                        records[at] = (r, n, epoch + 1)
+                with self.subTest(session=session, operation=total):
+                    self.assertEqual(native.step(request, records), model.step(request, records))
+                total += 1
+        self.assertEqual(total, 8000)
+
+
 if __name__ == "__main__":
     unittest.main()
