@@ -51,7 +51,8 @@
       "protocol/telephony_control",
       "protocol/telephony_audio",
       "protocol/telephony_parse",
-      "protocol/telephony_receive"
+      "protocol/telephony_receive",
+      "protocol/audiohook_position"
     ],
     "pipecat-turns": [
       "core/turn_stop",
@@ -624,7 +625,8 @@
         "protocol/telephony_control",
         "protocol/telephony_audio",
         "protocol/telephony_parse",
-        "protocol/telephony_receive"
+        "protocol/telephony_receive",
+        "protocol/audiohook_position"
       ],
       "whole_crate_replaced": false
     },
@@ -1062,6 +1064,7 @@
     "runtime/payload_arena"
   ],
   "native_numeric_components": [
-    "numeric/float64_ops"
+    "numeric/float64_ops",
+    "numeric/decimal64"
   ]
 }

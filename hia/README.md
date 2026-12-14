@@ -40,7 +40,8 @@ Tests compile sources and execute the emitted libraries.
   provider-specific [clear/mark](docs/telephony_control.md) and
   [audio encoding](docs/telephony_audio.md), plus all five providers'
   [borrowed incoming event schemas](docs/telephony_parse.md) and the
-  [atomic receive owner](docs/telephony_receive.md).
+  [atomic receive owner](docs/telephony_receive.md), plus
+  exact [AudioHook position fields](docs/audiohook_position.md).
 - [`core/`](core/README.md): all 179 frame classifications, synchronous queue,
   interruption epochs, health state and ordered turn-stop policy components,
   plus [composition membership](docs/pipeline_lifecycle.md) and the
@@ -58,7 +59,8 @@ Tests compile sources and execute the emitted libraries.
   plus a [native immutable payload arena](docs/payload_arena.md) with references
   and separately retained I/O leases.
 - `numeric/`: integer-only [binary64 operations](docs/float64_ops.md), including
-  nearest-even arithmetic, saturating integer conversion and comparison.
+  nearest-even arithmetic, saturating integer conversion and comparison, plus
+  [finite decimal parsing](docs/decimal64.md) with exact rounding.
 - [`text/`](text/README.md): fragment and complete markup handling, original
   text-run grouping and Unicode scalar cursor operations.
 

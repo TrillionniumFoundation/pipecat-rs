@@ -1,0 +1,9 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "borrowed_exports": [
+    {
+      "name": "pc_decimal64_parse",
+      "max_extent": 1048576
+    }
+  ]
+}
