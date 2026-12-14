@@ -29,7 +29,8 @@ Tests compile sources and execute the emitted libraries.
   PCM WAV handling, bounded streaming reblocking and
   [streaming windowed-sinc resampling](audio/SINC.md), plus exact-operation-order
   [binary64 exponential smoothing](docs/smoothing.md) and bounded native
-  [DTMF keypad/tone synthesis](docs/dtmf.md).
+  [DTMF keypad/tone synthesis](docs/dtmf.md), plus mean-removed RMS
+  [default onset detection and its prepared kernel](docs/onset.md).
 - `protocol/`: Base64, UTF-8, protobuf wire traversal, JSON tokenization and
   [default-serde numeric admission](docs/json_value.md), plus all five borrowed
   Frame [encoders](docs/frame_encode.md) and [decoders](docs/frame_decode.md),

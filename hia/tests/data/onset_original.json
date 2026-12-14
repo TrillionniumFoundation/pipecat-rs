@@ -1,0 +1,2951 @@
+{
+  "adapter_sha256": "3917176faf7e39ec97871771388bfedfcedb2de2af37aee14ef665c23a75cda2",
+  "builder_sha256": "351cc167cbc34479091e02f758303e34f9633309debda220e75a32ae96167a4d",
+  "cases": [
+    {
+      "channels": 1,
+      "expected": {
+        "index": 7936,
+        "status": 0
+      },
+      "id": "numpy-0",
+      "input_sha256": "6f98ff4cafef4b16dcecf2d9831a55825d9af831bbc1502a81bad7b5bf851aea",
+      "legacy_expected": 7936,
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "id": "numpy-1",
+      "input_sha256": "99f5a93b4bc8a99dc9ed6e1139ae33b83e1b8a51745fb61e3d8d2f7e4a20a75b",
+      "legacy_expected": 0,
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "numpy-2",
+      "input_sha256": "e9a15a094703faaea3fdf53af7e04da21717008ab4bb228799712b2fced03c65",
+      "legacy_expected": null,
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "numpy-3",
+      "input_sha256": "044db23c1da4144d2701764ef19e110b32ba9d407b9579780b4cdc22aa8432b9",
+      "legacy_expected": null,
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "numpy-4",
+      "input_sha256": "233850d6898c2a8ec6814c148244b4df19cfe2af22d49fdaa6d25043c142ec29",
+      "legacy_expected": null,
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "numpy-5",
+      "input_sha256": "4244fdf03cd95931da97dbd7d512283fb26cf3d85e434d5468295a4ea9d7ed0b",
+      "legacy_expected": null,
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 3936,
+        "status": 0
+      },
+      "id": "numpy-6",
+      "input_sha256": "40e002e64924f781cac1711c5a92827ba09d09104da542facb9fbfe46ee7bfd1",
+      "legacy_expected": 3936,
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": 1536,
+        "status": 0
+      },
+      "id": "numpy-7",
+      "input_sha256": "afc14060eded39a1f10e14522b6746950344810055ac24644dc2da3806e81c16",
+      "legacy_expected": 1536,
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "numpy-8",
+      "input_sha256": "05710216872b982efb2949640d8fd6608f7bd6b9cca74b69ba54af355c7ecef1",
+      "legacy_expected": null,
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 1536,
+        "status": 0
+      },
+      "id": "numpy-9",
+      "input_sha256": "a7242de28745755c04ce8d32eea1ec68f4a39aa7d84b95413dd75792d595428b",
+      "legacy_expected": 1536,
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "default-rate-1",
+      "input_sha256": "b75885dda5c5d6a49f09e2ceab05550d2f74492e147b9123776ef48060d41edc",
+      "mode": "default",
+      "rate": 1
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "default-rate-49",
+      "input_sha256": "5046ff0a2372bb9e235e2f9bbd93755e8478f6cf14850750cb225cf7702a86b2",
+      "mode": "default",
+      "rate": 49
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "default-rate-50",
+      "input_sha256": "4c2382356ddb7fc529a44390181ee1b7b731fd06dd7d42f9805aa889caf731d1",
+      "mode": "default",
+      "rate": 50
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "default-rate-51",
+      "input_sha256": "b75885dda5c5d6a49f09e2ceab05550d2f74492e147b9123776ef48060d41edc",
+      "mode": "default",
+      "rate": 51
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "default-rate-99",
+      "input_sha256": "5046ff0a2372bb9e235e2f9bbd93755e8478f6cf14850750cb225cf7702a86b2",
+      "mode": "default",
+      "rate": 99
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "default-rate-100",
+      "input_sha256": "4c2382356ddb7fc529a44390181ee1b7b731fd06dd7d42f9805aa889caf731d1",
+      "mode": "default",
+      "rate": 100
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "default-rate-149",
+      "input_sha256": "b75885dda5c5d6a49f09e2ceab05550d2f74492e147b9123776ef48060d41edc",
+      "mode": "default",
+      "rate": 149
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": 1,
+        "status": 0
+      },
+      "id": "default-rate-150",
+      "input_sha256": "7e7001da7df632015ee0a83d2f0b730d4882c9190e2f3b416467190bc26e47da",
+      "mode": "default",
+      "rate": 150
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": 1,
+        "status": 0
+      },
+      "id": "default-rate-199",
+      "input_sha256": "f471e73c14d698ce9392e371d1cf24a820a5220b5fc37ae09b9fe70e34d69dbc",
+      "mode": "default",
+      "rate": 199
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 1,
+        "status": 0
+      },
+      "id": "default-rate-250",
+      "input_sha256": "247f735db477f33010c15431390cc65b2463cf37f16dac73cc7a19bf38cbcce6",
+      "mode": "default",
+      "rate": 250
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "id": "default-rate-499",
+      "input_sha256": "ca74482143535055aa3100a3f3947fde0347dc61bae39b0d63c5623f34628553",
+      "mode": "default",
+      "rate": 499
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "id": "default-rate-500",
+      "input_sha256": "4fdb7241f9bdb4e41f017d9ed4aff34aa94115b2ed14c422fe0ff932e3c96bb7",
+      "mode": "default",
+      "rate": 500
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "id": "default-rate-501",
+      "input_sha256": "c910534a62cbe54cd7af72992c770d0b995a4812bea74015315462d86d039e83",
+      "mode": "default",
+      "rate": 501
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "id": "default-rate-999",
+      "input_sha256": "39839be011be456090d8b04ead118c7fe1c530c12c0d780cf1ee02c735770adb",
+      "mode": "default",
+      "rate": 999
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "id": "default-rate-1000",
+      "input_sha256": "5526d23cc6b2c1ba10d6534d49cdefc7bfb9a29f7e85d91a4ec3bc5dde1eae33",
+      "mode": "default",
+      "rate": 1000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "id": "default-rate-1499",
+      "input_sha256": "128078580cc37380f8b24e0c75cbdbad6a924e2b033d436c8536a8323a4671b8",
+      "mode": "default",
+      "rate": 1499
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "id": "default-rate-1500",
+      "input_sha256": "43a51c178bcffcdf0e580c6e23c2b0a7e6f7ed31ef352e1e8b0d24fd431a18f5",
+      "mode": "default",
+      "rate": 1500
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "id": "default-rate-1501",
+      "input_sha256": "02f46f2d296e5cd8cfbefe9b63b6ea91b4c8505d27b58144f1d1bc83949deb36",
+      "mode": "default",
+      "rate": 1501
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "id": "default-rate-7999",
+      "input_sha256": "8669b9f096689b7de0a082ac355f92dfd55e4459acf774ff85beccfa3f4d2f63",
+      "mode": "default",
+      "rate": 7999
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "id": "default-rate-8000",
+      "input_sha256": "c94a7e30c2d0459330c6579e18386e9578fff4e0b89026e70215bdbf667cf9a9",
+      "mode": "default",
+      "rate": 8000
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "id": "default-rate-8001",
+      "input_sha256": "7fdceb2c9d16851f2e2ef5be0fe10b70d4876a1431b1b93ecd3d50994c53c09f",
+      "mode": "default",
+      "rate": 8001
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "id": "default-rate-11025",
+      "input_sha256": "490fa05dde197230d9893a49391e37b198582eacf53f03ab2449e873ec93246e",
+      "mode": "default",
+      "rate": 11025
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "id": "default-rate-16000",
+      "input_sha256": "9abb94125ff13f2a4b607e4bc4e66119987290dbe592dc308b18bf95176c22ad",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "id": "default-rate-44100",
+      "input_sha256": "a3235f4d1a24efa6c444bd0b9828eedc246347bc28cce21897ddb61bb1008430",
+      "mode": "default",
+      "rate": 44100
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "id": "default-rate-48000",
+      "input_sha256": "484e87423d79ab662b704caf95203558c9e5e726fbec0d513ed059bee46b28f3",
+      "mode": "default",
+      "rate": 48000
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "id": "default-rate-96000",
+      "input_sha256": "a15f3da59a55acdba637b7edc951256f518406de2a76dec4e32ffed4c0ec0a2a",
+      "mode": "default",
+      "rate": 96000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "default-threshold-0-0",
+      "input_sha256": "2f7eaacf490839d9c603736149286272aea4df46c0daf58f0c70062041c68230",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "default-threshold-0-321",
+      "input_sha256": "73adebc53ec1d62b88ec63c29c2e8b9824615c9080b8039138446904a4436da3",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "default-threshold-1-0",
+      "input_sha256": "c76f7e3a9e25401bb4c9e89ee952aba25e2b34634ed7977056f0af6f44532a7b",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "default-threshold-1-321",
+      "input_sha256": "5e748b303a836f473088d99bc1025db39051f140b3f78dceea99313ef22d0d2b",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "default-threshold-300-0",
+      "input_sha256": "d333d74a6fd70be44cc038786df0d7acc242a6f1e2ea9cf2d969e8801a754f0b",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "default-threshold-300-321",
+      "input_sha256": "ca8cf719b347425183b35bbe228024aa97da361124415fabfa1cb880e66183af",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "default-threshold-327-0",
+      "input_sha256": "151d52ebf4a4370987c73e0ffe69e6d542fa594105ca3f78064e6234d0aaab41",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "default-threshold-327-321",
+      "input_sha256": "98d4e6ae76c07987a6af0419ab1dfe736de9037d35b46adca538e2d277006980",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 80,
+        "status": 0
+      },
+      "id": "default-threshold-328-0",
+      "input_sha256": "5e47ff3334e7e1049bd50b607fb2872d9f326905fe4ebf745c6ca9f2b0a48ea0",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 416,
+        "status": 0
+      },
+      "id": "default-threshold-328-321",
+      "input_sha256": "5dfec05516982fb6296abe6e0e112049891ca78336cb77bd9719a484f8b331ca",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 80,
+        "status": 0
+      },
+      "id": "default-threshold-329-0",
+      "input_sha256": "2a74bbfb45201e491f945e3011eb71cdd83f46ef675bcde8fe5ea0c5c1e7f1d5",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 400,
+        "status": 0
+      },
+      "id": "default-threshold-329-321",
+      "input_sha256": "ed6f03f51701f69e420cd99f330517a87d353f458464a44f89edb199fce0bc16",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "id": "default-threshold-500-0",
+      "input_sha256": "7c857e7b000abb4c5819d7098b168f69e3e4eb6157ad5f9bcff941d67c4be752",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 320,
+        "status": 0
+      },
+      "id": "default-threshold-500-321",
+      "input_sha256": "722b39dfe7ffa0f1904ababc35a0b705612b3818c39ca0770ccdeca2d81059e9",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "id": "default-threshold-16000-0",
+      "input_sha256": "716c0aa9b52af2aa574986cdf142e39d437f70324ffcf562b4e211d0936a9f79",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 256,
+        "status": 0
+      },
+      "id": "default-threshold-16000-321",
+      "input_sha256": "407ae43516d8d0a50453ab4de9596a1906ab2271c5da387f2b53f9c342435cd0",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "id": "default-threshold-32767-0",
+      "input_sha256": "248fd00a372baac0d4883e61e3d34c87026a612e9a33e40a936f62366d43a110",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 256,
+        "status": 0
+      },
+      "id": "default-threshold-32767-321",
+      "input_sha256": "f70135b27ffc2d50da4406cf5ef19311c0f200333f6adf27888e687ca3a8f15b",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "default-dc",
+      "input_sha256": "af49dad333b5dc6579cb3aa99dc844248029ea4b0f57f966620f27d561eef1e5",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "default-cancel-stereo",
+      "input_sha256": "6b80d43bb25ef7a6026017058e9da1f64590fba8a7e3ba423735b43be258d553",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 0,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "admission-0",
+      "input_sha256": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89",
+      "mode": "default",
+      "rate": 0
+    },
+    {
+      "channels": 65535,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "admission-1",
+      "input_sha256": "e840723f7901baf63bb89c6a95133e00c04e186487511bd3de638bcc27dde064",
+      "mode": "default",
+      "rate": 0
+    },
+    {
+      "channels": 0,
+      "expected": {
+        "index": null,
+        "status": 2147483649
+      },
+      "id": "admission-2",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 32768,
+      "expected": {
+        "index": null,
+        "status": 2147483649
+      },
+      "id": "admission-3",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 65535,
+      "expected": {
+        "index": null,
+        "status": 2147483649
+      },
+      "id": "admission-4",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "admission-5",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "admission-6",
+      "input_sha256": "377a23f52c6b357696238c3318f677a082dd3430bb6691042bd550a5cda28ebb",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "admission-7",
+      "input_sha256": "cd00e292c5970d3c5e2f0ffa5171e555bc46bfc4faddfb4a418b6840b86e79a3",
+      "mode": "default",
+      "rate": 4294967295
+    },
+    {
+      "channels": 32767,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "id": "admission-8",
+      "input_sha256": "51a25afc0d95ad0976962087b95073ff571e494cf8c1ea80c963583804ac4a84",
+      "mode": "default",
+      "rate": 16000
+    },
+    {
+      "channels": 7,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "frame": 7,
+      "gate_bits": 4547007122018943789,
+      "hop": 7,
+      "id": "config-random-0",
+      "input_sha256": "4aa232835c20f73b4c79c8d304c896425f69372196169e35286ef58c8f6b9e91",
+      "minimum": 1,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13858701953325858816
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "frame": 15,
+      "gate_bits": 0,
+      "hop": 2,
+      "id": "config-random-1",
+      "input_sha256": "f3dfe2cafcb715013d4b9790268a9137ad5eb75012ba053a0f05829fdc8f3ff3",
+      "minimum": 8,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13890095209322119168
+    },
+    {
+      "channels": 7,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "frame": 7,
+      "gate_bits": 4547007122018943789,
+      "hop": 1,
+      "id": "config-random-2",
+      "input_sha256": "5813eea688596e3271098c26aed692be6ca8eda0bde133acee68649a7f114bc4",
+      "minimum": 2,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13858701953325858816
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "frame": 8,
+      "gate_bits": 0,
+      "hop": 12,
+      "id": "config-random-3",
+      "input_sha256": "9461115e84ea9325d5a0d49276434259c6bfd4bd153ad1bb7507b8b49e45d64f",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13890095209322119168
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 4,
+      "gate_bits": 4607182418800017408,
+      "hop": 1,
+      "id": "config-random-4",
+      "input_sha256": "923d4e18eb579cbea121d815d8b8b8501cb3c6fdd775fba2e844553dc86a366e",
+      "minimum": 8,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 0
+    },
+    {
+      "channels": 7,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 16,
+      "gate_bits": 4621819117588971520,
+      "hop": 1,
+      "id": "config-random-5",
+      "input_sha256": "a649b0776a325cc2187c9874375eb02f60e662b0e6ee10b5c2af1e5c1d179b2f",
+      "minimum": 1,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 4626322717216342016
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 1,
+      "gate_bits": 0,
+      "hop": 2,
+      "id": "config-random-6",
+      "input_sha256": "af81a175f021d31c197a15bdd5be12530a41f1692a99ca856b93ed6894c89a08",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13890095209322119168
+    },
+    {
+      "channels": 4,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 3,
+      "gate_bits": 4602689512822489682,
+      "hop": 3,
+      "id": "config-random-7",
+      "input_sha256": "4609743b03188854adccbb61a452a3a304a1d201f273b54b6b9b5abe603c0aea",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13841813454723219456
+    },
+    {
+      "channels": 7,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 3,
+      "gate_bits": 4602689512822489682,
+      "hop": 2,
+      "id": "config-random-8",
+      "input_sha256": "fb993348329310c1a39c605e24c6d6be6b5c4bbcc7f12f8446ce8c0b06c52822",
+      "minimum": 1,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13841813454723219456
+    },
+    {
+      "channels": 7,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 8,
+      "gate_bits": 4602689512822489682,
+      "hop": 12,
+      "id": "config-random-9",
+      "input_sha256": "6197d9a6eff66798474287fbd3a33a4b5bb4636de07c0a797da80fe5df158e87",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13841813454723219456
+    },
+    {
+      "channels": 7,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 8,
+      "gate_bits": 9218868437227405312,
+      "hop": 7,
+      "id": "config-random-10",
+      "input_sha256": "423b284371d6a4a7865fc7afebde412942b6f5c690250c923c1c5615caebc4b2",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 4666723172467343360
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 7,
+        "status": 0
+      },
+      "frame": 4,
+      "gate_bits": 4602689512822489682,
+      "hop": 7,
+      "id": "config-random-11",
+      "input_sha256": "1b73eac0442272e3fecae238594b51f097a1e8075180182c4456efa85e489a27",
+      "minimum": 2,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13841813454723219456
+    },
+    {
+      "channels": 4,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 2,
+      "gate_bits": 4621819117588971520,
+      "hop": 12,
+      "id": "config-random-12",
+      "input_sha256": "2354b75df95d33df94ceca96fa4004ee3772fdbbb8d5bbeebe6bf001bf1a0b3e",
+      "minimum": 1,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 4626322717216342016
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "frame": 15,
+      "gate_bits": 0,
+      "hop": 3,
+      "id": "config-random-13",
+      "input_sha256": "3fd874bd88000b264d78ecb9d5080172a4106a7f02fca56a1fc577c5cd35c2a7",
+      "minimum": 8,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13890095209322119168
+    },
+    {
+      "channels": 4,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 15,
+      "gate_bits": 4602689512822489682,
+      "hop": 1,
+      "id": "config-random-14",
+      "input_sha256": "a9d19c423e6f8dec796cb2a89aa47c94fa2997895e6f3e63213b146cbbe5956a",
+      "minimum": 1,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13841813454723219456
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "frame": 31,
+      "gate_bits": 4547007122018943789,
+      "hop": 1,
+      "id": "config-random-15",
+      "input_sha256": "fe1a03d864cc6cd29c2526090b8c28bbb92d3fcd230b8ae25ae3aa99961ba104",
+      "minimum": 2,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13858701953325858816
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "frame": 15,
+      "gate_bits": 4547007122018943789,
+      "hop": 1,
+      "id": "config-random-16",
+      "input_sha256": "94414e99babac39558e5c72ce9e393fb7da5cb230dae91fc6b943ec7b9c4405c",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13858701953325858816
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "frame": 15,
+      "gate_bits": 4547007122018943789,
+      "hop": 1,
+      "id": "config-random-17",
+      "input_sha256": "638dab51f780906d3ef5fcffee56fd6a12edccf6bed6175cc718c42ea1a7f051",
+      "minimum": 8,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13858701953325858816
+    },
+    {
+      "channels": 7,
+      "expected": {
+        "index": 1,
+        "status": 0
+      },
+      "frame": 2,
+      "gate_bits": 4547007122018943789,
+      "hop": 1,
+      "id": "config-random-18",
+      "input_sha256": "515b79d2c140ea4a05f5440ba3e8eb4e8f5e8e82eac3c4e258b485f242b74a74",
+      "minimum": 8,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13858701953325858816
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 7,
+      "gate_bits": 9218868437227405312,
+      "hop": 3,
+      "id": "config-random-19",
+      "input_sha256": "cc939c005f687030a03bfc3090999838fa681f055b73d7775f6e7795fade7721",
+      "minimum": 8,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 4666723172467343360
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "frame": 4,
+      "gate_bits": 0,
+      "hop": 3,
+      "id": "config-random-20",
+      "input_sha256": "3ed6b8ee322e8a7a2304ad575316232bad9765806cd8c36a93a17fa98dd6cc24",
+      "minimum": 1,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13890095209322119168
+    },
+    {
+      "channels": 4,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 31,
+      "gate_bits": 4607182418800017408,
+      "hop": 12,
+      "id": "config-random-21",
+      "input_sha256": "a7e1b4eab827640777de8b509de232c9619f4b4a1072bfac1c6db6af4fe9fa21",
+      "minimum": 8,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 0
+    },
+    {
+      "channels": 4,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 4,
+      "gate_bits": 4602689512822489682,
+      "hop": 1,
+      "id": "config-random-22",
+      "input_sha256": "e464dc886d1eb1507331a2aa54af3817414f718124354299c5a39ff1969fddb7",
+      "minimum": 2,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13841813454723219456
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 31,
+      "gate_bits": 4602689512822489682,
+      "hop": 7,
+      "id": "config-random-23",
+      "input_sha256": "70e732b53a04fe7d3345ad5a9875ed02a80233f6104d90ae697d0838bb1decd3",
+      "minimum": 1,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13841813454723219456
+    },
+    {
+      "channels": 7,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 1,
+      "gate_bits": 4547007122018943789,
+      "hop": 12,
+      "id": "config-random-24",
+      "input_sha256": "373629eb61460c44d9cc5b15b258cf82c61348e7e914cd8b10e6d6878bf2fda8",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13858701953325858816
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 1,
+      "gate_bits": 0,
+      "hop": 3,
+      "id": "config-random-25",
+      "input_sha256": "44d36f9d79cbbf4daaefd0116edfa07ff750105c6fb6062b8ef7068bce7ebf76",
+      "minimum": 1,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13890095209322119168
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 3,
+      "gate_bits": 9218868437227405312,
+      "hop": 7,
+      "id": "config-random-26",
+      "input_sha256": "4d664370e6082b8a7d8856ee580cf1b64bbcac8e9547d894413e8e032db12253",
+      "minimum": 8,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 4666723172467343360
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 8,
+      "gate_bits": 4607182418800017408,
+      "hop": 12,
+      "id": "config-random-27",
+      "input_sha256": "fc9b4a4d2d87f6f4b60ebe2dd17666fe743d08a7b08c869ade540076cfd7179e",
+      "minimum": 2,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 0
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 4,
+      "gate_bits": 4607182418800017408,
+      "hop": 3,
+      "id": "config-random-28",
+      "input_sha256": "ce4ea4360d779c15f4965730632735fe155dfa01a94c76cf00ff26c5c5953811",
+      "minimum": 2,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 0
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 4,
+      "gate_bits": 4547007122018943789,
+      "hop": 3,
+      "id": "config-random-29",
+      "input_sha256": "e14738dde7219d2918c3881f6f26f5789c5edb7f548f1696a18e201eb0369754",
+      "minimum": 1,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13858701953325858816
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 7,
+      "gate_bits": 4547007122018943789,
+      "hop": 12,
+      "id": "config-random-30",
+      "input_sha256": "ea7bf8b1b7581c5bca396aa24d15fce4feb6be03b9873a3316e9027238bec605",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13858701953325858816
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 3,
+      "gate_bits": 9218868437227405312,
+      "hop": 7,
+      "id": "config-random-31",
+      "input_sha256": "b4b66961a06c52749baa9227e94a48cf53704f90f4337aabb243bc0fb0469ea7",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 4666723172467343360
+    },
+    {
+      "channels": 4,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 15,
+      "gate_bits": 4607182418800017408,
+      "hop": 12,
+      "id": "config-random-32",
+      "input_sha256": "81dab967944a1f861e992feb03d5100ad55441e3bf8fa73c1773d7584bea6f8a",
+      "minimum": 2,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 0
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 4,
+      "gate_bits": 4607182418800017408,
+      "hop": 12,
+      "id": "config-random-33",
+      "input_sha256": "5cec7522e6304b840df781910d2d7192b96d367d85584a249f5df74baa7157ea",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 0
+    },
+    {
+      "channels": 4,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 16,
+      "gate_bits": 4607182418800017408,
+      "hop": 3,
+      "id": "config-random-34",
+      "input_sha256": "e22efbf3ff5a638609504207f87f507863af4ead4d35dbdcd90614b7d4afd9be",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 0
+    },
+    {
+      "channels": 4,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 31,
+      "gate_bits": 4621819117588971520,
+      "hop": 3,
+      "id": "config-random-35",
+      "input_sha256": "b60d38ff251a95e9dd36fa67cccebfd81e72d14b19af502cc1e71aad906e6dc6",
+      "minimum": 1,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 4626322717216342016
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 2,
+      "gate_bits": 4547007122018943789,
+      "hop": 12,
+      "id": "config-random-36",
+      "input_sha256": "1dfb94794007fa6aa7368c23346c7b78705b324a5e26fff2a24c6c208a9e1db8",
+      "minimum": 2,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13858701953325858816
+    },
+    {
+      "channels": 4,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 2,
+      "gate_bits": 0,
+      "hop": 12,
+      "id": "config-random-37",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "minimum": 1,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13890095209322119168
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 31,
+      "gate_bits": 4547007122018943789,
+      "hop": 1,
+      "id": "config-random-38",
+      "input_sha256": "36203d6a5709286b95fcdc37d25c31b4a3ca1dea4b163dc2f7e9c84c52c59d78",
+      "minimum": 2,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13858701953325858816
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 4,
+      "gate_bits": 9218868437227405312,
+      "hop": 2,
+      "id": "config-random-39",
+      "input_sha256": "5c5c0785a7258c3e7535e572312093138c1803c428f8757d41f642eeea3175d3",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 4666723172467343360
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 15,
+      "gate_bits": 4607182418800017408,
+      "hop": 1,
+      "id": "config-random-40",
+      "input_sha256": "05fcf7e658dadf3f85bf071bd97bf6b92f17f69370346c0e8013a2aa02b79077",
+      "minimum": 2,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 0
+    },
+    {
+      "channels": 4,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 8,
+      "gate_bits": 4621819117588971520,
+      "hop": 12,
+      "id": "config-random-41",
+      "input_sha256": "14f424d247f9a20a86b939e332ed84083adac0db4253f4ab950245abbc6a838d",
+      "minimum": 2,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 4626322717216342016
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 3,
+      "gate_bits": 4591870180066957722,
+      "hop": 2,
+      "id": "config-random-42",
+      "input_sha256": "8c75a0d7c761b29716c2fbc4f80674726e4c792e1746699a8760c7f745b5dce8",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13849694754071117824
+    },
+    {
+      "channels": 7,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "frame": 16,
+      "gate_bits": 4591870180066957722,
+      "hop": 2,
+      "id": "config-random-43",
+      "input_sha256": "740e9b412d81e16b76e1571de14e908c45e261022c24fd5584d7fa346b693b16",
+      "minimum": 2,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13849694754071117824
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 16,
+      "gate_bits": 4607182418800017408,
+      "hop": 2,
+      "id": "config-random-44",
+      "input_sha256": "dd4ff8d0d5094c25f00da595634cbb087e01b46ce164d6bd76f4b4e527046822",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 0
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 15,
+      "gate_bits": 0,
+      "hop": 7,
+      "id": "config-random-45",
+      "input_sha256": "a0b4836e6d70a286343b64c23565294d76fe48dceef964c73918c480ad664dc4",
+      "minimum": 2,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13890095209322119168
+    },
+    {
+      "channels": 4,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 15,
+      "gate_bits": 4602689512822489682,
+      "hop": 1,
+      "id": "config-random-46",
+      "input_sha256": "7c897080cba059e2fb32c7b1e24bd9145a08d82381a7d4ee320512de27441529",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13841813454723219456
+    },
+    {
+      "channels": 7,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 16,
+      "gate_bits": 9218868437227405312,
+      "hop": 2,
+      "id": "config-random-47",
+      "input_sha256": "921631ef9d405d6bdc45a63373edf02711e732c047be48d3806974f2bad64c3a",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 4666723172467343360
+    },
+    {
+      "channels": 4,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 31,
+      "gate_bits": 9218868437227405312,
+      "hop": 2,
+      "id": "config-random-48",
+      "input_sha256": "2afcad5f5602fb1d77cf4bad8c23efd4d17af08d9f00339dfb8fdfee5ab74b74",
+      "minimum": 1,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 4666723172467343360
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 2,
+      "gate_bits": 4607182418800017408,
+      "hop": 7,
+      "id": "config-random-49",
+      "input_sha256": "9587dbee150f46686874cdb0ff7fa0bd7c4c6857b164d8a50948485ba153dbf6",
+      "minimum": 2,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 0
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 8,
+      "gate_bits": 4547007122018943789,
+      "hop": 12,
+      "id": "config-random-50",
+      "input_sha256": "33b1eed19def00ab2a7f862ffbde4926a629f731411b9f34f7b867779dbd1713",
+      "minimum": 8,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13858701953325858816
+    },
+    {
+      "channels": 4,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 7,
+      "gate_bits": 4576918229304087675,
+      "hop": 7,
+      "id": "config-random-51",
+      "input_sha256": "2c85984b9844da58b91b33e27822135c7ddae4285457d4bc9bc0caefd35dbca9",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13854198353698488320
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 1,
+      "gate_bits": 4547007122018943789,
+      "hop": 2,
+      "id": "config-random-52",
+      "input_sha256": "1afb38f943d83bf014fd754400727b2eb724b378c19967658375cec226988947",
+      "minimum": 1,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13858701953325858816
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "frame": 3,
+      "gate_bits": 4591870180066957722,
+      "hop": 1,
+      "id": "config-random-53",
+      "input_sha256": "c700c4d38c0c7a3d26201446fd5db556c6385343c251e4bb9b88d53498ed2efa",
+      "minimum": 8,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13849694754071117824
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "frame": 3,
+      "gate_bits": 0,
+      "hop": 7,
+      "id": "config-random-54",
+      "input_sha256": "5d5ebef3db8b028fa94aa95fd1ec8cb2536694976e1dfca2c662f93e683c9b8f",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13890095209322119168
+    },
+    {
+      "channels": 7,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 31,
+      "gate_bits": 4547007122018943789,
+      "hop": 12,
+      "id": "config-random-55",
+      "input_sha256": "d4a45465d031bc359fdc83d97f78e2d1b916264aae7ffd574e60a4c63cf78501",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13858701953325858816
+    },
+    {
+      "channels": 7,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 1,
+      "gate_bits": 0,
+      "hop": 7,
+      "id": "config-random-56",
+      "input_sha256": "a2ab9e30ddfc3dc6b3cbe16d659606f484ff228e0f84faefc56db47ad418a52f",
+      "minimum": 1,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13890095209322119168
+    },
+    {
+      "channels": 7,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 4,
+      "gate_bits": 4607182418800017408,
+      "hop": 3,
+      "id": "config-random-57",
+      "input_sha256": "4b21b94cc1589707f06bd3cea504197cd89aad0ef35eb1bd1fe8de5395ed0c6c",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 0
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 31,
+      "gate_bits": 0,
+      "hop": 2,
+      "id": "config-random-58",
+      "input_sha256": "501609a8119e44cc4fe3c1f7f06366cf6aa9b2365277807e861ac2738df4a1ff",
+      "minimum": 2,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13890095209322119168
+    },
+    {
+      "channels": 4,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "frame": 16,
+      "gate_bits": 0,
+      "hop": 2,
+      "id": "config-random-59",
+      "input_sha256": "4291b2be83f4abe4ea92b5f58feb071324acdec1e08ca069d7851eda4b9fa611",
+      "minimum": 8,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13890095209322119168
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 8,
+      "gate_bits": 4621819117588971520,
+      "hop": 3,
+      "id": "config-random-60",
+      "input_sha256": "1a6c5a5a3e625ffcd12efb6d2d7b0ac984d0d7e4dd2a46637df903f0c6d9ae17",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 4626322717216342016
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 1,
+      "gate_bits": 4621819117588971520,
+      "hop": 3,
+      "id": "config-random-61",
+      "input_sha256": "0ae3780c395f6b60099ed1a5fde9b31de837cd19ea1e4a98c7d8d3ec21fd84a0",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 4626322717216342016
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 2,
+      "gate_bits": 4602689512822489682,
+      "hop": 1,
+      "id": "config-random-62",
+      "input_sha256": "f48e8b38f04461757b00803e2f9a335a3536ec36fb9580a17cc892bd5d21cd68",
+      "minimum": 8,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13841813454723219456
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 4,
+      "gate_bits": 4576918229304087675,
+      "hop": 3,
+      "id": "config-random-63",
+      "input_sha256": "750e6eb07c15875ff740f8a3b066c13994a6f927ade3eaa05eadde24b77391e9",
+      "minimum": 1,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13854198353698488320
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "frame": 31,
+      "gate_bits": 4547007122018943789,
+      "hop": 2,
+      "id": "config-random-64",
+      "input_sha256": "fd6106ee00d656886d413ce27fb9cbf4c57b156a03086e3aab8217119fb8f95a",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13858701953325858816
+    },
+    {
+      "channels": 4,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 7,
+      "gate_bits": 4621819117588971520,
+      "hop": 7,
+      "id": "config-random-65",
+      "input_sha256": "083b84ef2ed41a16361d144f1ed3d9731449ce5d235fefce805ab7a763da3b32",
+      "minimum": 8,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 4626322717216342016
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "frame": 15,
+      "gate_bits": 0,
+      "hop": 7,
+      "id": "config-random-66",
+      "input_sha256": "f480dff787ab97fb4cb826175fe571cda12681d82196258dd505b01c06ff9c27",
+      "minimum": 2,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13890095209322119168
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 8,
+      "gate_bits": 4547007122018943789,
+      "hop": 1,
+      "id": "config-random-67",
+      "input_sha256": "22950c52e92834b0e5a4bce984806c6c9d8c765351c0eaa68629e4d570d7ad54",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13858701953325858816
+    },
+    {
+      "channels": 4,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 2,
+      "gate_bits": 4591870180066957722,
+      "hop": 1,
+      "id": "config-random-68",
+      "input_sha256": "9da1139cb255b481eec6ae60d2398a1b0daa42d8c5d4ca5ccc2e53d23a4f2b0b",
+      "minimum": 8,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13849694754071117824
+    },
+    {
+      "channels": 7,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 1,
+      "gate_bits": 4607182418800017408,
+      "hop": 7,
+      "id": "config-random-69",
+      "input_sha256": "181367e8e9c897eb09eb9e54fbc6f3e3d6ba705e24950ee2860f2fb4b8049f33",
+      "minimum": 8,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 0
+    },
+    {
+      "channels": 7,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 7,
+      "gate_bits": 4576918229304087675,
+      "hop": 12,
+      "id": "config-random-70",
+      "input_sha256": "5b4819d6248686822b37bde0643418f9ae0e145027f3cb27f85096e5ee21f141",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13854198353698488320
+    },
+    {
+      "channels": 7,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 7,
+      "gate_bits": 9218868437227405312,
+      "hop": 3,
+      "id": "config-random-71",
+      "input_sha256": "c142fdd1b6b9dd86eea2b81bbbfe84b715ba058b47102e460e93e9d6cce3eaf6",
+      "minimum": 1,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 4666723172467343360
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 15,
+      "gate_bits": 4576918229304087675,
+      "hop": 2,
+      "id": "config-random-72",
+      "input_sha256": "70cf892142f47d736f8467b46556a9b00a6784c0947d079fd8828f18dad0350b",
+      "minimum": 2,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13854198353698488320
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 15,
+      "gate_bits": 4602689512822489682,
+      "hop": 7,
+      "id": "config-random-73",
+      "input_sha256": "9a5736541a7bffa51966323ec08d630d4659ae0041d40735ac4b3d3f777856a2",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13841813454723219456
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 1,
+      "gate_bits": 4621819117588971520,
+      "hop": 7,
+      "id": "config-random-74",
+      "input_sha256": "b88243e1f36066cd8721d49aabdcf7ecbbc5af3e170bb26e0de7bd70907e20b6",
+      "minimum": 2,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 4626322717216342016
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 7,
+      "gate_bits": 4607182418800017408,
+      "hop": 2,
+      "id": "config-random-75",
+      "input_sha256": "bd6a6eb96c826ab0996b4c0d1c09c521fb93fe6c09faedb7a1c94ad9925d3228",
+      "minimum": 8,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 0
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 8,
+      "gate_bits": 9218868437227405312,
+      "hop": 2,
+      "id": "config-random-76",
+      "input_sha256": "ee84910bd1b9af3d71ccb9c27bf7c9c862fa72a52383cf83c7149bf9c217abd1",
+      "minimum": 8,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 4666723172467343360
+    },
+    {
+      "channels": 7,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 7,
+      "gate_bits": 9218868437227405312,
+      "hop": 2,
+      "id": "config-random-77",
+      "input_sha256": "1f5db7a8615f84f74eac424dc8bbcc28b6e37e1ca3c83609bc635d63ea43e231",
+      "minimum": 2,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 4666723172467343360
+    },
+    {
+      "channels": 4,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 15,
+      "gate_bits": 4591870180066957722,
+      "hop": 3,
+      "id": "config-random-78",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "minimum": 1,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13849694754071117824
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 1,
+      "gate_bits": 4602689512822489682,
+      "hop": 1,
+      "id": "config-random-79",
+      "input_sha256": "0364a3e22f88735b4a319bf13aa7c8862bf4f81263919a6961167d17b7806b0c",
+      "minimum": 2,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13841813454723219456
+    },
+    {
+      "channels": 4,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 4,
+      "gate_bits": 4607182418800017408,
+      "hop": 1,
+      "id": "config-random-80",
+      "input_sha256": "2fe5d77dca2e8fa80d0b6a8fe96ea98a5c111c42f2ff6f8b963b366a0dd4d5fc",
+      "minimum": 1,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 0
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 7,
+      "gate_bits": 4591870180066957722,
+      "hop": 12,
+      "id": "config-random-81",
+      "input_sha256": "58c2c2a7fb7020d15caa42c5b8a3f43e13b6b2e61e7113af635acfc065f0fb65",
+      "minimum": 2,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13849694754071117824
+    },
+    {
+      "channels": 4,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 15,
+      "gate_bits": 4576918229304087675,
+      "hop": 12,
+      "id": "config-random-82",
+      "input_sha256": "f28cb6452086392e2cdb1b72a4cec1b3d240768385ea9534f399e6741e089733",
+      "minimum": 8,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13854198353698488320
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 4,
+      "gate_bits": 4621819117588971520,
+      "hop": 2,
+      "id": "config-random-83",
+      "input_sha256": "06e39642f955bf80c50d1ffa98ec84f93580e0751e65af7e0256109f75690d70",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 4626322717216342016
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 1,
+      "gate_bits": 4602689512822489682,
+      "hop": 3,
+      "id": "config-random-84",
+      "input_sha256": "d6cc24f3f80a714456bbb9116ec30f6958aee6b81d566473877d8758b1597a7e",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13841813454723219456
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 4,
+      "gate_bits": 4621819117588971520,
+      "hop": 7,
+      "id": "config-random-85",
+      "input_sha256": "282145e530f0fe8769977516c5297b8e0d1021fb0901843888996eab99e06def",
+      "minimum": 1,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 4626322717216342016
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 3,
+      "gate_bits": 4602689512822489682,
+      "hop": 3,
+      "id": "config-random-86",
+      "input_sha256": "89c26896ca698589474e7994a7aaf944915535f2c2b730d05ab76a4ff38cd6ad",
+      "minimum": 8,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13841813454723219456
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 2,
+      "gate_bits": 4602689512822489682,
+      "hop": 1,
+      "id": "config-random-87",
+      "input_sha256": "1ace582d3167167e259a84d6613489ee67fa7908d2b968f93f19223e9ae39f34",
+      "minimum": 2,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13841813454723219456
+    },
+    {
+      "channels": 7,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 4,
+      "gate_bits": 9218868437227405312,
+      "hop": 3,
+      "id": "config-random-88",
+      "input_sha256": "50c3819b72cd8bcf74fbbc7e252be01e86ba41cdd27d8ef05963a839771545a2",
+      "minimum": 2,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 4666723172467343360
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 16,
+      "gate_bits": 4576918229304087675,
+      "hop": 7,
+      "id": "config-random-89",
+      "input_sha256": "e1a56881763b771554e359e2577fdc0ea8f29b6213f37fd228935047348410c9",
+      "minimum": 8,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13854198353698488320
+    },
+    {
+      "channels": 7,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 8,
+      "gate_bits": 4591870180066957722,
+      "hop": 1,
+      "id": "config-random-90",
+      "input_sha256": "8cb49c9dff2964c600dac41f6ad30c778a2364251458f12326a941fa7400e9e1",
+      "minimum": 8,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13849694754071117824
+    },
+    {
+      "channels": 4,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 4,
+      "gate_bits": 4607182418800017408,
+      "hop": 2,
+      "id": "config-random-91",
+      "input_sha256": "9a2b00f62002760551812f52636d795aabe2acd9b6dd7503a0992b9110accec6",
+      "minimum": 8,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 0
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 15,
+      "gate_bits": 4547007122018943789,
+      "hop": 1,
+      "id": "config-random-92",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13858701953325858816
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 31,
+      "gate_bits": 4621819117588971520,
+      "hop": 12,
+      "id": "config-random-93",
+      "input_sha256": "993fd0c4425f8287b33731118bf82de65e5d9e2995e96a44961a5add7897cfab",
+      "minimum": 1,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 4626322717216342016
+    },
+    {
+      "channels": 7,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 1,
+      "gate_bits": 4547007122018943789,
+      "hop": 12,
+      "id": "config-random-94",
+      "input_sha256": "723018de2b4dde32fcfed4e18cc2cdea80a67125c9525be0a5bca0363bf7060c",
+      "minimum": 1,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 13858701953325858816
+    },
+    {
+      "channels": 4,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 8,
+      "gate_bits": 4607182418800017408,
+      "hop": 1,
+      "id": "config-random-95",
+      "input_sha256": "de0e2364f8838ca9d35345dcba8b132718f74a7c497c9cd79a1029be4617ceaa",
+      "minimum": 4,
+      "mode": "config",
+      "rate": 1000,
+      "threshold_bits": 0
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 12,
+        "status": 0
+      },
+      "frame": 2,
+      "gate_bits": 4596373779694328218,
+      "hop": 1,
+      "id": "edge-run-2-1",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 12,
+        "status": 0
+      },
+      "frame": 2,
+      "gate_bits": 4596373779694328218,
+      "hop": 2,
+      "id": "edge-run-2-2",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 14,
+        "status": 0
+      },
+      "frame": 2,
+      "gate_bits": 4596373779694328218,
+      "hop": 7,
+      "id": "edge-run-2-7",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 11,
+        "status": 0
+      },
+      "frame": 3,
+      "gate_bits": 4596373779694328218,
+      "hop": 1,
+      "id": "edge-run-3-1",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 12,
+        "status": 0
+      },
+      "frame": 3,
+      "gate_bits": 4596373779694328218,
+      "hop": 2,
+      "id": "edge-run-3-2",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 14,
+        "status": 0
+      },
+      "frame": 3,
+      "gate_bits": 4596373779694328218,
+      "hop": 7,
+      "id": "edge-run-3-7",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 12,
+        "status": 0
+      },
+      "frame": 4,
+      "gate_bits": 4596373779694328218,
+      "hop": 1,
+      "id": "edge-run-4-1",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 12,
+        "status": 0
+      },
+      "frame": 4,
+      "gate_bits": 4596373779694328218,
+      "hop": 2,
+      "id": "edge-run-4-2",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 14,
+        "status": 0
+      },
+      "frame": 4,
+      "gate_bits": 4596373779694328218,
+      "hop": 7,
+      "id": "edge-run-4-7",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 12,
+        "status": 0
+      },
+      "frame": 5,
+      "gate_bits": 4596373779694328218,
+      "hop": 1,
+      "id": "edge-run-5-1",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 12,
+        "status": 0
+      },
+      "frame": 5,
+      "gate_bits": 4596373779694328218,
+      "hop": 2,
+      "id": "edge-run-5-2",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 14,
+        "status": 0
+      },
+      "frame": 5,
+      "gate_bits": 4596373779694328218,
+      "hop": 7,
+      "id": "edge-run-5-7",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 13,
+        "status": 0
+      },
+      "frame": 8,
+      "gate_bits": 4596373779694328218,
+      "hop": 1,
+      "id": "edge-run-8-1",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 14,
+        "status": 0
+      },
+      "frame": 8,
+      "gate_bits": 4596373779694328218,
+      "hop": 2,
+      "id": "edge-run-8-2",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 14,
+        "status": 0
+      },
+      "frame": 8,
+      "gate_bits": 4596373779694328218,
+      "hop": 7,
+      "id": "edge-run-8-7",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 13,
+        "status": 0
+      },
+      "frame": 15,
+      "gate_bits": 4596373779694328218,
+      "hop": 1,
+      "id": "edge-run-15-1",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 14,
+        "status": 0
+      },
+      "frame": 15,
+      "gate_bits": 4596373779694328218,
+      "hop": 2,
+      "id": "edge-run-15-2",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 14,
+        "status": 0
+      },
+      "frame": 15,
+      "gate_bits": 4596373779694328218,
+      "hop": 7,
+      "id": "edge-run-15-7",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 14,
+        "status": 0
+      },
+      "frame": 16,
+      "gate_bits": 4596373779694328218,
+      "hop": 1,
+      "id": "edge-run-16-1",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 14,
+        "status": 0
+      },
+      "frame": 16,
+      "gate_bits": 4596373779694328218,
+      "hop": 2,
+      "id": "edge-run-16-2",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 14,
+        "status": 0
+      },
+      "frame": 16,
+      "gate_bits": 4596373779694328218,
+      "hop": 7,
+      "id": "edge-run-16-7",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 15,
+        "status": 0
+      },
+      "frame": 31,
+      "gate_bits": 4596373779694328218,
+      "hop": 1,
+      "id": "edge-run-31-1",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 16,
+        "status": 0
+      },
+      "frame": 31,
+      "gate_bits": 4596373779694328218,
+      "hop": 2,
+      "id": "edge-run-31-2",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 21,
+        "status": 0
+      },
+      "frame": 31,
+      "gate_bits": 4596373779694328218,
+      "hop": 7,
+      "id": "edge-run-31-7",
+      "input_sha256": "97a3dbf29cd9ab523189ffcb5941e6fc37242ccdf8acf39685977ef6057e72ea",
+      "minimum": 3,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 1,
+        "status": 0
+      },
+      "frame": 2,
+      "gate_bits": 4598175219545276415,
+      "hop": 1,
+      "id": "strict-gate-4598175219545276415",
+      "input_sha256": "4bf2a79a2f60c1d3a58bf877effa65d8ebf60064bf9c701207ed3d30bc3e4514",
+      "minimum": 1,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 2,
+      "gate_bits": 4598175219545276416,
+      "hop": 1,
+      "id": "strict-gate-4598175219545276416",
+      "input_sha256": "4bf2a79a2f60c1d3a58bf877effa65d8ebf60064bf9c701207ed3d30bc3e4514",
+      "minimum": 1,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 2,
+      "gate_bits": 4598175219545276417,
+      "hop": 1,
+      "id": "strict-gate-4598175219545276417",
+      "input_sha256": "4bf2a79a2f60c1d3a58bf877effa65d8ebf60064bf9c701207ed3d30bc3e4514",
+      "minimum": 1,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": 1,
+        "status": 0
+      },
+      "frame": 2,
+      "gate_bits": 4576917994562650111,
+      "hop": 1,
+      "id": "f32-gate-4576917994562650111",
+      "input_sha256": "d51c7c8155a156dba048aee5ca15e4ddc4ca52db1271ee95dcc49db1fb859597",
+      "minimum": 1,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 2,
+      "gate_bits": 4576917994562650112,
+      "hop": 1,
+      "id": "f32-gate-4576917994562650112",
+      "input_sha256": "d51c7c8155a156dba048aee5ca15e4ddc4ca52db1271ee95dcc49db1fb859597",
+      "minimum": 1,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 3,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 2,
+      "gate_bits": 4576917994562650113,
+      "hop": 1,
+      "id": "f32-gate-4576917994562650113",
+      "input_sha256": "d51c7c8155a156dba048aee5ca15e4ddc4ca52db1271ee95dcc49db1fb859597",
+      "minimum": 1,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": null,
+        "status": 0
+      },
+      "frame": 1,
+      "gate_bits": 4600877379321698714,
+      "hop": 1,
+      "id": "short-edge-1",
+      "input_sha256": "6c8de3407c414bf9f162fb23079e96fdf65e6bc8126b28e09425c7ea13c2c5cd",
+      "minimum": 1,
+      "mode": "prepared",
+      "rate": 1
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 1,
+        "status": 0
+      },
+      "frame": 2,
+      "gate_bits": 4600877379321698714,
+      "hop": 1,
+      "id": "short-edge-2",
+      "input_sha256": "6c8de3407c414bf9f162fb23079e96fdf65e6bc8126b28e09425c7ea13c2c5cd",
+      "minimum": 1,
+      "mode": "prepared",
+      "rate": 1
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "frame": 3,
+      "gate_bits": 4600877379321698714,
+      "hop": 1,
+      "id": "short-edge-3",
+      "input_sha256": "6c8de3407c414bf9f162fb23079e96fdf65e6bc8126b28e09425c7ea13c2c5cd",
+      "minimum": 1,
+      "mode": "prepared",
+      "rate": 1
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "frame": 4,
+      "gate_bits": 4600877379321698714,
+      "hop": 1,
+      "id": "short-edge-4",
+      "input_sha256": "6c8de3407c414bf9f162fb23079e96fdf65e6bc8126b28e09425c7ea13c2c5cd",
+      "minimum": 1,
+      "mode": "prepared",
+      "rate": 1
+    },
+    {
+      "channels": 1,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "frame": 7,
+      "gate_bits": 4600877379321698714,
+      "hop": 1,
+      "id": "short-edge-7",
+      "input_sha256": "6c8de3407c414bf9f162fb23079e96fdf65e6bc8126b28e09425c7ea13c2c5cd",
+      "minimum": 1,
+      "mode": "prepared",
+      "rate": 1
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "frame": 3,
+      "gate_bits": 4562254508917369340,
+      "hop": 2,
+      "id": "partial-stereo-",
+      "input_sha256": "e10fe247e47916d7f28ae4b6572e8c08764a66028ab8710dfe0ab5bf0d3664b9",
+      "minimum": 2,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "frame": 3,
+      "gate_bits": 4562254508917369340,
+      "hop": 2,
+      "id": "partial-stereo-01",
+      "input_sha256": "3845bef31669eb4f53daadebbffc524e1965f4f1b82066326e2c6e07ff0df818",
+      "minimum": 2,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "frame": 3,
+      "gate_bits": 4562254508917369340,
+      "hop": 2,
+      "id": "partial-stereo-0102",
+      "input_sha256": "b976cbd4f331f6870a6243702c7ffb716d0b126db1b7c43b9c34222a72bbd4a0",
+      "minimum": 2,
+      "mode": "prepared",
+      "rate": 16000
+    },
+    {
+      "channels": 2,
+      "expected": {
+        "index": 0,
+        "status": 0
+      },
+      "frame": 3,
+      "gate_bits": 4562254508917369340,
+      "hop": 2,
+      "id": "partial-stereo-010203",
+      "input_sha256": "eda707e776bef837827d1cf3c594d1ffef55c9758e48f855f554d23e9128c604",
+      "minimum": 2,
+      "mode": "prepared",
+      "rate": 16000
+    }
+  ],
+  "configuration": {
+    "count": 6746,
+    "input_sha256": "47ca8cbd08c84a6b67c2603e3e74e7fb9f0949370486e78e60fb566d045d03d5",
+    "output_sha256": "739b3a747b3e8bf0eec6bed3c90bb4b7029a51b2222a697bc254fc6c91b051fb"
+  },
+  "default_gate_bits": 4576918229304087675,
+  "full_original_config_cases": 96,
+  "full_original_default_cases": 65,
+  "legacy_sha256": "4dc67c96713088373f875dbb2c155911ed3e61b3e14f36e2ee4d3358ae3dbd27",
+  "normalization": [
+    {
+      "channels": 1,
+      "id": "all-pcm16",
+      "input_sha256": "697df5e3231fd569f25e5826e4aab08fe4526bb6730a7489aabeb4708e6efe5d",
+      "mono_sha256": "4c79c585671854e94b0f41373b97a4009cc337a98a2960c22061a3d8744efdd9",
+      "samples": 65536
+    },
+    {
+      "channels": 2,
+      "id": "random-2",
+      "input_sha256": "8f90a2ab6e0d6df2a51d6cb6a496da09fb02c827bd94e31f850f6ae8305ed8c3",
+      "mono_sha256": "5b3ca48f4c33e3de0d106e86ad617831bfd2a96c4b5a5aef132ea7093c4790d6",
+      "samples": 1024
+    },
+    {
+      "channels": 3,
+      "id": "random-3",
+      "input_sha256": "12ee479b76a68ec38f775d3d59b355ad7e8f5c3d76fb10fa845bd64f17b17948",
+      "mono_sha256": "46d26526bd4895ff4202549531017756e9d553011e94003188e804239222cb92",
+      "samples": 1024
+    },
+    {
+      "channels": 5,
+      "id": "random-5",
+      "input_sha256": "3d26442d187810545786e428ba48234fe797ea679b80352bd8c43cf5b73ae1b7",
+      "mono_sha256": "98a661a6dde429ce3b867e75e2af19c1d5f7dcc3dc1e75a00b9582c979154483",
+      "samples": 1024
+    },
+    {
+      "channels": 7,
+      "id": "random-7",
+      "input_sha256": "92a1c9535d5b5e1f019f76403273911594c74ed78ded070baff4bfdd305f3be6",
+      "mono_sha256": "b8cb38f2ff9492355ecc5b0f0e0a47c8b5b908c9bc4adbcd4e7f571a74dbc1d5",
+      "samples": 1024
+    },
+    {
+      "channels": 16,
+      "id": "random-16",
+      "input_sha256": "7a1993bcc0b24aed4261bf8b8c5a2d9f1cfa042e81b2bf9cc78b818e94715d19",
+      "mono_sha256": "07915757388854d0be64b2239815aea10e1fdc9f7f134992d8fcd294c7f39ef9",
+      "samples": 1024
+    },
+    {
+      "channels": 31,
+      "id": "random-31",
+      "input_sha256": "e8593d16500d7e3cfa8b8a0a6ea6d92863c948c782f73e9b5206c7a5b52560ec",
+      "mono_sha256": "dbf4a2875a955ce14619703f5126233b710d4ab2f1ff671cd77c93f75e2b281c",
+      "samples": 1024
+    },
+    {
+      "channels": 1024,
+      "id": "f32-tie-1",
+      "input_sha256": "121825ccffc764c5303f7cbc803c7b61ff5c11bd3af5591bffe6f4812b69dec9",
+      "mono_sha256": "142d301a1de8bcd24196c2c11a8b9bdc59c65c4687f3735c8a4882359a99b4a4",
+      "samples": 2
+    },
+    {
+      "channels": 1024,
+      "id": "f32-tie-3",
+      "input_sha256": "a4793a486ab4f8ce1c75cb23a5625064a70eff362737eed97abdbff837106d1a",
+      "mono_sha256": "9579022bec1b37a750aa1769ae49643216b95d6d2d611785186c7ee99116c211",
+      "samples": 2
+    },
+    {
+      "channels": 32767,
+      "id": "channels-max-positive",
+      "input_sha256": "f144980de43268a71d5666c1b70a6fcce8b702e18a16142b5e61c7230398bf1a",
+      "mono_sha256": "3b660b1f3ed7f35596f3b0e4dbd7a1421c623518ad6834b6d7804c4b48f3696d",
+      "samples": 1
+    },
+    {
+      "channels": 32767,
+      "id": "channels-max-negative",
+      "input_sha256": "600b134c1f276c914fe9c85a611857bca1cb50b4da3d1b099e357c2626a299b3",
+      "mono_sha256": "e77817b649821c634355a917817c1224a360514b1244fe09e832bac4e8ea4440",
+      "samples": 1
+    }
+  ],
+  "oracle_artifact_sha256": "25627520d4694f75f99b1f4effd992f25e3b88f496773ce95fe9201cfd5ebd2c",
+  "original_sources": {
+    "rust/crates/pipecat-audio/src/lib.rs": "c5dd8494275301b4738d7770bca2c9b838437db6eb4f91a6b2f895ea128efdcb",
+    "rust/crates/pipecat-audio/src/onset.rs": "08cdf10fc24691f175bd124730b9c1797f651aedc9664a81b023c47e0fc7d611",
+    "rust/crates/pipecat-audio/src/pcm.rs": "678548923751c8e84063e2f92f9c62dc836ab0c1fa54ba5611464c115c6dd93e"
+  },
+  "producer": "actual_original_rust_onset_and_exact_source_spans",
+  "recipes_sha256": "46cc14b8e45ac67c90eb6a99105cb97f6e0452ae2375e39feb51c7a5831166bb",
+  "rust_release": "1.98.0",
+  "schema": "pipecat.hia.onset-original.v1",
+  "source_extracted_prepared_cases": 39
+}

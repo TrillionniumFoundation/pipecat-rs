@@ -1,0 +1,20 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "numeric/float64_sqrt"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_onset_default_config",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_onset_default",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_onset_prepared",
+      "max_extent": 1048576
+    }
+  ]
+}

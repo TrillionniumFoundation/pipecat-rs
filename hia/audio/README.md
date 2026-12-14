@@ -111,7 +111,9 @@ The [smoothing module](../docs/smoothing.md) implements the original scalar
 binary64 expression with separately rounded native integer operations.
 The [DTMF synthesis module](../docs/dtmf.md) implements keypad parsing and
 bounded native sine-pair generation with original PCM qualification.
-Onset detection, original DTMF asset loading, model-based audio
-processing and device/network integration remain migration work. The backend
+The [onset module](../docs/onset.md) implements default mean-removed RMS
+onset and a prepared-configuration kernel with original binary32 downmix rounding.
+Arbitrary custom threshold exponentiation, original DTMF asset loading,
+model-based audio processing and device/network integration remain migration work. The backend
 has integer and boolean scalars; floating-point behavior is supplied by the
 explicitly qualified numeric implementations, rather than assumed float codegen.

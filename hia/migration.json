@@ -24,7 +24,8 @@
       "audio/sinc_math",
       "audio/sinc",
       "audio/smoothing",
-      "audio/dtmf"
+      "audio/dtmf",
+      "audio/onset"
     ],
     "pipecat-core": [
       "core/frames",
@@ -134,7 +135,8 @@
         "audio/sinc_math",
         "audio/sinc",
         "audio/smoothing",
-        "audio/dtmf"
+        "audio/dtmf",
+        "audio/onset"
       ],
       "whole_crate_replaced": false
     },
@@ -1053,9 +1055,9 @@
       "area": "Remaining DSP, inference and physical audio",
       "status": "OPEN",
       "closure_criteria": "Port/qualify sinc resampling, onset, DTMF, smoothing, model inference and device integration; complete independent numerical and real-output acceptance.",
-      "evidence": "audio/README.md; audio/SINC.md; docs/smoothing.md; docs/dtmf.md",
-      "qualified_slice": "Bounded streaming sinc resampling is implemented in HIA with integer-only binary64 arithmetic and bounded sin/cos. Fourteen native tests passed, including a freshly compiled original Rust oracle: 27,777 compared PCM samples, observed maximum 0 LSB and zero differing samples. The numerical qualification is finite and retains a <=1 LSB acceptance tolerance; it is not a proof over all inputs. Native exponential smoothing now preserves the original subtraction/multiplication/addition sequence, unclamped factors and binary64 behavior with canonical NaNs. All 43,296 freshly compiled original observations and 4,000 sequential independent controls passed. Bounded native DTMF keypad parsing and tone synthesis passed 9 tests, 3,668 fresh original calls and 1,805,833 PCM comparisons with maximum observed 1 LSB; mandatory retained Rust PCM remains in ordinary CI. Original WAV resource loading/resampling is separate.",
-      "remaining_work": "Onset, original DTMF resource loading/resampling, inference/model integration, physical audio and network/device end-to-end acceptance; complete original unbounded configuration coverage is not established by the bounded sinc profile."
+      "evidence": "audio/README.md; audio/SINC.md; docs/smoothing.md; docs/dtmf.md; docs/onset.md",
+      "qualified_slice": "Bounded streaming sinc resampling is implemented in HIA with integer-only binary64 arithmetic and bounded sin/cos. Fourteen native tests passed, including a freshly compiled original Rust oracle: 27,777 compared PCM samples, observed maximum 0 LSB and zero differing samples. The numerical qualification is finite and retains a <=1 LSB acceptance tolerance; it is not a proof over all inputs. Native exponential smoothing now preserves the original subtraction/multiplication/addition sequence, unclamped factors and binary64 behavior with canonical NaNs. All 43,296 freshly compiled original observations and 4,000 sequential independent controls passed. Bounded native DTMF keypad parsing and tone synthesis passed 9 tests, 3,668 fresh original calls and 1,805,833 PCM comparisons with maximum observed 1 LSB; mandatory retained Rust PCM remains in ordinary CI. Original WAV resource loading/resampling is separate. Native default mean-removed RMS onset and its prepared-configuration kernel now execute PCM downmix with the original binary32 rounding, clamped windows, exact binary64 square root, strict gating and run tracking. Thirteen tests passed with 6,957 live original calls, including 200 detector cases, 6,746 default configurations and 71,686 downmix samples. The analyzed profile is at most 131,072 mono frames and 2,097,152 window work units; arbitrary threshold_db exponentiation is not implemented.",
+      "remaining_work": "Arbitrary onset threshold_db exponentiation and full custom configuration preparation, original DTMF resource loading/resampling, inference/model integration, physical audio and network/device end-to-end acceptance; complete original unbounded configuration coverage is not established by bounded DSP profiles."
     },
     {
       "id": "PROTOCOL_AND_PROVIDER_PARITY",
