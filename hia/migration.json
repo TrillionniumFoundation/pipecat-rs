@@ -73,7 +73,8 @@
       "text/markup"
     ],
     "pipecat-services": [
-      "services/sse"
+      "services/sse",
+      "services/sse_batch"
     ],
     "pipecat-aws-common": [
       "protocol/aws_eventstream",
@@ -752,7 +753,8 @@
       ],
       "status": "PARTIAL_NATIVE_COMPONENTS",
       "native_modules": [
-        "services/sse"
+        "services/sse",
+        "services/sse_batch"
       ],
       "whole_crate_replaced": false
     },
@@ -1054,8 +1056,8 @@
       "area": "Whole codecs and service/provider state",
       "status": "OPEN",
       "closure_criteria": "Integrate validated borrowed Frame decoding and default-serde JSON admission with typed payload ownership; port all provider-specific HTTP, WebSocket, streaming, retries and cancellation behavior with explicit local and live qualifications.",
-      "evidence": "docs/frame_decode.md; docs/json_number.md; docs/audiohook_control.md; docs/sse.md; docs/aws_eventstream.md; docs/aws_auth.md",
-      "qualified_slice": "Borrowed Frame decoding, exact default-serde_json 1.0.151 Number representation/accessors, and the original AudioHook typed ControlMessage object/array contracts now execute in native HIA. JSON Number has 58,350 freshly compiled original Rust comparisons; AudioHook retains mandatory original fixtures and fresh original execution. Full provider sessions, ownership integration, transport and lifecycle parity remain open. Incremental SSE decoding and the bounded AWS EventStream CRC/header/AudioEvent codec are native. SSE single-event pull behavior still requires a native batch owner for original per-call late-error atomicity. No HTTP/TLS or live AWS session parity is implied. Native SHA-256/HMAC-SHA256 primitives execute the complete compression/padding/key-reduction computation with 1 MiB borrowed inputs. Their presence does not establish canonical requests or signing/provider integration. Native AWS auth primitives now validate credentials/signing names, match chrono's timestamp language, encode URI components and format sorted bounded query maps. A fresh original Rust oracle passed 346,926 paired calls; 343,464 timestamp observations remain mandatory retained evidence. URL/endpoint admission, full signing, credential ownership and sessions remain open."
+      "evidence": "docs/frame_decode.md; docs/json_number.md; docs/audiohook_control.md; docs/sse.md; docs/aws_eventstream.md; docs/aws_auth.md; docs/sse_batch.md",
+      "qualified_slice": "Borrowed Frame decoding, exact default-serde_json 1.0.151 Number representation/accessors, and the original AudioHook typed ControlMessage object/array contracts now execute in native HIA. JSON Number has 58,350 freshly compiled original Rust comparisons; AudioHook retains mandatory original fixtures and fresh original execution. Full provider sessions, ownership integration, transport and lifecycle parity remain open. Incremental SSE decoding and the bounded AWS EventStream CRC/header/AudioEvent codec are native. A native SSE batch owner now processes each supplied network chunk in one call, publishing all records only after success and none after a later protocol error. It preserves the original 2,015-case / 7,406-feed observation corpus through first failure, with explicit terminal-error reset and 1 MiB packed-output profile. No HTTP/TLS or live AWS session parity is implied. Native SHA-256/HMAC-SHA256 primitives execute the complete compression/padding/key-reduction computation with 1 MiB borrowed inputs. Their presence does not establish canonical requests or signing/provider integration. Native AWS auth primitives now validate credentials/signing names, match chrono's timestamp language, encode URI components and format sorted bounded query maps. A fresh original Rust oracle passed 346,926 paired calls; 343,464 timestamp observations remain mandatory retained evidence. URL/endpoint admission, full signing, credential ownership and sessions remain open."
     },
     {
       "id": "TRANSPORTS_AND_WORKERS",

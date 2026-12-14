@@ -46,7 +46,9 @@ Tests compile sources and execute the emitted libraries.
   [AudioHook controls](docs/audiohook_control.md), and exact default-serde
   [JSON Number representation and accessors](docs/json_number.md).
 - `services/`: [incremental SSE decoding](docs/sse.md), with explicit consumed-input
-  cursors, event backpressure and bounded UTF-8/event storage.
+  cursors, event backpressure and bounded UTF-8/event storage; the
+  [native batch owner](docs/sse_batch.md) stages and commits an entire chunk
+  inside HIA, discarding same-chunk events after a later protocol error.
 - [AWS EventStream](docs/aws_eventstream.md): CRC32, all ten typed headers,
   sorted borrowed descriptors, string-header encoding and AudioEvent construction.
   [AWS auth primitives](docs/aws_auth.md) add credential/name/timestamp validation,
