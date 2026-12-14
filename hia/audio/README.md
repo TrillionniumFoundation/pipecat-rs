@@ -107,7 +107,9 @@ The [sinc module](SINC.md) now implements bounded streaming windowed-sinc
 resampling, including integer-only binary64 arithmetic and its required bounded
 sin/cos approximation. Its native execution is compared with the original Rust
 resampler and an independent spectral/streaming contract suite.
-Float64 exponential smoothing, onset detection, DTMF, model-based audio
+The [smoothing module](../docs/smoothing.md) implements the original scalar
+binary64 expression with separately rounded native integer operations.
+Onset detection, DTMF, model-based audio
 processing and device/network integration remain migration work. The backend
 has integer and boolean scalars; floating-point behavior is supplied by the
 explicitly qualified numeric implementations, rather than assumed float codegen.

@@ -1,0 +1,8 @@
+hia-asm.v1 hepta.hia.program.v8 pipecat_smoothing
+fn pc_exp_smoothing(value:u64,previous:u64,factor:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(value:u64,previous:u64,factor:u64)
+  difference:u64 = call(value,previous) {"function":"pc_f64_sub"}
+  adjustment:u64 = call(factor,difference) {"function":"pc_f64_mul"}
+  result:u64 = call(previous,adjustment) {"function":"pc_f64_add"}
+  ret(result)
+end
