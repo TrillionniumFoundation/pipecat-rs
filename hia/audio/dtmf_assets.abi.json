@@ -1,0 +1,26 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "audio/wav",
+    "audio/sinc",
+    "crypto/sha256"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_dtmf_asset_verify",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_dtmf_asset_info",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_dtmf_asset_wav",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_dtmf_asset_load",
+      "max_extent": 1048576
+    }
+  ]
+}

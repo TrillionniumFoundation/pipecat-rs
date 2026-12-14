@@ -113,7 +113,9 @@ The [DTMF synthesis module](../docs/dtmf.md) implements keypad parsing and
 bounded native sine-pair generation with original PCM qualification.
 The [onset module](../docs/onset.md) implements default mean-removed RMS
 onset and a prepared-configuration kernel with original binary32 downmix rounding.
-Arbitrary custom threshold exponentiation, original DTMF asset loading,
+The [DTMF resource loader](../docs/dtmf_assets.md) authenticates the original
+asset pack, selects and parses each WAV, and copies or resamples its PCM in HIA.
+Arbitrary custom threshold exponentiation, real-time DSP throughput,
 model-based audio processing and device/network integration remain migration work. The backend
 has integer and boolean scalars; floating-point behavior is supplied by the
 explicitly qualified numeric implementations, rather than assumed float codegen.

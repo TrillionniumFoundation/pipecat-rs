@@ -1,0 +1,104 @@
+{
+  "assets": [
+    {
+      "character": "1",
+      "key": 0,
+      "length": 8078,
+      "offset": 0,
+      "original_path": "rust/crates/pipecat-audio/assets/dtmf-1.wav",
+      "sha256": "4d76a35085293345346785876de2dcee5614cd7f74d50e84ea296448cf663ee6"
+    },
+    {
+      "character": "2",
+      "key": 1,
+      "length": 8078,
+      "offset": 8078,
+      "original_path": "rust/crates/pipecat-audio/assets/dtmf-2.wav",
+      "sha256": "4bc40efffcdc69252740c15cb445c9425d2a338abf220c279672b4b298cc5976"
+    },
+    {
+      "character": "3",
+      "key": 2,
+      "length": 8078,
+      "offset": 16156,
+      "original_path": "rust/crates/pipecat-audio/assets/dtmf-3.wav",
+      "sha256": "68428681b58628e3af6a2f092dd9d3f2600ece06b9db3fa2cd70b286665df720"
+    },
+    {
+      "character": "4",
+      "key": 3,
+      "length": 8078,
+      "offset": 24234,
+      "original_path": "rust/crates/pipecat-audio/assets/dtmf-4.wav",
+      "sha256": "56cb063a2e83a78f8dd47c3c1dc7035198de9e6561a4ef53dd6dc2c670986b4c"
+    },
+    {
+      "character": "5",
+      "key": 4,
+      "length": 8078,
+      "offset": 32312,
+      "original_path": "rust/crates/pipecat-audio/assets/dtmf-5.wav",
+      "sha256": "941a6e4b2957db78f32303e127f05289aadb37b72958d1b4c18e23169d4231e6"
+    },
+    {
+      "character": "6",
+      "key": 5,
+      "length": 8078,
+      "offset": 40390,
+      "original_path": "rust/crates/pipecat-audio/assets/dtmf-6.wav",
+      "sha256": "f4088688922f68d2548e3eabaafcdb8d6b822cd8fe8e9922ca81c9668ea56c43"
+    },
+    {
+      "character": "7",
+      "key": 6,
+      "length": 8078,
+      "offset": 48468,
+      "original_path": "rust/crates/pipecat-audio/assets/dtmf-7.wav",
+      "sha256": "a6732c0025133e8445d7ddb0292eb06b2961b29fa8c876d7504cb5d2753a6bec"
+    },
+    {
+      "character": "8",
+      "key": 7,
+      "length": 8078,
+      "offset": 56546,
+      "original_path": "rust/crates/pipecat-audio/assets/dtmf-8.wav",
+      "sha256": "fc46cc2d74b6a328e6a6ce2c58296eaee4c0f803efa3f2da88ee0480ba0164fa"
+    },
+    {
+      "character": "9",
+      "key": 8,
+      "length": 8078,
+      "offset": 64624,
+      "original_path": "rust/crates/pipecat-audio/assets/dtmf-9.wav",
+      "sha256": "054c6be7c93cbcb2b87d596f97c3370d6760dc80a55e33428714559b893d0e9e"
+    },
+    {
+      "character": "0",
+      "key": 9,
+      "length": 8078,
+      "offset": 72702,
+      "original_path": "rust/crates/pipecat-audio/assets/dtmf-0.wav",
+      "sha256": "37076820c10f93ec3d307f34effcd973a59785c9c0ad2017e6e2880b48743e8d"
+    },
+    {
+      "character": "#",
+      "key": 10,
+      "length": 8078,
+      "offset": 80780,
+      "original_path": "rust/crates/pipecat-audio/assets/dtmf-pound.wav",
+      "sha256": "c64a44506405b808545939d123bd7c77910834cb458e0dd1292ea95278e3162c"
+    },
+    {
+      "character": "*",
+      "key": 11,
+      "length": 8078,
+      "offset": 88858,
+      "original_path": "rust/crates/pipecat-audio/assets/dtmf-star.wav",
+      "sha256": "9a642572e39be493f93055eea52a789969c686e0b400c3cd3d6d757b2aefb57b"
+    }
+  ],
+  "pack_length": 96936,
+  "pack_sha256": "9a0f6c542afb0f382de4e725b958c51e069066bd9fde8a0671f326ff07c7d0d1",
+  "packing": "Concatenate unchanged WAV files in KeypadEntry::ALL order; no header or padding",
+  "schema": "pipecat.hia.dtmf-assets.v1"
+}
