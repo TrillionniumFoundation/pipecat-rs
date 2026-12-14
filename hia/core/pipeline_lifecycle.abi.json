@@ -1,0 +1,29 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "borrowed_exports": [
+    {
+      "name": "lifecycle_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "lifecycle_register",
+      "max_extent": 1048576
+    },
+    {
+      "name": "lifecycle_observe",
+      "max_extent": 1048576
+    },
+    {
+      "name": "lifecycle_seal_membership",
+      "max_extent": 1048576
+    },
+    {
+      "name": "lifecycle_owned_admission",
+      "max_extent": 1048576
+    },
+    {
+      "name": "lifecycle_snapshot",
+      "max_extent": 1048576
+    }
+  ]
+}

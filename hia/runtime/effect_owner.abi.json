@@ -1,0 +1,17 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "expected_exports": [
+    "pc_effect_owner_init",
+    "pc_effect_owner_step"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_effect_owner_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_effect_owner_step",
+      "max_extent": 1048576
+    }
+  ]
+}

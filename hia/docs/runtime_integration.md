@@ -1,8 +1,10 @@
 # Native effect integration boundary
 
 The existing HIA state engines can become the policy owners of a native service.
-The current Pipecat build does not yet supply the operating-system effect
-carrier, payload/task ownership, provider clients, or live transport integration.
+The Pipecat build now supplies an executed [single-channel OS effect
+slice](effect_runtime.md) with a direct HIA owner and explicit Linux assembly
+carrier. Full frame/payload ownership, asynchronous tasks, provider clients and
+live transport integration remain incomplete.
 Another repository contains concrete native mechanisms worth adapting; its
 existence does not qualify them as a Pipecat implementation.
 
@@ -64,8 +66,11 @@ must be reconciled before code or images can be shared.
    and ownership observations with the original Rust behavior. Then qualify
    each actual network/device/provider path under its own supported contract.
 
-This is an architectural route supported by existing source. It is not a claim
-that the carrier or live Pipecat integration has been implemented or qualified.
+The local [effect slice](effect_runtime.md) now qualifies a standalone executable
+for real pipe I/O, clocks, retries, cancellation and retirement. The lifecycle
+[commit owner](lifecycle_commit.md) separately qualifies staged publication and
+cleanup policy. Their queue/frame/task integration and the actual network/device
+provider routes remain open. An OS-write result is not a lifecycle queue ACK.
 
 [task]: https://github.com/TrillionniumFoundation/hepta-runtime/blob/240778b335d580d9a816acd7b0037536a3f6600d/hia/native/runtime_mcp_task_host_abi.md
 [sdk]: https://github.com/TrillionniumFoundation/hepta-runtime/blob/240778b335d580d9a816acd7b0037536a3f6600d/hia/native/sdk_request_task_queue_baseline_abi.md

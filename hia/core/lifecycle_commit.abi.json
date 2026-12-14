@@ -1,0 +1,16 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "core/pipeline_lifecycle"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "lifecycle_commit_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "lifecycle_commit_step",
+      "max_extent": 1048576
+    }
+  ]
+}

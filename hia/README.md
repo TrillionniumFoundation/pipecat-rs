@@ -3,7 +3,9 @@
 This tree contains HIA Core v8 source and independent execution tests for the
 migration from the Rust application. The current target is Linux x86-64.
 Algorithms in `.hia` files run as emitted machine code. Python drives the build
-and test references; `ld` links the emitted objects. The build is not self-hosted.
+and test references; `ld` links the emitted objects. The build is not self-hosted. The separately qualified native I/O executable
+uses an explicitly recorded Linux syscall assembly carrier; its HIA owner is
+directly emitted, while the complete executable is not yet whole-program HIA.
 
 ## Reproduce
 
@@ -38,11 +40,15 @@ Tests compile sources and execute the emitted libraries.
   provider-specific [clear/mark](docs/telephony_control.md) and
   [audio encoding](docs/telephony_audio.md).
 - [`core/`](core/README.md): all 179 frame classifications, synchronous queue,
-  interruption epochs, health state and ordered turn-stop policy components.
+  interruption epochs, health state and ordered turn-stop policy components,
+  plus [composition membership](docs/pipeline_lifecycle.md) and the
+  [staged graceful-commit owner](docs/lifecycle_commit.md).
 - [`turns/`](turns/README.md): default turn-controller deadlines and lifecycle,
   with a separate ordered [start-strategy profile](turns/START.md) and
   [WakePhrase gate](turns/WAKE.md) with exact pinned Unicode and regex-size admission,
   plus the [complete five-kind ordered start profile](turns/FULL_START.md).
+- `runtime/`: an executed [read/write/readiness effect owner](docs/effect_runtime.md)
+  with actual short-write, backpressure, cancellation, clock and retirement cases.
 - [`text/`](text/README.md): fragment and complete markup handling, original
   text-run grouping and Unicode scalar cursor operations.
 

@@ -17,6 +17,13 @@ causal/health rechecks, tool-intent withdrawal and explicit retained-resource
 release events. Its private ABI and integration limits are documented in
 [speculation.md](speculation.md).
 
+`pipeline_lifecycle.hia` implements [composition membership and private-owner
+admission](../docs/pipeline_lifecycle.md). `lifecycle_commit.hia` adds the
+[staged graceful-commit owner](../docs/lifecycle_commit.md), including reverse
+descendant publication requests, actual-result acknowledgements, cleanup barriers,
+first-error retention and shutdown deadlines. Actual queue publication and cleanup
+still require their caller-owned effects; the owner does not manufacture them.
+
 This is a port of these core behaviors. It does not implement typed frame
 payloads, allocation and reference counting of frames, Tokio tasks, locking,
 notifications, async waits, or the complete pipeline lifecycle. A caller owns

@@ -26,7 +26,9 @@
       "core/frames",
       "core/queue",
       "core/health",
-      "core/speculation"
+      "core/speculation",
+      "core/pipeline_lifecycle",
+      "core/lifecycle_commit"
     ],
     "pipecat-protocol": [
       "protocol/base64",
@@ -222,7 +224,9 @@
         "core/frames",
         "core/queue",
         "core/health",
-        "core/speculation"
+        "core/speculation",
+        "core/pipeline_lifecycle",
+        "core/lifecycle_commit"
       ],
       "whole_crate_replaced": false
     },
@@ -990,14 +994,17 @@
       "area": "Native I/O and asynchronous payload/task ownership",
       "status": "OPEN",
       "closure_criteria": "Compose the verified HIA owners with a pinned native carrier and execute real partial-write, clock, readiness, EOF, cancellation and retirement tests.",
-      "evidence": "docs/runtime_integration.md"
+      "evidence": "docs/effect_runtime.md; docs/runtime_integration.md",
+      "qualified_slice": "Direct HIA single-channel ownership plus an explicit static Linux assembly syscall carrier; real partial-write, EAGAIN, EINTR, CLOCK_MONOTONIC deadline, EOF, cancellation and descriptor-retirement executions.",
+      "remaining_work": "Connect owned frame queues, concurrent task generations, lifecycle effects and actual transport/provider/device routes; replace the explicit assembly carrier before claiming whole-program HIA."
     },
     {
       "id": "FRAME_AND_PIPELINE_PARITY",
       "area": "Complete frame payloads and pipeline lifecycle",
       "status": "OPEN",
       "closure_criteria": "Port all payload/value contracts, fanout/switching/task ownership and lifecycle behavior; compare original integration observations, not only kernel calls.",
-      "evidence": "core/README.md"
+      "evidence": "docs/pipeline_lifecycle.md; docs/lifecycle_commit.md; core/README.md",
+      "qualified_slice": "Native composition membership and staged graceful commit with separate actual-publication acknowledgements; complete queue/frame/task effects remain open."
     },
     {
       "id": "AUDIO_AND_MODELS",
@@ -1037,5 +1044,8 @@
   ],
   "hosted_build_and_tests": true,
   "whole_project_rewritten": false,
-  "reference_retirement_allowed": false
+  "reference_retirement_allowed": false,
+  "native_runtime_components": [
+    "runtime/effect_owner"
+  ]
 }
