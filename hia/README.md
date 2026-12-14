@@ -45,7 +45,9 @@ Tests compile sources and execute the emitted libraries.
   [Prepared streaming banks](docs/sinc_prepared_stream.md) move native coefficient
   generation into an explicit immutable-owner initialization step. The measured
   8-to-48 kHz mono chunk profiles meet their service-time windows; the recorded
-  stereo profiles still require further per-sample optimization.
+  44.1-to-48 kHz stereo profile still requires further per-sample optimization.
+  Exact addition and compact PCM16 multiplication preserve complete state and
+  output; the latest 48-to-8 kHz stereo 10 ms row stayed below duration on ai395.
 - `protocol/`: Base64, UTF-8, protobuf wire traversal, JSON tokenization and
   [default-serde numeric admission](docs/json_value.md), plus all five borrowed
   Frame [encoders](docs/frame_encode.md) and [decoders](docs/frame_decode.md),

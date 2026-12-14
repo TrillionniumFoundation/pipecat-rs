@@ -127,7 +127,7 @@ block ring(ring__state:mutbuf,ring__cache:readbuf,ring__center:i64,ring__last:u6
   jump term(ring__state,ring__cache,ring__center,ring__last,ring__capacity,ring__width,ring__limit,ring__row,ring__first,ring__ring,ring__offset,ring__accum,ring__weight,v32)
 block term(term__state:mutbuf,term__cache:readbuf,term__center:i64,term__last:u64,term__capacity:u64,term__width:u64,term__limit:i64,term__row:u64,term__first:u64,term__ring:u64,term__offset:i64,term__accum:u64,term__weight:u64,term__at:u64)
   v33:i16 = call(term__state,term__at) {"function":"_sps_pcm"}
-  v34:u64 = call(term__weight,v33) {"function":"pc_f64_mul_i16"}
+  v34:u64 = call(term__weight,v33) {"function":"pc_f64_mul_i16_fast"}
   v35:u64 = call(term__accum,v34) {"function":"pc_f64_add_fast"}
   jump next(term__state,term__cache,term__center,term__last,term__capacity,term__width,term__limit,term__row,term__first,term__ring,term__offset,v35)
 block next(next__state:mutbuf,next__cache:readbuf,next__center:i64,next__last:u64,next__capacity:u64,next__width:u64,next__limit:i64,next__row:u64,next__first:u64,next__ring:u64,next__offset:i64,next__accum:u64)

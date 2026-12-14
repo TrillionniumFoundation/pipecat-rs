@@ -433,3 +433,149 @@ separate init/attach distributions, flush timings and output hashes:
 The integrated native closure has 113 functions,
 within the existing 128-function gate. Future timing runs acquire the shared
 ai395 `native-timing.lock` so repository-wide regression cannot overlap them.
+
+
+## Exact compact PCM16 multiplication integration
+
+The next integration changes one call in the prepared accumulator:
+`pc_f64_mul_i16` becomes `pc_f64_mul_i16_fast`. The existing exact
+`pc_f64_add_fast` call is retained. The ABI adds a dependency on
+`numeric/float64_pcm16_fast`; public entrypoints, descriptor version,
+coefficient generation, state layout, sample order, ring indexing and error
+preflights are unchanged. The native closure has 114 functions, below the
+128-function gate.
+
+The new helper returns exactly the old helper's binary64 result for every
+coefficient bit pattern and every signed PCM16 value. Its normal shortcut
+uses the same integer product and nearest-even rounding, with compact block
+control and fewer block arguments. Nonzero subnormal input, nonfinite input
+and the extreme normal exponents use the frozen helper. See
+[`float64_pcm16_fast.md`](float64_pcm16_fast.md) for its proof, exhaustive
+PCM16 qualifications, fresh hardware oracle and scalar measurements. The
+streaming results below are separate measurements of complete native
+process calls.
+
+### Reproducible source-bound predecessors
+
+Before changing the production call, all 17 source, ABI and compiler-lock
+files for the immediate fast-add predecessor were copied to its build
+directory's `source_snapshot`. The earlier initial prepared snapshot
+remains separate. `sinc_prepared_baseline.py` now recognizes two explicit,
+fixed source/ABI/assembled-source profiles; existing callers retain the
+`prepared_v1` default. The new `fast_add_v1` profile selects:
+
+| Immediate predecessor input | SHA-256 |
+| --- | --- |
+| HIA source | `2c6f6f112479e35e2d344c3f475df4aaa693d085dd98837581dc99baf6c7fcfe` |
+| ABI | `8ef9701d115ee7e4a4c3a4e1cbd5b311e5ec0b73352089ced3ad7e8c97edbb3d` |
+| Assembled source | `9acff62c36f732f224e37206ea1e54da3858e6e6e678f7723f9e9a66fcd3d535` |
+| Native library | `defa5e695ad232053fdb88aa9a86cf335142b26a45c114a82542e8caac17e06d` |
+
+Both historical libraries are loaded through independent source-bound
+native loaders. Their original complete dependency inventories, ABI,
+compiler lock and artifact hashes are checked; passing a differently built
+library under a baseline directory name does not bypass those checks.
+
+
+### Exact streaming regression
+
+A newly compiled original Rust oracle, the complete direct HIA path, the
+initial prepared implementation and the immediate fast-add predecessor
+all participated in the same 14-test gate. It passed with zero skips in
+64.213 seconds:
+
+- 124 original scenarios and 609 lifecycle steps were replayed against the
+  fresh original Rust library; 23,349 PCM samples had maximum observed
+  error 0 LSB.
+- 3,451 operations matched the direct HIA implementation exactly.
+- The same 3,451 operations matched the initial prepared artifact and,
+  separately, the fast-add predecessor, including entire state bytes,
+  observation snapshots, work-buffer contents, status and PCM output.
+- The existing fragmentation, multichannel, backpressure, failed flush
+  recovery, reset, cross-stream bank sharing, execution-path switching,
+  oversized-period direct fallback, descriptor/configuration failures,
+  mutable-owner alias guards and unaligned-buffer checks remained enabled.
+
+The exact helper substitution preserves the complete HIA pipeline's output;
+it does not strengthen the separate finite qualification of the sinc
+polynomial against original Rust into a proof over all signals or rates.
+
+### Paired complete-call benchmark with the timing lock
+
+The benchmark loads the source-bound fast-add predecessor and the new
+compact-multiply implementation in one process. It reuses the previous
+`run_case` implementation, including per-call alternating order and strict
+state/work/PCM/bank comparison. The new benchmark wrapper requires an
+exclusive `native-timing.lock` and refuses to overwrite an existing result.
+Its result records both native receipts and hashes of all three support
+scripts, including the reused call driver.
+
+There are three repetitions of 20 process calls plus flush for each of the
+same eight configurations, giving 504 compared pairs. Each path has an
+independent state and work buffer; the native banks are byte-identical and
+remain immutable. Native bank initialization and state attachment are timed
+separately before each repetition. Allocation, size queries and comparison
+are outside the native-call timing. All native guards remain included.
+
+Observed on ai395 during 2026-12-14T14:00:32.073964+00:00 to 2026-12-14T14:00:38.653819+00:00. Times are milliseconds.
+
+| Input → output | Channels | Chunk ms | Previous p50 | Compact p50 | Compact p95 | Compact max | Compact calls over duration |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 8000 → 16000 | 1 | 5 | 1.022 | 0.896 | 0.912 | 0.932 | 0/60 |
+| 8000 → 16000 | 1 | 10 | 2.050 | 1.795 | 1.837 | 1.860 | 0/60 |
+| 8000 → 16000 | 1 | 20 | 4.129 | 3.610 | 3.659 | 3.668 | 0/60 |
+| 8000 → 48000 | 1 | 5 | 2.987 | 2.606 | 2.640 | 2.669 | 0/60 |
+| 8000 → 48000 | 1 | 10 | 5.949 | 5.151 | 5.264 | 5.359 | 0/60 |
+| 8000 → 48000 | 1 | 20 | 11.869 | 10.321 | 10.423 | 10.439 | 0/60 |
+| 44100 → 48000 | 2 | 10 | 12.400 | 10.861 | 10.907 | 10.930 | 60/60 |
+| 48000 → 8000 | 2 | 10 | 10.683 | 9.136 | 9.212 | 9.221 | 0/60 |
+
+Complete-call median improvements are 1.140x–1.169x against the immediate
+fast-add predecessor. The 48 kHz → 8 kHz stereo configuration now has all
+60 measured 10 ms process calls below their input duration: 9.136 ms
+median and 9.221 ms maximum. The 44.1 kHz → 48 kHz stereo configuration
+still exceeds 10 ms on all 60 calls, at 10.861 ms median and 10.930 ms
+maximum. That remaining gap is explicit. All six mono rows remain below
+their input durations. These are observations on the recorded host,
+not a cross-platform, scheduler or device real-time guarantee.
+
+The scalar speedups do not predict the entire pipeline speedup. Whole-call
+times still include sample addressing, coefficient reads, loop control,
+exact addition and normalization, and the state machine. No precision or
+guard was removed to improve the measurements.
+
+Full observations, separate bank-init/attach distributions, flush timings,
+per-call wall/CPU times and output hashes are preserved in
+`hia/tests/data/sinc_prepared_pcm16_fast_benchmark_ai395.json`. The earlier
+benchmark JSON files are retained as independent historical measurements.
+
+| Compact-multiply integrated artifact | SHA-256 |
+| --- | --- |
+| HIA source | `b2deea377d6923545cda61190fef5ac32d47ec788c2904503f1913650fd7e804` |
+| ABI | `96a282fff73ba738f52f0277ef640f486f8a2f058452de6a5b09003e386e1872` |
+| Assembled source | `6407725c9f50809df628d31dfd93100a0a464b4d963294103685332e1d7730cf` |
+| Native library | `aedd366bf4212c5b541f7d2d630bff5eb79ea9919b40ef33e9a07440e30fba31` |
+| Fresh original Rust oracle | `50db561b814c04bfcc4affdaaf2e2362d19a27bb1771a1c9af5f69a7c6320864` |
+| Paired benchmark JSON | `8ea750cee0e1287db00290415c7d1a9c962d6acd652c9f25e78804270390f67b` |
+
+Reproduction after building the three native modules
+`audio/sinc_prepared_stream`, `audio/sinc_cached_stream` and `audio/sinc`
+into a new build directory:
+
+```sh
+python3 -B hia/tests/build_sinc_oracle.py --rustc /path/to/rustc --output /path/to/fresh-original
+PIPECAT_HIA_BUILD_DIR=/path/to/new-build \
+PIPECAT_SINC_PREPARED_ORACLE=/path/to/fresh-original/libsinc_oracle.so \
+PIPECAT_SINC_PREPARED_BASELINE_BUILD=/path/to/initial-prepared-build \
+PIPECAT_SINC_PREPARED_FASTADD_BASELINE_BUILD=/path/to/fast-add-prepared-build \
+python3 -B -m unittest discover -s hia/tests -p test_sinc_prepared_stream_native.py -v
+python3 -B hia/tests/benchmark_sinc_prepared_pcm16_fast.py \
+  --build /path/to/new-build --baseline-build /path/to/fast-add-prepared-build \
+  --timing-lock /path/to/shared/native-timing.lock --output /path/to/new-result.json
+```
+
+Both historical build directories must contain their source-bound
+`source_snapshot`; capture a snapshot against that historical checkout
+before modifying the checkout. The fast-add snapshot uses
+`sinc_prepared_baseline.py --profile fast_add_v1`. A snapshot made from a
+different current source tree is rejected.

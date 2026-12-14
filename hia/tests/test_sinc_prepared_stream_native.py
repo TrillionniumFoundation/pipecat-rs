@@ -74,7 +74,10 @@ class SincPreparedStreamNativeTests(unittest.TestCase):
         cls.rebuild=load_module("audio/sinc_cached_stream")
         baseline=os.environ.get("PIPECAT_SINC_PREPARED_BASELINE_BUILD")
         cls.baseline=load_baseline(baseline,os.environ.get("PIPECAT_SINC_PREPARED_BASELINE_SNAPSHOT")) if baseline else None
-        cls.previous_prepared_operations=0
+        fastadd=os.environ.get("PIPECAT_SINC_PREPARED_FASTADD_BASELINE_BUILD")
+        cls.fastadd_baseline=load_baseline(fastadd,os.environ.get("PIPECAT_SINC_PREPARED_FASTADD_BASELINE_SNAPSHOT"),
+                                         profile="fast_add_v1") if fastadd else None
+        cls.previous_prepared_operations=cls.fastadd_prepared_operations=0
         controls()
         cls.rows=json.loads(DATA.read_text())["cases"]
         path=os.environ.get("PIPECAT_SINC_PREPARED_ORACLE")
@@ -88,6 +91,8 @@ class SincPreparedStreamNativeTests(unittest.TestCase):
               max_pcm_lsb_error=cls.max_error,direct_hia_exact_operations=cls.exact_operations,
               previous_prepared_exact_operations=cls.previous_prepared_operations,
               previous_prepared_baseline=cls.baseline is not None,
+              fastadd_prepared_exact_operations=cls.fastadd_prepared_operations,
+              fastadd_prepared_baseline=cls.fastadd_baseline is not None,
               mandatory_original_cases=len(cls.rows),mandatory_original_steps=sum(len(r["steps"]) for r in cls.rows)),
               sort_keys=True),flush=True)
 
@@ -99,19 +104,22 @@ class SincPreparedStreamNativeTests(unittest.TestCase):
         type(self).compared+=len(actual)//2
 
     def compare_step(self,cached,direct,op,raw=b"",expected=None):
-        previous=None
-        if self.baseline:
-            previous=PreparedResampler(self.baseline,self.direct,cached.config,bank=cached.bank)
-            previous.state=Buffer(cached.state.bytes())
-            previous.work=Buffer(cached.work.bytes())
+        previous=[]
+        for label,library in (("prepared_v1",self.baseline),("fast_add_v1",self.fastadd_baseline)):
+            if library is not None:
+                owner=PreparedResampler(library,self.direct,cached.config,bank=cached.bank)
+                owner.state=Buffer(cached.state.bytes())
+                owner.work=Buffer(cached.work.bytes())
+                previous.append((label,owner))
         a=cached.operation(op,raw);b=direct.operation(op,raw)
-        if previous is not None:
-            p=previous.operation(op,raw)
-            self.assertEqual(a,p,(cached.config,op,"previous prepared"))
-            self.assertEqual(cached.state.bytes(),previous.state.bytes())
-            self.assertEqual(cached.work.bytes(),previous.work.bytes())
-            self.assertEqual(cached.snapshot(),previous.snapshot())
-            type(self).previous_prepared_operations+=1
+        for label,owner in previous:
+            p=owner.operation(op,raw)
+            self.assertEqual(a,p,(cached.config,op,label))
+            self.assertEqual(cached.state.bytes(),owner.state.bytes())
+            self.assertEqual(cached.work.bytes(),owner.work.bytes())
+            self.assertEqual(cached.snapshot(),owner.snapshot())
+            if label=="prepared_v1":type(self).previous_prepared_operations+=1
+            else:type(self).fastadd_prepared_operations+=1
         self.assertEqual(a,b,(cached.config,op,len(raw)))
         self.assertEqual(cached.snapshot(),direct.snapshot())
         self.assertEqual(cached.state.bytes(),direct.state.bytes())
