@@ -121,6 +121,9 @@ Tests compile sources and execute the emitted libraries.
   with original Unicode and ordering behavior. Native
   [alphanumeric folding and cursors](docs/alnum.md) cover the seven original
   utilities with complete Unicode scalar classification/folding controls.
+  [Owned text-segment alignment](docs/segment_map.md) adds original diff/matching,
+  transformed attribution, provider-word cursors and complete snapshots within
+  explicit limits. Actual audio playout remains a separate observation.
 
 These native boundaries do not yet establish HTTP/WebSocket sessions or an
 asynchronous application runtime. Each module documents its exact ownership,

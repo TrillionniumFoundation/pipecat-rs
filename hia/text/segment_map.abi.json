@@ -1,0 +1,36 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "text/alnum"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_text_segment_map_create",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_text_segment_map_advance",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_text_segment_map_belongs",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_text_segment_map_snapshot",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_text_segment_map_reset",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_text_segment_map_clear",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_text_segment_map_default_packet",
+      "max_extent": 1048576
+    }
+  ]
+}

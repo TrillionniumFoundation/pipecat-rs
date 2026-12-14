@@ -146,3 +146,14 @@ compared with freshly compiled original Rust. Ten tests passed with zero skips;
 the same tests also passed using the mandatory retained reference data alone.
 The complete profile, original markup distinctions, cursor cleanup, atomic
 capacity behavior and limits are specified in the module document.
+
+## Owned text segment alignment
+
+[`segment_map`](../docs/segment_map.md) implements the original bounded
+TextSegmentMap construction, explicit segment validation, matching, cursors,
+snapshots and reset in native HIA. It copies and owns source text in the caller's
+persistent state buffer. The retained qualification contains 778 original cases,
+8,254 events and 9,002 complete snapshots, including all 41 upstream traces;
+10 tests also passed 18,034 fresh original Rust calls. WordCompletionTracker and
+higher-level context/aggregation remain separate work, and provider reports do
+not establish audio-device playout.
