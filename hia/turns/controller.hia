@@ -1,0 +1,1319 @@
+hia-asm.v1 hepta.hia.program.v8 pipecat_turn_controller
+fn pc_turn_mark_model_complete(state:mutbuf,now:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,now:u64)
+  valid:bool = call(state) {"function":"pc_turn_valid"}
+  branch valid inspect(state,now) invalid_state()
+block inspect(inspect__i_state:mutbuf,inspect__i_now:u64)
+  inspect__current:u64 = call(inspect__i_state,inspect__i_now) {"function":"pc_turn_sync_now"}
+  inspect__at_flags:usize = const() {"value":56}
+  inspect__flags:u64 = call(inspect__i_state,inspect__at_flags) {"function":"pc_turn_read"}
+  inspect__active_bit:u64 = const() {"value":1}
+  inspect__speaking_bit:u64 = const() {"value":8}
+  inspect__zero:u64 = const() {"value":0}
+  inspect__active_value:u64 = bit.and(inspect__flags,inspect__active_bit)
+  inspect__speaking_value:u64 = bit.and(inspect__flags,inspect__speaking_bit)
+  inspect__active:bool = compare.ne(inspect__active_value,inspect__zero)
+  inspect__silent:bool = compare.eq(inspect__speaking_value,inspect__zero)
+  inspect__admit:bool = bool.and(inspect__active,inspect__silent)
+  branch inspect__admit complete(inspect__i_state,inspect__i_now,inspect__flags) advance(inspect__i_state)
+block complete(complete__c_state:mutbuf,complete__c_now:u64,complete__c_flags:u64)
+  complete__at_flags:usize = const() {"value":56}
+  complete__at_speech:usize = const() {"value":72}
+  complete__bits:u64 = const() {"value":258}
+  complete__flags:u64 = bit.or(complete__c_flags,complete__bits)
+  complete__a:u32 = call(complete__c_state,complete__at_flags,complete__flags) {"function":"pc_turn_write"}
+  complete__b:u32 = call(complete__c_state,complete__at_speech,complete__c_now) {"function":"pc_turn_write"}
+  jump advance(complete__c_state)
+block advance(advance__a_state:mutbuf)
+  advance__result:u32 = call(advance__a_state) {"function":"pc_turn_advance_inner"}
+  ret(advance__result)
+block invalid_state()
+  invalid_state__error:u32 = const() {"value":2147483649}
+  ret(invalid_state__error)
+end
+
+fn pc_turn_reset(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  valid:bool = call(state) {"function":"pc_turn_valid"}
+  first:usize = const() {"value":48}
+  branch valid loop(state,first) invalid_state()
+block loop(loop__l_state:mutbuf,loop__l_at:usize)
+  loop__end:usize = const() {"value":112}
+  loop__more:bool = compare.lt(loop__l_at,loop__end)
+  branch loop__more word(loop__l_state,loop__l_at) done()
+block word(word__w_state:mutbuf,word__w_at:usize)
+  word__zero:u64 = const() {"value":0}
+  word__eight:usize = const() {"value":8}
+  word__stored:u32 = call(word__w_state,word__w_at,word__zero) {"function":"pc_turn_write"}
+  word__next:usize = int.add.wrap(word__w_at,word__eight)
+  jump loop(word__w_state,word__next)
+block done()
+  done__result:u32 = const() {"value":0}
+  ret(done__result)
+block invalid_state()
+  invalid_state__error:u32 = const() {"value":2147483649}
+  ret(invalid_state__error)
+end
+
+fn pc_turn_configure_model_gate(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  valid:bool = call(state) {"function":"pc_turn_valid"}
+  branch valid active(state) invalid_state()
+block active(active__a_state:mutbuf)
+  active__at_flags:usize = const() {"value":56}
+  active__flags:u64 = call(active__a_state,active__at_flags) {"function":"pc_turn_read"}
+  active__active_bit:u64 = const() {"value":1}
+  active__zero:u64 = const() {"value":0}
+  active__value:u64 = bit.and(active__flags,active__active_bit)
+  active__active:bool = compare.ne(active__value,active__zero)
+  branch active__active active_error() configure(active__a_state)
+block configure(configure__c_state:mutbuf)
+  configure__at_config:usize = const() {"value":40}
+  configure__at_speech:usize = const() {"value":8}
+  configure__config:u64 = call(configure__c_state,configure__at_config) {"function":"pc_turn_read"}
+  configure__model_bit:u64 = const() {"value":16}
+  configure__flags:u64 = bit.or(configure__config,configure__model_bit)
+  configure__zero:u64 = const() {"value":0}
+  configure__a:u32 = call(configure__c_state,configure__at_config,configure__flags) {"function":"pc_turn_write"}
+  configure__b:u32 = call(configure__c_state,configure__at_speech,configure__zero) {"function":"pc_turn_write"}
+  configure__result:u32 = const() {"value":0}
+  ret(configure__result)
+block invalid_state()
+  invalid_state__error:u32 = const() {"value":2147483649}
+  ret(invalid_state__error)
+block active_error()
+  active_error__error:u32 = const() {"value":2147483653}
+  ret(active_error__error)
+end
+
+fn pc_turn_apply_realtime_mode(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  valid:bool = call(state) {"function":"pc_turn_valid"}
+  branch valid configure(state) invalid_state()
+block configure(configure__c_state:mutbuf)
+  configure__at_config:usize = const() {"value":40}
+  configure__config:u64 = call(configure__c_state,configure__at_config) {"function":"pc_turn_read"}
+  configure__mask:u64 = const() {"value":28}
+  configure__flags:u64 = bit.and(configure__config,configure__mask)
+  configure__result:u32 = call(configure__c_state,configure__at_config,configure__flags) {"function":"pc_turn_write"}
+  ret(configure__result)
+block invalid_state()
+  invalid_state__error:u32 = const() {"value":2147483649}
+  ret(invalid_state__error)
+end
+
+fn pc_turn_state_flags(state:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(state:mutbuf)
+  valid:bool = call(state) {"function":"pc_turn_valid"}
+  branch valid inspect(state) invalid_state()
+block inspect(inspect__i_state:mutbuf)
+  inspect__at_flags:usize = const() {"value":56}
+  inspect__flags:u64 = call(inspect__i_state,inspect__at_flags) {"function":"pc_turn_read"}
+  inspect__result:u32 = int.cast(inspect__flags) {"mode":"wrap"}
+  ret(inspect__result)
+block invalid_state()
+  invalid_state__error:u32 = const() {"value":2147483649}
+  ret(invalid_state__error)
+end
+
+fn pc_turn_deadline(state:mutbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,output:mutbuf)
+  valid:bool = call(state) {"function":"pc_turn_valid"}
+  branch valid capacity(state,output) invalid_state()
+block capacity(capacity__c_state:mutbuf,capacity__c_output:mutbuf)
+  capacity__length:usize = buffer.len(capacity__c_output)
+  capacity__minimum:usize = const() {"value":16}
+  capacity__enough:bool = compare.ge(capacity__length,capacity__minimum)
+  branch capacity__enough active(capacity__c_state,capacity__c_output) insufficient()
+block active(active__a_state:mutbuf,active__a_output:mutbuf)
+  active__at_flags:usize = const() {"value":56}
+  active__flags:u64 = call(active__a_state,active__at_flags) {"function":"pc_turn_read"}
+  active__active_bit:u64 = const() {"value":1}
+  active__speaking_bit:u64 = const() {"value":8}
+  active__zero:u64 = const() {"value":0}
+  active__active_value:u64 = bit.and(active__flags,active__active_bit)
+  active__speaking_value:u64 = bit.and(active__flags,active__speaking_bit)
+  active__active:bool = compare.ne(active__active_value,active__zero)
+  active__silent:bool = compare.eq(active__speaking_value,active__zero)
+  active__ready:bool = bool.and(active__active,active__silent)
+  active__absent:bool = const() {"value":false}
+  branch active__ready policy(active__a_state,active__a_output,active__flags) output(active__a_output,active__absent,active__zero)
+block policy(policy__p_state:mutbuf,policy__p_output:mutbuf,policy__p_flags:u64)
+  policy__at_config:usize = const() {"value":40}
+  policy__at_speech:usize = const() {"value":72}
+  policy__at_stt:usize = const() {"value":80}
+  policy__at_watchdog:usize = const() {"value":96}
+  policy__config:u64 = call(policy__p_state,policy__at_config) {"function":"pc_turn_read"}
+  policy__speech:u64 = call(policy__p_state,policy__at_speech) {"function":"pc_turn_read"}
+  policy__stt:u64 = call(policy__p_state,policy__at_stt) {"function":"pc_turn_read"}
+  policy__watchdog:u64 = call(policy__p_state,policy__at_watchdog) {"function":"pc_turn_read"}
+  policy__text_bit:u64 = const() {"value":16}
+  policy__wait_bit:u64 = const() {"value":1}
+  policy__model_bit:u64 = const() {"value":16}
+  policy__vad_bit:u64 = const() {"value":4}
+  policy__complete_bit:u64 = const() {"value":2}
+  policy__speech_bit:u64 = const() {"value":256}
+  policy__stt_bit:u64 = const() {"value":512}
+  policy__watchdog_bit:u64 = const() {"value":2048}
+  policy__zero:u64 = const() {"value":0}
+  policy__text_value:u64 = bit.and(policy__p_flags,policy__text_bit)
+  policy__wait_value:u64 = bit.and(policy__config,policy__wait_bit)
+  policy__model_value:u64 = bit.and(policy__config,policy__model_bit)
+  policy__vad_value:u64 = bit.and(policy__p_flags,policy__vad_bit)
+  policy__complete_value:u64 = bit.and(policy__p_flags,policy__complete_bit)
+  policy__speech_value:u64 = bit.and(policy__p_flags,policy__speech_bit)
+  policy__stt_value:u64 = bit.and(policy__p_flags,policy__stt_bit)
+  policy__watchdog_value:u64 = bit.and(policy__p_flags,policy__watchdog_bit)
+  policy__has_text:bool = compare.ne(policy__text_value,policy__zero)
+  policy__wait:bool = compare.ne(policy__wait_value,policy__zero)
+  policy__no_wait:bool = bool.not(policy__wait)
+  policy__require_model:bool = compare.ne(policy__model_value,policy__zero)
+  policy__vad_observed:bool = compare.ne(policy__vad_value,policy__zero)
+  policy__model_complete:bool = compare.ne(policy__complete_value,policy__zero)
+  policy__has_speech:bool = compare.ne(policy__speech_value,policy__zero)
+  policy__has_stt:bool = compare.ne(policy__stt_value,policy__zero)
+  policy__has_watchdog:bool = compare.ne(policy__watchdog_value,policy__zero)
+  policy__text_ready:bool = bool.or(policy__has_text,policy__no_wait)
+  policy__required:bool = bool.and(policy__require_model,policy__vad_observed)
+  policy__not_required:bool = bool.not(policy__required)
+  policy__model_ready:bool = bool.or(policy__not_required,policy__model_complete)
+  policy__eligible:bool = bool.and(policy__text_ready,policy__model_ready)
+  policy__has_policy:bool = bool.and(policy__eligible,policy__has_speech)
+  policy__stt_matters:bool = bool.and(policy__wait,policy__has_stt)
+  policy__later_stt:bool = compare.gt(policy__stt,policy__speech)
+  policy__maximum:u64 = select(policy__later_stt,policy__stt,policy__speech)
+  policy__policy_deadline:u64 = select(policy__stt_matters,policy__maximum,policy__speech)
+  policy__earlier_watchdog:bool = compare.lt(policy__watchdog,policy__policy_deadline)
+  policy__earliest:u64 = select(policy__earlier_watchdog,policy__watchdog,policy__policy_deadline)
+  policy__both:bool = bool.and(policy__has_policy,policy__has_watchdog)
+  policy__only_one:u64 = select(policy__has_policy,policy__policy_deadline,policy__watchdog)
+  policy__candidate:u64 = select(policy__both,policy__earliest,policy__only_one)
+  policy__present:bool = bool.or(policy__has_policy,policy__has_watchdog)
+  policy__deadline:u64 = select(policy__present,policy__candidate,policy__zero)
+  jump output(policy__p_output,policy__present,policy__deadline)
+block output(output__o_output:mutbuf,output__o_present:bool,output__o_deadline:u64)
+  output__at_present:usize = const() {"value":0}
+  output__at_deadline:usize = const() {"value":8}
+  output__zero:u64 = const() {"value":0}
+  output__one:u64 = const() {"value":1}
+  output__present:u64 = select(output__o_present,output__one,output__zero)
+  output__a:u32 = call(output__o_output,output__at_present,output__present) {"function":"pc_turn_write"}
+  output__b:u32 = call(output__o_output,output__at_deadline,output__o_deadline) {"function":"pc_turn_write"}
+  output__result:u32 = const() {"value":0}
+  ret(output__result)
+block invalid_state()
+  invalid_state__error:u32 = const() {"value":2147483649}
+  ret(invalid_state__error)
+block insufficient()
+  insufficient__error:u32 = const() {"value":2147483651}
+  ret(insufficient__error)
+end
+fn pc_turn_event_inner(state:mutbuf,kind:u32,nonblank:bool,argument:u64,delivery_delay:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,kind:u32,nonblank:bool,argument:u64,delivery_delay:u64)
+  vad_start:u32 = const() {"value":1}
+  is_vad_start:bool = compare.eq(kind,vad_start)
+  branch is_vad_start start_vad(state) vad_stop(state,kind,nonblank,argument,delivery_delay)
+block start_vad(start_vad__v_state:mutbuf)
+  start_vad__yes:bool = const() {"value":true}
+  start_vad__event:u32 = call(start_vad__v_state,start_vad__yes,start_vad__yes) {"function":"pc_turn_on_speaking"}
+  ret(start_vad__event)
+block vad_stop(vad_stop__v_state:mutbuf,vad_stop__v_kind:u32,vad_stop__v_nonblank:bool,vad_stop__v_argument:u64,vad_stop__v_delay:u64)
+  vad_stop__legacy:u32 = const() {"value":2}
+  vad_stop__detailed:u32 = const() {"value":11}
+  vad_stop__is_legacy:bool = compare.eq(vad_stop__v_kind,vad_stop__legacy)
+  vad_stop__is_detailed:bool = compare.eq(vad_stop__v_kind,vad_stop__detailed)
+  vad_stop__is_stop:bool = bool.or(vad_stop__is_legacy,vad_stop__is_detailed)
+  branch vad_stop__is_stop stop_vad(vad_stop__v_state,vad_stop__is_detailed,vad_stop__v_argument,vad_stop__v_delay) external_start(vad_stop__v_state,vad_stop__v_kind,vad_stop__v_nonblank,vad_stop__v_argument)
+block stop_vad(stop_vad__s_state:mutbuf,stop_vad__s_update:bool,stop_vad__s_argument:u64,stop_vad__s_delay:u64)
+  stop_vad__event:u32 = call(stop_vad__s_state,stop_vad__s_update,stop_vad__s_argument,stop_vad__s_delay) {"function":"pc_turn_on_vad_stop"}
+  ret(stop_vad__event)
+block external_start(external_start__e_state:mutbuf,external_start__e_kind:u32,external_start__e_nonblank:bool,external_start__e_argument:u64)
+  external_start__external:u32 = const() {"value":3}
+  external_start__is_start:bool = compare.eq(external_start__e_kind,external_start__external)
+  branch external_start__is_start start_external(external_start__e_state) external_stop(external_start__e_state,external_start__e_kind,external_start__e_nonblank,external_start__e_argument)
+block start_external(start_external__s_state:mutbuf)
+  start_external__no:bool = const() {"value":false}
+  start_external__event:u32 = call(start_external__s_state,start_external__no,start_external__no) {"function":"pc_turn_on_speaking"}
+  ret(start_external__event)
+block external_stop(external_stop__e_state:mutbuf,external_stop__e_kind:u32,external_stop__e_nonblank:bool,external_stop__e_argument:u64)
+  external_stop__external:u32 = const() {"value":4}
+  external_stop__is_stop:bool = compare.eq(external_stop__e_kind,external_stop__external)
+  branch external_stop__is_stop stop_external(external_stop__e_state) proposed(external_stop__e_state,external_stop__e_kind,external_stop__e_nonblank,external_stop__e_argument)
+block stop_external(stop_external__s_state:mutbuf)
+  stop_external__no:bool = const() {"value":false}
+  stop_external__event:u32 = call(stop_external__s_state,stop_external__no) {"function":"pc_turn_on_external_stop"}
+  ret(stop_external__event)
+block proposed(proposed__p_state:mutbuf,proposed__p_kind:u32,proposed__p_nonblank:bool,proposed__p_argument:u64)
+  proposed__start:u32 = const() {"value":5}
+  proposed__stop:u32 = const() {"value":6}
+  proposed__is_start:bool = compare.eq(proposed__p_kind,proposed__start)
+  proposed__is_stop:bool = compare.eq(proposed__p_kind,proposed__stop)
+  proposed__is_proposal:bool = bool.or(proposed__is_start,proposed__is_stop)
+  branch proposed__is_proposal resolve(proposed__p_state,proposed__is_start) transcription(proposed__p_state,proposed__p_kind,proposed__p_nonblank,proposed__p_argument)
+block resolve(resolve__r_state:mutbuf,resolve__r_start:bool)
+  resolve__at_config:usize = const() {"value":40}
+  resolve__config:u64 = call(resolve__r_state,resolve__at_config) {"function":"pc_turn_read"}
+  resolve__resolve_bit:u64 = const() {"value":4}
+  resolve__zero:u64 = const() {"value":0}
+  resolve__value:u64 = bit.and(resolve__config,resolve__resolve_bit)
+  resolve__resolve:bool = compare.ne(resolve__value,resolve__zero)
+  branch resolve__resolve proposal_kind(resolve__r_state,resolve__r_start) none()
+block proposal_kind(proposal_kind__k_state:mutbuf,proposal_kind__k_start:bool)
+  branch proposal_kind__k_start start_proposed(proposal_kind__k_state) stop_proposed(proposal_kind__k_state)
+block start_proposed(start_proposed__s_state:mutbuf)
+  start_proposed__yes:bool = const() {"value":true}
+  start_proposed__no:bool = const() {"value":false}
+  start_proposed__event:u32 = call(start_proposed__s_state,start_proposed__yes,start_proposed__no) {"function":"pc_turn_on_speaking"}
+  ret(start_proposed__event)
+block stop_proposed(stop_proposed__s_state:mutbuf)
+  stop_proposed__yes:bool = const() {"value":true}
+  stop_proposed__event:u32 = call(stop_proposed__s_state,stop_proposed__yes) {"function":"pc_turn_on_external_stop"}
+  ret(stop_proposed__event)
+block transcription(transcription__t_state:mutbuf,transcription__t_kind:u32,transcription__t_nonblank:bool,transcription__t_argument:u64)
+  transcription__first:u32 = const() {"value":7}
+  transcription__last:u32 = const() {"value":9}
+  transcription__low:bool = compare.ge(transcription__t_kind,transcription__first)
+  transcription__high:bool = compare.le(transcription__t_kind,transcription__last)
+  transcription__is_text:bool = bool.and(transcription__low,transcription__high)
+  branch transcription__is_text text_nonempty(transcription__t_state,transcription__t_kind,transcription__t_nonblank) metadata(transcription__t_state,transcription__t_kind,transcription__t_argument)
+block text_nonempty(text_nonempty__t_state:mutbuf,text_nonempty__t_kind:u32,text_nonempty__t_nonblank:bool)
+  branch text_nonempty__t_nonblank transcript(text_nonempty__t_state,text_nonempty__t_kind) none()
+block transcript(transcript__t_state:mutbuf,transcript__t_kind:u32)
+  transcript__final_kind:u32 = const() {"value":8}
+  transcript__interim_kind:u32 = const() {"value":9}
+  transcript__finalized:bool = compare.eq(transcript__t_kind,transcript__final_kind)
+  transcript__interim:bool = compare.eq(transcript__t_kind,transcript__interim_kind)
+  transcript__event:u32 = call(transcript__t_state,transcript__finalized,transcript__interim) {"function":"pc_turn_on_transcript"}
+  ret(transcript__event)
+block metadata(metadata__m_state:mutbuf,metadata__m_kind:u32,metadata__m_argument:u64)
+  metadata__metadata_kind:u32 = const() {"value":10}
+  metadata__day:u64 = const() {"value":86400000000000}
+  metadata__is_metadata:bool = compare.eq(metadata__m_kind,metadata__metadata_kind)
+  metadata__is_valid:bool = compare.le(metadata__m_argument,metadata__day)
+  metadata__update:bool = bool.and(metadata__is_metadata,metadata__is_valid)
+  branch metadata__update update_timeout(metadata__m_state,metadata__m_argument) none()
+block update_timeout(update_timeout__u_state:mutbuf,update_timeout__u_argument:u64)
+  update_timeout__at_stt:usize = const() {"value":16}
+  update_timeout__stored:u32 = call(update_timeout__u_state,update_timeout__at_stt,update_timeout__u_argument) {"function":"pc_turn_write"}
+  jump none()
+block none()
+  none__event:u32 = const() {"value":0}
+  ret(none__event)
+end
+
+fn pc_turn_process(state:mutbuf,kind:u32,text:readbuf,now:u64,argument:u64,delivery_delay:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,kind:u32,text:readbuf,now:u64,argument:u64,delivery_delay:u64)
+  valid:bool = call(state) {"function":"pc_turn_valid"}
+  branch valid kind_check(state,kind,text,now,argument,delivery_delay) invalid_state()
+block kind_check(kind_check__k_state:mutbuf,kind_check__k_kind:u32,kind_check__k_text:readbuf,kind_check__k_now:u64,kind_check__k_argument:u64,kind_check__k_delay:u64)
+  kind_check__maximum:u32 = const() {"value":11}
+  kind_check__valid:bool = compare.le(kind_check__k_kind,kind_check__maximum)
+  branch kind_check__valid text_check(kind_check__k_state,kind_check__k_kind,kind_check__k_text,kind_check__k_now,kind_check__k_argument,kind_check__k_delay) invalid_argument()
+block text_check(text_check__t_state:mutbuf,text_check__t_kind:u32,text_check__t_text:readbuf,text_check__t_now:u64,text_check__t_argument:u64,text_check__t_delay:u64)
+  text_check__first:u32 = const() {"value":7}
+  text_check__last:u32 = const() {"value":9}
+  text_check__low:bool = compare.ge(text_check__t_kind,text_check__first)
+  text_check__high:bool = compare.le(text_check__t_kind,text_check__last)
+  text_check__transcript:bool = bool.and(text_check__low,text_check__high)
+  text_check__blank:bool = const() {"value":false}
+  branch text_check__transcript traits(text_check__t_state,text_check__t_kind,text_check__t_text,text_check__t_now,text_check__t_argument,text_check__t_delay) apply(text_check__t_state,text_check__t_kind,text_check__blank,text_check__t_now,text_check__t_argument,text_check__t_delay)
+block traits(traits__t_state:mutbuf,traits__t_kind:u32,traits__t_text:readbuf,traits__t_now:u64,traits__t_argument:u64,traits__t_delay:u64)
+  traits__traits:u32 = call(traits__t_text) {"function":"pc_turn_text_traits"}
+  traits__invalid:u32 = const() {"value":4294967295}
+  traits__two:u32 = const() {"value":2}
+  traits__zero:u32 = const() {"value":0}
+  traits__utf8:bool = compare.ne(traits__traits,traits__invalid)
+  traits__nonblank_value:u32 = bit.and(traits__traits,traits__two)
+  traits__nonblank:bool = compare.ne(traits__nonblank_value,traits__zero)
+  branch traits__utf8 apply(traits__t_state,traits__t_kind,traits__nonblank,traits__t_now,traits__t_argument,traits__t_delay) invalid_text()
+block apply(apply__a_state:mutbuf,apply__a_kind:u32,apply__a_nonblank:bool,apply__a_now:u64,apply__a_argument:u64,apply__a_delay:u64)
+  apply__current:u64 = call(apply__a_state,apply__a_now) {"function":"pc_turn_sync_now"}
+  apply__start_events:u32 = call(apply__a_state,apply__a_kind,apply__a_nonblank,apply__a_argument,apply__a_delay) {"function":"pc_turn_event_inner"}
+  apply__stop_events:u32 = call(apply__a_state) {"function":"pc_turn_advance_inner"}
+  apply__events:u32 = bit.or(apply__start_events,apply__stop_events)
+  ret(apply__events)
+block invalid_state()
+  invalid_state__error:u32 = const() {"value":2147483649}
+  ret(invalid_state__error)
+block invalid_argument()
+  invalid_argument__error:u32 = const() {"value":2147483650}
+  ret(invalid_argument__error)
+block invalid_text()
+  invalid_text__error:u32 = const() {"value":2147483652}
+  ret(invalid_text__error)
+end
+fn pc_turn_on_speaking(state:mutbuf,emit:bool,vad:bool) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,emit:bool,vad:bool)
+  at_flags:usize = const() {"value":56}
+  flags:u64 = call(state,at_flags) {"function":"pc_turn_read"}
+  speaking_bit:u64 = const() {"value":8}
+  speaking_flags:u64 = bit.or(flags,speaking_bit)
+  stored:u32 = call(state,at_flags,speaking_flags) {"function":"pc_turn_write"}
+  event:u32 = call(state,emit) {"function":"pc_turn_start_inner"}
+  current_flags:u64 = call(state,at_flags) {"function":"pc_turn_read"}
+  vad_bit:u64 = const() {"value":4}
+  zero:u64 = const() {"value":0}
+  vad_mark:u64 = select(vad,vad_bit,zero)
+  observed_flags:u64 = bit.or(current_flags,vad_mark)
+  observed:u32 = call(state,at_flags,observed_flags) {"function":"pc_turn_write"}
+  cleared:u32 = call(state) {"function":"pc_turn_clear_pending"}
+  touched:u32 = call(state) {"function":"pc_turn_touch"}
+  ret(event)
+end
+
+fn pc_turn_on_external_stop(state:mutbuf,emit:bool) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,emit:bool)
+  at_flags:usize = const() {"value":56}
+  flags:u64 = call(state,at_flags) {"function":"pc_turn_read"}
+  clear_speaking_emit:u64 = const() {"value":8183}
+  pending_bit:u64 = const() {"value":4096}
+  emit_bit:u64 = const() {"value":8192}
+  zero:u64 = const() {"value":0}
+  cleared:u64 = bit.and(flags,clear_speaking_emit)
+  emitting:u64 = select(emit,emit_bit,zero)
+  pending:u64 = bit.or(cleared,pending_bit)
+  result_flags:u64 = bit.or(pending,emitting)
+  stored:u32 = call(state,at_flags,result_flags) {"function":"pc_turn_write"}
+  touched:u32 = call(state) {"function":"pc_turn_touch"}
+  result:u32 = const() {"value":0}
+  ret(result)
+end
+
+fn pc_turn_on_vad_stop(state:mutbuf,update:bool,duration:u64,delivery_delay:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,update:bool,duration:u64,delivery_delay:u64)
+  day:u64 = const() {"value":86400000000000}
+  duration_valid:bool = compare.le(duration,day)
+  update_valid:bool = bool.and(update,duration_valid)
+  branch update_valid config(state,duration,delivery_delay) stop(state,delivery_delay)
+block config(config__c_state:mutbuf,config__c_duration:u64,config__c_delay:u64)
+  config__at_vad:usize = const() {"value":24}
+  config__configured:u32 = call(config__c_state,config__at_vad,config__c_duration) {"function":"pc_turn_write"}
+  jump stop(config__c_state,config__c_delay)
+block stop(stop__s_state:mutbuf,stop__s_delay:u64)
+  stop__at_flags:usize = const() {"value":56}
+  stop__flags:u64 = call(stop__s_state,stop__at_flags) {"function":"pc_turn_read"}
+  stop__clear_speaking:u64 = const() {"value":16375}
+  stop__vad_bit:u64 = const() {"value":4}
+  stop__active_bit:u64 = const() {"value":1}
+  stop__zero:u64 = const() {"value":0}
+  stop__silent:u64 = bit.and(stop__flags,stop__clear_speaking)
+  stop__observed:u64 = bit.or(stop__silent,stop__vad_bit)
+  stop__stored:u32 = call(stop__s_state,stop__at_flags,stop__observed) {"function":"pc_turn_write"}
+  stop__active_value:u64 = bit.and(stop__observed,stop__active_bit)
+  stop__active:bool = compare.ne(stop__active_value,stop__zero)
+  branch stop__active deadlines(stop__s_state,stop__s_delay,stop__observed) done()
+block deadlines(deadlines__d_state:mutbuf,deadlines__d_delay:u64,deadlines__d_flags:u64)
+  deadlines__at_speech_timeout:usize = const() {"value":8}
+  deadlines__at_stt_timeout:usize = const() {"value":16}
+  deadlines__at_vad_duration:usize = const() {"value":24}
+  deadlines__at_now:usize = const() {"value":48}
+  deadlines__at_flags:usize = const() {"value":56}
+  deadlines__at_stopped:usize = const() {"value":64}
+  deadlines__at_speech:usize = const() {"value":72}
+  deadlines__at_stt:usize = const() {"value":80}
+  deadlines__at_safety:usize = const() {"value":88}
+  deadlines__now:u64 = call(deadlines__d_state,deadlines__at_now) {"function":"pc_turn_read"}
+  deadlines__speech_timeout:u64 = call(deadlines__d_state,deadlines__at_speech_timeout) {"function":"pc_turn_read"}
+  deadlines__stt_timeout:u64 = call(deadlines__d_state,deadlines__at_stt_timeout) {"function":"pc_turn_read"}
+  deadlines__vad_duration:u64 = call(deadlines__d_state,deadlines__at_vad_duration) {"function":"pc_turn_read"}
+  deadlines__speech:u64 = call(deadlines__now,deadlines__speech_timeout) {"function":"pc_turn_saturating_add"}
+  deadlines__after_vad:u64 = call(deadlines__stt_timeout,deadlines__vad_duration) {"function":"pc_turn_saturating_sub"}
+  deadlines__day:u64 = const() {"value":86400000000000}
+  deadlines__over_day:bool = compare.gt(deadlines__d_delay,deadlines__day)
+  deadlines__delay:u64 = select(deadlines__over_day,deadlines__day,deadlines__d_delay)
+  deadlines__remaining:u64 = call(deadlines__after_vad,deadlines__delay) {"function":"pc_turn_saturating_sub"}
+  deadlines__safety:u64 = call(deadlines__now,deadlines__remaining) {"function":"pc_turn_saturating_add"}
+  deadlines__final_bit:u64 = const() {"value":32}
+  deadlines__zero:u64 = const() {"value":0}
+  deadlines__final_value:u64 = bit.and(deadlines__d_flags,deadlines__final_bit)
+  deadlines__finalized:bool = compare.ne(deadlines__final_value,deadlines__zero)
+  deadlines__stt:u64 = select(deadlines__finalized,deadlines__now,deadlines__safety)
+  deadlines__present_bits:u64 = const() {"value":1920}
+  deadlines__new_flags:u64 = bit.or(deadlines__d_flags,deadlines__present_bits)
+  deadlines__a:u32 = call(deadlines__d_state,deadlines__at_stopped,deadlines__now) {"function":"pc_turn_write"}
+  deadlines__b:u32 = call(deadlines__d_state,deadlines__at_speech,deadlines__speech) {"function":"pc_turn_write"}
+  deadlines__c:u32 = call(deadlines__d_state,deadlines__at_stt,deadlines__stt) {"function":"pc_turn_write"}
+  deadlines__d:u32 = call(deadlines__d_state,deadlines__at_safety,deadlines__safety) {"function":"pc_turn_write"}
+  deadlines__e:u32 = call(deadlines__d_state,deadlines__at_flags,deadlines__new_flags) {"function":"pc_turn_write"}
+  deadlines__touched:u32 = call(deadlines__d_state) {"function":"pc_turn_touch"}
+  jump done()
+block done()
+  done__result:u32 = const() {"value":0}
+  ret(done__result)
+end
+
+fn pc_turn_on_transcript(state:mutbuf,finalized:bool,interim:bool) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,finalized:bool,interim:bool)
+  at_config:usize = const() {"value":40}
+  config:u64 = call(state,at_config) {"function":"pc_turn_read"}
+  start_bit:u64 = const() {"value":2}
+  zero:u64 = const() {"value":0}
+  enabled_value:u64 = bit.and(config,start_bit)
+  enabled:bool = compare.ne(enabled_value,zero)
+  event_none:u32 = const() {"value":0}
+  branch enabled start(state,finalized,interim) active(state,finalized,interim,event_none)
+block start(start__s_state:mutbuf,start__s_finalized:bool,start__s_interim:bool)
+  start__emit:bool = const() {"value":true}
+  start__event:u32 = call(start__s_state,start__emit) {"function":"pc_turn_start_inner"}
+  jump active(start__s_state,start__s_finalized,start__s_interim,start__event)
+block active(active__a_state:mutbuf,active__a_finalized:bool,active__a_interim:bool,active__a_event:u32)
+  active__at_flags:usize = const() {"value":56}
+  active__flags:u64 = call(active__a_state,active__at_flags) {"function":"pc_turn_read"}
+  active__one:u64 = const() {"value":1}
+  active__active_value:u64 = bit.and(active__flags,active__one)
+  active__active:bool = compare.eq(active__active_value,active__one)
+  branch active__active dispatch(active__a_state,active__a_finalized,active__a_interim,active__a_event,active__flags) done(active__a_event)
+block dispatch(dispatch__d_state:mutbuf,dispatch__d_finalized:bool,dispatch__d_interim:bool,dispatch__d_event:u32,dispatch__d_flags:u64)
+  branch dispatch__d_interim interim(dispatch__d_state,dispatch__d_event,dispatch__d_flags) final(dispatch__d_state,dispatch__d_finalized,dispatch__d_event,dispatch__d_flags)
+block interim(interim__i_state:mutbuf,interim__i_event:u32,interim__i_flags:u64)
+  interim__at_flags:usize = const() {"value":56}
+  interim__clear_final:u64 = const() {"value":16351}
+  interim__interim_bit:u64 = const() {"value":64}
+  interim__stopped_bit:u64 = const() {"value":128}
+  interim__zero:u64 = const() {"value":0}
+  interim__no_final:u64 = bit.and(interim__i_flags,interim__clear_final)
+  interim__revised:u64 = bit.or(interim__no_final,interim__interim_bit)
+  interim__stored:u32 = call(interim__i_state,interim__at_flags,interim__revised) {"function":"pc_turn_write"}
+  interim__touched:u32 = call(interim__i_state) {"function":"pc_turn_touch"}
+  interim__stopped_value:u64 = bit.and(interim__revised,interim__stopped_bit)
+  interim__stopped:bool = compare.ne(interim__stopped_value,interim__zero)
+  branch interim__stopped restore_safety(interim__i_state,interim__i_event) done(interim__i_event)
+block restore_safety(restore_safety__r_state:mutbuf,restore_safety__r_event:u32)
+  restore_safety__at_flags:usize = const() {"value":56}
+  restore_safety__at_safety:usize = const() {"value":88}
+  restore_safety__at_stt:usize = const() {"value":80}
+  restore_safety__flags:u64 = call(restore_safety__r_state,restore_safety__at_flags) {"function":"pc_turn_read"}
+  restore_safety__safety:u64 = call(restore_safety__r_state,restore_safety__at_safety) {"function":"pc_turn_read"}
+  restore_safety__safety_bit:u64 = const() {"value":1024}
+  restore_safety__stt_bit:u64 = const() {"value":512}
+  restore_safety__clear_stt:u64 = const() {"value":15871}
+  restore_safety__zero:u64 = const() {"value":0}
+  restore_safety__safety_value:u64 = bit.and(restore_safety__flags,restore_safety__safety_bit)
+  restore_safety__has_safety:bool = compare.ne(restore_safety__safety_value,restore_safety__zero)
+  restore_safety__no_stt:u64 = bit.and(restore_safety__flags,restore_safety__clear_stt)
+  restore_safety__restored:u64 = select(restore_safety__has_safety,restore_safety__stt_bit,restore_safety__zero)
+  restore_safety__new_flags:u64 = bit.or(restore_safety__no_stt,restore_safety__restored)
+  restore_safety__a:u32 = call(restore_safety__r_state,restore_safety__at_stt,restore_safety__safety) {"function":"pc_turn_write"}
+  restore_safety__b:u32 = call(restore_safety__r_state,restore_safety__at_flags,restore_safety__new_flags) {"function":"pc_turn_write"}
+  jump done(restore_safety__r_event)
+block final(final__f_state:mutbuf,final__f_finalized:bool,final__f_event:u32,final__f_flags:u64)
+  final__at_flags:usize = const() {"value":56}
+  final__text_bit:u64 = const() {"value":16}
+  final__final_bit:u64 = const() {"value":32}
+  final__clear_interim:u64 = const() {"value":16319}
+  final__zero:u64 = const() {"value":0}
+  final__no_interim:u64 = bit.and(final__f_flags,final__clear_interim)
+  final__text:u64 = bit.or(final__no_interim,final__text_bit)
+  final__finalized_value:u64 = select(final__f_finalized,final__final_bit,final__zero)
+  final__new_flags:u64 = bit.or(final__text,final__finalized_value)
+  final__stored:u32 = call(final__f_state,final__at_flags,final__new_flags) {"function":"pc_turn_write"}
+  final__touched:u32 = call(final__f_state) {"function":"pc_turn_touch"}
+  branch final__f_finalized final_stt(final__f_state,final__f_event) fallback_check(final__f_state,final__f_event)
+block final_stt(final_stt__s_state:mutbuf,final_stt__s_event:u32)
+  final_stt__at_now:usize = const() {"value":48}
+  final_stt__at_flags:usize = const() {"value":56}
+  final_stt__at_stt:usize = const() {"value":80}
+  final_stt__now:u64 = call(final_stt__s_state,final_stt__at_now) {"function":"pc_turn_read"}
+  final_stt__flags:u64 = call(final_stt__s_state,final_stt__at_flags) {"function":"pc_turn_read"}
+  final_stt__present_bit:u64 = const() {"value":512}
+  final_stt__new_flags:u64 = bit.or(final_stt__flags,final_stt__present_bit)
+  final_stt__a:u32 = call(final_stt__s_state,final_stt__at_stt,final_stt__now) {"function":"pc_turn_write"}
+  final_stt__b:u32 = call(final_stt__s_state,final_stt__at_flags,final_stt__new_flags) {"function":"pc_turn_write"}
+  jump fallback_check(final_stt__s_state,final_stt__s_event)
+block fallback_check(fallback_check__c_state:mutbuf,fallback_check__c_event:u32)
+  fallback_check__at_flags:usize = const() {"value":56}
+  fallback_check__flags:u64 = call(fallback_check__c_state,fallback_check__at_flags) {"function":"pc_turn_read"}
+  fallback_check__blocked_bits:u64 = const() {"value":4232}
+  fallback_check__zero:u64 = const() {"value":0}
+  fallback_check__blocked_value:u64 = bit.and(fallback_check__flags,fallback_check__blocked_bits)
+  fallback_check__fallback:bool = compare.eq(fallback_check__blocked_value,fallback_check__zero)
+  branch fallback_check__fallback deadlines(fallback_check__c_state,fallback_check__c_event,fallback_check__flags) done(fallback_check__c_event)
+block deadlines(deadlines__t_state:mutbuf,deadlines__t_event:u32,deadlines__t_flags:u64)
+  deadlines__at_speech_timeout:usize = const() {"value":8}
+  deadlines__at_stt_timeout:usize = const() {"value":16}
+  deadlines__at_vad_duration:usize = const() {"value":24}
+  deadlines__at_config:usize = const() {"value":40}
+  deadlines__at_now:usize = const() {"value":48}
+  deadlines__at_flags:usize = const() {"value":56}
+  deadlines__at_speech:usize = const() {"value":72}
+  deadlines__at_stt:usize = const() {"value":80}
+  deadlines__now:u64 = call(deadlines__t_state,deadlines__at_now) {"function":"pc_turn_read"}
+  deadlines__speech_timeout:u64 = call(deadlines__t_state,deadlines__at_speech_timeout) {"function":"pc_turn_read"}
+  deadlines__stt_timeout:u64 = call(deadlines__t_state,deadlines__at_stt_timeout) {"function":"pc_turn_read"}
+  deadlines__vad:u64 = call(deadlines__t_state,deadlines__at_vad_duration) {"function":"pc_turn_read"}
+  deadlines__config:u64 = call(deadlines__t_state,deadlines__at_config) {"function":"pc_turn_read"}
+  deadlines__speech:u64 = call(deadlines__now,deadlines__speech_timeout) {"function":"pc_turn_saturating_add"}
+  deadlines__remaining:u64 = call(deadlines__stt_timeout,deadlines__vad) {"function":"pc_turn_saturating_sub"}
+  deadlines__safety:u64 = call(deadlines__now,deadlines__remaining) {"function":"pc_turn_saturating_add"}
+  deadlines__model_bit:u64 = const() {"value":16}
+  deadlines__zero:u64 = const() {"value":0}
+  deadlines__model_value:u64 = bit.and(deadlines__config,deadlines__model_bit)
+  deadlines__require_model:bool = compare.ne(deadlines__model_value,deadlines__zero)
+  deadlines__stt:u64 = select(deadlines__require_model,deadlines__safety,deadlines__now)
+  deadlines__present:u64 = const() {"value":768}
+  deadlines__new_flags:u64 = bit.or(deadlines__t_flags,deadlines__present)
+  deadlines__a:u32 = call(deadlines__t_state,deadlines__at_speech,deadlines__speech) {"function":"pc_turn_write"}
+  deadlines__b:u32 = call(deadlines__t_state,deadlines__at_stt,deadlines__stt) {"function":"pc_turn_write"}
+  deadlines__c:u32 = call(deadlines__t_state,deadlines__at_flags,deadlines__new_flags) {"function":"pc_turn_write"}
+  jump done(deadlines__t_event)
+block done(done__d_event:u32)
+  ret(done__d_event)
+end
+fn pc_turn_start_inner(state:mutbuf,emit:bool) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,emit:bool)
+  at_flags:usize = const() {"value":56}
+  flags:u64 = call(state,at_flags) {"function":"pc_turn_read"}
+  one:u64 = const() {"value":1}
+  active_value:u64 = bit.and(flags,one)
+  active:bool = compare.eq(active_value,one)
+  branch active unchanged() begin(state,emit,flags)
+block begin(begin__b_state:mutbuf,begin__b_emit:bool,begin__b_flags:u64)
+  begin__at_flags:usize = const() {"value":56}
+  begin__at_config:usize = const() {"value":40}
+  begin__speaking_bit:u64 = const() {"value":8}
+  begin__live_bits:u64 = const() {"value":12}
+  begin__zero:u64 = const() {"value":0}
+  begin__one:u64 = const() {"value":1}
+  begin__speaking_value:u64 = bit.and(begin__b_flags,begin__speaking_bit)
+  begin__speaking:bool = compare.ne(begin__speaking_value,begin__zero)
+  begin__live:u64 = bit.and(begin__b_flags,begin__live_bits)
+  begin__retained:u64 = select(begin__speaking,begin__live,begin__zero)
+  begin__flags:u64 = bit.or(begin__retained,begin__one)
+  begin__stored:u32 = call(begin__b_state,begin__at_flags,begin__flags) {"function":"pc_turn_write"}
+  begin__touched:u32 = call(begin__b_state) {"function":"pc_turn_touch"}
+  begin__config:u64 = call(begin__b_state,begin__at_config) {"function":"pc_turn_read"}
+  begin__configured:u64 = bit.and(begin__config,begin__speaking_bit)
+  begin__enabled:bool = compare.ne(begin__configured,begin__zero)
+  begin__interrupt:bool = bool.and(begin__b_emit,begin__enabled)
+  begin__event_start:u32 = const() {"value":1}
+  begin__event_emit:u32 = const() {"value":2}
+  begin__event_interrupt:u32 = const() {"value":4}
+  begin__event_none:u32 = const() {"value":0}
+  begin__emitting:u32 = select(begin__b_emit,begin__event_emit,begin__event_none)
+  begin__interrupting:u32 = select(begin__interrupt,begin__event_interrupt,begin__event_none)
+  begin__start:u32 = bit.or(begin__event_start,begin__emitting)
+  begin__result:u32 = bit.or(begin__start,begin__interrupting)
+  ret(begin__result)
+block unchanged()
+  unchanged__result:u32 = const() {"value":0}
+  ret(unchanged__result)
+end
+
+fn pc_turn_finish_inner(state:mutbuf,emit:bool,reason:u32) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,emit:bool,reason:u32)
+  at_flags:usize = const() {"value":56}
+  flags:u64 = call(state,at_flags) {"function":"pc_turn_read"}
+  one:u64 = const() {"value":1}
+  active_value:u64 = bit.and(flags,one)
+  active:bool = compare.eq(active_value,one)
+  jump clear(state,emit,reason,active,at_flags)
+block clear(clear__c_state:mutbuf,clear__c_emit:bool,clear__c_reason:u32,clear__c_active:bool,clear__c_at:usize)
+  clear__end:usize = const() {"value":112}
+  clear__more:bool = compare.lt(clear__c_at,clear__end)
+  branch clear__more word(clear__c_state,clear__c_emit,clear__c_reason,clear__c_active,clear__c_at) events(clear__c_emit,clear__c_reason,clear__c_active)
+block word(word__w_state:mutbuf,word__w_emit:bool,word__w_reason:u32,word__w_active:bool,word__w_at:usize)
+  word__zero:u64 = const() {"value":0}
+  word__eight:usize = const() {"value":8}
+  word__stored:u32 = call(word__w_state,word__w_at,word__zero) {"function":"pc_turn_write"}
+  word__next:usize = int.add.wrap(word__w_at,word__eight)
+  jump clear(word__w_state,word__w_emit,word__w_reason,word__w_active,word__next)
+block events(events__e_emit:bool,events__e_reason:u32,events__e_active:bool)
+  events__none:u32 = const() {"value":0}
+  events__stop:u32 = const() {"value":8}
+  events__emit_bit:u32 = const() {"value":16}
+  events__shift:u32 = const() {"value":8}
+  events__emitting:u32 = select(events__e_emit,events__emit_bit,events__none)
+  events__stopping:u32 = bit.or(events__stop,events__emitting)
+  events__reason_bits:u32 = int.shl.checked(events__e_reason,events__shift)
+  events__event:u32 = bit.or(events__stopping,events__reason_bits)
+  events__result:u32 = select(events__e_active,events__event,events__none)
+  ret(events__result)
+end
+
+fn pc_turn_finish(state:mutbuf,emit:bool,reason:u32) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,emit:bool,reason:u32)
+  valid:bool = call(state) {"function":"pc_turn_valid"}
+  branch valid reason_check(state,emit,reason) invalid_state()
+block reason_check(reason_check__r_state:mutbuf,reason_check__r_emit:bool,reason_check__r_reason:u32)
+  reason_check__one:u32 = const() {"value":1}
+  reason_check__maximum:u32 = const() {"value":7}
+  reason_check__lower:bool = compare.ge(reason_check__r_reason,reason_check__one)
+  reason_check__upper:bool = compare.le(reason_check__r_reason,reason_check__maximum)
+  reason_check__valid_reason:bool = bool.and(reason_check__lower,reason_check__upper)
+  branch reason_check__valid_reason finish(reason_check__r_state,reason_check__r_emit,reason_check__r_reason) invalid_argument()
+block finish(finish__f_state:mutbuf,finish__f_emit:bool,finish__f_reason:u32)
+  finish__result:u32 = call(finish__f_state,finish__f_emit,finish__f_reason) {"function":"pc_turn_finish_inner"}
+  ret(finish__result)
+block invalid_state()
+  invalid_state__error:u32 = const() {"value":2147483649}
+  ret(invalid_state__error)
+block invalid_argument()
+  invalid_argument__error:u32 = const() {"value":2147483650}
+  ret(invalid_argument__error)
+end
+
+fn pc_turn_advance_inner(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  at_flags:usize = const() {"value":56}
+  flags:u64 = call(state,at_flags) {"function":"pc_turn_read"}
+  active_bit:u64 = const() {"value":1}
+  speaking_bit:u64 = const() {"value":8}
+  zero:u64 = const() {"value":0}
+  active_value:u64 = bit.and(flags,active_bit)
+  speaking_value:u64 = bit.and(flags,speaking_bit)
+  active:bool = compare.ne(active_value,zero)
+  silent:bool = compare.eq(speaking_value,zero)
+  ready:bool = bool.and(active,silent)
+  branch ready text_ready(state,flags) none()
+block text_ready(text_ready__t_state:mutbuf,text_ready__t_flags:u64)
+  text_ready__at_config:usize = const() {"value":40}
+  text_ready__config:u64 = call(text_ready__t_state,text_ready__at_config) {"function":"pc_turn_read"}
+  text_ready__text_bit:u64 = const() {"value":16}
+  text_ready__wait_bit:u64 = const() {"value":1}
+  text_ready__zero:u64 = const() {"value":0}
+  text_ready__text_value:u64 = bit.and(text_ready__t_flags,text_ready__text_bit)
+  text_ready__wait_value:u64 = bit.and(text_ready__config,text_ready__wait_bit)
+  text_ready__has_text:bool = compare.ne(text_ready__text_value,text_ready__zero)
+  text_ready__no_wait:bool = compare.eq(text_ready__wait_value,text_ready__zero)
+  text_ready__text_ready:bool = bool.or(text_ready__has_text,text_ready__no_wait)
+  branch text_ready__text_ready external(text_ready__t_state,text_ready__t_flags,text_ready__config,text_ready__no_wait) watchdog(text_ready__t_state,text_ready__t_flags)
+block external(external__e_state:mutbuf,external__e_flags:u64,external__e_config:u64,external__e_no_wait:bool)
+  external__pending_bit:u64 = const() {"value":4096}
+  external__interim_bit:u64 = const() {"value":64}
+  external__emit_bit:u64 = const() {"value":8192}
+  external__zero:u64 = const() {"value":0}
+  external__pending_value:u64 = bit.and(external__e_flags,external__pending_bit)
+  external__interim_value:u64 = bit.and(external__e_flags,external__interim_bit)
+  external__emit_value:u64 = bit.and(external__e_flags,external__emit_bit)
+  external__pending:bool = compare.ne(external__pending_value,external__zero)
+  external__no_interim:bool = compare.eq(external__interim_value,external__zero)
+  external__emit:bool = compare.ne(external__emit_value,external__zero)
+  external__text_settled:bool = bool.or(external__no_interim,external__e_no_wait)
+  external__external_ready:bool = bool.and(external__pending,external__text_settled)
+  external__reason:u32 = const() {"value":3}
+  branch external__external_ready finish(external__e_state,external__emit,external__reason) policy(external__e_state,external__e_flags,external__e_config,external__e_no_wait)
+block policy(policy__p_state:mutbuf,policy__p_flags:u64,policy__p_config:u64,policy__p_no_wait:bool)
+  policy__model_bit:u64 = const() {"value":16}
+  policy__vad_bit:u64 = const() {"value":4}
+  policy__complete_bit:u64 = const() {"value":2}
+  policy__speech_bit:u64 = const() {"value":256}
+  policy__stt_bit:u64 = const() {"value":512}
+  policy__zero:u64 = const() {"value":0}
+  policy__model_value:u64 = bit.and(policy__p_config,policy__model_bit)
+  policy__vad_value:u64 = bit.and(policy__p_flags,policy__vad_bit)
+  policy__complete_value:u64 = bit.and(policy__p_flags,policy__complete_bit)
+  policy__speech_value:u64 = bit.and(policy__p_flags,policy__speech_bit)
+  policy__stt_value:u64 = bit.and(policy__p_flags,policy__stt_bit)
+  policy__model_required:bool = compare.ne(policy__model_value,policy__zero)
+  policy__vad_observed:bool = compare.ne(policy__vad_value,policy__zero)
+  policy__model_complete:bool = compare.ne(policy__complete_value,policy__zero)
+  policy__required:bool = bool.and(policy__model_required,policy__vad_observed)
+  policy__not_required:bool = bool.not(policy__required)
+  policy__model_ready:bool = bool.or(policy__not_required,policy__model_complete)
+  policy__speech_present:bool = compare.ne(policy__speech_value,policy__zero)
+  policy__stt_present:bool = compare.ne(policy__stt_value,policy__zero)
+  policy__at_now:usize = const() {"value":48}
+  policy__at_speech:usize = const() {"value":72}
+  policy__at_stt:usize = const() {"value":80}
+  policy__now:u64 = call(policy__p_state,policy__at_now) {"function":"pc_turn_read"}
+  policy__speech:u64 = call(policy__p_state,policy__at_speech) {"function":"pc_turn_read"}
+  policy__stt:u64 = call(policy__p_state,policy__at_stt) {"function":"pc_turn_read"}
+  policy__speech_elapsed:bool = compare.ge(policy__now,policy__speech)
+  policy__stt_elapsed:bool = compare.ge(policy__now,policy__stt)
+  policy__speech_ready:bool = bool.and(policy__speech_present,policy__speech_elapsed)
+  policy__stt_due:bool = bool.and(policy__stt_present,policy__stt_elapsed)
+  policy__stt_ready:bool = bool.or(policy__p_no_wait,policy__stt_due)
+  policy__timing:bool = bool.and(policy__speech_ready,policy__stt_ready)
+  policy__ready:bool = bool.and(policy__model_ready,policy__timing)
+  policy__speech_reason:u32 = const() {"value":1}
+  policy__model_reason:u32 = const() {"value":2}
+  policy__reason:u32 = select(policy__required,policy__model_reason,policy__speech_reason)
+  policy__emit:bool = const() {"value":true}
+  branch policy__ready finish(policy__p_state,policy__emit,policy__reason) watchdog(policy__p_state,policy__p_flags)
+block watchdog(watchdog__w_state:mutbuf,watchdog__w_flags:u64)
+  watchdog__watchdog_bit:u64 = const() {"value":2048}
+  watchdog__zero:u64 = const() {"value":0}
+  watchdog__present_value:u64 = bit.and(watchdog__w_flags,watchdog__watchdog_bit)
+  watchdog__present:bool = compare.ne(watchdog__present_value,watchdog__zero)
+  watchdog__at_now:usize = const() {"value":48}
+  watchdog__at_deadline:usize = const() {"value":96}
+  watchdog__now:u64 = call(watchdog__w_state,watchdog__at_now) {"function":"pc_turn_read"}
+  watchdog__deadline:u64 = call(watchdog__w_state,watchdog__at_deadline) {"function":"pc_turn_read"}
+  watchdog__elapsed:bool = compare.ge(watchdog__now,watchdog__deadline)
+  watchdog__ready:bool = bool.and(watchdog__present,watchdog__elapsed)
+  watchdog__emit:bool = const() {"value":true}
+  watchdog__reason:u32 = const() {"value":5}
+  branch watchdog__ready finish(watchdog__w_state,watchdog__emit,watchdog__reason) none()
+block finish(finish__f_state:mutbuf,finish__f_emit:bool,finish__f_reason:u32)
+  finish__result:u32 = call(finish__f_state,finish__f_emit,finish__f_reason) {"function":"pc_turn_finish_inner"}
+  ret(finish__result)
+block none()
+  none__result:u32 = const() {"value":0}
+  ret(none__result)
+end
+
+fn pc_turn_advance(state:mutbuf,now:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,now:u64)
+  valid:bool = call(state) {"function":"pc_turn_valid"}
+  branch valid advance(state,now) invalid_state()
+block advance(advance__a_state:mutbuf,advance__a_now:u64)
+  advance__current:u64 = call(advance__a_state,advance__a_now) {"function":"pc_turn_sync_now"}
+  advance__result:u32 = call(advance__a_state) {"function":"pc_turn_advance_inner"}
+  ret(advance__result)
+block invalid_state()
+  invalid_state__error:u32 = const() {"value":2147483649}
+  ret(invalid_state__error)
+end
+fn pc_turn_saturating_add(first:u64,second:u64) -> (u64) effects(trap) entry(entry)
+block entry(first:u64,second:u64)
+  sum:u64 = int.add.wrap(first,second)
+  overflow:bool = compare.lt(sum,first)
+  maximum:u64 = const() {"value":18446744073709551615}
+  result:u64 = select(overflow,maximum,sum)
+  ret(result)
+end
+
+fn pc_turn_saturating_sub(first:u64,second:u64) -> (u64) effects(trap) entry(entry)
+block entry(first:u64,second:u64)
+  difference:u64 = int.sub.wrap(first,second)
+  underflow:bool = compare.lt(first,second)
+  zero:u64 = const() {"value":0}
+  result:u64 = select(underflow,zero,difference)
+  ret(result)
+end
+
+fn pc_turn_valid(state:mutbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(state:mutbuf)
+  length:usize = buffer.len(state)
+  minimum:usize = const() {"value":112}
+  enough:bool = compare.ge(length,minimum)
+  branch enough header(state) invalid()
+block header(header__h_state:mutbuf)
+  header__at_magic:usize = const() {"value":0}
+  header__at_config:usize = const() {"value":40}
+  header__at_flags:usize = const() {"value":56}
+  header__at_reserved:usize = const() {"value":104}
+  header__magic:u64 = call(header__h_state,header__at_magic) {"function":"pc_turn_read"}
+  header__config:u64 = call(header__h_state,header__at_config) {"function":"pc_turn_read"}
+  header__flags:u64 = call(header__h_state,header__at_flags) {"function":"pc_turn_read"}
+  header__reserved:u64 = call(header__h_state,header__at_reserved) {"function":"pc_turn_read"}
+  header__expected_magic:u64 = const() {"value":3552867682481162568}
+  header__maximum_config:u64 = const() {"value":31}
+  header__maximum_flags:u64 = const() {"value":16383}
+  header__zero:u64 = const() {"value":0}
+  header__right_magic:bool = compare.eq(header__magic,header__expected_magic)
+  header__right_config:bool = compare.le(header__config,header__maximum_config)
+  header__right_flags:bool = compare.le(header__flags,header__maximum_flags)
+  header__right_reserved:bool = compare.eq(header__reserved,header__zero)
+  header__a:bool = bool.and(header__right_magic,header__right_config)
+  header__b:bool = bool.and(header__right_flags,header__right_reserved)
+  header__valid:bool = bool.and(header__a,header__b)
+  ret(header__valid)
+block invalid()
+  invalid__invalid_state:bool = const() {"value":false}
+  ret(invalid__invalid_state)
+end
+
+fn pc_turn_initialize(state:mutbuf,speech:u64,stt:u64,vad:u64,watchdog:u64,config:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(state:mutbuf,speech:u64,stt:u64,vad:u64,watchdog:u64,config:u64)
+  at_magic:usize = const() {"value":0}
+  at_speech:usize = const() {"value":8}
+  at_stt:usize = const() {"value":16}
+  at_vad:usize = const() {"value":24}
+  at_watchdog:usize = const() {"value":32}
+  at_config:usize = const() {"value":40}
+  at_now:usize = const() {"value":48}
+  magic:u64 = const() {"value":3552867682481162568}
+  a:u32 = call(state,at_magic,magic) {"function":"pc_turn_write"}
+  b:u32 = call(state,at_speech,speech) {"function":"pc_turn_write"}
+  c:u32 = call(state,at_stt,stt) {"function":"pc_turn_write"}
+  d:u32 = call(state,at_vad,vad) {"function":"pc_turn_write"}
+  e:u32 = call(state,at_watchdog,watchdog) {"function":"pc_turn_write"}
+  f:u32 = call(state,at_config,config) {"function":"pc_turn_write"}
+  jump zero_fields(state,at_now)
+block zero_fields(zero_fields__z_state:mutbuf,zero_fields__z_at:usize)
+  zero_fields__end:usize = const() {"value":112}
+  zero_fields__more:bool = compare.lt(zero_fields__z_at,zero_fields__end)
+  branch zero_fields__more clear(zero_fields__z_state,zero_fields__z_at) done()
+block clear(clear__c_state:mutbuf,clear__c_at:usize)
+  clear__zero:u64 = const() {"value":0}
+  clear__eight:usize = const() {"value":8}
+  clear__stored:u32 = call(clear__c_state,clear__c_at,clear__zero) {"function":"pc_turn_write"}
+  clear__next:usize = int.add.wrap(clear__c_at,clear__eight)
+  jump zero_fields(clear__c_state,clear__next)
+block done()
+  done__result:u32 = const() {"value":0}
+  ret(done__result)
+end
+
+fn pc_turn_init_default(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  length:usize = buffer.len(state)
+  minimum:usize = const() {"value":112}
+  enough:bool = compare.ge(length,minimum)
+  branch enough initialize(state) insufficient()
+block initialize(initialize__i_state:mutbuf)
+  initialize__speech:u64 = const() {"value":600000000}
+  initialize__stt:u64 = const() {"value":0}
+  initialize__vad:u64 = const() {"value":200000000}
+  initialize__watchdog:u64 = const() {"value":5000000000}
+  initialize__config:u64 = const() {"value":11}
+  initialize__result:u32 = call(initialize__i_state,initialize__speech,initialize__stt,initialize__vad,initialize__watchdog,initialize__config) {"function":"pc_turn_initialize"}
+  ret(initialize__result)
+block insufficient()
+  insufficient__capacity_error:u32 = const() {"value":2147483651}
+  ret(insufficient__capacity_error)
+end
+
+fn pc_turn_init(state:mutbuf,config:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,config:readbuf)
+  state_length:usize = buffer.len(state)
+  config_length:usize = buffer.len(config)
+  minimum:usize = const() {"value":112}
+  expected_config:usize = const() {"value":40}
+  enough:bool = compare.ge(state_length,minimum)
+  exact:bool = compare.eq(config_length,expected_config)
+  branch enough check_size(state,config,exact) insufficient()
+block check_size(check_size__c_state:mutbuf,check_size__c_config:readbuf,check_size__c_exact:bool)
+  branch check_size__c_exact fields(check_size__c_state,check_size__c_config) invalid_config()
+block fields(fields__f_state:mutbuf,fields__f_config:readbuf)
+  fields__at_speech:usize = const() {"value":0}
+  fields__at_stt:usize = const() {"value":8}
+  fields__at_vad:usize = const() {"value":16}
+  fields__at_watchdog:usize = const() {"value":24}
+  fields__at_flags:usize = const() {"value":32}
+  fields__speech:u64 = call(fields__f_config,fields__at_speech) {"function":"pc_turn_config_read"}
+  fields__stt:u64 = call(fields__f_config,fields__at_stt) {"function":"pc_turn_config_read"}
+  fields__vad:u64 = call(fields__f_config,fields__at_vad) {"function":"pc_turn_config_read"}
+  fields__watchdog:u64 = call(fields__f_config,fields__at_watchdog) {"function":"pc_turn_config_read"}
+  fields__flags:u64 = call(fields__f_config,fields__at_flags) {"function":"pc_turn_config_read"}
+  fields__maximum:u64 = const() {"value":31}
+  fields__valid:bool = compare.le(fields__flags,fields__maximum)
+  branch fields__valid initialize(fields__f_state,fields__speech,fields__stt,fields__vad,fields__watchdog,fields__flags) invalid_config()
+block initialize(initialize__i_state:mutbuf,initialize__i_speech:u64,initialize__i_stt:u64,initialize__i_vad:u64,initialize__i_watchdog:u64,initialize__i_flags:u64)
+  initialize__result:u32 = call(initialize__i_state,initialize__i_speech,initialize__i_stt,initialize__i_vad,initialize__i_watchdog,initialize__i_flags) {"function":"pc_turn_initialize"}
+  ret(initialize__result)
+block insufficient()
+  insufficient__capacity_error:u32 = const() {"value":2147483651}
+  ret(insufficient__capacity_error)
+block invalid_config()
+  invalid_config__argument_error:u32 = const() {"value":2147483650}
+  ret(invalid_config__argument_error)
+end
+
+fn pc_turn_sync_now(state:mutbuf,now:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,now:u64)
+  at:usize = const() {"value":48}
+  previous:u64 = call(state,at) {"function":"pc_turn_read"}
+  later:bool = compare.gt(now,previous)
+  current:u64 = select(later,now,previous)
+  stored:u32 = call(state,at,current) {"function":"pc_turn_write"}
+  ret(current)
+end
+
+fn pc_turn_touch(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  at_flags:usize = const() {"value":56}
+  flags:u64 = call(state,at_flags) {"function":"pc_turn_read"}
+  active_bit:u64 = const() {"value":1}
+  active_value:u64 = bit.and(flags,active_bit)
+  active:bool = compare.eq(active_value,active_bit)
+  branch active write(state,flags) done()
+block write(write__w_state:mutbuf,write__w_flags:u64)
+  write__at_timeout:usize = const() {"value":32}
+  write__at_now:usize = const() {"value":48}
+  write__at_deadline:usize = const() {"value":96}
+  write__at_flags:usize = const() {"value":56}
+  write__timeout:u64 = call(write__w_state,write__at_timeout) {"function":"pc_turn_read"}
+  write__now:u64 = call(write__w_state,write__at_now) {"function":"pc_turn_read"}
+  write__deadline:u64 = call(write__now,write__timeout) {"function":"pc_turn_saturating_add"}
+  write__watchdog_bit:u64 = const() {"value":2048}
+  write__flags:u64 = bit.or(write__w_flags,write__watchdog_bit)
+  write__a:u32 = call(write__w_state,write__at_deadline,write__deadline) {"function":"pc_turn_write"}
+  write__b:u32 = call(write__w_state,write__at_flags,write__flags) {"function":"pc_turn_write"}
+  jump done()
+block done()
+  done__result:u32 = const() {"value":0}
+  ret(done__result)
+end
+
+fn pc_turn_clear_pending(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  at_flags:usize = const() {"value":56}
+  flags:u64 = call(state,at_flags) {"function":"pc_turn_read"}
+  retained:u64 = const() {"value":2141}
+  cleaned:u64 = bit.and(flags,retained)
+  result:u32 = call(state,at_flags,cleaned) {"function":"pc_turn_write"}
+  ret(result)
+end
+
+fn pc_turn_read(state:mutbuf,offset:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(state:mutbuf,offset:usize)
+  add0:usize = const() {"value":0}
+  at0:usize = int.add.wrap(offset,add0)
+  byte0:u8 = buffer.load(state,at0)
+  wide0:u64 = int.cast(byte0) {"mode":"wrap"}
+  add1:usize = const() {"value":1}
+  at1:usize = int.add.wrap(offset,add1)
+  byte1:u8 = buffer.load(state,at1)
+  wide1:u64 = int.cast(byte1) {"mode":"wrap"}
+  shift1:u64 = const() {"value":8}
+  high1:u64 = int.shl.checked(wide1,shift1)
+  value1:u64 = bit.or(wide0,high1)
+  add2:usize = const() {"value":2}
+  at2:usize = int.add.wrap(offset,add2)
+  byte2:u8 = buffer.load(state,at2)
+  wide2:u64 = int.cast(byte2) {"mode":"wrap"}
+  shift2:u64 = const() {"value":16}
+  high2:u64 = int.shl.checked(wide2,shift2)
+  value2:u64 = bit.or(value1,high2)
+  add3:usize = const() {"value":3}
+  at3:usize = int.add.wrap(offset,add3)
+  byte3:u8 = buffer.load(state,at3)
+  wide3:u64 = int.cast(byte3) {"mode":"wrap"}
+  shift3:u64 = const() {"value":24}
+  high3:u64 = int.shl.checked(wide3,shift3)
+  value3:u64 = bit.or(value2,high3)
+  add4:usize = const() {"value":4}
+  at4:usize = int.add.wrap(offset,add4)
+  byte4:u8 = buffer.load(state,at4)
+  wide4:u64 = int.cast(byte4) {"mode":"wrap"}
+  shift4:u64 = const() {"value":32}
+  high4:u64 = int.shl.checked(wide4,shift4)
+  value4:u64 = bit.or(value3,high4)
+  add5:usize = const() {"value":5}
+  at5:usize = int.add.wrap(offset,add5)
+  byte5:u8 = buffer.load(state,at5)
+  wide5:u64 = int.cast(byte5) {"mode":"wrap"}
+  shift5:u64 = const() {"value":40}
+  high5:u64 = int.shl.checked(wide5,shift5)
+  value5:u64 = bit.or(value4,high5)
+  add6:usize = const() {"value":6}
+  at6:usize = int.add.wrap(offset,add6)
+  byte6:u8 = buffer.load(state,at6)
+  wide6:u64 = int.cast(byte6) {"mode":"wrap"}
+  shift6:u64 = const() {"value":48}
+  high6:u64 = int.shl.checked(wide6,shift6)
+  value6:u64 = bit.or(value5,high6)
+  add7:usize = const() {"value":7}
+  at7:usize = int.add.wrap(offset,add7)
+  byte7:u8 = buffer.load(state,at7)
+  wide7:u64 = int.cast(byte7) {"mode":"wrap"}
+  shift7:u64 = const() {"value":56}
+  high7:u64 = int.shl.checked(wide7,shift7)
+  value7:u64 = bit.or(value6,high7)
+  ret(value7)
+end
+
+fn pc_turn_write(state:mutbuf,offset:usize,value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(state:mutbuf,offset:usize,value:u64)
+  add0:usize = const() {"value":0}
+  at0:usize = int.add.wrap(offset,add0)
+  shift0:u64 = const() {"value":0}
+  high0:u64 = int.shr.checked(value,shift0)
+  byte0:u8 = int.cast(high0) {"mode":"wrap"}
+  _ = buffer.store(state,at0,byte0)
+  add1:usize = const() {"value":1}
+  at1:usize = int.add.wrap(offset,add1)
+  shift1:u64 = const() {"value":8}
+  high1:u64 = int.shr.checked(value,shift1)
+  byte1:u8 = int.cast(high1) {"mode":"wrap"}
+  _ = buffer.store(state,at1,byte1)
+  add2:usize = const() {"value":2}
+  at2:usize = int.add.wrap(offset,add2)
+  shift2:u64 = const() {"value":16}
+  high2:u64 = int.shr.checked(value,shift2)
+  byte2:u8 = int.cast(high2) {"mode":"wrap"}
+  _ = buffer.store(state,at2,byte2)
+  add3:usize = const() {"value":3}
+  at3:usize = int.add.wrap(offset,add3)
+  shift3:u64 = const() {"value":24}
+  high3:u64 = int.shr.checked(value,shift3)
+  byte3:u8 = int.cast(high3) {"mode":"wrap"}
+  _ = buffer.store(state,at3,byte3)
+  add4:usize = const() {"value":4}
+  at4:usize = int.add.wrap(offset,add4)
+  shift4:u64 = const() {"value":32}
+  high4:u64 = int.shr.checked(value,shift4)
+  byte4:u8 = int.cast(high4) {"mode":"wrap"}
+  _ = buffer.store(state,at4,byte4)
+  add5:usize = const() {"value":5}
+  at5:usize = int.add.wrap(offset,add5)
+  shift5:u64 = const() {"value":40}
+  high5:u64 = int.shr.checked(value,shift5)
+  byte5:u8 = int.cast(high5) {"mode":"wrap"}
+  _ = buffer.store(state,at5,byte5)
+  add6:usize = const() {"value":6}
+  at6:usize = int.add.wrap(offset,add6)
+  shift6:u64 = const() {"value":48}
+  high6:u64 = int.shr.checked(value,shift6)
+  byte6:u8 = int.cast(high6) {"mode":"wrap"}
+  _ = buffer.store(state,at6,byte6)
+  add7:usize = const() {"value":7}
+  at7:usize = int.add.wrap(offset,add7)
+  shift7:u64 = const() {"value":56}
+  high7:u64 = int.shr.checked(value,shift7)
+  byte7:u8 = int.cast(high7) {"mode":"wrap"}
+  _ = buffer.store(state,at7,byte7)
+  result:u32 = const() {"value":0}
+  ret(result)
+end
+
+fn pc_turn_config_read(state:readbuf,offset:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(state:readbuf,offset:usize)
+  add0:usize = const() {"value":0}
+  at0:usize = int.add.wrap(offset,add0)
+  byte0:u8 = buffer.load(state,at0)
+  wide0:u64 = int.cast(byte0) {"mode":"wrap"}
+  add1:usize = const() {"value":1}
+  at1:usize = int.add.wrap(offset,add1)
+  byte1:u8 = buffer.load(state,at1)
+  wide1:u64 = int.cast(byte1) {"mode":"wrap"}
+  shift1:u64 = const() {"value":8}
+  high1:u64 = int.shl.checked(wide1,shift1)
+  value1:u64 = bit.or(wide0,high1)
+  add2:usize = const() {"value":2}
+  at2:usize = int.add.wrap(offset,add2)
+  byte2:u8 = buffer.load(state,at2)
+  wide2:u64 = int.cast(byte2) {"mode":"wrap"}
+  shift2:u64 = const() {"value":16}
+  high2:u64 = int.shl.checked(wide2,shift2)
+  value2:u64 = bit.or(value1,high2)
+  add3:usize = const() {"value":3}
+  at3:usize = int.add.wrap(offset,add3)
+  byte3:u8 = buffer.load(state,at3)
+  wide3:u64 = int.cast(byte3) {"mode":"wrap"}
+  shift3:u64 = const() {"value":24}
+  high3:u64 = int.shl.checked(wide3,shift3)
+  value3:u64 = bit.or(value2,high3)
+  add4:usize = const() {"value":4}
+  at4:usize = int.add.wrap(offset,add4)
+  byte4:u8 = buffer.load(state,at4)
+  wide4:u64 = int.cast(byte4) {"mode":"wrap"}
+  shift4:u64 = const() {"value":32}
+  high4:u64 = int.shl.checked(wide4,shift4)
+  value4:u64 = bit.or(value3,high4)
+  add5:usize = const() {"value":5}
+  at5:usize = int.add.wrap(offset,add5)
+  byte5:u8 = buffer.load(state,at5)
+  wide5:u64 = int.cast(byte5) {"mode":"wrap"}
+  shift5:u64 = const() {"value":40}
+  high5:u64 = int.shl.checked(wide5,shift5)
+  value5:u64 = bit.or(value4,high5)
+  add6:usize = const() {"value":6}
+  at6:usize = int.add.wrap(offset,add6)
+  byte6:u8 = buffer.load(state,at6)
+  wide6:u64 = int.cast(byte6) {"mode":"wrap"}
+  shift6:u64 = const() {"value":48}
+  high6:u64 = int.shl.checked(wide6,shift6)
+  value6:u64 = bit.or(value5,high6)
+  add7:usize = const() {"value":7}
+  at7:usize = int.add.wrap(offset,add7)
+  byte7:u8 = buffer.load(state,at7)
+  wide7:u64 = int.cast(byte7) {"mode":"wrap"}
+  shift7:u64 = const() {"value":56}
+  high7:u64 = int.shl.checked(wide7,shift7)
+  value7:u64 = bit.or(value6,high7)
+  ret(value7)
+end
+
+fn pc_turn_whitespace(v0:u64) -> (bool) effects(read,write,trap) entry(b0)
+block b0(v0:u64)
+  v1:u64 = const() {"value":9}
+  v2:bool = compare.ge(v0,v1)
+  v3:u64 = const() {"value":13}
+  v4:bool = compare.le(v0,v3)
+  v5:bool = bool.and(v2,v4)
+  v6:u64 = const() {"value":32}
+  v7:bool = compare.eq(v0,v6)
+  v8:u64 = const() {"value":133}
+  v9:bool = compare.eq(v0,v8)
+  v10:u64 = const() {"value":160}
+  v11:bool = compare.eq(v0,v10)
+  v12:u64 = const() {"value":5760}
+  v13:bool = compare.eq(v0,v12)
+  v14:u64 = const() {"value":8192}
+  v15:bool = compare.ge(v0,v14)
+  v16:u64 = const() {"value":8202}
+  v17:bool = compare.le(v0,v16)
+  v18:bool = bool.and(v15,v17)
+  v19:u64 = const() {"value":8232}
+  v20:bool = compare.eq(v0,v19)
+  v21:u64 = const() {"value":8233}
+  v22:bool = compare.eq(v0,v21)
+  v23:u64 = const() {"value":8239}
+  v24:bool = compare.eq(v0,v23)
+  v25:u64 = const() {"value":8287}
+  v26:bool = compare.eq(v0,v25)
+  v27:u64 = const() {"value":12288}
+  v28:bool = compare.eq(v0,v27)
+  v29:bool = bool.or(v5,v7)
+  v30:bool = bool.or(v29,v9)
+  v31:bool = bool.or(v30,v11)
+  v32:bool = bool.or(v31,v13)
+  v33:bool = bool.or(v32,v18)
+  v34:bool = bool.or(v33,v20)
+  v35:bool = bool.or(v34,v22)
+  v36:bool = bool.or(v35,v24)
+  v37:bool = bool.or(v36,v26)
+  v38:bool = bool.or(v37,v28)
+  ret(v38)
+end
+
+fn pc_turn_text_traits(v0:readbuf) -> (u32) effects(read,write,trap) entry(b0)
+block b0(v0:readbuf)
+  v1:usize = buffer.len(v0)
+  v2:u64 = int.cast(v1) {"mode":"wrap"}
+  v3:u64 = const() {"value":0}
+  v4:u64 = const() {"value":0}
+  v5:u64 = const() {"value":128}
+  v6:u64 = const() {"value":191}
+  v7:u64 = const() {"value":0}
+  v8:u64 = const() {"value":0}
+  jump b1(v0,v2,v3,v4,v5,v6,v7,v8)
+block b1(b1__v9:readbuf,b1__v10:u64,b1__v11:u64,b1__v12:u64,b1__v13:u64,b1__v14:u64,b1__v15:u64,b1__v16:u64)
+  b1__v25:bool = compare.lt(b1__v11,b1__v10)
+  branch b1__v25 b3(b1__v9,b1__v10,b1__v11,b1__v12,b1__v13,b1__v14,b1__v15,b1__v16) b2(b1__v9,b1__v10,b1__v11,b1__v12,b1__v13,b1__v14,b1__v15,b1__v16)
+block b2(b2__v17:readbuf,b2__v18:u64,b2__v19:u64,b2__v20:u64,b2__v21:u64,b2__v22:u64,b2__v23:u64,b2__v24:u64)
+  b2__v310:u64 = const() {"value":0}
+  b2__v311:bool = compare.ne(b2__v20,b2__v310)
+  branch b2__v311 b26(b2__v17,b2__v18,b2__v19,b2__v20,b2__v21,b2__v22,b2__v23,b2__v24) b27(b2__v17,b2__v18,b2__v19,b2__v20,b2__v21,b2__v22,b2__v23,b2__v24)
+block b3(b3__v26:readbuf,b3__v27:u64,b3__v28:u64,b3__v29:u64,b3__v30:u64,b3__v31:u64,b3__v32:u64,b3__v33:u64)
+  b3__v34:usize = int.cast(b3__v28) {"mode":"wrap"}
+  b3__v35:u8 = buffer.load(b3__v26,b3__v34)
+  b3__v36:u64 = int.cast(b3__v35) {"mode":"wrap"}
+  b3__v37:u64 = const() {"value":0}
+  b3__v38:bool = compare.ne(b3__v29,b3__v37)
+  branch b3__v38 b4(b3__v26,b3__v27,b3__v28,b3__v29,b3__v30,b3__v31,b3__v32,b3__v33,b3__v36) b5(b3__v26,b3__v27,b3__v28,b3__v29,b3__v30,b3__v31,b3__v32,b3__v33,b3__v36)
+block b4(b4__v39:readbuf,b4__v40:u64,b4__v41:u64,b4__v42:u64,b4__v43:u64,b4__v44:u64,b4__v45:u64,b4__v46:u64,b4__v47:u64)
+  b4__v57:bool = compare.lt(b4__v47,b4__v43)
+  b4__v58:bool = compare.gt(b4__v47,b4__v44)
+  b4__v59:bool = bool.or(b4__v57,b4__v58)
+  branch b4__v59 b6(b4__v39,b4__v40,b4__v41,b4__v42,b4__v43,b4__v44,b4__v45,b4__v46,b4__v47) b7(b4__v39,b4__v40,b4__v41,b4__v42,b4__v43,b4__v44,b4__v45,b4__v46,b4__v47)
+block b5(b5__v48:readbuf,b5__v49:u64,b5__v50:u64,b5__v51:u64,b5__v52:u64,b5__v53:u64,b5__v54:u64,b5__v55:u64,b5__v56:u64)
+  b5__v121:u64 = const() {"value":128}
+  b5__v122:bool = compare.lt(b5__v56,b5__v121)
+  branch b5__v122 b11(b5__v48,b5__v49,b5__v50,b5__v51,b5__v52,b5__v53,b5__v54,b5__v55,b5__v56) b12(b5__v48,b5__v49,b5__v50,b5__v51,b5__v52,b5__v53,b5__v54,b5__v55,b5__v56)
+block b6(b6__v60:readbuf,b6__v61:u64,b6__v62:u64,b6__v63:u64,b6__v64:u64,b6__v65:u64,b6__v66:u64,b6__v67:u64,b6__v68:u64)
+  b6__v78:u32 = const() {"value":4294967295}
+  ret(b6__v78)
+block b7(b7__v69:readbuf,b7__v70:u64,b7__v71:u64,b7__v72:u64,b7__v73:u64,b7__v74:u64,b7__v75:u64,b7__v76:u64,b7__v77:u64)
+  b7__v79:u64 = const() {"value":6}
+  b7__v80:u64 = int.shl.checked(b7__v75,b7__v79)
+  b7__v81:u64 = const() {"value":63}
+  b7__v82:u64 = bit.and(b7__v77,b7__v81)
+  b7__v83:u64 = bit.or(b7__v80,b7__v82)
+  b7__v84:u64 = const() {"value":1}
+  b7__v85:u64 = int.sub.wrap(b7__v72,b7__v84)
+  b7__v86:u64 = const() {"value":128}
+  b7__v87:u64 = const() {"value":191}
+  b7__v88:u64 = const() {"value":0}
+  b7__v89:bool = compare.eq(b7__v85,b7__v88)
+  b7__v90:bool = call(b7__v83) {"function":"pc_turn_whitespace"}
+  b7__v91:bool = bool.not(b7__v90)
+  b7__v92:bool = bool.and(b7__v89,b7__v91)
+  branch b7__v92 b8(b7__v69,b7__v70,b7__v71,b7__v85,b7__v86,b7__v87,b7__v83,b7__v76,b7__v77) b9(b7__v69,b7__v70,b7__v71,b7__v85,b7__v86,b7__v87,b7__v83,b7__v76,b7__v77)
+block b8(b8__v93:readbuf,b8__v94:u64,b8__v95:u64,b8__v96:u64,b8__v97:u64,b8__v98:u64,b8__v99:u64,b8__v100:u64,b8__v101:u64)
+  b8__v111:u64 = const() {"value":1}
+  jump b10(b8__v93,b8__v94,b8__v95,b8__v96,b8__v97,b8__v98,b8__v99,b8__v111,b8__v101)
+block b9(b9__v102:readbuf,b9__v103:u64,b9__v104:u64,b9__v105:u64,b9__v106:u64,b9__v107:u64,b9__v108:u64,b9__v109:u64,b9__v110:u64)
+  jump b10(b9__v102,b9__v103,b9__v104,b9__v105,b9__v106,b9__v107,b9__v108,b9__v109,b9__v110)
+block b10(b10__v112:readbuf,b10__v113:u64,b10__v114:u64,b10__v115:u64,b10__v116:u64,b10__v117:u64,b10__v118:u64,b10__v119:u64,b10__v120:u64)
+  jump b25(b10__v112,b10__v113,b10__v114,b10__v115,b10__v116,b10__v117,b10__v118,b10__v119,b10__v120)
+block b11(b11__v123:readbuf,b11__v124:u64,b11__v125:u64,b11__v126:u64,b11__v127:u64,b11__v128:u64,b11__v129:u64,b11__v130:u64,b11__v131:u64)
+  b11__v141:bool = call(b11__v131) {"function":"pc_turn_whitespace"}
+  b11__v142:bool = bool.not(b11__v141)
+  branch b11__v142 b13(b11__v123,b11__v124,b11__v125,b11__v126,b11__v127,b11__v128,b11__v129,b11__v130,b11__v131) b14(b11__v123,b11__v124,b11__v125,b11__v126,b11__v127,b11__v128,b11__v129,b11__v130,b11__v131)
+block b12(b12__v132:readbuf,b12__v133:u64,b12__v134:u64,b12__v135:u64,b12__v136:u64,b12__v137:u64,b12__v138:u64,b12__v139:u64,b12__v140:u64)
+  b12__v171:u64 = const() {"value":194}
+  b12__v172:bool = compare.ge(b12__v140,b12__v171)
+  b12__v173:u64 = const() {"value":223}
+  b12__v174:bool = compare.le(b12__v140,b12__v173)
+  b12__v175:bool = bool.and(b12__v172,b12__v174)
+  branch b12__v175 b16(b12__v132,b12__v133,b12__v134,b12__v135,b12__v136,b12__v137,b12__v138,b12__v139,b12__v140) b17(b12__v132,b12__v133,b12__v134,b12__v135,b12__v136,b12__v137,b12__v138,b12__v139,b12__v140)
+block b13(b13__v143:readbuf,b13__v144:u64,b13__v145:u64,b13__v146:u64,b13__v147:u64,b13__v148:u64,b13__v149:u64,b13__v150:u64,b13__v151:u64)
+  b13__v161:u64 = const() {"value":1}
+  jump b15(b13__v143,b13__v144,b13__v145,b13__v146,b13__v147,b13__v148,b13__v149,b13__v161,b13__v151)
+block b14(b14__v152:readbuf,b14__v153:u64,b14__v154:u64,b14__v155:u64,b14__v156:u64,b14__v157:u64,b14__v158:u64,b14__v159:u64,b14__v160:u64)
+  jump b15(b14__v152,b14__v153,b14__v154,b14__v155,b14__v156,b14__v157,b14__v158,b14__v159,b14__v160)
+block b15(b15__v162:readbuf,b15__v163:u64,b15__v164:u64,b15__v165:u64,b15__v166:u64,b15__v167:u64,b15__v168:u64,b15__v169:u64,b15__v170:u64)
+  jump b24(b15__v162,b15__v163,b15__v164,b15__v165,b15__v166,b15__v167,b15__v168,b15__v169,b15__v170)
+block b16(b16__v176:readbuf,b16__v177:u64,b16__v178:u64,b16__v179:u64,b16__v180:u64,b16__v181:u64,b16__v182:u64,b16__v183:u64,b16__v184:u64)
+  b16__v194:u64 = const() {"value":1}
+  b16__v195:u64 = const() {"value":31}
+  b16__v196:u64 = bit.and(b16__v184,b16__v195)
+  b16__v197:u64 = const() {"value":128}
+  b16__v198:u64 = const() {"value":191}
+  jump b23(b16__v176,b16__v177,b16__v178,b16__v194,b16__v197,b16__v198,b16__v196,b16__v183,b16__v184)
+block b17(b17__v185:readbuf,b17__v186:u64,b17__v187:u64,b17__v188:u64,b17__v189:u64,b17__v190:u64,b17__v191:u64,b17__v192:u64,b17__v193:u64)
+  b17__v199:u64 = const() {"value":224}
+  b17__v200:bool = compare.ge(b17__v193,b17__v199)
+  b17__v201:u64 = const() {"value":239}
+  b17__v202:bool = compare.le(b17__v193,b17__v201)
+  b17__v203:bool = bool.and(b17__v200,b17__v202)
+  branch b17__v203 b18(b17__v185,b17__v186,b17__v187,b17__v188,b17__v189,b17__v190,b17__v191,b17__v192,b17__v193) b19(b17__v185,b17__v186,b17__v187,b17__v188,b17__v189,b17__v190,b17__v191,b17__v192,b17__v193)
+block b18(b18__v204:readbuf,b18__v205:u64,b18__v206:u64,b18__v207:u64,b18__v208:u64,b18__v209:u64,b18__v210:u64,b18__v211:u64,b18__v212:u64)
+  b18__v222:u64 = const() {"value":2}
+  b18__v223:u64 = const() {"value":15}
+  b18__v224:u64 = bit.and(b18__v212,b18__v223)
+  b18__v225:u64 = const() {"value":224}
+  b18__v226:bool = compare.eq(b18__v212,b18__v225)
+  b18__v227:u64 = const() {"value":160}
+  b18__v228:u64 = const() {"value":128}
+  b18__v229:u64 = select(b18__v226,b18__v227,b18__v228)
+  b18__v230:u64 = const() {"value":237}
+  b18__v231:bool = compare.eq(b18__v212,b18__v230)
+  b18__v232:u64 = const() {"value":159}
+  b18__v233:u64 = const() {"value":191}
+  b18__v234:u64 = select(b18__v231,b18__v232,b18__v233)
+  jump b22(b18__v204,b18__v205,b18__v206,b18__v222,b18__v229,b18__v234,b18__v224,b18__v211,b18__v212)
+block b19(b19__v213:readbuf,b19__v214:u64,b19__v215:u64,b19__v216:u64,b19__v217:u64,b19__v218:u64,b19__v219:u64,b19__v220:u64,b19__v221:u64)
+  b19__v235:u64 = const() {"value":240}
+  b19__v236:bool = compare.ge(b19__v221,b19__v235)
+  b19__v237:u64 = const() {"value":244}
+  b19__v238:bool = compare.le(b19__v221,b19__v237)
+  b19__v239:bool = bool.and(b19__v236,b19__v238)
+  branch b19__v239 b20(b19__v213,b19__v214,b19__v215,b19__v216,b19__v217,b19__v218,b19__v219,b19__v220,b19__v221) b21(b19__v213,b19__v214,b19__v215,b19__v216,b19__v217,b19__v218,b19__v219,b19__v220,b19__v221)
+block b20(b20__v240:readbuf,b20__v241:u64,b20__v242:u64,b20__v243:u64,b20__v244:u64,b20__v245:u64,b20__v246:u64,b20__v247:u64,b20__v248:u64)
+  b20__v258:u64 = const() {"value":3}
+  b20__v259:u64 = const() {"value":7}
+  b20__v260:u64 = bit.and(b20__v248,b20__v259)
+  b20__v261:u64 = const() {"value":240}
+  b20__v262:bool = compare.eq(b20__v248,b20__v261)
+  b20__v263:u64 = const() {"value":144}
+  b20__v264:u64 = const() {"value":128}
+  b20__v265:u64 = select(b20__v262,b20__v263,b20__v264)
+  b20__v266:u64 = const() {"value":244}
+  b20__v267:bool = compare.eq(b20__v248,b20__v266)
+  b20__v268:u64 = const() {"value":143}
+  b20__v269:u64 = const() {"value":191}
+  b20__v270:u64 = select(b20__v267,b20__v268,b20__v269)
+  jump b22(b20__v240,b20__v241,b20__v242,b20__v258,b20__v265,b20__v270,b20__v260,b20__v247,b20__v248)
+block b21(b21__v249:readbuf,b21__v250:u64,b21__v251:u64,b21__v252:u64,b21__v253:u64,b21__v254:u64,b21__v255:u64,b21__v256:u64,b21__v257:u64)
+  b21__v271:u32 = const() {"value":4294967295}
+  ret(b21__v271)
+block b22(b22__v272:readbuf,b22__v273:u64,b22__v274:u64,b22__v275:u64,b22__v276:u64,b22__v277:u64,b22__v278:u64,b22__v279:u64,b22__v280:u64)
+  jump b23(b22__v272,b22__v273,b22__v274,b22__v275,b22__v276,b22__v277,b22__v278,b22__v279,b22__v280)
+block b23(b23__v281:readbuf,b23__v282:u64,b23__v283:u64,b23__v284:u64,b23__v285:u64,b23__v286:u64,b23__v287:u64,b23__v288:u64,b23__v289:u64)
+  jump b24(b23__v281,b23__v282,b23__v283,b23__v284,b23__v285,b23__v286,b23__v287,b23__v288,b23__v289)
+block b24(b24__v290:readbuf,b24__v291:u64,b24__v292:u64,b24__v293:u64,b24__v294:u64,b24__v295:u64,b24__v296:u64,b24__v297:u64,b24__v298:u64)
+  jump b25(b24__v290,b24__v291,b24__v292,b24__v293,b24__v294,b24__v295,b24__v296,b24__v297,b24__v298)
+block b25(b25__v299:readbuf,b25__v300:u64,b25__v301:u64,b25__v302:u64,b25__v303:u64,b25__v304:u64,b25__v305:u64,b25__v306:u64,b25__v307:u64)
+  b25__v308:u64 = const() {"value":1}
+  b25__v309:u64 = int.add.wrap(b25__v301,b25__v308)
+  jump b1(b25__v299,b25__v300,b25__v309,b25__v302,b25__v303,b25__v304,b25__v305,b25__v306)
+block b26(b26__v312:readbuf,b26__v313:u64,b26__v314:u64,b26__v315:u64,b26__v316:u64,b26__v317:u64,b26__v318:u64,b26__v319:u64)
+  b26__v328:u32 = const() {"value":4294967295}
+  ret(b26__v328)
+block b27(b27__v320:readbuf,b27__v321:u64,b27__v322:u64,b27__v323:u64,b27__v324:u64,b27__v325:u64,b27__v326:u64,b27__v327:u64)
+  b27__v329:u64 = const() {"value":0}
+  b27__v330:bool = compare.ne(b27__v321,b27__v329)
+  b27__v331:u64 = const() {"value":1}
+  b27__v332:u64 = const() {"value":0}
+  b27__v333:u64 = select(b27__v330,b27__v331,b27__v332)
+  b27__v334:u64 = const() {"value":1}
+  b27__v335:u64 = int.shl.checked(b27__v327,b27__v334)
+  b27__v336:u64 = bit.or(b27__v333,b27__v335)
+  b27__v337:u32 = int.cast(b27__v336) {"mode":"wrap"}
+  ret(b27__v337)
+end

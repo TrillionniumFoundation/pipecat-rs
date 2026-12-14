@@ -32,10 +32,14 @@
       "protocol/utf8",
       "protocol/protobuf",
       "protocol/json",
-      "protocol/frame_encode"
+      "protocol/frame_encode",
+      "protocol/json_value",
+      "protocol/frame_decode"
     ],
     "pipecat-turns": [
-      "core/turn_stop"
+      "core/turn_stop",
+      "turns/controller",
+      "turns/start"
     ]
   },
   "crates": [
@@ -575,7 +579,9 @@
         "protocol/utf8",
         "protocol/protobuf",
         "protocol/json",
-        "protocol/frame_encode"
+        "protocol/frame_encode",
+        "protocol/json_value",
+        "protocol/frame_decode"
       ],
       "whole_crate_replaced": false
     },
@@ -800,7 +806,9 @@
       ],
       "status": "PARTIAL_NATIVE_COMPONENTS",
       "native_modules": [
-        "core/turn_stop"
+        "core/turn_stop",
+        "turns/controller",
+        "turns/start"
       ],
       "whole_crate_replaced": false
     },
@@ -967,8 +975,8 @@
       "id": "PROTOCOL_AND_PROVIDER_PARITY",
       "area": "Whole codecs and service/provider state",
       "status": "OPEN",
-      "closure_criteria": "Close typed decoder/JSON numeric admission and all provider-specific HTTP, WebSocket, streaming, retries and cancellation behavior with explicit local and live qualifications.",
-      "evidence": "docs/protobuf.md"
+      "closure_criteria": "Integrate validated borrowed Frame decoding and default-serde JSON admission with typed payload ownership; port all provider-specific HTTP, WebSocket, streaming, retries and cancellation behavior with explicit local and live qualifications.",
+      "evidence": "docs/frame_decode.md"
     },
     {
       "id": "TRANSPORTS_AND_WORKERS",

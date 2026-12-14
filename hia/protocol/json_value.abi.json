@@ -1,0 +1,17 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/json",
+    "protocol/utf8"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_json_value_validate",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_json_value_validate_range",
+      "max_extent": 1048576
+    }
+  ]
+}

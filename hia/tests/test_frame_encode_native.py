@@ -66,10 +66,11 @@ class FrameEncodeNativeTests(unittest.TestCase):
             raw = json.dumps(value, ensure_ascii=False).encode()
             expected = envelope(4, blob(1, raw))
             self.assertEqual(self.call('message', (raw,)), (len(expected), expected))
-        # This layer validates lexical JSON. Numeric host conversion/range is a
-        # separate, explicitly documented compatibility gate.
-        raw = b'1e9999'
-        self.assertEqual(self.call('message', (raw,))[1], envelope(4, blob(1, raw)))
+        for raw in (b'1e9999', b'1.7976931348623158e308'):
+            self.assertEqual(self.call('message', (raw,))[0], INVALID)
+        for raw in (b'1.7976931348623157e308', b'0e9999', b'1e-9999',
+                    b' { "dup": 1, "dup": 2 } '):
+            self.assertEqual(self.call('message', (raw,))[1], envelope(4, blob(1, raw)))
     def test_invalid_formats_utf8_json_and_capacity_are_atomic(self):
         for name, args in [('text', (1, b'\xff', b'ok')), ('text', (1, b'ok', b'\xed\xa0\x80')),
                            ('interruption', (0, b'\xc0\x80')),
@@ -92,7 +93,8 @@ class FrameEncodeNativeTests(unittest.TestCase):
     def test_composition_binds_all_native_dependency_sources(self):
         receipt = self.lib.hia_receipt
         self.assertEqual([row['module'] for row in receipt['inputs']],
-                         ['protocol/protobuf', 'protocol/utf8', 'protocol/json', 'protocol/frame_encode'])
+                         ['protocol/protobuf', 'protocol/utf8', 'protocol/json',
+                          'protocol/json_value', 'protocol/frame_encode'])
         claims = receipt['artifacts']['shared']['claims']
         self.assertTrue(claims['direct_machine_code'])
         for key in ('fallback_used', 'c_codegen_used', 'rust_codegen_used', 'llvm_codegen_used', 'assembler_used'):

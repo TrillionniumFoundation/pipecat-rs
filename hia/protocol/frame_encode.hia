@@ -358,7 +358,7 @@ end
 fn pc_frame_message_encode(json:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
 block entry(json:readbuf,out:mutbuf)
   v1:bool = const() {"value":true}
-  v2:u32 = call(json) {"function":"pc_json_validate"}
+  v2:u32 = call(json) {"function":"pc_json_value_validate"}
   v3:u32 = const() {"value":2147483648}
   v4:bool = compare.lt(v2,v3)
   v5:usize = const() {"value":0}

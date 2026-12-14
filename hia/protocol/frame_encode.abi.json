@@ -25,6 +25,6 @@
   "dependencies": [
     "protocol/protobuf",
     "protocol/utf8",
-    "protocol/json"
+    "protocol/json_value"
   ]
 }

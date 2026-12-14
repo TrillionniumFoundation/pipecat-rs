@@ -1,0 +1,18 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "borrowed_exports": [
+    {
+      "name": "pc_frame_decode",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_frame_decode_with_limit",
+      "max_extent": 1048576
+    }
+  ],
+  "dependencies": [
+    "protocol/protobuf",
+    "protocol/utf8",
+    "protocol/json_value"
+  ]
+}

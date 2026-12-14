@@ -1,0 +1,70 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "borrowed_exports": [
+    {
+      "name": "pc_turn_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_turn_init_default",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_turn_process",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_turn_advance",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_turn_mark_model_complete",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_turn_finish",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_turn_reset",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_turn_configure_model_gate",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_turn_apply_realtime_mode",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_turn_state_flags",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_turn_deadline",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_turn_text_traits",
+      "max_extent": 1048576
+    }
+  ],
+  "expected_exports": [
+    "pc_turn_advance",
+    "pc_turn_apply_realtime_mode",
+    "pc_turn_configure_model_gate",
+    "pc_turn_deadline",
+    "pc_turn_finish",
+    "pc_turn_init",
+    "pc_turn_init_default",
+    "pc_turn_mark_model_complete",
+    "pc_turn_process",
+    "pc_turn_reset",
+    "pc_turn_saturating_add",
+    "pc_turn_saturating_sub",
+    "pc_turn_state_flags",
+    "pc_turn_text_traits",
+    "pc_turn_whitespace"
+  ]
+}

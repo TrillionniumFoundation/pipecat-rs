@@ -23,11 +23,19 @@ Tests compile sources and execute the emitted libraries.
 
 ## Native boundaries
 
-- [`audio/`](audio/README.md): G.711 and integer PCM operations, with exact scope,
-  ABI and independent fixture provenance documented beside the sources.
-- `protocol/`: Base64 and UTF-8 wire primitives. These bounded synchronous
-  functions do not establish HTTP/WebSocket sessions.
-- `core/`: frame and state-machine components as they are ported and verified.
+- [`audio/`](audio/README.md): G.711, integer PCM operations, exact float32 gain,
+  PCM WAV handling and bounded streaming reblocking.
+- `protocol/`: Base64, UTF-8, protobuf wire traversal, JSON tokenization and
+  [default-serde numeric admission](docs/json_value.md), plus all five borrowed
+  Frame [encoders](docs/frame_encode.md) and [decoders](docs/frame_decode.md).
+- [`core/`](core/README.md): all 179 frame classifications, synchronous queue,
+  interruption epochs, health state and ordered turn-stop policy components.
+- [`turns/`](turns/README.md): default turn-controller deadlines and lifecycle,
+  with a separate ordered [start-strategy profile](turns/START.md).
+
+These native boundaries do not yet establish HTTP/WebSocket sessions or an
+asynchronous application runtime. Each module documents its exact ownership,
+capacity and integration requirements.
 
 A buffer entry accepts `(pointer, uint64_length)` for each borrowed buffer and
 returns a uint64 whose high 32 bits are the HIA ABI status and low 32 bits are the

@@ -1,0 +1,23 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": ["turns/controller"],
+  "borrowed_exports": [
+    {"name": "pc_start_init", "max_extent": 1048576},
+    {"name": "pc_start_init_default", "max_extent": 1048576},
+    {"name": "pc_start_process", "max_extent": 1048576},
+    {"name": "pc_start_advance", "max_extent": 1048576},
+    {"name": "pc_start_notify_started", "max_extent": 1048576},
+    {"name": "pc_start_notify_stopped", "max_extent": 1048576},
+    {"name": "pc_start_reset", "max_extent": 1048576},
+    {"name": "pc_start_remove_transcription", "max_extent": 1048576},
+    {"name": "pc_start_resolves_proposals", "max_extent": 1048576},
+    {"name": "pc_start_word_count", "max_extent": 1048576}
+  ],
+  "expected_exports": [
+    "pc_start_init", "pc_start_init_default", "pc_start_process",
+    "pc_start_advance", "pc_start_notify_started", "pc_start_notify_stopped",
+    "pc_start_reset", "pc_start_remove_transcription", "pc_start_resolves_proposals",
+    "pc_start_word_count", "pc_start_whitespace",
+    "pc_turn_whitespace", "pc_turn_saturating_add", "pc_turn_saturating_sub"
+  ]
+}

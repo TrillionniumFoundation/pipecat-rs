@@ -29,11 +29,12 @@ omits PTS regardless of the supplied scalar; `has_pts=true` emits PTS even when
 zero. Audio requires positive rate/channels and complete PCM16 channel frames.
 
 Message data is preserved exactly, including whitespace, duplicate JSON keys and
-number spelling. The current validator admits strict lexical JSON with bounded
-nesting. Numeric conversion/range parity with `serde_json::Value` is still open:
-for example `1e9999` is lexical JSON here, while the original default binary64
-parser rejects it. The encoder therefore does not certify complete MessageFrame
-validation parity yet. The separate JSON value admission work closes this gap.
+number spelling. Validation composes the [JSON Value admission module](json_value.md)
+for the original default serde_json 1.0.151 profile, including its 127-container
+limit and numeric range decisions. Both `1e9999` and `1.7976931348623158e308`
+are rejected; `1.7976931348623157e308` is accepted. Validation happens before
+any output write. This borrowed-byte interface does not construct a JSON Value,
+round numbers for output, or normalize their spelling.
 
 The build manifest explicitly names dependencies and records every transitive
 source/ABI hash. Its `.source.hia` snapshot contains the combined HIA program;
@@ -48,3 +49,10 @@ Unicode/transcription cases, random frame fields, PTS presence/full-u64 values,
 PCM format rejection, JSON syntax, output atomicity, exact capacity, and actual
 native composition. `pc_utf8_validate_range` is also verified on every subrange
 of a mixed UTF-8/invalid-byte fixture and on out-of-bounds offsets.
+
+`test_frame_roundtrip_native.py` connects the separately compiled encoder and
+decoder. It checks all five payload families against independent canonical
+wire bytes, normalizes repeated oneof fields through decode/re-encode, and
+checks the shared numeric and nesting admission boundary in both directions.
+These calls qualify the borrowed codec interface; they do not create a live
+transport session or retain payload ownership after the caller frees a buffer.
