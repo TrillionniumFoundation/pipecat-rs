@@ -47,7 +47,8 @@ Tests compile sources and execute the emitted libraries.
 - [`turns/`](turns/README.md): default turn-controller deadlines and lifecycle,
   with a separate ordered [start-strategy profile](turns/START.md) and
   [WakePhrase gate](turns/WAKE.md) with exact pinned Unicode and regex-size admission,
-  plus the [complete five-kind ordered start profile](turns/FULL_START.md).
+  plus the [complete five-kind ordered start profile](turns/FULL_START.md) and
+  its [controller/default-stop composition](turns/CONTROLLER_START.md).
 - `runtime/`: an executed [read/write/readiness effect owner](docs/effect_runtime.md)
   with actual short-write, backpressure, cancellation, clock and retirement cases.
 - [`text/`](text/README.md): fragment and complete markup handling, original

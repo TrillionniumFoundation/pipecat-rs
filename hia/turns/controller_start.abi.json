@@ -1,0 +1,61 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "borrowed_exports": [
+    {
+      "name": "pc_cs_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cs_init_default",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cs_process",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cs_advance",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cs_mark_model_complete",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cs_finish",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cs_cleanup",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cs_reset",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cs_apply_realtime_mode",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cs_configure_model_gate",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cs_state_flags",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cs_resolves_proposals",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cs_deadline",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cs_phrase",
+      "max_extent": 1048576
+    }
+  ]
+}

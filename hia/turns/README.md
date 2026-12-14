@@ -17,6 +17,11 @@ pipeline scheduling require separate integration; this module does not claim
 to implement those parts of the crate. The independent ordered stop-policy
 kernel is documented in `hia/core/`.
 
+The separate [controller/start profile](CONTROLLER_START.md) now composes all
+five ordered start kinds with the original default stop controller, including
+Wake gates, phase ordering, independent proposal resolvers and lifecycle. This
+file continues to document the unchanged default-only module.
+
 ## Calling convention
 
 Every `readbuf` or `mutbuf` argument lowers to a pointer followed by a `u64`
