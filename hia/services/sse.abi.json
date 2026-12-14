@@ -1,0 +1,24 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/utf8"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_sse_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_sse_feed",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_sse_take",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_sse_pending",
+      "max_extent": 1048576
+    }
+  ]
+}

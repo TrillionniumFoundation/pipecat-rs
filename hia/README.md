@@ -44,6 +44,10 @@ Tests compile sources and execute the emitted libraries.
   exact [AudioHook position fields](docs/audiohook_position.md), typed
   [AudioHook controls](docs/audiohook_control.md), and exact default-serde
   [JSON Number representation and accessors](docs/json_number.md).
+- `services/`: [incremental SSE decoding](docs/sse.md), with explicit consumed-input
+  cursors, event backpressure and bounded UTF-8/event storage.
+- [AWS EventStream](docs/aws_eventstream.md): CRC32, all ten typed headers,
+  sorted borrowed descriptors, string-header encoding and AudioEvent construction.
 - [`core/`](core/README.md): all 179 frame classifications, synchronous queue,
   interruption epochs, health state and ordered turn-stop policy components,
   plus [composition membership](docs/pipeline_lifecycle.md) and the

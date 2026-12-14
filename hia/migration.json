@@ -4,8 +4,8 @@
   "inventory_kind": "fixed Rust source baseline plus explicit component mapping; not a completion percentage",
   "crate_count": 52,
   "complete_crates": 0,
-  "partial_crates": 5,
-  "not_started_crates": 47,
+  "partial_crates": 7,
+  "not_started_crates": 45,
   "first_party_crate_src_files": 395,
   "first_party_crate_src_lines": 155538,
   "all_tracked_rust_files": 1035,
@@ -69,6 +69,12 @@
     ],
     "pipecat-text": [
       "text/markup"
+    ],
+    "pipecat-services": [
+      "services/sse"
+    ],
+    "pipecat-aws-common": [
+      "protocol/aws_eventstream"
     ]
   },
   "crates": [
@@ -148,8 +154,10 @@
       "source_lines": 541,
       "source_inventory_sha256": "e6cfb93380fe39028128b949d919d99960895a5beab8020eb9dedd3a99d6ed97",
       "local_dependencies": [],
-      "status": "NOT_STARTED",
-      "native_modules": [],
+      "status": "PARTIAL_NATIVE_COMPONENTS",
+      "native_modules": [
+        "protocol/aws_eventstream"
+      ],
       "whole_crate_replaced": false
     },
     {
@@ -736,8 +744,10 @@
       "local_dependencies": [
         "pipecat-core"
       ],
-      "status": "NOT_STARTED",
-      "native_modules": [],
+      "status": "PARTIAL_NATIVE_COMPONENTS",
+      "native_modules": [
+        "services/sse"
+      ],
       "whole_crate_replaced": false
     },
     {
@@ -1036,8 +1046,8 @@
       "area": "Whole codecs and service/provider state",
       "status": "OPEN",
       "closure_criteria": "Integrate validated borrowed Frame decoding and default-serde JSON admission with typed payload ownership; port all provider-specific HTTP, WebSocket, streaming, retries and cancellation behavior with explicit local and live qualifications.",
-      "evidence": "docs/frame_decode.md; docs/json_number.md; docs/audiohook_control.md",
-      "qualified_slice": "Borrowed Frame decoding, exact default-serde_json 1.0.151 Number representation/accessors, and the original AudioHook typed ControlMessage object/array contracts now execute in native HIA. JSON Number has 58,350 freshly compiled original Rust comparisons; AudioHook retains mandatory original fixtures and fresh original execution. Full provider sessions, ownership integration, transport and lifecycle parity remain open."
+      "evidence": "docs/frame_decode.md; docs/json_number.md; docs/audiohook_control.md; docs/sse.md; docs/aws_eventstream.md",
+      "qualified_slice": "Borrowed Frame decoding, exact default-serde_json 1.0.151 Number representation/accessors, and the original AudioHook typed ControlMessage object/array contracts now execute in native HIA. JSON Number has 58,350 freshly compiled original Rust comparisons; AudioHook retains mandatory original fixtures and fresh original execution. Full provider sessions, ownership integration, transport and lifecycle parity remain open. Incremental SSE decoding and the bounded AWS EventStream CRC/header/AudioEvent codec are native. SSE single-event pull behavior still requires a native batch owner for original per-call late-error atomicity. No HTTP/TLS or live AWS session parity is implied."
     },
     {
       "id": "TRANSPORTS_AND_WORKERS",

@@ -1,0 +1,44 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/utf8"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_aws_crc32",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_crc32_extend",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_eventstream_validate_prelude",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_eventstream_validate",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_eventstream_decode",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_eventstream_header",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_eventstream_encode",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_eventstream_encoded_size",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_eventstream_audio",
+      "max_extent": 1048576
+    }
+  ]
+}
