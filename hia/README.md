@@ -62,6 +62,8 @@ Tests compile sources and execute the emitted libraries.
   derived signatures and sorted header values from explicit borrowed fields.
   Native [WebSocket presign construction](docs/aws_presign.md) handles sorted
   query merging, original overwrite behavior, signing and final URL construction.
+  [Regional endpoint planning and post-parse admission](docs/aws_endpoint.md)
+  cover Polly, Transcribe and Bedrock, with explicit URL-provenance prerequisites.
 - [`core/`](core/README.md): all 179 frame classifications, synchronous queue,
   interruption epochs, health state and ordered turn-stop policy components,
   plus [composition membership](docs/pipeline_lifecycle.md) and the

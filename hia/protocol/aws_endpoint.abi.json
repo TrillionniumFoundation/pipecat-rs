@@ -1,0 +1,51 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/aws_auth"
+  ],
+  "expected_exports": [
+    "_auth_alnum",
+    "_auth_graphic",
+    "_auth_hex",
+    "_auth_region_byte",
+    "_auth_unreserved",
+    "_ae_port_digits",
+    "pc_aws_loopback_literal",
+    "pc_aws_endpoint_admit",
+    "pc_aws_regional_endpoint_size",
+    "pc_aws_regional_endpoint",
+    "pc_aws_provider_endpoint_admit",
+    "pc_aws_host_size",
+    "pc_aws_host"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_aws_loopback_literal",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_endpoint_admit",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_regional_endpoint_size",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_regional_endpoint",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_provider_endpoint_admit",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_host_size",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_host",
+      "max_extent": 1048576
+    }
+  ]
+}
