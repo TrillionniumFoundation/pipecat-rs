@@ -24,11 +24,15 @@ profile described in [RFC 4648, sections 3–4 and 10](https://www.rfc-editor.or
 Validation completes before decoding writes its first output byte. Encoding
 checks the full output capacity before writing. Consequently malformed input
 and insufficient capacity leave the complete supplied destination unchanged.
-Successful calls modify only the returned number of bytes.
+Successful calls modify only the returned number of bytes. The offset encoder
+starts at the supplied destination offset and preserves both the prefix and
+the unused suffix. Its result is the number of encoded bytes, not the ending
+offset. An offset beyond the supplied destination is rejected before writing.
 
 | Function | Core result on success | Core error |
 | --- | --- | --- |
 | `pc_base64_encode` | Bytes written | `0x80000002`: destination too small |
+| `pc_base64_encode_at` | Bytes written starting at `offset` | `0x80000001`: offset exceeds destination length; `0x80000002`: remaining destination too small |
 | `pc_base64_decoded_len` | Required decoded bytes; validates the complete input | `0x80000001`: malformed or noncanonical input |
 | `pc_base64_decode` | Bytes written | `0x80000001`: malformed or noncanonical input; `0x80000002`: destination too small |
 
@@ -69,6 +73,8 @@ The exported native prototypes are:
 ```c
 uint64_t pc_base64_encode(const void *src, uint64_t src_len,
                           void *dst, uint64_t dst_len);
+uint64_t pc_base64_encode_at(const void *src, uint64_t src_len,
+                            void *dst, uint64_t dst_len, uint64_t offset);
 uint64_t pc_base64_decode(const void *src, uint64_t src_len,
                           void *dst, uint64_t dst_len);
 uint64_t pc_base64_decoded_len(const void *src, uint64_t src_len);

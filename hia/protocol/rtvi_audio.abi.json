@@ -1,0 +1,24 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/base64"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_rtvi_raw_audio_len",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_rtvi_raw_audio_encode",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_rtvi_client_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_rtvi_client_encode_audio",
+      "max_extent": 1048576
+    }
+  ]
+}

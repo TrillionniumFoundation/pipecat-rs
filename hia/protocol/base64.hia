@@ -253,8 +253,8 @@ block small()
   v52:u32 = const() {"value":2147483650}
   ret(v52)
 end
-fn pc_base64_encode(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
-block entry(src:readbuf,dst:mutbuf)
+fn pc_base64_encode_at(src:readbuf,dst:mutbuf,offset:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,dst:mutbuf,offset:usize)
   v1:usize = buffer.len(src)
   v2:usize = const() {"value":2}
   v3:usize = int.add.wrap(v1,v2)
@@ -264,8 +264,12 @@ block entry(src:readbuf,dst:mutbuf)
   v7:usize = int.mul.wrap(v5,v6)
   v8:usize = buffer.len(dst)
   v9:usize = const() {"value":0}
-  v10:bool = compare.ge(v8,v7)
-  branch v10 loop(src,dst,v1,v7,v9,v9) small()
+  v10:bool = compare.le(offset,v8)
+  branch v10 capacity(src,dst,v1,v7,v9,offset,v8) invalid()
+block capacity(c_src:readbuf,c_dst:mutbuf,c_len:usize,c_need:usize,c_zero:usize,c_offset:usize,c_capacity:usize)
+  v103:usize = int.sub.wrap(c_capacity,c_offset)
+  v104:bool = compare.ge(v103,c_need)
+  branch v104 loop(c_src,c_dst,c_len,c_need,c_zero,c_offset) small()
 block loop(l_s:readbuf,l_d:mutbuf,l_n:usize,l_need:usize,l_i:usize,l_o:usize)
   v11:bool = compare.lt(l_i,l_n)
   branch v11 first(l_s,l_d,l_n,l_need,l_i,l_o) done(l_need)
@@ -386,4 +390,13 @@ block done(written:usize)
 block small()
   v102:u32 = const() {"value":2147483650}
   ret(v102)
+block invalid()
+  v105:u32 = const() {"value":2147483649}
+  ret(v105)
+end
+fn pc_base64_encode(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,dst:mutbuf)
+  offset:usize = const() {"value":0}
+  result:u32 = call(src,dst,offset) {"function":"pc_base64_encode_at"}
+  ret(result)
 end

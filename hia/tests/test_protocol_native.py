@@ -178,6 +178,7 @@ class Base64Native(unittest.TestCase):
                     source.assert_canaries()
                     output.assert_canaries()
                     COUNTS["base64_capacity_refusals"] += 1
+
         for suffix in (b"!!!!", b"Zh==", b"Zm9=", b"====", b"AAA", b"Zg==AAAA"):
             self.decode(b"Zm9v" * 4096 + suffix)
             COUNTS["base64_late_invalid_atomicity"] += 1
@@ -185,6 +186,32 @@ class Base64Native(unittest.TestCase):
         source, output = Buffer(b"Zm9v" * 4 + b"!!!!"), Buffer(0)
         self.assertEqual(self.lib.pc_base64_decode(source.ptr, source.size, output.ptr, 0), INVALID)
         output.assert_canaries()
+
+    def test_encoding_at_offset_preserves_prefix_and_tail(self):
+        rng = random.Random(44317)
+        for size in range(129):
+            raw = rng.randbytes(size)
+            encoded = base64.b64encode(raw)
+            source = Buffer(raw)
+            for offset in (0, 1, 7, 31):
+                output = Buffer(offset + len(encoded) + 5, fill=0xA5)
+                result = self.lib.pc_base64_encode_at(source.ptr, source.size,
+                                                       output.ptr, output.size, offset)
+                self.assertEqual(result, len(encoded))
+                self.assertEqual(output.bytes(), b'\xa5' * offset + encoded + b'\xa5' * 5)
+                source.assert_canaries(); output.assert_canaries()
+                self.assertEqual(source.bytes(), raw)
+            output = Buffer(13, fill=0xA5)
+            for offset in (14, (1 << 64) - 1):
+                result = self.lib.pc_base64_encode_at(source.ptr, source.size,
+                                                       output.ptr, output.size, offset)
+                self.assertEqual(result, INVALID)
+                self.assertEqual(output.bytes(), b'\xa5' * 13)
+            if encoded:
+                result = self.lib.pc_base64_encode_at(source.ptr, source.size,
+                                                       output.ptr, output.size, 13)
+                self.assertEqual(result, CAPACITY)
+                self.assertEqual(output.bytes(), b'\xa5' * 13)
 
     def test_mib_limit_and_foreign_buffer_guards(self):
         raw = (bytes(range(256)) * 3072)

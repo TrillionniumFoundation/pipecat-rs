@@ -27,7 +27,8 @@ Tests compile sources and execute the emitted libraries.
   PCM WAV handling and bounded streaming reblocking.
 - `protocol/`: Base64, UTF-8, protobuf wire traversal, JSON tokenization and
   [default-serde numeric admission](docs/json_value.md), plus all five borrowed
-  Frame [encoders](docs/frame_encode.md) and [decoders](docs/frame_decode.md).
+  Frame [encoders](docs/frame_encode.md) and [decoders](docs/frame_decode.md),
+  [JSON strings](docs/json_string.md) and [RTVI audio encoding](docs/rtvi_audio.md).
 - [`core/`](core/README.md): all 179 frame classifications, synchronous queue,
   interruption epochs, health state and ordered turn-stop policy components.
 - [`turns/`](turns/README.md): default turn-controller deadlines and lifecycle,
