@@ -1,0 +1,21 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "audio/sinc_math",
+    "protocol/utf8"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_dtmf_parse",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_dtmf_generated_bytes",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_dtmf_generate",
+      "max_extent": 1048576
+    }
+  ]
+}
