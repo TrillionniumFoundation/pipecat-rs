@@ -137,7 +137,11 @@ The native [Bedrock ConverseStream decoder](docs/bedrock_stream.md) maintains th
 complete original event/finish state machine for complete EventStream records,
 including tools, reasoning, checkpoints, usage and error/poison ordering. Its
 554 original-crate traces and allocation-failure controls are retained. HTTP
-chunk ownership and provider execution remain separate integration boundaries.
+acquisition and provider execution remain separate integration boundaries.
+The [received-chunk record driver](docs/bedrock_records.md) now handles native
+prelude accumulation, whole-chunk byte accounting, ordered event publication,
+EOF and atomic capacity retries; real transport and asynchronous channel ownership
+remain open.
 The [non-streaming collected-body selector](docs/bedrock_converse.md) also
 preserves whole-Value admission, first-text selection and output-byte limits;
 response collection, HTTP and cancellation remain upstream.

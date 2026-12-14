@@ -1,0 +1,28 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "services/bedrock_stream"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_bedrock_records_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_bedrock_records_begin",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_bedrock_records_feed",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_bedrock_records_finish",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_bedrock_records_cancel",
+      "max_extent": 1048576
+    }
+  ]
+}
