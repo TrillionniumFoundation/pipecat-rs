@@ -69,8 +69,10 @@ must be reconciled before code or images can be shared.
 The local [effect slice](effect_runtime.md) now qualifies a standalone executable
 for real pipe I/O, clocks, retries, cancellation and retirement. The lifecycle
 [commit owner](lifecycle_commit.md) separately qualifies staged publication and
-cleanup policy. Their queue/frame/task integration and the actual network/device
-provider routes remain open. An OS-write result is not a lifecycle queue ACK.
+cleanup policy. The [native queue composition](composition_queue.md) now derives lifecycle
+ACKs from actual HIA queue results. A separate [payload arena](payload_arena.md)
+qualifies reference/lease retention. Their joint integration, task execution and
+actual network/device/provider routes remain open. An OS-write result is not a lifecycle queue ACK.
 
 [task]: https://github.com/TrillionniumFoundation/hepta-runtime/blob/240778b335d580d9a816acd7b0037536a3f6600d/hia/native/runtime_mcp_task_host_abi.md
 [sdk]: https://github.com/TrillionniumFoundation/hepta-runtime/blob/240778b335d580d9a816acd7b0037536a3f6600d/hia/native/sdk_request_task_queue_baseline_abi.md

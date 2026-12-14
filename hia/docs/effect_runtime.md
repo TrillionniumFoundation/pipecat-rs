@@ -245,10 +245,12 @@ object and shared library; the tests reuse it. The separate builder also accepts
 
 CI needs GNU `as` alongside the existing GNU `ld`, Linux nonblocking pipes,
 signals, `posix_spawn`, pipe capacity controls, and read access to its own
-child's `/proc/<pid>/syscall`. Missing tools or denied observations fail
+child's `/proc/<pid>/syscall` and `/proc/<pid>/status`. Missing tools or denied observations fail
 qualification; there is no optional skip. Test-only procfs observation waits for
-actual blocked `poll`, making short-write/`EAGAIN` and signal conditions
-observable without assuming a sleeping process performed them. Input priming
+a sleeping child in actual `poll`. The signal control records its voluntary
+context-switch count before SIGUSR1 and requires a higher count in a newly
+blocked poll before sending cancellation. This makes signal handling and retry
+observable even when the child is delayed by host scheduling. Input priming
 requires an 8,192-byte pipe; output is reduced to 4,096 bytes.
 
 Nine mandatory cases execute the standalone ELF:

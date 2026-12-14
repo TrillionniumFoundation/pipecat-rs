@@ -7,8 +7,9 @@ validated event tag and optional sequence number. Its transitions and all state
 access execute as directly emitted HIA machine code.
 
 The caller first performs the provider's wire parsing, stream-ID validation,
-audio decoding and message-size checks, then calls this owner. The native wire
-codec and network connection remain separate migration work. The Rust parser
+audio decoding and message-size checks, then calls this owner. The [native wire parser](telephony_parse.md) and
+[atomic receive composition](telephony_receive.md) now provide those synchronous
+boundaries. Network integration remains separate migration work. The Rust parser
 used by the optional differential suite is test-only reference code.
 
 ## Calling and state contract

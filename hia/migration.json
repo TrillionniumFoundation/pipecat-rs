@@ -28,7 +28,8 @@
       "core/health",
       "core/speculation",
       "core/pipeline_lifecycle",
-      "core/lifecycle_commit"
+      "core/lifecycle_commit",
+      "core/composition_queue"
     ],
     "pipecat-protocol": [
       "protocol/base64",
@@ -48,7 +49,8 @@
       "protocol/rtvi_client",
       "protocol/telephony_control",
       "protocol/telephony_audio",
-      "protocol/telephony_parse"
+      "protocol/telephony_parse",
+      "protocol/telephony_receive"
     ],
     "pipecat-turns": [
       "core/turn_stop",
@@ -228,7 +230,8 @@
         "core/health",
         "core/speculation",
         "core/pipeline_lifecycle",
-        "core/lifecycle_commit"
+        "core/lifecycle_commit",
+        "core/composition_queue"
       ],
       "whole_crate_replaced": false
     },
@@ -617,7 +620,8 @@
         "protocol/rtvi_client",
         "protocol/telephony_control",
         "protocol/telephony_audio",
-        "protocol/telephony_parse"
+        "protocol/telephony_parse",
+        "protocol/telephony_receive"
       ],
       "whole_crate_replaced": false
     },
@@ -1007,8 +1011,8 @@
       "area": "Complete frame payloads and pipeline lifecycle",
       "status": "OPEN",
       "closure_criteria": "Port all payload/value contracts, fanout/switching/task ownership and lifecycle behavior; compare original integration observations, not only kernel calls.",
-      "evidence": "docs/pipeline_lifecycle.md; docs/lifecycle_commit.md; core/README.md",
-      "qualified_slice": "Native composition membership and staged graceful commit with separate actual-publication acknowledgements; complete queue/frame/task effects remain open."
+      "evidence": "docs/composition_queue.md; docs/payload_arena.md; docs/lifecycle_commit.md; core/README.md",
+      "qualified_slice": "Membership, graceful commit and actual HIA output queue publication/ACK; a separate immutable payload arena qualifies references and I/O leases. Joint ownership integration, full frame profiles and task effects remain open."
     },
     {
       "id": "AUDIO_AND_MODELS",
@@ -1050,6 +1054,7 @@
   "whole_project_rewritten": false,
   "reference_retirement_allowed": false,
   "native_runtime_components": [
-    "runtime/effect_owner"
+    "runtime/effect_owner",
+    "runtime/payload_arena"
   ]
 }

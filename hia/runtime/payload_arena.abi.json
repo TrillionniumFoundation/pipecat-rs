@@ -1,0 +1,29 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/utf8",
+    "protocol/json_value"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_payload_ids_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_payload_arena_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_payload_step",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_payload_copy",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_payload_io_copy",
+      "max_extent": 1048576
+    }
+  ]
+}

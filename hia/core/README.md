@@ -24,6 +24,12 @@ descendant publication requests, actual-result acknowledgements, cleanup barrier
 first-error retention and shutdown deadlines. Actual queue publication and cleanup
 still require their caller-owned effects; the owner does not manufacture them.
 
+`composition_queue.hia` connects lifecycle publication to [actual native output
+queues](../docs/composition_queue.md). One serialized HIA call performs Send
+and supplies the matching lifecycle ACK from its actual result. Its explicit
+disposal events still need integration with the separate
+[payload arena](../docs/payload_arena.md).
+
 This is a port of these core behaviors. It does not implement typed frame
 payloads, allocation and reference counting of frames, Tokio tasks, locking,
 notifications, async waits, or the complete pipeline lifecycle. A caller owns

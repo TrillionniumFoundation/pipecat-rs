@@ -211,17 +211,24 @@ class Carrier:
         fcntl.ioctl(self.reader, termios.FIONREAD, value, True)
         return value[0]
 
-    def wait_poll(self, *, output_bytes=None):
-        # This is only observation of our child. Requiring an actual blocked
-        # poll makes the partial-write/EAGAIN and signal cases deterministic.
+    def wait_poll(self, *, output_bytes=None, after_switches=None):
+        # Observe our own sleeping child. After signal delivery, a later
+        # voluntary block distinguishes a retried poll from the same syscall
+        # invocation still visible before the child has handled the signal.
         deadline = time.monotonic() + 0.8
         while time.monotonic() < deadline:
             if self.poll_exit() is not None:
                 raise AssertionError(("carrier exited before poll", self.returncode))
+            status = dict(line.split(":", 1) for line in
+                          Path(f"/proc/{self.pid}/status").read_text().splitlines()
+                          if ":" in line)
+            switches = int(status["voluntary_ctxt_switches"])
+            sleeping = status["State"].split()[0] == "S"
             current = Path(f"/proc/{self.pid}/syscall").read_text().split()
-            if current and current[0] == "7":
+            later = after_switches is None or switches > after_switches
+            if sleeping and later and current and current[0] == "7":
                 if output_bytes is None or self.available() == output_bytes:
-                    return
+                    return switches
             time.sleep(0.001)
         raise AssertionError("carrier did not block in actual Linux poll before its deadline")
 
@@ -580,10 +587,9 @@ class EffectRuntimeTests(unittest.TestCase):
 
     def test_13_real_signal_interrupts_poll_then_cancels(self):
         with Carrier(self.binary, close_input=False) as child:
-            child.wait_poll()
+            switches = child.wait_poll()
             os.kill(child.pid, signal.SIGUSR1)
-            time.sleep(0.02)
-            child.wait_poll()
+            child.wait_poll(after_switches=switches)
             os.write(child.cancel, b"C")
             child.collect()
             self.assertEqual(child.returncode, 125)

@@ -1,0 +1,21 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/telephony_parse",
+    "protocol/telephony_session"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_telephony_receive_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_telephony_receive_snapshot",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_telephony_receive_accept",
+      "max_extent": 1048576
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "core/lifecycle_commit",
+    "core/queue"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "composition_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "composition_step",
+      "max_extent": 1048576
+    }
+  ]
+}

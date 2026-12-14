@@ -178,8 +178,9 @@ passing. The same tests passed without the live oracle. Optional
 `PIPECAT_TELEPHONY_PARSE_REPORT` records invocation counts; no test is skipped
 when the live oracle is absent.
 
-Session transition and monotonic-sequence enforcement remain in
-[telephony_session.md](telephony_session.md). Outgoing
+Session transitions are implemented in [telephony_session.md](telephony_session.md).
+The [atomic receive owner](telephony_receive.md) composes parsing and session
+mutation with frozen configuration and transactional output. Outgoing
 [control](telephony_control.md) and [audio](telephony_audio.md) codecs are
 separate native modules. Complete transport loops, owned typed events and
 provider/device integration still require their own executed acceptance.
