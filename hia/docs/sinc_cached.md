@@ -1,6 +1,6 @@
 # Native full-buffer sinc phase cache
 
-`audio/sinc_cached.hia` resamples a complete interleaved PCM16LE buffer with native HIA code. It uses the unchanged numerical primitives from `audio/sinc.hia` and adds an optional, freshly rebuilt table of periodic fractional-phase weights. The host supplies owned byte ranges and calls the borrowed ABI. It does not calculate weights, convert samples, resample audio, or provide a trusted cache-validity flag.
+`audio/sinc_cached.hia` resamples a complete interleaved PCM16LE buffer with native HIA code. It retains the weight and accumulator operations from `audio/sinc.hia`, uses exact signed-PCM16 multiplication from `numeric/float64_pcm16.hia`, and adds an optional, freshly rebuilt table of periodic fractional-phase weights. The host supplies owned byte ranges and calls the borrowed ABI. It does not calculate weights, convert samples, resample audio, or provide a trusted cache-validity flag.
 
 This is a separate full-buffer entry. It does not replace the existing streaming `process`/`flush` owner, the Rust implementation, or every application call site. The fixed-resource composition is described in [dtmf_assets_cached.md](dtmf_assets_cached.md).
 
@@ -98,7 +98,7 @@ python3 -m unittest discover -s hia/tests -p test_sinc_cached_native.py -v
 
 The live oracle is optional in ordinary regressions. Retained actual-original comparisons always run, with no skips. Measured qualification results follow.
 
-## Recorded gate result
+## Initial phase-cache gate result
 
 On the pinned Linux x86-64 environment, the combined two-module live gate
 passed **13/13 tests, 0 skips**, in **162.840 seconds**.
@@ -119,7 +119,7 @@ The full-buffer Rust oracle artifact SHA-256 was
 `d0f3f1e696e5e03137edb470c6037e3c5f8e8db0c0e1fc1cdc30c9758e3a2ba0`.
 It used Rust 1.98.0 and complete unchanged original source modules.
 
-## Target-host latency observations (2026-12-14)
+## Initial phase-cache latency observations (2026-12-14)
 
 Observed on AMD RYZEN AI MAX+ 395, Linux x86-64, 32 logical CPUs, glibc 2.43 and Python 3.14.4. Calls use the pinned direct-machine-code HIA artifacts and identical original pack. Every input is one 500 ms mono resource at 8000 Hz.
 
@@ -129,6 +129,64 @@ Observed on AMD RYZEN AI MAX+ 395, Linux x86-64, 32 logical CPUs, glibc 2.43 and
 | 48000 Hz | 3, median | 18.341015 | 0.509235 | 36.02x | 3456 |
 | 512000 Hz | 1, single observation | 200.834061 | 5.069822 | 39.61x | 36864 |
 
-All seven pairs produced identical PCM bytes. The 512000 Hz row is one paired observation, not a repeated latency estimate. The 48000 Hz cached median still slightly exceeds the 0.5-second input duration; the high-rate case remains slower than that duration. Streaming process/flush throughput and all-profile real-time behavior remain separate gates.
+All seven pairs produced identical PCM bytes. The 512000 Hz row is one paired observation, not a repeated latency estimate. At this initial revision the 48000 Hz cached median slightly exceeded the 0.5-second input duration; the high-rate case was also slower than that duration. Streaming process/flush throughput and all-profile real-time behavior remain separate gates.
 
 Raw paired wall/CPU timings, machine/load metadata, script digest, source hashes and artifact hashes are retained in [the 16/48 kHz observations](../tests/data/sinc_cached_benchmark_ai395.json) and [the 512 kHz single observation](../tests/data/sinc_cached_benchmark_512k_ai395.json).
+
+## Exact PCM16 multiplication integration (2026-12-14)
+
+The rendering loop now passes each decoded `i16` directly to `pc_f64_mul_i16(weight_bits, sample)`. The helper produces the same binary64 bits as the former integer-to-binary64 conversion followed by multiplication. Its exact integer product, ties-to-even rounding and special-value fallback are described in [float64_pcm16.md](float64_pcm16.md). It does not approximate PCM or alter coefficients, skip decisions, sum order, output rounding or saturation.
+
+The production change is confined to `audio/sinc_cached.hia` and its dependency declaration. `_scc_sample` returns the decoded signed integer and `_scc_one` calls the exact helper. The phase-bank format, all public signatures and all mutation contracts remain the same. `audio/dtmf_assets_cached` receives the change through its existing native composition; its own source and ABI are unchanged.
+
+### Integration qualification
+
+The new four-module build passed the unchanged combined gate: **13/13 tests, 0 skips**, with **261 live original Rust calls**, **2,160,769 compared live/retained PCM samples**, observed maximum error **0 LSB**, and **166 exact comparisons with frozen direct HIA**. The test runner took 155.743 seconds (155.802 seconds including process startup). The accepted original-Rust tolerance remains at most 1 LSB.
+
+A separate test-only [qualification command](../tests/qualify_sinc_cached_pcm16.py) preserved and loaded the actual pre-change `sinc-cached-suite-v1` artifacts from commit `396c74aaadce1367289b7940938495bfa1da0780`. It reconstructed a pinned historical source snapshot and used the ordinary source-bound native loader without weakening its source, ABI, dependency, compiler-lock or artifact checks. The historical suite was not rebuilt or overwritten for the recorded comparison.
+
+The command compared **192 complete full-buffer calls** and **34 complete fixed-resource calls** between old and new native builds. Status, the entire output range, the entire phase bank, work range where present, unused tails and external canaries were identical. Inputs remained unchanged. The comparison includes all 120 retained full-buffer cases, all 34 retained resource cases, random multichannel inputs, zero/short/oversized-period cache fallback, configuration and capacity errors, zero-length results and a real 1 MiB nonidentity output. Fourteen rejection pairs preserved every mutable byte.
+
+The 226 paired calls produced **3,114,848 exactly matching PCM bytes** and made **226 live original Rust calls** covering **1,557,424 PCM samples**. The 154 retained original cases added 486,611 sample comparisons. Both original comparisons observed 0 LSB maximum error. This separate qualification took 108.008 seconds; its counts do not include the subsequent timed conversions.
+
+### Measured complete resource conversions
+
+Each timed call verifies the entire original resource pack, rebuilds the complete phase bank and renders one 500 ms mono 8000 Hz resource with `pc_dtmf_asset_load_cached`. Allocation, buffer reset and comparison are outside the clocks. Each rate has one warm-up per version followed by three pairs in the order old/new, new/old, old/new. Both wall and process-CPU times are retained. All timed and warm-up calls produced identical complete mutable ranges, and a further live original Rust call at each rate matched with 0 LSB error.
+
+| Output rate | Paired observations | Old cached median seconds | New cached median seconds | Old/new | New time / 0.5 s audio |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 16000 Hz | 3 | 0.157512 | 0.149787 | 1.0516x | 0.2996 |
+| 48000 Hz | 3 | 0.468143 | 0.451601 | 1.0366x | 0.9032 |
+| 512000 Hz | 3 | 4.968116 | 4.746276 | 1.0467x | 9.4926 |
+
+These are measured full-conversion gains of about **1.04–1.05x** on the recorded AMD RYZEN AI MAX+ 395 host. They are independent of the scalar helper benchmark. Use the paired old/new observations above to assess this integration; the earlier direct-versus-cache table was a separate run.
+
+The new 48000 Hz median is 0.451601 seconds for 0.5 seconds of audio in this finite one-resource workload. The 512000 Hz median is 4.746276 seconds, about 9.49 times the source duration. All-profile real-time behavior, streaming scheduling and application adoption remain separate gates.
+
+Raw observations, CPU/load metadata, preserved artifact identities, current dependency hashes, actual-original oracle receipts and the qualification-script digest are retained in [sinc_cached_pcm16_qualification_ai395.json](../tests/data/sinc_cached_pcm16_qualification_ai395.json).
+
+### Reproduce the historical/current comparison
+
+Keep the old source and build in separate directories. Both oracle paths below refer to source-bound artifacts built by the existing original-Rust builders.
+
+```sh
+git worktree add --detach /new/pipecat-baseline \
+  396c74aaadce1367289b7940938495bfa1da0780
+python3 hia/tools/build.py \
+  --hepta /absolute/path/to/Hepta-pinned \
+  --source-root /new/pipecat-baseline/hia \
+  --module audio/sinc_cached --module audio/dtmf_assets_cached \
+  --kind shared --output /new/cached-old
+python3 hia/tools/build.py \
+  --hepta /absolute/path/to/Hepta-pinned \
+  --module audio/sinc_cached --module audio/dtmf_assets_cached \
+  --module audio/sinc --module audio/dtmf_assets \
+  --kind shared --output /new/cached-current
+python3 hia/tests/qualify_sinc_cached_pcm16.py \
+  --baseline-build /new/cached-old \
+  --baseline-hia /new/pipecat-baseline/hia \
+  --new-build /new/cached-current \
+  --sinc-oracle /absolute/path/to/libsinc_cached_oracle.so \
+  --asset-oracle /absolute/path/to/libdtmf_assets_oracle.so \
+  --repeats 3 --output /new/sinc-pcm16-qualification.json
+```

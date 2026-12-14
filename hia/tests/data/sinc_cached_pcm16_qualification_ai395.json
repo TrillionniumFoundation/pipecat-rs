@@ -1,0 +1,678 @@
+{
+  "baseline_build": "/home/qq/work/pipecat-hia-ff19bbe34e00/sinc-cached-suite-v1",
+  "baseline_commit": "396c74aaadce1367289b7940938495bfa1da0780",
+  "benchmark": {
+    "clock": "perf_counter_ns wall and process_time_ns CPU",
+    "key": 0,
+    "latency_scope": "This machine and finite whole-buffer resource workloads only; no all-profile real-time or streaming claim",
+    "method": "Complete pc_dtmf_asset_load_cached: pack verification, bank rebuild, PCM render; allocation and reset outside clocks",
+    "observations": [
+      {
+        "bank_bytes": 1152,
+        "channels": 1,
+        "input_duration_seconds": 0.5,
+        "input_frames": 4000,
+        "input_rate_hz": 8000,
+        "live_original_max_pcm_lsb_error": 0,
+        "new_cpu_median_seconds": 0.1497455,
+        "new_wall_median_seconds": 0.149786982,
+        "new_wall_over_audio_duration": 0.299573964,
+        "observations": [
+          {
+            "complete_buffers_equal": true,
+            "new": {
+              "cpu_seconds": 0.15015074,
+              "wall_seconds": 0.150176563
+            },
+            "old": {
+              "cpu_seconds": 0.158556255,
+              "wall_seconds": 0.158593996
+            },
+            "order": [
+              "old",
+              "new"
+            ],
+            "pair": 1
+          },
+          {
+            "complete_buffers_equal": true,
+            "new": {
+              "cpu_seconds": 0.1496782,
+              "wall_seconds": 0.149702623
+            },
+            "old": {
+              "cpu_seconds": 0.157481175,
+              "wall_seconds": 0.157512259
+            },
+            "order": [
+              "new",
+              "old"
+            ],
+            "pair": 2
+          },
+          {
+            "complete_buffers_equal": true,
+            "new": {
+              "cpu_seconds": 0.1497455,
+              "wall_seconds": 0.149786982
+            },
+            "old": {
+              "cpu_seconds": 0.157120875,
+              "wall_seconds": 0.157150404
+            },
+            "order": [
+              "old",
+              "new"
+            ],
+            "pair": 3
+          }
+        ],
+        "old_cpu_median_seconds": 0.157481175,
+        "old_over_new_wall_ratio": 1.0515750894827427,
+        "old_wall_median_seconds": 0.157512259,
+        "output_bytes": 16000,
+        "output_rate_hz": 16000,
+        "output_sha256": "7e3906526482c57964035cf6ce9bb2e28530e64fac7cd7bca3b3f19e501f5529"
+      },
+      {
+        "bank_bytes": 3456,
+        "channels": 1,
+        "input_duration_seconds": 0.5,
+        "input_frames": 4000,
+        "input_rate_hz": 8000,
+        "live_original_max_pcm_lsb_error": 0,
+        "new_cpu_median_seconds": 0.451536012,
+        "new_wall_median_seconds": 0.451601423,
+        "new_wall_over_audio_duration": 0.903202846,
+        "observations": [
+          {
+            "complete_buffers_equal": true,
+            "new": {
+              "cpu_seconds": 0.451536012,
+              "wall_seconds": 0.451601423
+            },
+            "old": {
+              "cpu_seconds": 0.468034892,
+              "wall_seconds": 0.468143459
+            },
+            "order": [
+              "old",
+              "new"
+            ],
+            "pair": 1
+          },
+          {
+            "complete_buffers_equal": true,
+            "new": {
+              "cpu_seconds": 0.45041161,
+              "wall_seconds": 0.450506535
+            },
+            "old": {
+              "cpu_seconds": 0.468006982,
+              "wall_seconds": 0.468061882
+            },
+            "order": [
+              "new",
+              "old"
+            ],
+            "pair": 2
+          },
+          {
+            "complete_buffers_equal": true,
+            "new": {
+              "cpu_seconds": 0.451843522,
+              "wall_seconds": 0.451911387
+            },
+            "old": {
+              "cpu_seconds": 0.468247672,
+              "wall_seconds": 0.468325418
+            },
+            "order": [
+              "old",
+              "new"
+            ],
+            "pair": 3
+          }
+        ],
+        "old_cpu_median_seconds": 0.468034892,
+        "old_over_new_wall_ratio": 1.036629725145928,
+        "old_wall_median_seconds": 0.468143459,
+        "output_bytes": 48000,
+        "output_rate_hz": 48000,
+        "output_sha256": "ccd38e9041ea53b8fbbd22a63ac0f87908855923eaaccd50afa41aaae31253f5"
+      },
+      {
+        "bank_bytes": 36864,
+        "channels": 1,
+        "input_duration_seconds": 0.5,
+        "input_frames": 4000,
+        "input_rate_hz": 8000,
+        "live_original_max_pcm_lsb_error": 0,
+        "new_cpu_median_seconds": 4.745420794,
+        "new_wall_median_seconds": 4.74627609,
+        "new_wall_over_audio_duration": 9.49255218,
+        "observations": [
+          {
+            "complete_buffers_equal": true,
+            "new": {
+              "cpu_seconds": 4.745420794,
+              "wall_seconds": 4.74627609
+            },
+            "old": {
+              "cpu_seconds": 4.977219889,
+              "wall_seconds": 4.97801138
+            },
+            "order": [
+              "old",
+              "new"
+            ],
+            "pair": 1
+          },
+          {
+            "complete_buffers_equal": true,
+            "new": {
+              "cpu_seconds": 4.760715494,
+              "wall_seconds": 4.761425467
+            },
+            "old": {
+              "cpu_seconds": 4.959447068,
+              "wall_seconds": 4.959922428
+            },
+            "order": [
+              "new",
+              "old"
+            ],
+            "pair": 2
+          },
+          {
+            "complete_buffers_equal": true,
+            "new": {
+              "cpu_seconds": 4.729466744,
+              "wall_seconds": 4.730162576
+            },
+            "old": {
+              "cpu_seconds": 4.967603902,
+              "wall_seconds": 4.968115796
+            },
+            "order": [
+              "old",
+              "new"
+            ],
+            "pair": 3
+          }
+        ],
+        "old_cpu_median_seconds": 4.967603902,
+        "old_over_new_wall_ratio": 1.0467397390698356,
+        "old_wall_median_seconds": 4.968115796,
+        "output_bytes": 512000,
+        "output_rate_hz": 512000,
+        "output_sha256": "fb996791f97f4e789284f6ea502a15bc7540969fcf266f975d6acd2c81df0753"
+      }
+    ],
+    "repeats_per_rate": 3,
+    "source_duration_seconds": 0.5,
+    "warmups_per_version_per_rate": 1
+  },
+  "build_driver_sha256": "5c17d66c021027f6518eec5c6a3b14c1bbc0e738c835bfb9845437004054f308",
+  "fixture_sha256": {
+    "dtmf_assets_original.json": "6868fd07134d0c7c7d38b9b74035265b30a4f97b968d17e873bc9e231ef807cb",
+    "sinc_original_golden.json": "ae9a9d8959e412e0fdc7fdecdc1d96db2ec5357238c71ca7fa11eea2281726b4"
+  },
+  "identities": {
+    "new": {
+      "audio/dtmf_assets_cached": {
+        "abi_sha256": "90ee21e62de9ad5b14280aee320df17c253d3f12bb11f32efe3b676032e1c6d1",
+        "artifact": "/home/qq/work/pipecat-hia-ff19bbe34e00/sinc-pcm16-suite-v1/audio/dtmf_assets_cached.so",
+        "artifact_sha256": "1fb0f467a776b3b42a9af2adaabbd78c9f6345758fb3b355eb946237d4f7e8a1",
+        "assembled_source_sha256": "0be15454681fff7281830bbda90d6c884db5dd9fa9b99a6464ff3094f75b5456",
+        "compiler": {
+          "commit": "dafd797f12c3175241d5977166a243db51b2cea7",
+          "complete_upstream_checkout": false,
+          "lock_sha256": "72bc68fcbf79e81e962c3660eb73bf617f232547ad9b70f3bc8db38d567c05e5",
+          "source_byte_count": 6148698,
+          "source_file_count": 274,
+          "source_inventory_sha256": "6e773ecf4986279155fc93b66cc6ae7b76935648f4b64b6b98f0a9e9d3540e96",
+          "source_profile": "pinned-direct-compiler-package-and-named-resources",
+          "target": "x86_64-unknown-linux-gnu",
+          "tree": "37ab1fd742e3c487c79fc9bca0ef92bc1bb7fcf4"
+        },
+        "inputs": [
+          {
+            "abi_sha256": "1eca3662c7b46bedd8109472c921de953f7ff919d4eef90c513116e35b37811d",
+            "module": "audio/wav",
+            "source_sha256": "228ac73003657b002cca7e7ff2fd9d712d1151bb22f7038be8e243f3f0fb6e76"
+          },
+          {
+            "abi_sha256": "50b2c705b56c7ad1ea7aec4b5b1cbfa68b6895993f85ccef6595f621dcce8146",
+            "module": "numeric/float64_ops",
+            "source_sha256": "e54a34314c240ddc3eb0bd95a0064bbe57d550c752d802d2706e2affaa78fde6"
+          },
+          {
+            "abi_sha256": "8d20fe70d92fc0e95b8293004acd11e8a57003f480c8af72703eac71ab85866d",
+            "module": "audio/sinc_math",
+            "source_sha256": "f29e457c1fdb2d5d23b2fd6ae29d84be058cc4fd931a6b0e5269f78442fd9050"
+          },
+          {
+            "abi_sha256": "58485a955302feecad384796ba5ff577d5dac2d8542e5986fd86c63f06ad9128",
+            "module": "audio/sinc",
+            "source_sha256": "5a037fcab1b71737e5b9e5dc288bf319b31d0fdf50f35f1ae104bd73aecf22ff"
+          },
+          {
+            "abi_sha256": "dbc2aaec9b3dc5c165087c987b1d58516547d0217acbbcac868fd59e76e9c3c6",
+            "module": "crypto/sha256",
+            "source_sha256": "059dee8d21e7598cc2347a5d61ee2cf5c6643ea66fed004025601acfb77741f5"
+          },
+          {
+            "abi_sha256": "bb3f29371c413850365aa8a08fe59e5d3668701f039b26ab60af0b750d476aca",
+            "module": "audio/dtmf_assets",
+            "source_sha256": "f2b7eb5e101ad984cf90e8c824b8deec22f88e08cee4c0c01e1cb1af80f080e5"
+          },
+          {
+            "abi_sha256": "8d20fe70d92fc0e95b8293004acd11e8a57003f480c8af72703eac71ab85866d",
+            "module": "numeric/float64_pcm16",
+            "source_sha256": "c641a70b2838c2029f530d28eb23bdbd3a5352645dbce553c3459292551c5acc"
+          },
+          {
+            "abi_sha256": "f9c6c6526d464bfbff53080207b9b423df66d25fd04a29220b9b91cf52532cb5",
+            "module": "audio/sinc_cached",
+            "source_sha256": "33cf56f10f6f7aead3df5eb82e23dc180fc26261c800ed0615a1138138ab7bc0"
+          },
+          {
+            "abi_sha256": "90ee21e62de9ad5b14280aee320df17c253d3f12bb11f32efe3b676032e1c6d1",
+            "module": "audio/dtmf_assets_cached",
+            "source_sha256": "e0816aedc2f0e41158c73c54827a0a1f8588d133c5160a89a2090e06e0486ad9"
+          }
+        ],
+        "source_sha256": "e0816aedc2f0e41158c73c54827a0a1f8588d133c5160a89a2090e06e0486ad9"
+      },
+      "audio/sinc_cached": {
+        "abi_sha256": "f9c6c6526d464bfbff53080207b9b423df66d25fd04a29220b9b91cf52532cb5",
+        "artifact": "/home/qq/work/pipecat-hia-ff19bbe34e00/sinc-pcm16-suite-v1/audio/sinc_cached.so",
+        "artifact_sha256": "d94caf6e80dcdfa768205f6101485cb964d7fdd8b2e494ae12103b9e9eedb297",
+        "assembled_source_sha256": "1edb38a40fcae2a9e0a5e6c3dca2662d0f4b42a0f93e6b040cd84e5a129cb609",
+        "compiler": {
+          "commit": "dafd797f12c3175241d5977166a243db51b2cea7",
+          "complete_upstream_checkout": false,
+          "lock_sha256": "72bc68fcbf79e81e962c3660eb73bf617f232547ad9b70f3bc8db38d567c05e5",
+          "source_byte_count": 6148698,
+          "source_file_count": 274,
+          "source_inventory_sha256": "6e773ecf4986279155fc93b66cc6ae7b76935648f4b64b6b98f0a9e9d3540e96",
+          "source_profile": "pinned-direct-compiler-package-and-named-resources",
+          "target": "x86_64-unknown-linux-gnu",
+          "tree": "37ab1fd742e3c487c79fc9bca0ef92bc1bb7fcf4"
+        },
+        "inputs": [
+          {
+            "abi_sha256": "50b2c705b56c7ad1ea7aec4b5b1cbfa68b6895993f85ccef6595f621dcce8146",
+            "module": "numeric/float64_ops",
+            "source_sha256": "e54a34314c240ddc3eb0bd95a0064bbe57d550c752d802d2706e2affaa78fde6"
+          },
+          {
+            "abi_sha256": "8d20fe70d92fc0e95b8293004acd11e8a57003f480c8af72703eac71ab85866d",
+            "module": "audio/sinc_math",
+            "source_sha256": "f29e457c1fdb2d5d23b2fd6ae29d84be058cc4fd931a6b0e5269f78442fd9050"
+          },
+          {
+            "abi_sha256": "58485a955302feecad384796ba5ff577d5dac2d8542e5986fd86c63f06ad9128",
+            "module": "audio/sinc",
+            "source_sha256": "5a037fcab1b71737e5b9e5dc288bf319b31d0fdf50f35f1ae104bd73aecf22ff"
+          },
+          {
+            "abi_sha256": "8d20fe70d92fc0e95b8293004acd11e8a57003f480c8af72703eac71ab85866d",
+            "module": "numeric/float64_pcm16",
+            "source_sha256": "c641a70b2838c2029f530d28eb23bdbd3a5352645dbce553c3459292551c5acc"
+          },
+          {
+            "abi_sha256": "f9c6c6526d464bfbff53080207b9b423df66d25fd04a29220b9b91cf52532cb5",
+            "module": "audio/sinc_cached",
+            "source_sha256": "33cf56f10f6f7aead3df5eb82e23dc180fc26261c800ed0615a1138138ab7bc0"
+          }
+        ],
+        "source_sha256": "33cf56f10f6f7aead3df5eb82e23dc180fc26261c800ed0615a1138138ab7bc0"
+      }
+    },
+    "old": {
+      "audio/dtmf_assets_cached": {
+        "abi_sha256": "90ee21e62de9ad5b14280aee320df17c253d3f12bb11f32efe3b676032e1c6d1",
+        "artifact": "/home/qq/work/pipecat-hia-ff19bbe34e00/sinc-cached-suite-v1/audio/dtmf_assets_cached.so",
+        "artifact_sha256": "31fc24a08d7827b2db38e1887cf8fa41c884c07e2e3afe6ce4c0cd47a2e8ce19",
+        "assembled_source_sha256": "980d1d4d0ef882b772a8887416861ee2c07df1ec6d6c8827f061e2b36e6ce3d9",
+        "compiler": {
+          "commit": "dafd797f12c3175241d5977166a243db51b2cea7",
+          "complete_upstream_checkout": false,
+          "lock_sha256": "72bc68fcbf79e81e962c3660eb73bf617f232547ad9b70f3bc8db38d567c05e5",
+          "source_byte_count": 6148698,
+          "source_file_count": 274,
+          "source_inventory_sha256": "6e773ecf4986279155fc93b66cc6ae7b76935648f4b64b6b98f0a9e9d3540e96",
+          "source_profile": "pinned-direct-compiler-package-and-named-resources",
+          "target": "x86_64-unknown-linux-gnu",
+          "tree": "37ab1fd742e3c487c79fc9bca0ef92bc1bb7fcf4"
+        },
+        "inputs": [
+          {
+            "abi_sha256": "1eca3662c7b46bedd8109472c921de953f7ff919d4eef90c513116e35b37811d",
+            "module": "audio/wav",
+            "source_sha256": "228ac73003657b002cca7e7ff2fd9d712d1151bb22f7038be8e243f3f0fb6e76"
+          },
+          {
+            "abi_sha256": "50b2c705b56c7ad1ea7aec4b5b1cbfa68b6895993f85ccef6595f621dcce8146",
+            "module": "numeric/float64_ops",
+            "source_sha256": "e54a34314c240ddc3eb0bd95a0064bbe57d550c752d802d2706e2affaa78fde6"
+          },
+          {
+            "abi_sha256": "8d20fe70d92fc0e95b8293004acd11e8a57003f480c8af72703eac71ab85866d",
+            "module": "audio/sinc_math",
+            "source_sha256": "f29e457c1fdb2d5d23b2fd6ae29d84be058cc4fd931a6b0e5269f78442fd9050"
+          },
+          {
+            "abi_sha256": "58485a955302feecad384796ba5ff577d5dac2d8542e5986fd86c63f06ad9128",
+            "module": "audio/sinc",
+            "source_sha256": "5a037fcab1b71737e5b9e5dc288bf319b31d0fdf50f35f1ae104bd73aecf22ff"
+          },
+          {
+            "abi_sha256": "dbc2aaec9b3dc5c165087c987b1d58516547d0217acbbcac868fd59e76e9c3c6",
+            "module": "crypto/sha256",
+            "source_sha256": "059dee8d21e7598cc2347a5d61ee2cf5c6643ea66fed004025601acfb77741f5"
+          },
+          {
+            "abi_sha256": "bb3f29371c413850365aa8a08fe59e5d3668701f039b26ab60af0b750d476aca",
+            "module": "audio/dtmf_assets",
+            "source_sha256": "f2b7eb5e101ad984cf90e8c824b8deec22f88e08cee4c0c01e1cb1af80f080e5"
+          },
+          {
+            "abi_sha256": "e5f65c8bc7c1ac416d5c41ebe331dd97247cf97adf60c06c799dc37fd01e88be",
+            "module": "audio/sinc_cached",
+            "source_sha256": "bcbd3a909d514499b39544cfbfb95f47c0d57952abb4eb7495d6602840cbd2d2"
+          },
+          {
+            "abi_sha256": "90ee21e62de9ad5b14280aee320df17c253d3f12bb11f32efe3b676032e1c6d1",
+            "module": "audio/dtmf_assets_cached",
+            "source_sha256": "e0816aedc2f0e41158c73c54827a0a1f8588d133c5160a89a2090e06e0486ad9"
+          }
+        ],
+        "source_sha256": "e0816aedc2f0e41158c73c54827a0a1f8588d133c5160a89a2090e06e0486ad9"
+      },
+      "audio/sinc_cached": {
+        "abi_sha256": "e5f65c8bc7c1ac416d5c41ebe331dd97247cf97adf60c06c799dc37fd01e88be",
+        "artifact": "/home/qq/work/pipecat-hia-ff19bbe34e00/sinc-cached-suite-v1/audio/sinc_cached.so",
+        "artifact_sha256": "b79503be6a38d53df06507d6cd728a5a07ec137d0d36ae36cb487db528bf39fb",
+        "assembled_source_sha256": "623f338422a31241cdcd44a9738cd9b0c20285a98084bda4963534b5578ae23d",
+        "compiler": {
+          "commit": "dafd797f12c3175241d5977166a243db51b2cea7",
+          "complete_upstream_checkout": false,
+          "lock_sha256": "72bc68fcbf79e81e962c3660eb73bf617f232547ad9b70f3bc8db38d567c05e5",
+          "source_byte_count": 6148698,
+          "source_file_count": 274,
+          "source_inventory_sha256": "6e773ecf4986279155fc93b66cc6ae7b76935648f4b64b6b98f0a9e9d3540e96",
+          "source_profile": "pinned-direct-compiler-package-and-named-resources",
+          "target": "x86_64-unknown-linux-gnu",
+          "tree": "37ab1fd742e3c487c79fc9bca0ef92bc1bb7fcf4"
+        },
+        "inputs": [
+          {
+            "abi_sha256": "50b2c705b56c7ad1ea7aec4b5b1cbfa68b6895993f85ccef6595f621dcce8146",
+            "module": "numeric/float64_ops",
+            "source_sha256": "e54a34314c240ddc3eb0bd95a0064bbe57d550c752d802d2706e2affaa78fde6"
+          },
+          {
+            "abi_sha256": "8d20fe70d92fc0e95b8293004acd11e8a57003f480c8af72703eac71ab85866d",
+            "module": "audio/sinc_math",
+            "source_sha256": "f29e457c1fdb2d5d23b2fd6ae29d84be058cc4fd931a6b0e5269f78442fd9050"
+          },
+          {
+            "abi_sha256": "58485a955302feecad384796ba5ff577d5dac2d8542e5986fd86c63f06ad9128",
+            "module": "audio/sinc",
+            "source_sha256": "5a037fcab1b71737e5b9e5dc288bf319b31d0fdf50f35f1ae104bd73aecf22ff"
+          },
+          {
+            "abi_sha256": "e5f65c8bc7c1ac416d5c41ebe331dd97247cf97adf60c06c799dc37fd01e88be",
+            "module": "audio/sinc_cached",
+            "source_sha256": "bcbd3a909d514499b39544cfbfb95f47c0d57952abb4eb7495d6602840cbd2d2"
+          }
+        ],
+        "source_sha256": "bcbd3a909d514499b39544cfbfb95f47c0d57952abb4eb7495d6602840cbd2d2"
+      }
+    }
+  },
+  "machine_after": {
+    "allowed_cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "libc": [
+      "glibc",
+      "2.43"
+    ],
+    "load_average": [
+      3.10791015625,
+      3.201171875,
+      2.84619140625
+    ],
+    "logical_cpus": 32,
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+  },
+  "machine_before": {
+    "allowed_cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "libc": [
+      "glibc",
+      "2.43"
+    ],
+    "load_average": [
+      3.236328125,
+      3.0419921875,
+      2.72705078125
+    ],
+    "logical_cpus": 32,
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+  },
+  "native_loader_sha256": "12d1ac99b10c836258db2d69357590bd9cfee03a40eccb1ab3fd7b98b54fd4d7",
+  "new_build": "/home/qq/work/pipecat-hia-ff19bbe34e00/sinc-pcm16-suite-v1",
+  "oracle_receipts": {
+    "assets": {
+      "adapter_role": "AudioError type shell and C transport; PCM generated by original load_dtmf_audio from original include_bytes resources and original WAV/resampler modules",
+      "adapter_sha256": "0a7f2f1fe3b1d48c7435d3ddd67d563356e495a035f1823a69de25cfdcac3250",
+      "artifact_sha256": "7ed353390c95e3fbea27cd4e85cf004131a53079a634c6114ed349f3a10669f0",
+      "builder_sha256": "9412631a6e7a0ed9b8dcf224a28bf98609574bf9496d3f01a14f1b43e2294a21",
+      "command": [
+        "/home/qq/.rustup/toolchains/1.98.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-name",
+        "pipecat_dtmf_assets_original",
+        "--crate-type=cdylib",
+        "-C",
+        "opt-level=2",
+        "-C",
+        "panic=abort",
+        "-C",
+        "target-cpu=x86-64",
+        "/home/qq/work/pipecat-hia-ff19bbe34e00/dtmf-assets-original-v1/src/lib.rs",
+        "-o",
+        "/home/qq/work/pipecat-hia-ff19bbe34e00/dtmf-assets-original-v1/libdtmf_assets_oracle.so"
+      ],
+      "compiled_sources": {
+        "assets/dtmf-0.wav": "37076820c10f93ec3d307f34effcd973a59785c9c0ad2017e6e2880b48743e8d",
+        "assets/dtmf-1.wav": "4d76a35085293345346785876de2dcee5614cd7f74d50e84ea296448cf663ee6",
+        "assets/dtmf-2.wav": "4bc40efffcdc69252740c15cb445c9425d2a338abf220c279672b4b298cc5976",
+        "assets/dtmf-3.wav": "68428681b58628e3af6a2f092dd9d3f2600ece06b9db3fa2cd70b286665df720",
+        "assets/dtmf-4.wav": "56cb063a2e83a78f8dd47c3c1dc7035198de9e6561a4ef53dd6dc2c670986b4c",
+        "assets/dtmf-5.wav": "941a6e4b2957db78f32303e127f05289aadb37b72958d1b4c18e23169d4231e6",
+        "assets/dtmf-6.wav": "f4088688922f68d2548e3eabaafcdb8d6b822cd8fe8e9922ca81c9668ea56c43",
+        "assets/dtmf-7.wav": "a6732c0025133e8445d7ddb0292eb06b2961b29fa8c876d7504cb5d2753a6bec",
+        "assets/dtmf-8.wav": "fc46cc2d74b6a328e6a6ce2c58296eaee4c0f803efa3f2da88ee0480ba0164fa",
+        "assets/dtmf-9.wav": "054c6be7c93cbcb2b87d596f97c3370d6760dc80a55e33428714559b893d0e9e",
+        "assets/dtmf-pound.wav": "c64a44506405b808545939d123bd7c77910834cb458e0dd1292ea95278e3162c",
+        "assets/dtmf-star.wav": "9a642572e39be493f93055eea52a789969c686e0b400c3cd3d6d757b2aefb57b",
+        "src/bridge.rs": "0a7f2f1fe3b1d48c7435d3ddd67d563356e495a035f1823a69de25cfdcac3250",
+        "src/dtmf.rs": "ca16e2f88fd3e3cd36cf21aea6ecd8a783ad9366e5bdb931284e738940a91f83",
+        "src/lib.rs": "5739d2864b063d32be31ddc9921afef4deccabcc4a8a130ae7caeceddcb72f99",
+        "src/pcm.rs": "678548923751c8e84063e2f92f9c62dc836ab0c1fa54ba5611464c115c6dd93e",
+        "src/resample.rs": "d4f3eb38ee4496d403bd0adbc7017a7e260a5df35f3741f8d7b9e941f1f09ec1",
+        "src/stream.rs": "8bd186584a50cc322bdf3d8003f211fd5cc81d0faca532003f1c5b2ea99f20fd",
+        "src/wav.rs": "aa39c99f219d883f389f02af41dd3ba16b414fe26726ff515baa8c3a0dcea138"
+      },
+      "libc": [
+        "glibc",
+        "2.43"
+      ],
+      "original_sources": {
+        "rust/crates/pipecat-audio/assets/dtmf-0.wav": "37076820c10f93ec3d307f34effcd973a59785c9c0ad2017e6e2880b48743e8d",
+        "rust/crates/pipecat-audio/assets/dtmf-1.wav": "4d76a35085293345346785876de2dcee5614cd7f74d50e84ea296448cf663ee6",
+        "rust/crates/pipecat-audio/assets/dtmf-2.wav": "4bc40efffcdc69252740c15cb445c9425d2a338abf220c279672b4b298cc5976",
+        "rust/crates/pipecat-audio/assets/dtmf-3.wav": "68428681b58628e3af6a2f092dd9d3f2600ece06b9db3fa2cd70b286665df720",
+        "rust/crates/pipecat-audio/assets/dtmf-4.wav": "56cb063a2e83a78f8dd47c3c1dc7035198de9e6561a4ef53dd6dc2c670986b4c",
+        "rust/crates/pipecat-audio/assets/dtmf-5.wav": "941a6e4b2957db78f32303e127f05289aadb37b72958d1b4c18e23169d4231e6",
+        "rust/crates/pipecat-audio/assets/dtmf-6.wav": "f4088688922f68d2548e3eabaafcdb8d6b822cd8fe8e9922ca81c9668ea56c43",
+        "rust/crates/pipecat-audio/assets/dtmf-7.wav": "a6732c0025133e8445d7ddb0292eb06b2961b29fa8c876d7504cb5d2753a6bec",
+        "rust/crates/pipecat-audio/assets/dtmf-8.wav": "fc46cc2d74b6a328e6a6ce2c58296eaee4c0f803efa3f2da88ee0480ba0164fa",
+        "rust/crates/pipecat-audio/assets/dtmf-9.wav": "054c6be7c93cbcb2b87d596f97c3370d6760dc80a55e33428714559b893d0e9e",
+        "rust/crates/pipecat-audio/assets/dtmf-pound.wav": "c64a44506405b808545939d123bd7c77910834cb458e0dd1292ea95278e3162c",
+        "rust/crates/pipecat-audio/assets/dtmf-star.wav": "9a642572e39be493f93055eea52a789969c686e0b400c3cd3d6d757b2aefb57b",
+        "rust/crates/pipecat-audio/src/dtmf.rs": "ca16e2f88fd3e3cd36cf21aea6ecd8a783ad9366e5bdb931284e738940a91f83",
+        "rust/crates/pipecat-audio/src/lib.rs": "c5dd8494275301b4738d7770bca2c9b838437db6eb4f91a6b2f895ea128efdcb",
+        "rust/crates/pipecat-audio/src/pcm.rs": "678548923751c8e84063e2f92f9c62dc836ab0c1fa54ba5611464c115c6dd93e",
+        "rust/crates/pipecat-audio/src/resample.rs": "d4f3eb38ee4496d403bd0adbc7017a7e260a5df35f3741f8d7b9e941f1f09ec1",
+        "rust/crates/pipecat-audio/src/stream.rs": "8bd186584a50cc322bdf3d8003f211fd5cc81d0faca532003f1c5b2ea99f20fd",
+        "rust/crates/pipecat-audio/src/wav.rs": "aa39c99f219d883f389f02af41dd3ba16b414fe26726ff515baa8c3a0dcea138"
+      },
+      "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "production_dependency": false,
+      "rust_release": "1.98.0",
+      "rustc_sha256": "3690cc576ede140504698405d5d8fa3826aaadbe71699c6c4ed0a565d6f493e2",
+      "rustc_verbose_version": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+      "schema": "pipecat.hia.dtmf-assets-original-oracle.v1",
+      "source_transform": "None: complete original pcm/stream/resample/wav/dtmf modules and assets copied byte for byte"
+    },
+    "sinc": {
+      "adapter_role": "AudioError type shell and bounded C transport; PCM generated only by original resample_pcm16; 1MiB extent and <=64 channel owner profile",
+      "adapter_sha256": "286be0b3e25973fbd155cfb9734a24e42588e8471b22824628dd52d766555bc0",
+      "artifact_sha256": "d0f3f1e696e5e03137edb470c6037e3c5f8e8db0c0e1fc1cdc30c9758e3a2ba0",
+      "builder_sha256": "6a3902293fc3f759462a91f6acf14e71b60f15a74654aa7be9fa981f2705b69a",
+      "command": [
+        "/home/qq/.rustup/toolchains/1.98.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-name",
+        "pipecat_sinc_cached_original",
+        "--crate-type=cdylib",
+        "-C",
+        "opt-level=2",
+        "-C",
+        "panic=abort",
+        "-C",
+        "target-cpu=x86-64",
+        "/home/qq/work/pipecat-hia-ff19bbe34e00/sinc-cached-original-v1/src/lib.rs",
+        "-o",
+        "/home/qq/work/pipecat-hia-ff19bbe34e00/sinc-cached-original-v1/libsinc_cached_oracle.so"
+      ],
+      "compiled_sources": {
+        "src/bridge.rs": "286be0b3e25973fbd155cfb9734a24e42588e8471b22824628dd52d766555bc0",
+        "src/lib.rs": "5cf24e5130910dc60134221853a190910d625809f1f682df14e6b2f97f6a7e25",
+        "src/pcm.rs": "678548923751c8e84063e2f92f9c62dc836ab0c1fa54ba5611464c115c6dd93e",
+        "src/resample.rs": "d4f3eb38ee4496d403bd0adbc7017a7e260a5df35f3741f8d7b9e941f1f09ec1",
+        "src/stream.rs": "8bd186584a50cc322bdf3d8003f211fd5cc81d0faca532003f1c5b2ea99f20fd"
+      },
+      "libc": [
+        "glibc",
+        "2.43"
+      ],
+      "original_sources": {
+        "rust/crates/pipecat-audio/src/lib.rs": "c5dd8494275301b4738d7770bca2c9b838437db6eb4f91a6b2f895ea128efdcb",
+        "rust/crates/pipecat-audio/src/pcm.rs": "678548923751c8e84063e2f92f9c62dc836ab0c1fa54ba5611464c115c6dd93e",
+        "rust/crates/pipecat-audio/src/resample.rs": "d4f3eb38ee4496d403bd0adbc7017a7e260a5df35f3741f8d7b9e941f1f09ec1",
+        "rust/crates/pipecat-audio/src/stream.rs": "8bd186584a50cc322bdf3d8003f211fd5cc81d0faca532003f1c5b2ea99f20fd"
+      },
+      "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "production_dependency": false,
+      "rust_release": "1.98.0",
+      "rustc_sha256": "3690cc576ede140504698405d5d8fa3826aaadbe71699c6c4ed0a565d6f493e2",
+      "rustc_verbose_version": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+      "schema": "pipecat.hia.sinc-cached-original-oracle.v1",
+      "source_transform": "None: complete original pcm/stream/resample modules copied byte for byte"
+    }
+  },
+  "pack_sha256": "9a0f6c542afb0f382de4e725b958c51e069066bd9fde8a0671f326ff07c7d0d1",
+  "production_host_audio_arithmetic": false,
+  "qualification": {
+    "all_input_readonly_and_external_canaries_intact": true,
+    "asset_pairs": 34,
+    "atomic_rejection_pairs": 14,
+    "complete_output_cache_work_and_status_equal": true,
+    "exact_old_new_pcm_bytes": 3114848,
+    "live_original_calls": 226,
+    "live_original_samples": 1557424,
+    "max_original_pcm_lsb_error": 0,
+    "retained_original_cases": 154,
+    "retained_original_samples": 486611,
+    "sinc_pairs": 192
+  },
+  "qualification_seconds": 108.00812554359436,
+  "schema": "pipecat.hia.sinc-cached-pcm16-qualification.v1",
+  "script_sha256": "f18a1b306ede2ad31a78c2a210e818f5626a8e82dcd3c8e8f8a5fbb8d395920f",
+  "status": "PASS"
+}
