@@ -1,0 +1,6 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "numeric/float64_pcm16"
+  ]
+}

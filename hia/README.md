@@ -107,6 +107,9 @@ Tests compile sources and execute the emitted libraries.
   The [exact addition fast path](docs/float64_accum.md) preserves full-domain
   binary64 results, including the old native helper for special/subnormal cases;
   its scalar measurements do not establish an audio scheduling guarantee.
+  The [compact exact PCM16 multiplier](docs/float64_pcm16_fast.md) further reduces
+  normal-path parameter-copy overhead while retaining full-domain results;
+  its native-phase operand measurements are qualified separately from streaming.
 - `crypto/`: [SHA-256 and HMAC-SHA256](docs/sha256.md), including native key
   reduction, padding and caller-visible scratch erasure.
 - [`text/`](text/README.md): fragment and complete markup handling, original
