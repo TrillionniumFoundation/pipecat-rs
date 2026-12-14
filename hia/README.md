@@ -109,7 +109,9 @@ Tests compile sources and execute the emitted libraries.
 - [`text/`](text/README.md): fragment and complete markup handling, original
   text-run grouping and Unicode scalar cursor operations, plus
   [literal tags, proper-prefix matching and concatenation](docs/literal.md)
-  with original Unicode and ordering behavior.
+  with original Unicode and ordering behavior. Native
+  [alphanumeric folding and cursors](docs/alnum.md) cover the seven original
+  utilities with complete Unicode scalar classification/folding controls.
 
 These native boundaries do not yet establish HTTP/WebSocket sessions or an
 asynchronous application runtime. Each module documents its exact ownership,

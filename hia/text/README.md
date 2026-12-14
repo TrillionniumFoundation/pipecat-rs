@@ -7,8 +7,9 @@ tag matching, text copying, character traversal and run grouping execute as
 direct HIA machine code. There is no host regular-expression engine or string
 callback in the resulting module.
 
-This is one component of `pipecat-text`. SentenceX segmentation, Unicode
-normalization/case mapping, text aggregation, Markdown filtering, alignment,
+This is one component of `pipecat-text`. Native alphanumeric folding and cursors
+are implemented in the separate module below. SentenceX segmentation, general
+language normalization, text aggregation, Markdown filtering, alignment,
 sequencers and processor integration remain separate migration work.
 
 ## Borrowed API
@@ -130,3 +131,18 @@ The explicit profile is at most 128 records, 256 UTF-8 bytes per delimiter or
 candidate, and 1 MiB per borrowed range and untrimmed concatenation result.
 SentenceX segmentation, language normalization and complete aggregators remain
 separate migration work.
+
+## Alphanumeric folding and cursors
+
+The [alphanumeric module](../docs/alnum.md) implements all seven original
+`alnum_utils.rs` functions: trailing-punctuation removal, typography folding,
+matching folding, alphanumeric filtering/detection, and both scalar-cursor
+advancement rules. Generated HIA decision trees preserve the actual original
+Unicode category, lowercase and per-scalar decomposition versions. No Unicode
+lookup, regex engine or Python callback executes in the native runtime.
+
+All 1,112,064 valid Unicode scalars and 29,155 complete text/cursor calls were
+compared with freshly compiled original Rust. Ten tests passed with zero skips;
+the same tests also passed using the mandatory retained reference data alone.
+The complete profile, original markup distinctions, cursor cleanup, atomic
+capacity behavior and limits are specified in the module document.

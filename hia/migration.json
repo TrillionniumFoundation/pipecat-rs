@@ -80,7 +80,8 @@
     ],
     "pipecat-text": [
       "text/markup",
-      "text/literal"
+      "text/literal",
+      "text/alnum"
     ],
     "pipecat-services": [
       "services/sse",
@@ -877,7 +878,8 @@
       "status": "PARTIAL_NATIVE_COMPONENTS",
       "native_modules": [
         "text/markup",
-        "text/literal"
+        "text/literal",
+        "text/alnum"
       ],
       "whole_crate_replaced": false
     },
@@ -1072,9 +1074,9 @@
       "area": "Complete frame payloads and pipeline lifecycle",
       "status": "OPEN",
       "closure_criteria": "Port all payload/value contracts, fanout/switching/task ownership and lifecycle behavior; compare original integration observations, not only kernel calls.",
-      "evidence": "docs/queued_worker.md; docs/owned_composition.md; docs/composition_queue.md; docs/payload_arena.md; docs/lifecycle_commit.md; docs/literal.md",
-      "qualified_slice": "Native membership, graceful commit, actual output queue publication/ACK and immutable payload references/leases are composed. Caller, staged and queued accounts transfer actual references; publication failure and retirement release inside HIA. Bounded root-plus-seven-child profile; full frame profiles, arbitrary processor execution and task effects remain open. A bounded sequential queued byte worker now executes the actual body/queue/lease/write/retirement chain, with root and child terminal payloads; this does not establish arbitrary processor execution or full typed payload parity. Native literal text operations now cover proper-prefix matching, ordered start/end tag state, concatenation flags/Unicode whitespace and sentence punctuation. Thirteen tests passed with 15,254 original Rust data calls and every valid Unicode scalar for punctuation; these components do not establish complete text aggregation or alignment.",
-      "remaining_work": "Complete typed payload/processor execution and asynchronous composition; SentenceX segmentation, normalization/case folding, aggregators, Markdown filtering, source/audio alignment and sequencers; integration of these contracts with provider and transport ownership."
+      "evidence": "docs/queued_worker.md; docs/owned_composition.md; docs/composition_queue.md; docs/payload_arena.md; docs/lifecycle_commit.md; docs/literal.md; docs/alnum.md",
+      "qualified_slice": "Native membership, graceful commit, actual output queue publication/ACK and immutable payload references/leases are composed. Caller, staged and queued accounts transfer actual references; publication failure and retirement release inside HIA. Bounded root-plus-seven-child profile; full frame profiles, arbitrary processor execution and task effects remain open. A bounded sequential queued byte worker now executes the actual body/queue/lease/write/retirement chain, with root and child terminal payloads; this does not establish arbitrary processor execution or full typed payload parity. Native literal text operations now cover proper-prefix matching, ordered start/end tag state, concatenation flags/Unicode whitespace and sentence punctuation. Thirteen tests passed with 15,254 original Rust data calls and every valid Unicode scalar for punctuation; these components do not establish complete text aggregation or alignment. Native alphanumeric text utilities now implement all seven original functions, with source-bound Unicode 15 category and Unicode 17 lowercase/NFD tables emitted as HIA decision trees. Ten tests passed in both retained and fresh original modes; every one of 1,112,064 valid Unicode scalars agrees, together with 29,155 live original text/cursor calls. Markup distinctions, per-scalar folding, cursor cleanup, exact output capacity and 1 MiB native complexity controls are explicit. This does not establish SentenceX, general language normalization, aggregation or alignment.",
+      "remaining_work": "Complete typed payload/processor execution and asynchronous composition; SentenceX segmentation, general language normalization, aggregators, Markdown filtering, source/audio alignment and sequencers; integration of these contracts with provider and transport ownership."
     },
     {
       "id": "AUDIO_AND_MODELS",

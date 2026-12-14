@@ -1,0 +1,36 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "text/markup"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_text_strip_trailing_punctuation",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_text_fold_typography",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_text_fold_for_matching",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_text_alnum_only",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_text_has_alnum",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_text_advance_by_chars",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_text_advance_by_alnums",
+      "max_extent": 1048576
+    }
+  ]
+}
