@@ -37,7 +37,8 @@
       "protocol/json_value",
       "protocol/frame_decode",
       "protocol/json_string",
-      "protocol/rtvi_audio"
+      "protocol/rtvi_audio",
+      "protocol/rtvi_receive"
     ],
     "pipecat-turns": [
       "core/turn_stop",
@@ -590,7 +591,8 @@
         "protocol/json_value",
         "protocol/frame_decode",
         "protocol/json_string",
-        "protocol/rtvi_audio"
+        "protocol/rtvi_audio",
+        "protocol/rtvi_receive"
       ],
       "whole_crate_replaced": false
     },

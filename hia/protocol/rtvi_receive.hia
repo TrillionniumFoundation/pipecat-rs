@@ -1,0 +1,193 @@
+hia-asm.v1 hepta.hia.program.v8 pipecat_rtvi_receive
+fn _pc_rtvi_load64(src:readbuf,at:usize) -> (u64) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,at:usize)
+  v1:u64 = const() {"value":0}
+  v2:usize = const() {"value":0}
+  v3:usize = int.add.wrap(at,v2)
+  v4:u8 = buffer.load(src,v3)
+  v5:u64 = int.cast(v4) {"mode":"wrap"}
+  v6:u64 = bit.or(v1,v5)
+  v7:usize = const() {"value":1}
+  v8:usize = int.add.wrap(at,v7)
+  v9:u8 = buffer.load(src,v8)
+  v10:u64 = int.cast(v9) {"mode":"wrap"}
+  v11:u64 = const() {"value":8}
+  v12:u64 = int.shl.checked(v10,v11)
+  v13:u64 = bit.or(v6,v12)
+  v14:usize = const() {"value":2}
+  v15:usize = int.add.wrap(at,v14)
+  v16:u8 = buffer.load(src,v15)
+  v17:u64 = int.cast(v16) {"mode":"wrap"}
+  v18:u64 = const() {"value":16}
+  v19:u64 = int.shl.checked(v17,v18)
+  v20:u64 = bit.or(v13,v19)
+  v21:usize = const() {"value":3}
+  v22:usize = int.add.wrap(at,v21)
+  v23:u8 = buffer.load(src,v22)
+  v24:u64 = int.cast(v23) {"mode":"wrap"}
+  v25:u64 = const() {"value":24}
+  v26:u64 = int.shl.checked(v24,v25)
+  v27:u64 = bit.or(v20,v26)
+  v28:usize = const() {"value":4}
+  v29:usize = int.add.wrap(at,v28)
+  v30:u8 = buffer.load(src,v29)
+  v31:u64 = int.cast(v30) {"mode":"wrap"}
+  v32:u64 = const() {"value":32}
+  v33:u64 = int.shl.checked(v31,v32)
+  v34:u64 = bit.or(v27,v33)
+  v35:usize = const() {"value":5}
+  v36:usize = int.add.wrap(at,v35)
+  v37:u8 = buffer.load(src,v36)
+  v38:u64 = int.cast(v37) {"mode":"wrap"}
+  v39:u64 = const() {"value":40}
+  v40:u64 = int.shl.checked(v38,v39)
+  v41:u64 = bit.or(v34,v40)
+  v42:usize = const() {"value":6}
+  v43:usize = int.add.wrap(at,v42)
+  v44:u8 = buffer.load(src,v43)
+  v45:u64 = int.cast(v44) {"mode":"wrap"}
+  v46:u64 = const() {"value":48}
+  v47:u64 = int.shl.checked(v45,v46)
+  v48:u64 = bit.or(v41,v47)
+  v49:usize = const() {"value":7}
+  v50:usize = int.add.wrap(at,v49)
+  v51:u8 = buffer.load(src,v50)
+  v52:u64 = int.cast(v51) {"mode":"wrap"}
+  v53:u64 = const() {"value":56}
+  v54:u64 = int.shl.checked(v52,v53)
+  v55:u64 = bit.or(v48,v54)
+  ret(v55)
+end
+fn pc_rtvi_audio_decoded_range_len(wire:readbuf,start:usize,length:usize,rate:u32,channels:u32) -> (u32) effects(read,write,trap) entry(entry)
+block entry(wire:readbuf,start:usize,length:usize,rate:u32,channels:u32)
+  v1:u32 = call(wire,start,length) {"function":"pc_base64_decoded_range_len"}
+  v2:u32 = const() {"value":2147483648}
+  v3:bool = compare.lt(v1,v2)
+  branch v3 format(v1,rate,channels) invalid()
+block format(format_n:u32,format_rate:u32,format_ch:u32)
+  v4:usize = int.cast(format_n) {"mode":"wrap"}
+  v5:bool = call(v4,format_rate,format_ch) {"function":"_pc_rtvi_pcm_valid"}
+  branch v5 success(format_n) invalid()
+block success(s_n:u32)
+  ret(s_n)
+block invalid()
+  v6:u32 = const() {"value":2147483649}
+  ret(v6)
+end
+fn pc_rtvi_audio_decoded_len(wire:readbuf,rate:u32,channels:u32) -> (u32) effects(read,write,trap) entry(entry)
+block entry(wire:readbuf,rate:u32,channels:u32)
+  v1:usize = const() {"value":0}
+  v2:usize = buffer.len(wire)
+  v3:u32 = call(wire,v1,v2,rate,channels) {"function":"pc_rtvi_audio_decoded_range_len"}
+  ret(v3)
+end
+fn pc_rtvi_audio_decode_range(wire:readbuf,start:usize,length:usize,rate:u32,channels:u32,out:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(wire:readbuf,start:usize,length:usize,rate:u32,channels:u32,out:mutbuf)
+  v1:u32 = call(wire,start,length,rate,channels) {"function":"pc_rtvi_audio_decoded_range_len"}
+  v2:u32 = const() {"value":2147483648}
+  v3:bool = compare.lt(v1,v2)
+  branch v3 write(wire,start,length,out) invalid()
+block write(write_wire:readbuf,write_start:usize,write_length:usize,write_out:mutbuf)
+  v4:u32 = call(write_wire,write_start,write_length,write_out) {"function":"pc_base64_decode_range"}
+  ret(v4)
+block invalid()
+  v5:u32 = const() {"value":2147483649}
+  ret(v5)
+end
+fn pc_rtvi_audio_decode(wire:readbuf,rate:u32,channels:u32,out:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(wire:readbuf,rate:u32,channels:u32,out:mutbuf)
+  v1:usize = const() {"value":0}
+  v2:usize = buffer.len(wire)
+  v3:u32 = call(wire,v1,v2,rate,channels,out) {"function":"pc_rtvi_audio_decode_range"}
+  ret(v3)
+end
+fn pc_rtvi_audio_batch_len(wire:readbuf,index:readbuf,rate:u32,channels:u32) -> (u32) effects(read,write,trap) entry(entry)
+block entry(wire:readbuf,index:readbuf,rate:u32,channels:u32)
+  v1:usize = const() {"value":0}
+  v2:bool = call(v1,rate,channels) {"function":"_pc_rtvi_pcm_valid"}
+  branch v2 index(wire,index,rate,channels) invalid()
+block index(index_wire:readbuf,index_index:readbuf,index_rate:u32,index_channels:u32)
+  v3:usize = buffer.len(index_index)
+  v4:usize = const() {"value":16}
+  v5:usize = int.rem.checked(v3,v4)
+  v6:usize = const() {"value":0}
+  v7:bool = compare.eq(v5,v6)
+  branch v7 loop(index_wire,index_index,index_rate,index_channels,v3,v6,v6) invalid()
+block loop(loop_wire:readbuf,loop_index:readbuf,loop_rate:u32,loop_channels:u32,loop_end:usize,loop_at:usize,loop_total:usize)
+  v8:bool = compare.lt(loop_at,loop_end)
+  branch v8 item(loop_wire,loop_index,loop_rate,loop_channels,loop_end,loop_at,loop_total) finish(loop_total)
+block item(item_wire:readbuf,item_index:readbuf,item_rate:u32,item_channels:u32,item_end:usize,item_at:usize,item_total:usize)
+  v9:u64 = call(item_index,item_at) {"function":"_pc_rtvi_load64"}
+  v10:usize = int.cast(v9) {"mode":"wrap"}
+  v11:usize = const() {"value":8}
+  v12:usize = int.add.wrap(item_at,v11)
+  v13:u64 = call(item_index,v12) {"function":"_pc_rtvi_load64"}
+  v14:usize = int.cast(v13) {"mode":"wrap"}
+  v15:u32 = call(item_wire,v10,v14,item_rate,item_channels) {"function":"pc_rtvi_audio_decoded_range_len"}
+  v16:usize = int.cast(v15) {"mode":"wrap"}
+  v17:usize = int.add.wrap(item_total,v16)
+  v18:usize = const() {"value":16}
+  v19:usize = int.add.wrap(item_at,v18)
+  v20:u32 = const() {"value":2147483648}
+  v21:bool = compare.lt(v15,v20)
+  branch v21 loop(item_wire,item_index,item_rate,item_channels,item_end,v19,v17) invalid()
+block finish(f_total:usize)
+  v22:usize = const() {"value":1048576}
+  v23:bool = compare.le(f_total,v22)
+  branch v23 success(f_total) large()
+block success(s_total:usize)
+  v24:u32 = int.cast(s_total) {"mode":"wrap"}
+  ret(v24)
+block invalid()
+  v25:u32 = const() {"value":2147483649}
+  ret(v25)
+block large()
+  v26:u32 = const() {"value":2147483653}
+  ret(v26)
+end
+fn pc_rtvi_audio_batch_decode(wire:readbuf,index:readbuf,rate:u32,channels:u32,out:mutbuf,spans:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(wire:readbuf,index:readbuf,rate:u32,channels:u32,out:mutbuf,spans:mutbuf)
+  v1:u32 = call(wire,index,rate,channels) {"function":"pc_rtvi_audio_batch_len"}
+  v2:u32 = const() {"value":2147483648}
+  v3:bool = compare.lt(v1,v2)
+  branch v3 capacity(wire,index,out,spans,v1) error(v1)
+block capacity(capacity_wire:readbuf,capacity_index:readbuf,capacity_out:mutbuf,capacity_spans:mutbuf,capacity_total:u32)
+  v4:usize = buffer.len(capacity_index)
+  v5:usize = buffer.len(capacity_out)
+  v6:usize = int.cast(capacity_total) {"mode":"wrap"}
+  v7:bool = compare.ge(v5,v6)
+  v8:usize = buffer.len(capacity_spans)
+  v9:bool = compare.ge(v8,v4)
+  v10:usize = const() {"value":0}
+  v11:bool = bool.and(v7,v9)
+  branch v11 loop(capacity_wire,capacity_index,capacity_out,capacity_spans,capacity_total,v4,v10,v10) small()
+block loop(loop_wire:readbuf,loop_index:readbuf,loop_out:mutbuf,loop_spans:mutbuf,loop_total:u32,loop_end:usize,loop_at:usize,loop_offset:usize)
+  v12:bool = compare.lt(loop_at,loop_end)
+  branch v12 item(loop_wire,loop_index,loop_out,loop_spans,loop_total,loop_end,loop_at,loop_offset) success(loop_total)
+block item(item_wire:readbuf,item_index:readbuf,item_out:mutbuf,item_spans:mutbuf,item_total:u32,item_end:usize,item_at:usize,item_offset:usize)
+  v13:u64 = call(item_index,item_at) {"function":"_pc_rtvi_load64"}
+  v14:usize = int.cast(v13) {"mode":"wrap"}
+  v15:usize = const() {"value":8}
+  v16:usize = int.add.wrap(item_at,v15)
+  v17:u64 = call(item_index,v16) {"function":"_pc_rtvi_load64"}
+  v18:usize = int.cast(v17) {"mode":"wrap"}
+  v19:u32 = call(item_wire,v14,v18,item_out,item_offset) {"function":"pc_base64_decode_range_at"}
+  v20:u64 = int.cast(item_offset) {"mode":"wrap"}
+  v21:u32 = call(item_spans,item_at,v20) {"function":"_pc_rtvi_state_write"}
+  v22:usize = const() {"value":8}
+  v23:usize = int.add.wrap(item_at,v22)
+  v24:u64 = int.cast(v19) {"mode":"wrap"}
+  v25:u32 = call(item_spans,v23,v24) {"function":"_pc_rtvi_state_write"}
+  v26:usize = const() {"value":16}
+  v27:usize = int.add.wrap(item_at,v26)
+  v28:usize = int.cast(v19) {"mode":"wrap"}
+  v29:usize = int.add.wrap(item_offset,v28)
+  jump loop(item_wire,item_index,item_out,item_spans,item_total,item_end,v27,v29)
+block success(s_total:u32)
+  ret(s_total)
+block error(e_code:u32)
+  ret(e_code)
+block small()
+  v30:u32 = const() {"value":2147483650}
+  ret(v30)
+end

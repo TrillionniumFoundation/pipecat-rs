@@ -16,6 +16,18 @@
     {
       "name": "pc_base64_encode_at",
       "max_extent": 1048576
+    },
+    {
+      "name": "pc_base64_decoded_range_len",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_base64_decode_range_at",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_base64_decode_range",
+      "max_extent": 1048576
     }
   ]
 }

@@ -121,6 +121,48 @@ class Base64Native(unittest.TestCase):
         COUNTS["base64_one_byte_values"] = 256
         COUNTS["base64_two_byte_values"] = 65536
 
+    def test_range_decoding_and_offset_output_are_atomic(self):
+        rng = random.Random(260114)
+        for size in range(160):
+            raw = rng.randbytes(size)
+            wire = base64.b64encode(raw)
+            prefix, suffix = rng.randbytes(size % 11), b'\xffinvalid suffix'
+            source = Buffer(prefix + wire + suffix)
+            for offset in (0, 1, 7, 31):
+                out = Buffer(offset + size + 9, fill=0xCC)
+                self.assertEqual(self.lib.pc_base64_decoded_range_len(
+                    source.ptr, source.size, len(prefix), len(wire)), size)
+                self.assertEqual(self.lib.pc_base64_decode_range_at(
+                    source.ptr, source.size, len(prefix), len(wire), out.ptr, out.size, offset), size)
+                self.assertEqual(out.bytes(), b'\xcc' * offset + raw + b'\xcc' * 9)
+                source.assert_canaries(); out.assert_canaries()
+            out = Buffer(size + 3, fill=0xCC)
+            self.assertEqual(self.lib.pc_base64_decode_range(
+                source.ptr, source.size, len(prefix), len(wire), out.ptr, out.size), size)
+            self.assertEqual(out.bytes(), raw + b'\xcc' * 3)
+        source, out = Buffer(b'!Zm9v?'), Buffer(16, fill=0xCC)
+        for start, length in [(7, 0), ((1 << 64) - 1, 0), (1, (1 << 64) - 1),
+                              (1, 6), (1, 3), (0, 4), (2, 4)]:
+            self.assertEqual(self.lib.pc_base64_decoded_range_len(source.ptr, source.size, start, length), INVALID)
+            self.assertEqual(self.lib.pc_base64_decode_range_at(
+                source.ptr, source.size, start, length, out.ptr, out.size, 0), INVALID)
+            self.assertEqual(out.bytes(), b'\xcc' * 16)
+        for offset in (17, 1 << 63, (1 << 64) - 1):
+            self.assertEqual(self.lib.pc_base64_decode_range_at(
+                source.ptr, source.size, 1, 4, out.ptr, out.size, offset), INVALID)
+        for offset in (14, 15, 16):
+            self.assertEqual(self.lib.pc_base64_decode_range_at(
+                source.ptr, source.size, 1, 4, out.ptr, out.size, offset), CAPACITY)
+        self.assertEqual(out.bytes(), b'\xcc' * 16)
+        self.assertEqual(self.lib.pc_base64_decode_range_at(
+            source.ptr, source.size, source.size, 0, out.ptr, out.size, out.size), 0)
+        late = Buffer(b'prefix' + base64.b64encode(bytes(180)) + b'Zm9=tail')
+        self.assertEqual(self.lib.pc_base64_decode_range_at(late.ptr, late.size, 6, 244,
+                                                           out.ptr, out.size, 3), INVALID)
+        self.assertEqual(out.bytes(), b'\xcc' * 16)
+        source.assert_canaries(); late.assert_canaries(); out.assert_canaries()
+        COUNTS['base64_selected_ranges'] = 800
+
     def test_padding_bits_and_invalid_alphabet(self):
         # All second-digit values for every first digit exercise every single-
         # byte canonical value and every nonzero discarded-bit alternative.

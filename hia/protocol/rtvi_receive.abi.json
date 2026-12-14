@@ -1,0 +1,32 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/rtvi_audio"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_rtvi_audio_decoded_range_len",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_rtvi_audio_decoded_len",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_rtvi_audio_decode_range",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_rtvi_audio_decode",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_rtvi_audio_batch_len",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_rtvi_audio_batch_decode",
+      "max_extent": 1048576
+    }
+  ]
+}

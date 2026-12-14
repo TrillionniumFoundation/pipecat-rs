@@ -35,6 +35,9 @@ offset. An offset beyond the supplied destination is rejected before writing.
 | `pc_base64_encode_at` | Bytes written starting at `offset` | `0x80000001`: offset exceeds destination length; `0x80000002`: remaining destination too small |
 | `pc_base64_decoded_len` | Required decoded bytes; validates the complete input | `0x80000001`: malformed or noncanonical input |
 | `pc_base64_decode` | Bytes written | `0x80000001`: malformed or noncanonical input; `0x80000002`: destination too small |
+| `pc_base64_decoded_range_len` | Validated decoded length of one selected source range | `0x80000001`: invalid range or encoding |
+| `pc_base64_decode_range` | Bytes written from one selected source range | `0x80000001`: invalid range or encoding; `0x80000002`: destination too small |
+| `pc_base64_decode_range_at` | Bytes written at a destination offset | `0x80000001`: invalid source range, encoding or destination offset; `0x80000002`: remaining destination too small |
 
 An empty input succeeds with result zero. Invalid syntax takes precedence over
 an insufficient decoding destination because prevalidation runs first.
@@ -47,6 +50,15 @@ source returns the capacity error. A 1,048,576-byte canonical encoded input
 can decode into at most 786,432 bytes. Calls are independent complete records.
 Applications that split records must retain partial groups themselves; simple
 concatenation works at three-byte input/four-character encoded boundaries.
+
+The range entries select `[start, start + length)` in the supplied source.
+They check `start <= source_len` and `length <= source_len - start` before
+adding, so large or overflowing scalar ranges are rejected. Bytes outside the
+selected range are ignored; the entire declared source still receives the
+foreign ABI checks. Each selected range is one complete canonical Base64
+record. Empty selections at the source end are valid. Offset decoding retains
+the destination prefix and tail and returns a byte count, not an ending offset.
+Malformed selected input takes precedence over output capacity or offset errors.
 
 ## UTF-8 behavior
 
@@ -78,6 +90,14 @@ uint64_t pc_base64_encode_at(const void *src, uint64_t src_len,
 uint64_t pc_base64_decode(const void *src, uint64_t src_len,
                           void *dst, uint64_t dst_len);
 uint64_t pc_base64_decoded_len(const void *src, uint64_t src_len);
+uint64_t pc_base64_decoded_range_len(const void *src, uint64_t src_len,
+                                    uint64_t start, uint64_t length);
+uint64_t pc_base64_decode_range(const void *src, uint64_t src_len,
+                                uint64_t start, uint64_t length,
+                                void *dst, uint64_t dst_len);
+uint64_t pc_base64_decode_range_at(const void *src, uint64_t src_len,
+                                   uint64_t start, uint64_t length,
+                                   void *dst, uint64_t dst_len, uint64_t offset);
 uint64_t pc_utf8_validate(const void *src, uint64_t src_len);
 ```
 

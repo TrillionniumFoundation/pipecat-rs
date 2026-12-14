@@ -88,17 +88,25 @@ block symbols(sy:u32)
   v20:u8 = select(v17,v18,v19)
   ret(v20)
 end
-fn pc_base64_decoded_len(src:readbuf) -> (u32) effects(read,write,trap) entry(entry)
-block entry(src:readbuf)
-  v1:usize = buffer.len(src)
+fn pc_base64_decoded_range_len(src:readbuf,start:usize,length:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,start:usize,length:usize)
+  total:usize = buffer.len(src)
+  start_ok:bool = compare.le(start,total)
+  branch start_ok bounds(src,start,length,total) invalid()
+block bounds(bounds_src:readbuf,bounds_start:usize,bounds_length:usize,bounds_total:usize)
+  available:usize = int.sub.wrap(bounds_total,bounds_start)
+  length_ok:bool = compare.le(bounds_length,available)
+  branch length_ok groups(bounds_src,bounds_start,bounds_length) invalid()
+block groups(groups_src:readbuf,groups_start:usize,groups_length:usize)
   v2:usize = const() {"value":4}
-  v3:usize = int.rem.checked(v1,v2)
+  v3:usize = int.rem.checked(groups_length,v2)
   v4:usize = const() {"value":0}
   v5:bool = compare.eq(v3,v4)
-  branch v5 start(src,v1) invalid()
-block start(st_s:readbuf,st_n:usize)
+  range_end:usize = int.add.wrap(groups_start,groups_length)
+  branch v5 start_loop(groups_src,range_end,groups_start) invalid()
+block start_loop(st_s:readbuf,st_n:usize,st_i:usize)
   v6:usize = const() {"value":0}
-  jump loop(st_s,st_n,v6,v6)
+  jump loop(st_s,st_n,st_i,v6)
 block loop(loop_s:readbuf,loop_n:usize,loop_i:usize,loop_count:usize)
   v7:bool = compare.lt(loop_i,loop_n)
   branch v7 group(loop_s,loop_n,loop_i,loop_count) done(loop_count)
@@ -178,18 +186,10 @@ block invalid()
   v64:u32 = const() {"value":2147483649}
   ret(v64)
 end
-fn pc_base64_decode(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
-block entry(src:readbuf,dst:mutbuf)
-  v1:u32 = call(src) {"function":"pc_base64_decoded_len"}
-  v2:u32 = const() {"value":2147483648}
-  v3:bool = compare.ge(v1,v2)
-  branch v3 error(v1) capacity(src,dst,v1)
-block capacity(cs:readbuf,cd:mutbuf,cn:u32)
-  v4:usize = buffer.len(cd)
-  v5:usize = int.cast(cn) {"mode":"wrap"}
-  v6:bool = compare.ge(v4,v5)
-  v7:usize = const() {"value":0}
-  branch v6 loop(cs,cd,v5,v7,v7) small()
+fn _pc_base64_decode_admitted(src:readbuf,start:usize,dst:mutbuf,offset:usize,count:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,start:usize,dst:mutbuf,offset:usize,count:usize)
+  output_end:usize = int.add.wrap(offset,count)
+  jump loop(src,dst,output_end,start,offset)
 block loop(l_s:readbuf,l_d:mutbuf,l_n:usize,l_i:usize,l_o:usize)
   v8:bool = compare.lt(l_o,l_n)
   branch v8 group(l_s,l_d,l_n,l_i,l_o) done(l_n)
@@ -247,11 +247,6 @@ block third(s3:readbuf,d3:mutbuf,n3:usize,i3:usize,o3:usize,byte_last:u8)
 block done(written:usize)
   v51:u32 = int.cast(written) {"mode":"wrap"}
   ret(v51)
-block error(error_code:u32)
-  ret(error_code)
-block small()
-  v52:u32 = const() {"value":2147483650}
-  ret(v52)
 end
 fn pc_base64_encode_at(src:readbuf,dst:mutbuf,offset:usize) -> (u32) effects(read,write,trap) entry(entry)
 block entry(src:readbuf,dst:mutbuf,offset:usize)
@@ -398,5 +393,52 @@ fn pc_base64_encode(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) en
 block entry(src:readbuf,dst:mutbuf)
   offset:usize = const() {"value":0}
   result:u32 = call(src,dst,offset) {"function":"pc_base64_encode_at"}
+  ret(result)
+end
+fn pc_base64_decoded_len(src:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf)
+  zero:usize = const() {"value":0}
+  size:usize = buffer.len(src)
+  result:u32 = call(src,zero,size) {"function":"pc_base64_decoded_range_len"}
+  ret(result)
+end
+fn pc_base64_decode_range_at(src:readbuf,start:usize,length:usize,dst:mutbuf,offset:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,start:usize,length:usize,dst:mutbuf,offset:usize)
+  decoded:u32 = call(src,start,length) {"function":"pc_base64_decoded_range_len"}
+  error_bit:u32 = const() {"value":2147483648}
+  admitted:bool = compare.lt(decoded,error_bit)
+  branch admitted offset_check(src,start,dst,offset,decoded) error(decoded)
+block offset_check(o_src:readbuf,o_start:usize,o_dst:mutbuf,o_offset:usize,o_decoded:u32)
+  capacity:usize = buffer.len(o_dst)
+  offset_ok:bool = compare.le(o_offset,capacity)
+  branch offset_ok capacity_check(o_src,o_start,o_dst,o_offset,o_decoded,capacity) invalid()
+block capacity_check(c_src:readbuf,c_start:usize,c_dst:mutbuf,c_offset:usize,c_decoded:u32,c_capacity:usize)
+  remaining:usize = int.sub.wrap(c_capacity,c_offset)
+  need:usize = int.cast(c_decoded) {"mode":"wrap"}
+  enough:bool = compare.le(need,remaining)
+  branch enough write(c_src,c_start,c_dst,c_offset,c_decoded,need) small()
+block write(w_src:readbuf,w_start:usize,w_dst:mutbuf,w_offset:usize,w_decoded:u32,w_need:usize)
+  ending:u32 = call(w_src,w_start,w_dst,w_offset,w_need) {"function":"_pc_base64_decode_admitted"}
+  ret(w_decoded)
+block error(e_code:u32)
+  ret(e_code)
+block invalid()
+  bad:u32 = const() {"value":2147483649}
+  ret(bad)
+block small()
+  capacity_error:u32 = const() {"value":2147483650}
+  ret(capacity_error)
+end
+fn pc_base64_decode_range(src:readbuf,start:usize,length:usize,dst:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,start:usize,length:usize,dst:mutbuf)
+  zero:usize = const() {"value":0}
+  result:u32 = call(src,start,length,dst,zero) {"function":"pc_base64_decode_range_at"}
+  ret(result)
+end
+fn pc_base64_decode(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,dst:mutbuf)
+  zero:usize = const() {"value":0}
+  size:usize = buffer.len(src)
+  result:u32 = call(src,zero,size,dst,zero) {"function":"pc_base64_decode_range_at"}
   ret(result)
 end
