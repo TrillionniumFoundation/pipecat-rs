@@ -122,6 +122,13 @@ supply live allocations of the declared size; numeric guards do not prove pointe
 validity. Mutable ranges must be disjoint. Each range is at most 1 MiB. No Python
 or Rust calls occur inside these native modules.
 
+The native [Bedrock ConverseStream decoder](docs/bedrock_stream.md) maintains the
+complete original event/finish state machine for complete EventStream records,
+including tools, reasoning, checkpoints, usage and error/poison ordering. Its
+554 original-crate traces and allocation-failure controls are retained. HTTP
+chunk ownership, non-stream response parsing and provider execution remain
+separate integration boundaries.
+
 ## Whole-application acceptance
 
 Migration baseline: `11c9927e0595ec9474fb9157ac56166313b8ac8e`, containing 52 Rust

@@ -1,0 +1,23 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/aws_eventstream",
+    "protocol/base64",
+    "protocol/json_access",
+    "protocol/json_string"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_bedrock_stream_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_bedrock_stream_event",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_bedrock_stream_finish",
+      "max_extent": 1048576
+    }
+  ]
+}
