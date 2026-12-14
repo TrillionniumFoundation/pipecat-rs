@@ -1,0 +1,966 @@
+hia-asm.v1 hepta.hia.program.v8 pipecat_aws_auth
+fn _auth_alnum(byte:u8) -> (bool) effects(read,write,trap) entry(entry)
+block entry(byte:u8)
+  v1:u8 = const() {"value":97}
+  v2:bool = compare.ge(byte,v1)
+  v3:u8 = const() {"value":122}
+  v4:bool = compare.le(byte,v3)
+  v5:bool = bool.and(v2,v4)
+  v6:u8 = const() {"value":48}
+  v7:bool = compare.ge(byte,v6)
+  v8:u8 = const() {"value":57}
+  v9:bool = compare.le(byte,v8)
+  v10:bool = bool.and(v7,v9)
+  v11:bool = bool.or(v5,v10)
+  v12:u8 = const() {"value":65}
+  v13:bool = compare.ge(byte,v12)
+  v14:u8 = const() {"value":90}
+  v15:bool = compare.le(byte,v14)
+  v16:bool = bool.and(v13,v15)
+  v17:bool = bool.or(v11,v16)
+  ret(v17)
+end
+fn _auth_region_byte(byte:u8) -> (bool) effects(read,write,trap) entry(entry)
+block entry(byte:u8)
+  v1:u8 = const() {"value":97}
+  v2:bool = compare.ge(byte,v1)
+  v3:u8 = const() {"value":122}
+  v4:bool = compare.le(byte,v3)
+  v5:bool = bool.and(v2,v4)
+  v6:u8 = const() {"value":48}
+  v7:bool = compare.ge(byte,v6)
+  v8:u8 = const() {"value":57}
+  v9:bool = compare.le(byte,v8)
+  v10:bool = bool.and(v7,v9)
+  v11:bool = bool.or(v5,v10)
+  v12:u8 = const() {"value":45}
+  v13:bool = compare.eq(byte,v12)
+  v14:bool = bool.or(v11,v13)
+  ret(v14)
+end
+fn _auth_graphic(byte:u8) -> (bool) effects(read,write,trap) entry(entry)
+block entry(byte:u8)
+  v1:u8 = const() {"value":33}
+  v2:bool = compare.ge(byte,v1)
+  v3:u8 = const() {"value":126}
+  v4:bool = compare.le(byte,v3)
+  v5:bool = bool.and(v2,v4)
+  ret(v5)
+end
+fn _auth_unreserved(byte:u8) -> (bool) effects(read,write,trap) entry(entry)
+block entry(byte:u8)
+  v1:u8 = const() {"value":97}
+  v2:bool = compare.ge(byte,v1)
+  v3:u8 = const() {"value":122}
+  v4:bool = compare.le(byte,v3)
+  v5:bool = bool.and(v2,v4)
+  v6:u8 = const() {"value":48}
+  v7:bool = compare.ge(byte,v6)
+  v8:u8 = const() {"value":57}
+  v9:bool = compare.le(byte,v8)
+  v10:bool = bool.and(v7,v9)
+  v11:bool = bool.or(v5,v10)
+  v12:u8 = const() {"value":65}
+  v13:bool = compare.ge(byte,v12)
+  v14:u8 = const() {"value":90}
+  v15:bool = compare.le(byte,v14)
+  v16:bool = bool.and(v13,v15)
+  v17:bool = bool.or(v11,v16)
+  v18:u8 = const() {"value":45}
+  v19:bool = compare.eq(byte,v18)
+  v20:bool = bool.or(v17,v19)
+  v21:u8 = const() {"value":95}
+  v22:bool = compare.eq(byte,v21)
+  v23:bool = bool.or(v20,v22)
+  v24:u8 = const() {"value":46}
+  v25:bool = compare.eq(byte,v24)
+  v26:bool = bool.or(v23,v25)
+  v27:u8 = const() {"value":126}
+  v28:bool = compare.eq(byte,v27)
+  v29:bool = bool.or(v26,v28)
+  ret(v29)
+end
+fn _auth_ascii(source:readbuf,kind:u32,minimum:usize,maximum:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,kind:u32,minimum:usize,maximum:usize)
+  v1:usize = buffer.len(source)
+  v2:bool = compare.ge(v1,minimum)
+  v3:bool = compare.le(v1,maximum)
+  v4:bool = bool.and(v2,v3)
+  v5:usize = const() {"value":0}
+  branch v4 loop(source,kind,v1,v5) bad()
+block loop(loop__source:readbuf,loop__kind:u32,loop__size:usize,loop__at:usize)
+  v6:bool = compare.lt(loop__at,loop__size)
+  branch v6 byte(loop__source,loop__kind,loop__size,loop__at) good()
+block byte(byte__source:readbuf,byte__kind:u32,byte__size:usize,byte__at:usize)
+  v7:u8 = buffer.load(byte__source,byte__at)
+  v8:bool = call(v7) {"function":"_auth_alnum"}
+  v9:bool = call(v7) {"function":"_auth_graphic"}
+  v10:bool = call(v7) {"function":"_auth_region_byte"}
+  v11:u32 = const() {"value":0}
+  v12:bool = compare.eq(byte__kind,v11)
+  v13:bool = select(v12,v8,v9)
+  v14:u32 = const() {"value":2}
+  v15:bool = compare.eq(byte__kind,v14)
+  v16:bool = select(v15,v10,v13)
+  v17:usize = const() {"value":1}
+  v18:usize = int.add.wrap(byte__at,v17)
+  branch v16 loop(byte__source,byte__kind,byte__size,v18) bad()
+block good()
+  v19:u32 = const() {"value":0}
+  ret(v19)
+block bad()
+  v20:u32 = const() {"value":2147483649}
+  ret(v20)
+end
+fn pc_aws_credentials_validate(access:readbuf,secret:readbuf,token:readbuf,token_present:u32) -> (u32) effects(read,write,trap) entry(entry)
+block entry(access:readbuf,secret:readbuf,token:readbuf,token_present:u32)
+  v1:u32 = const() {"value":1}
+  v2:bool = compare.le(token_present,v1)
+  v3:u32 = const() {"value":1}
+  v4:bool = compare.eq(token_present,v3)
+  v5:usize = buffer.len(token)
+  v6:usize = const() {"value":0}
+  v7:bool = compare.eq(v5,v6)
+  v8:bool = bool.or(v4,v7)
+  v9:bool = bool.and(v2,v8)
+  branch v9 keys(access,secret,token,token_present) bad()
+block keys(keys__access:readbuf,keys__secret:readbuf,keys__token:readbuf,keys__token_present:u32)
+  v10:u32 = const() {"value":0}
+  v11:usize = const() {"value":1}
+  v12:usize = const() {"value":256}
+  v13:u32 = call(keys__access,v10,v11,v12) {"function":"_auth_ascii"}
+  v14:u32 = const() {"value":1}
+  v15:usize = const() {"value":1}
+  v16:usize = const() {"value":4096}
+  v17:u32 = call(keys__secret,v14,v15,v16) {"function":"_auth_ascii"}
+  v18:u32 = const() {"value":0}
+  v19:bool = compare.eq(v13,v18)
+  v20:u32 = const() {"value":0}
+  v21:bool = compare.eq(v17,v20)
+  v22:bool = bool.and(v19,v21)
+  branch v22 present(keys__token,keys__token_present) bad()
+block present(present__token:readbuf,present__present:u32)
+  v23:u32 = const() {"value":1}
+  v24:bool = compare.eq(present__present,v23)
+  branch v24 token(present__token) good()
+block token(token__token:readbuf)
+  v25:u32 = const() {"value":1}
+  v26:usize = const() {"value":1}
+  v27:usize = const() {"value":16384}
+  v28:u32 = call(token__token,v25,v26,v27) {"function":"_auth_ascii"}
+  ret(v28)
+block good()
+  v29:u32 = const() {"value":0}
+  ret(v29)
+block bad()
+  v30:u32 = const() {"value":2147483649}
+  ret(v30)
+end
+fn pc_aws_region_validate(source:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf)
+  v1:u32 = const() {"value":2}
+  v2:usize = const() {"value":1}
+  v3:usize = const() {"value":63}
+  v4:u32 = call(source,v1,v2,v3) {"function":"_auth_ascii"}
+  v5:u32 = const() {"value":0}
+  v6:bool = compare.eq(v4,v5)
+  branch v6 ends(source) bad()
+block ends(ends__source:readbuf)
+  v7:usize = const() {"value":0}
+  v8:u8 = buffer.load(ends__source,v7)
+  v9:usize = buffer.len(ends__source)
+  v10:usize = const() {"value":1}
+  v11:usize = int.sub.wrap(v9,v10)
+  v12:u8 = buffer.load(ends__source,v11)
+  v13:u8 = const() {"value":45}
+  v14:bool = compare.ne(v8,v13)
+  v15:u8 = const() {"value":45}
+  v16:bool = compare.ne(v12,v15)
+  v17:bool = bool.and(v14,v16)
+  branch v17 good() bad()
+block good()
+  v18:u32 = const() {"value":0}
+  ret(v18)
+block bad()
+  v19:u32 = const() {"value":2147483649}
+  ret(v19)
+end
+fn pc_aws_service_validate(source:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf)
+  v1:u32 = const() {"value":2}
+  v2:usize = const() {"value":1}
+  v3:usize = const() {"value":63}
+  v4:u32 = call(source,v1,v2,v3) {"function":"_auth_ascii"}
+  ret(v4)
+end
+fn pc_aws_signing_names_validate(region:readbuf,service:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(region:readbuf,service:readbuf)
+  v1:u32 = call(region) {"function":"pc_aws_region_validate"}
+  v2:u32 = const() {"value":0}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 service(service) bad()
+block service(service__service:readbuf)
+  v4:u32 = call(service__service) {"function":"pc_aws_service_validate"}
+  ret(v4)
+block bad()
+  v5:u32 = const() {"value":2147483649}
+  ret(v5)
+end
+fn _auth_china(source:readbuf) -> (bool) effects(read,write,trap) entry(entry)
+block entry(source:readbuf)
+  v1:usize = buffer.len(source)
+  v2:usize = const() {"value":3}
+  v3:bool = compare.ge(v1,v2)
+  branch v3 prefix(source) no()
+block prefix(prefix__source:readbuf)
+  v4:usize = const() {"value":0}
+  v5:u8 = buffer.load(prefix__source,v4)
+  v6:u8 = const() {"value":99}
+  v7:bool = compare.eq(v5,v6)
+  v8:usize = const() {"value":1}
+  v9:u8 = buffer.load(prefix__source,v8)
+  v10:u8 = const() {"value":110}
+  v11:bool = compare.eq(v9,v10)
+  v12:bool = bool.and(v7,v11)
+  v13:usize = const() {"value":2}
+  v14:u8 = buffer.load(prefix__source,v13)
+  v15:u8 = const() {"value":45}
+  v16:bool = compare.eq(v14,v15)
+  v17:bool = bool.and(v12,v16)
+  ret(v17)
+block no()
+  v18:bool = const() {"value":false}
+  ret(v18)
+end
+fn pc_aws_domain(region:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(region:readbuf,out:mutbuf)
+  v1:u32 = call(region) {"function":"pc_utf8_validate"}
+  v2:u32 = const() {"value":0}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 capacity(region,out) bad()
+block capacity(capacity__region:readbuf,capacity__out:mutbuf)
+  v4:bool = call(capacity__region) {"function":"_auth_china"}
+  v5:usize = const() {"value":16}
+  v6:usize = const() {"value":13}
+  v7:usize = select(v4,v5,v6)
+  v8:usize = buffer.len(capacity__out)
+  v9:bool = compare.ge(v8,v7)
+  branch v9 write(capacity__out,v4) small()
+block write(write__out:mutbuf,write__china:bool)
+  v10:usize = const() {"value":0}
+  v11:u8 = const() {"value":97}
+  _ = buffer.store(write__out,v10,v11)
+  v12:usize = const() {"value":1}
+  v13:u8 = const() {"value":109}
+  _ = buffer.store(write__out,v12,v13)
+  v14:usize = const() {"value":2}
+  v15:u8 = const() {"value":97}
+  _ = buffer.store(write__out,v14,v15)
+  v16:usize = const() {"value":3}
+  v17:u8 = const() {"value":122}
+  _ = buffer.store(write__out,v16,v17)
+  v18:usize = const() {"value":4}
+  v19:u8 = const() {"value":111}
+  _ = buffer.store(write__out,v18,v19)
+  v20:usize = const() {"value":5}
+  v21:u8 = const() {"value":110}
+  _ = buffer.store(write__out,v20,v21)
+  v22:usize = const() {"value":6}
+  v23:u8 = const() {"value":97}
+  _ = buffer.store(write__out,v22,v23)
+  v24:usize = const() {"value":7}
+  v25:u8 = const() {"value":119}
+  _ = buffer.store(write__out,v24,v25)
+  v26:usize = const() {"value":8}
+  v27:u8 = const() {"value":115}
+  _ = buffer.store(write__out,v26,v27)
+  v28:usize = const() {"value":9}
+  v29:u8 = const() {"value":46}
+  _ = buffer.store(write__out,v28,v29)
+  v30:usize = const() {"value":10}
+  v31:u8 = const() {"value":99}
+  _ = buffer.store(write__out,v30,v31)
+  v32:usize = const() {"value":11}
+  v33:u8 = const() {"value":111}
+  _ = buffer.store(write__out,v32,v33)
+  v34:usize = const() {"value":12}
+  v35:u8 = const() {"value":109}
+  _ = buffer.store(write__out,v34,v35)
+  branch write__china china(write__out) ordinary()
+block china(china__out:mutbuf)
+  v36:usize = const() {"value":13}
+  v37:u8 = const() {"value":46}
+  _ = buffer.store(china__out,v36,v37)
+  v38:usize = const() {"value":14}
+  v39:u8 = const() {"value":99}
+  _ = buffer.store(china__out,v38,v39)
+  v40:usize = const() {"value":15}
+  v41:u8 = const() {"value":110}
+  _ = buffer.store(china__out,v40,v41)
+  v42:u32 = const() {"value":16}
+  ret(v42)
+block ordinary()
+  v43:u32 = const() {"value":13}
+  ret(v43)
+block bad()
+  v44:u32 = const() {"value":2147483649}
+  ret(v44)
+block small()
+  v45:u32 = const() {"value":2147483650}
+  ret(v45)
+end
+fn _auth_hex(value:u8) -> (u8) effects(read,write,trap) entry(entry)
+block entry(value:u8)
+  v1:u8 = const() {"value":10}
+  v2:bool = compare.lt(value,v1)
+  v3:u8 = const() {"value":48}
+  v4:u8 = int.add.wrap(value,v3)
+  v5:u8 = const() {"value":55}
+  v6:u8 = int.add.wrap(value,v5)
+  v7:u8 = select(v2,v4,v6)
+  ret(v7)
+end
+fn pc_aws_component_encoded_size(source:readbuf,double_equals:u32) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,double_equals:u32)
+  v1:u32 = const() {"value":1}
+  v2:bool = compare.le(double_equals,v1)
+  branch v2 utf8(source,double_equals) bad()
+block utf8(utf8__source:readbuf,utf8__double_equals:u32)
+  v3:u32 = call(utf8__source) {"function":"pc_utf8_validate"}
+  v4:u32 = const() {"value":0}
+  v5:bool = compare.eq(v3,v4)
+  v6:usize = const() {"value":0}
+  v7:u32 = const() {"value":0}
+  branch v5 loop(utf8__source,utf8__double_equals,v6,v7) bad()
+block loop(loop__source:readbuf,loop__double_equals:u32,loop__at:usize,loop__size:u32)
+  v8:usize = buffer.len(loop__source)
+  v9:bool = compare.lt(loop__at,v8)
+  branch v9 byte(loop__source,loop__double_equals,loop__at,loop__size) done(loop__size)
+block byte(byte__source:readbuf,byte__double_equals:u32,byte__at:usize,byte__size:u32)
+  v10:u8 = buffer.load(byte__source,byte__at)
+  v11:bool = call(v10) {"function":"_auth_unreserved"}
+  v12:u8 = const() {"value":61}
+  v13:bool = compare.eq(v10,v12)
+  v14:u32 = const() {"value":1}
+  v15:bool = compare.eq(byte__double_equals,v14)
+  v16:bool = bool.and(v13,v15)
+  v17:u32 = const() {"value":1}
+  v18:u32 = const() {"value":5}
+  v19:u32 = const() {"value":3}
+  v20:u32 = select(v16,v18,v19)
+  v21:u32 = select(v11,v17,v20)
+  v22:usize = const() {"value":1}
+  v23:usize = int.add.wrap(byte__at,v22)
+  v24:u32 = int.add.wrap(byte__size,v21)
+  jump loop(byte__source,byte__double_equals,v23,v24)
+block done(done__size:u32)
+  ret(done__size)
+block bad()
+  v25:u32 = const() {"value":2147483649}
+  ret(v25)
+end
+fn _auth_encode_range(source:readbuf,at:usize,length:usize,double_equals:u32,out:mutbuf,offset:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,at:usize,length:usize,double_equals:u32,out:mutbuf,offset:usize)
+  v1:usize = int.add.wrap(at,length)
+  jump loop(source,v1,double_equals,out,at,offset)
+block loop(loop__source:readbuf,loop__end:usize,loop__double_equals:u32,loop__out:mutbuf,loop__at:usize,loop__offset:usize)
+  v2:bool = compare.lt(loop__at,loop__end)
+  branch v2 byte(loop__source,loop__end,loop__double_equals,loop__out,loop__at,loop__offset) done(loop__offset)
+block byte(byte__source:readbuf,byte__end:usize,byte__double_equals:u32,byte__out:mutbuf,byte__at:usize,byte__offset:usize)
+  v3:u8 = buffer.load(byte__source,byte__at)
+  v4:bool = call(v3) {"function":"_auth_unreserved"}
+  branch v4 literal(byte__source,byte__end,byte__double_equals,byte__out,byte__at,byte__offset,v3) escaped(byte__source,byte__end,byte__double_equals,byte__out,byte__at,byte__offset,v3)
+block literal(literal__source:readbuf,literal__end:usize,literal__double_equals:u32,literal__out:mutbuf,literal__at:usize,literal__offset:usize,literal__byte:u8)
+  _ = buffer.store(literal__out,literal__offset,literal__byte)
+  v5:usize = const() {"value":1}
+  v6:usize = int.add.wrap(literal__at,v5)
+  v7:usize = const() {"value":1}
+  v8:usize = int.add.wrap(literal__offset,v7)
+  jump loop(literal__source,literal__end,literal__double_equals,literal__out,v6,v8)
+block escaped(escaped__source:readbuf,escaped__end:usize,escaped__double_equals:u32,escaped__out:mutbuf,escaped__at:usize,escaped__offset:usize,escaped__byte:u8)
+  v9:u8 = const() {"value":61}
+  v10:bool = compare.eq(escaped__byte,v9)
+  v11:u32 = const() {"value":1}
+  v12:bool = compare.eq(escaped__double_equals,v11)
+  v13:bool = bool.and(v10,v12)
+  branch v13 equals(escaped__source,escaped__end,escaped__double_equals,escaped__out,escaped__at,escaped__offset,escaped__byte) percent(escaped__source,escaped__end,escaped__double_equals,escaped__out,escaped__at,escaped__offset,escaped__byte)
+block equals(equals__source:readbuf,equals__end:usize,equals__double_equals:u32,equals__out:mutbuf,equals__at:usize,equals__offset:usize,equals__byte:u8)
+  v14:usize = const() {"value":0}
+  v15:usize = int.add.wrap(equals__offset,v14)
+  v16:u8 = const() {"value":37}
+  _ = buffer.store(equals__out,v15,v16)
+  v17:usize = const() {"value":1}
+  v18:usize = int.add.wrap(equals__offset,v17)
+  v19:u8 = const() {"value":50}
+  _ = buffer.store(equals__out,v18,v19)
+  v20:usize = const() {"value":2}
+  v21:usize = int.add.wrap(equals__offset,v20)
+  v22:u8 = const() {"value":53}
+  _ = buffer.store(equals__out,v21,v22)
+  v23:usize = const() {"value":3}
+  v24:usize = int.add.wrap(equals__offset,v23)
+  v25:u8 = const() {"value":51}
+  _ = buffer.store(equals__out,v24,v25)
+  v26:usize = const() {"value":4}
+  v27:usize = int.add.wrap(equals__offset,v26)
+  v28:u8 = const() {"value":68}
+  _ = buffer.store(equals__out,v27,v28)
+  v29:usize = const() {"value":1}
+  v30:usize = int.add.wrap(equals__at,v29)
+  v31:usize = const() {"value":5}
+  v32:usize = int.add.wrap(equals__offset,v31)
+  jump loop(equals__source,equals__end,equals__double_equals,equals__out,v30,v32)
+block percent(percent__source:readbuf,percent__end:usize,percent__double_equals:u32,percent__out:mutbuf,percent__at:usize,percent__offset:usize,percent__byte:u8)
+  v33:u8 = const() {"value":37}
+  _ = buffer.store(percent__out,percent__offset,v33)
+  v34:u8 = const() {"value":4}
+  v35:u8 = int.shr.checked(percent__byte,v34)
+  v36:u8 = call(v35) {"function":"_auth_hex"}
+  v37:u8 = const() {"value":15}
+  v38:u8 = bit.and(percent__byte,v37)
+  v39:u8 = call(v38) {"function":"_auth_hex"}
+  v40:usize = const() {"value":1}
+  v41:usize = int.add.wrap(percent__offset,v40)
+  _ = buffer.store(percent__out,v41,v36)
+  v42:usize = const() {"value":2}
+  v43:usize = int.add.wrap(percent__offset,v42)
+  _ = buffer.store(percent__out,v43,v39)
+  v44:usize = const() {"value":1}
+  v45:usize = int.add.wrap(percent__at,v44)
+  v46:usize = const() {"value":3}
+  v47:usize = int.add.wrap(percent__offset,v46)
+  jump loop(percent__source,percent__end,percent__double_equals,percent__out,v45,v47)
+block done(done__offset:usize)
+  ret(done__offset)
+end
+fn pc_aws_component_encode(source:readbuf,double_equals:u32,out:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,double_equals:u32,out:mutbuf)
+  v1:u32 = call(source,double_equals) {"function":"pc_aws_component_encoded_size"}
+  v2:u32 = const() {"value":2147483649}
+  v3:bool = compare.lt(v1,v2)
+  branch v3 capacity(source,double_equals,out,v1) bad()
+block capacity(capacity__source:readbuf,capacity__double_equals:u32,capacity__out:mutbuf,capacity__size:u32)
+  v4:usize = buffer.len(capacity__out)
+  v5:usize = int.cast(capacity__size) {"mode":"wrap"}
+  v6:bool = compare.ge(v4,v5)
+  branch v6 write(capacity__source,capacity__double_equals,capacity__out,capacity__size) small()
+block write(write__source:readbuf,write__double_equals:u32,write__out:mutbuf,write__size:u32)
+  v7:usize = const() {"value":0}
+  v8:usize = buffer.len(write__source)
+  v9:usize = const() {"value":0}
+  v10:usize = call(write__source,v7,v8,write__double_equals,write__out,v9) {"function":"_auth_encode_range"}
+  ret(write__size)
+block bad()
+  v11:u32 = const() {"value":2147483649}
+  ret(v11)
+block small()
+  v12:u32 = const() {"value":2147483650}
+  ret(v12)
+end
+fn _auth_le(src:readbuf,at:usize,width:usize) -> (u64) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,at:usize,width:usize)
+  v1:usize = const() {"value":0}
+  v2:u64 = const() {"value":0}
+  jump loop(src,at,width,v1,v2)
+block loop(loop__src:readbuf,loop__at:usize,loop__width:usize,loop__index:usize,loop__value:u64)
+  v3:bool = compare.lt(loop__index,loop__width)
+  branch v3 byte(loop__src,loop__at,loop__width,loop__index,loop__value) done(loop__value)
+block byte(byte__src:readbuf,byte__at:usize,byte__width:usize,byte__index:usize,byte__value:u64)
+  v4:usize = int.add.wrap(byte__at,byte__index)
+  v5:u8 = buffer.load(byte__src,v4)
+  v6:u64 = int.cast(v5) {"mode":"wrap"}
+  v7:u64 = int.cast(byte__index) {"mode":"wrap"}
+  v8:u64 = const() {"value":8}
+  v9:u64 = int.mul.wrap(v7,v8)
+  v10:u64 = int.shl.checked(v6,v9)
+  v11:u64 = bit.or(byte__value,v10)
+  v12:usize = const() {"value":1}
+  v13:usize = int.add.wrap(byte__index,v12)
+  jump loop(byte__src,byte__at,byte__width,v13,v11)
+block done(done__value:u64)
+  ret(done__value)
+end
+fn _auth_equal(src:readbuf,left:usize,right:usize,length:usize) -> (bool) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,left:usize,right:usize,length:usize)
+  v1:usize = const() {"value":0}
+  jump loop(src,left,right,length,v1)
+block loop(loop__src:readbuf,loop__left:usize,loop__right:usize,loop__length:usize,loop__index:usize)
+  v2:bool = compare.lt(loop__index,loop__length)
+  branch v2 byte(loop__src,loop__left,loop__right,loop__length,loop__index) same()
+block byte(byte__src:readbuf,byte__left:usize,byte__right:usize,byte__length:usize,byte__index:usize)
+  v3:usize = int.add.wrap(byte__left,byte__index)
+  v4:u8 = buffer.load(byte__src,v3)
+  v5:usize = int.add.wrap(byte__right,byte__index)
+  v6:u8 = buffer.load(byte__src,v5)
+  v7:bool = compare.eq(v4,v6)
+  v8:usize = const() {"value":1}
+  v9:usize = int.add.wrap(byte__index,v8)
+  branch v7 loop(byte__src,byte__left,byte__right,byte__length,v9) different()
+block same()
+  v10:bool = const() {"value":true}
+  ret(v10)
+block different()
+  v11:bool = const() {"value":false}
+  ret(v11)
+end
+fn _auth_less(src:readbuf,left:usize,llen:usize,right:usize,rlen:usize) -> (bool) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,left:usize,llen:usize,right:usize,rlen:usize)
+  v1:bool = compare.lt(llen,rlen)
+  v2:usize = select(v1,llen,rlen)
+  v3:usize = const() {"value":0}
+  jump loop(src,left,llen,right,rlen,v2,v3)
+block loop(loop__src:readbuf,loop__left:usize,loop__llen:usize,loop__right:usize,loop__rlen:usize,loop__count:usize,loop__index:usize)
+  v4:bool = compare.lt(loop__index,loop__count)
+  branch v4 byte(loop__src,loop__left,loop__llen,loop__right,loop__rlen,loop__count,loop__index) prefix(loop__llen,loop__rlen)
+block byte(byte__src:readbuf,byte__left:usize,byte__llen:usize,byte__right:usize,byte__rlen:usize,byte__count:usize,byte__index:usize)
+  v5:usize = int.add.wrap(byte__left,byte__index)
+  v6:u8 = buffer.load(byte__src,v5)
+  v7:usize = int.add.wrap(byte__right,byte__index)
+  v8:u8 = buffer.load(byte__src,v7)
+  v9:bool = compare.eq(v6,v8)
+  v10:usize = const() {"value":1}
+  v11:usize = int.add.wrap(byte__index,v10)
+  branch v9 loop(byte__src,byte__left,byte__llen,byte__right,byte__rlen,byte__count,v11) different(v6,v8)
+block different(different__left:u8,different__right:u8)
+  v12:bool = compare.lt(different__left,different__right)
+  ret(v12)
+block prefix(prefix__left:usize,prefix__right:usize)
+  v13:bool = compare.lt(prefix__left,prefix__right)
+  ret(v13)
+end
+fn _auth_encoded_range_size(source:readbuf,at:usize,length:usize,double_equals:u32) -> (usize) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,at:usize,length:usize,double_equals:u32)
+  v1:usize = int.add.wrap(at,length)
+  v2:usize = const() {"value":0}
+  jump loop(source,at,v1,double_equals,v2)
+block loop(loop__source:readbuf,loop__at:usize,loop__end:usize,loop__double_equals:u32,loop__size:usize)
+  v3:bool = compare.lt(loop__at,loop__end)
+  branch v3 byte(loop__source,loop__at,loop__end,loop__double_equals,loop__size) done(loop__size)
+block byte(byte__source:readbuf,byte__at:usize,byte__end:usize,byte__double_equals:u32,byte__size:usize)
+  v4:u8 = buffer.load(byte__source,byte__at)
+  v5:bool = call(v4) {"function":"_auth_unreserved"}
+  v6:u8 = const() {"value":61}
+  v7:bool = compare.eq(v4,v6)
+  v8:u32 = const() {"value":1}
+  v9:bool = compare.eq(byte__double_equals,v8)
+  v10:bool = bool.and(v7,v9)
+  v11:usize = const() {"value":1}
+  v12:usize = const() {"value":5}
+  v13:usize = const() {"value":3}
+  v14:usize = select(v10,v12,v13)
+  v15:usize = select(v5,v11,v14)
+  v16:usize = const() {"value":1}
+  v17:usize = int.add.wrap(byte__at,v16)
+  v18:usize = int.add.wrap(byte__size,v15)
+  jump loop(byte__source,v17,byte__end,byte__double_equals,v18)
+block done(done__size:usize)
+  ret(done__size)
+end
+fn _auth_key(headers:readbuf,index:usize) -> (usize,usize,usize,usize) effects(read,write,trap) entry(entry)
+block entry(headers:readbuf,index:usize)
+  v1:usize = const() {"value":32}
+  v2:usize = int.mul.wrap(index,v1)
+  v3:usize = const() {"value":0}
+  v4:usize = int.add.wrap(v2,v3)
+  v5:usize = const() {"value":8}
+  v6:u64 = call(headers,v4,v5) {"function":"_auth_le"}
+  v7:usize = int.cast(v6) {"mode":"wrap"}
+  v8:usize = const() {"value":8}
+  v9:usize = int.add.wrap(v2,v8)
+  v10:usize = const() {"value":8}
+  v11:u64 = call(headers,v9,v10) {"function":"_auth_le"}
+  v12:usize = int.cast(v11) {"mode":"wrap"}
+  v13:usize = const() {"value":16}
+  v14:usize = int.add.wrap(v2,v13)
+  v15:usize = const() {"value":8}
+  v16:u64 = call(headers,v14,v15) {"function":"_auth_le"}
+  v17:usize = int.cast(v16) {"mode":"wrap"}
+  v18:usize = const() {"value":24}
+  v19:usize = int.add.wrap(v2,v18)
+  v20:usize = const() {"value":8}
+  v21:u64 = call(headers,v19,v20) {"function":"_auth_le"}
+  v22:usize = int.cast(v21) {"mode":"wrap"}
+  ret(v7,v12,v17,v22)
+end
+fn _auth_key_less(headers:readbuf,strings:readbuf,left:usize,right:usize) -> (bool) effects(read,write,trap) entry(entry)
+block entry(headers:readbuf,strings:readbuf,left:usize,right:usize)
+  v1:usize,v2:usize,v3:usize,v4:usize = call(headers,left) {"function":"_auth_key"}
+  v5:usize,v6:usize,v7:usize,v8:usize = call(headers,right) {"function":"_auth_key"}
+  v9:bool = call(strings,v1,v2,v5,v6) {"function":"_auth_less"}
+  ret(v9)
+end
+fn _auth_duplicate(headers:readbuf,strings:readbuf,index:usize,name:usize,length:usize) -> (bool) effects(read,write,trap) entry(entry)
+block entry(headers:readbuf,strings:readbuf,index:usize,name:usize,length:usize)
+  v1:usize = const() {"value":0}
+  jump loop(headers,strings,index,name,length,v1)
+block loop(loop__headers:readbuf,loop__strings:readbuf,loop__index:usize,loop__name:usize,loop__length:usize,loop__scan:usize)
+  v2:bool = compare.lt(loop__scan,loop__index)
+  branch v2 key(loop__headers,loop__strings,loop__index,loop__name,loop__length,loop__scan) no()
+block key(key__headers:readbuf,key__strings:readbuf,key__index:usize,key__name:usize,key__length:usize,key__scan:usize)
+  v3:usize,v4:usize,v5:usize,v6:usize = call(key__headers,key__scan) {"function":"_auth_key"}
+  v7:bool = compare.eq(key__length,v4)
+  v8:usize = const() {"value":1}
+  v9:usize = int.add.wrap(key__scan,v8)
+  branch v7 compare(key__headers,key__strings,key__index,key__name,key__length,key__scan,v3) loop(key__headers,key__strings,key__index,key__name,key__length,v9)
+block compare(compare__headers:readbuf,compare__strings:readbuf,compare__index:usize,compare__name:usize,compare__length:usize,compare__scan:usize,compare__other:usize)
+  v10:bool = call(compare__strings,compare__name,compare__other,compare__length) {"function":"_auth_equal"}
+  v11:usize = const() {"value":1}
+  v12:usize = int.add.wrap(compare__scan,v11)
+  branch v10 yes() loop(compare__headers,compare__strings,compare__index,compare__name,compare__length,v12)
+block no()
+  v13:bool = const() {"value":false}
+  ret(v13)
+block yes()
+  v14:bool = const() {"value":true}
+  ret(v14)
+end
+fn _auth_query_check(headers:readbuf,strings:readbuf) -> (u32,usize,usize) effects(read,write,trap) entry(entry)
+block entry(headers:readbuf,strings:readbuf)
+  v1:usize = buffer.len(headers)
+  v2:usize = const() {"value":32}
+  v3:usize = int.rem.checked(v1,v2)
+  v4:usize = const() {"value":0}
+  v5:bool = compare.eq(v3,v4)
+  branch v5 count(headers,strings,v1) bad()
+block count(count__headers:readbuf,count__strings:readbuf,count__length:usize)
+  v6:usize = const() {"value":32}
+  v7:usize = int.div.checked(count__length,v6)
+  v8:usize = const() {"value":128}
+  v9:bool = compare.le(v7,v8)
+  v10:usize = const() {"value":0}
+  v11:usize = const() {"value":0}
+  branch v9 loop(count__headers,count__strings,v7,v10,v11) large()
+block loop(loop__headers:readbuf,loop__strings:readbuf,loop__count:usize,loop__index:usize,loop__size:usize)
+  v12:bool = compare.lt(loop__index,loop__count)
+  branch v12 key(loop__headers,loop__strings,loop__count,loop__index,loop__size) good(loop__count,loop__size)
+block key(key__headers:readbuf,key__strings:readbuf,key__count:usize,key__index:usize,key__size:usize)
+  v13:usize,v14:usize,v15:usize,v16:usize = call(key__headers,key__index) {"function":"_auth_key"}
+  v17:usize = buffer.len(key__strings)
+  v18:bool = compare.le(v13,v17)
+  v19:usize = int.sub.wrap(v17,v13)
+  v20:bool = compare.le(v14,v19)
+  v21:bool = bool.and(v18,v20)
+  v22:bool = compare.le(v15,v17)
+  v23:usize = int.sub.wrap(v17,v15)
+  v24:bool = compare.le(v16,v23)
+  v25:bool = bool.and(v22,v24)
+  v26:bool = bool.and(v21,v25)
+  branch v26 utf8(key__headers,key__strings,key__count,key__index,key__size,v13,v14,v15,v16) bad()
+block utf8(utf8__headers:readbuf,utf8__strings:readbuf,utf8__count:usize,utf8__index:usize,utf8__size:usize,utf8__name:usize,utf8__nlen:usize,utf8__value:usize,utf8__vlen:usize)
+  v27:usize = int.add.wrap(utf8__name,utf8__nlen)
+  v28:u32 = call(utf8__strings,utf8__name,v27) {"function":"pc_utf8_validate_range"}
+  v29:usize = int.add.wrap(utf8__value,utf8__vlen)
+  v30:u32 = call(utf8__strings,utf8__value,v29) {"function":"pc_utf8_validate_range"}
+  v31:u32 = const() {"value":0}
+  v32:bool = compare.eq(v28,v31)
+  v33:u32 = const() {"value":0}
+  v34:bool = compare.eq(v30,v33)
+  v35:bool = bool.and(v32,v34)
+  branch v35 duplicate(utf8__headers,utf8__strings,utf8__count,utf8__index,utf8__size,utf8__name,utf8__nlen,utf8__value,utf8__vlen) bad()
+block duplicate(duplicate__headers:readbuf,duplicate__strings:readbuf,duplicate__count:usize,duplicate__index:usize,duplicate__size:usize,duplicate__name:usize,duplicate__nlen:usize,duplicate__value:usize,duplicate__vlen:usize)
+  v36:bool = call(duplicate__headers,duplicate__strings,duplicate__index,duplicate__name,duplicate__nlen) {"function":"_auth_duplicate"}
+  branch v36 bad() size(duplicate__headers,duplicate__strings,duplicate__count,duplicate__index,duplicate__size,duplicate__name,duplicate__nlen,duplicate__value,duplicate__vlen)
+block size(size__headers:readbuf,size__strings:readbuf,size__count:usize,size__index:usize,size__size:usize,size__name:usize,size__nlen:usize,size__value:usize,size__vlen:usize)
+  v37:u32 = const() {"value":0}
+  v38:usize = call(size__strings,size__name,size__nlen,v37) {"function":"_auth_encoded_range_size"}
+  v39:u32 = const() {"value":1}
+  v40:usize = call(size__strings,size__value,size__vlen,v39) {"function":"_auth_encoded_range_size"}
+  v41:usize = const() {"value":0}
+  v42:bool = compare.eq(size__index,v41)
+  v43:usize = const() {"value":1}
+  v44:usize = const() {"value":2}
+  v45:usize = select(v42,v43,v44)
+  v46:usize = int.add.wrap(v38,v40)
+  v47:usize = int.add.wrap(v46,v45)
+  v48:usize = int.add.wrap(size__size,v47)
+  v49:usize = const() {"value":1}
+  v50:usize = int.add.wrap(size__index,v49)
+  jump loop(size__headers,size__strings,size__count,v50,v48)
+block good(good__count:usize,good__size:usize)
+  v51:u32 = const() {"value":0}
+  ret(v51,good__count,good__size)
+block bad()
+  v52:u32 = const() {"value":2147483649}
+  v53:usize = const() {"value":0}
+  v54:usize = const() {"value":0}
+  ret(v52,v53,v54)
+block large()
+  v55:u32 = const() {"value":2147483651}
+  v56:usize = const() {"value":0}
+  v57:usize = const() {"value":0}
+  ret(v55,v56,v57)
+end
+fn _auth_decimal(source:readbuf,at:usize,length:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,at:usize,length:usize)
+  v1:usize = int.add.wrap(at,length)
+  v2:u32 = const() {"value":0}
+  jump loop(source,at,v1,v2)
+block loop(loop__source:readbuf,loop__at:usize,loop__end:usize,loop__value:u32)
+  v3:bool = compare.lt(loop__at,loop__end)
+  branch v3 digit(loop__source,loop__at,loop__end,loop__value) done(loop__value)
+block digit(digit__source:readbuf,digit__at:usize,digit__end:usize,digit__value:u32)
+  v4:u8 = buffer.load(digit__source,digit__at)
+  v5:u32 = int.cast(v4) {"mode":"wrap"}
+  v6:u32 = const() {"value":48}
+  v7:u32 = int.sub.wrap(v5,v6)
+  v8:usize = const() {"value":1}
+  v9:usize = int.add.wrap(digit__at,v8)
+  v10:u32 = const() {"value":10}
+  v11:u32 = int.mul.wrap(digit__value,v10)
+  v12:u32 = int.add.wrap(v11,v7)
+  jump loop(digit__source,v9,digit__end,v12)
+block done(done__value:u32)
+  ret(done__value)
+end
+fn pc_aws_timestamp_validate(source:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf)
+  v1:usize = buffer.len(source)
+  v2:usize = const() {"value":16}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 delimiters(source) bad()
+block delimiters(delimiters__source:readbuf)
+  v4:usize = const() {"value":8}
+  v5:u8 = buffer.load(delimiters__source,v4)
+  v6:u8 = const() {"value":84}
+  v7:bool = compare.eq(v5,v6)
+  v8:usize = const() {"value":15}
+  v9:u8 = buffer.load(delimiters__source,v8)
+  v10:u8 = const() {"value":90}
+  v11:bool = compare.eq(v9,v10)
+  v12:bool = bool.and(v7,v11)
+  v13:usize = const() {"value":0}
+  branch v12 loop(delimiters__source,v13) bad()
+block loop(loop__source:readbuf,loop__at:usize)
+  v14:usize = const() {"value":16}
+  v15:bool = compare.lt(loop__at,v14)
+  branch v15 position(loop__source,loop__at) calendar(loop__source)
+block position(position__source:readbuf,position__at:usize)
+  v16:usize = const() {"value":8}
+  v17:bool = compare.eq(position__at,v16)
+  v18:usize = const() {"value":15}
+  v19:bool = compare.eq(position__at,v18)
+  v20:bool = bool.or(v17,v19)
+  v21:usize = const() {"value":1}
+  v22:usize = int.add.wrap(position__at,v21)
+  branch v20 loop(position__source,v22) digit(position__source,position__at)
+block digit(digit__source:readbuf,digit__at:usize)
+  v23:u8 = buffer.load(digit__source,digit__at)
+  v24:u8 = const() {"value":48}
+  v25:bool = compare.ge(v23,v24)
+  v26:u8 = const() {"value":57}
+  v27:bool = compare.le(v23,v26)
+  v28:bool = bool.and(v25,v27)
+  v29:usize = const() {"value":1}
+  v30:usize = int.add.wrap(digit__at,v29)
+  branch v28 loop(digit__source,v30) bad()
+block calendar(calendar__source:readbuf)
+  v31:usize = const() {"value":0}
+  v32:usize = const() {"value":4}
+  v33:u32 = call(calendar__source,v31,v32) {"function":"_auth_decimal"}
+  v34:usize = const() {"value":4}
+  v35:usize = const() {"value":2}
+  v36:u32 = call(calendar__source,v34,v35) {"function":"_auth_decimal"}
+  v37:usize = const() {"value":6}
+  v38:usize = const() {"value":2}
+  v39:u32 = call(calendar__source,v37,v38) {"function":"_auth_decimal"}
+  v40:usize = const() {"value":9}
+  v41:usize = const() {"value":2}
+  v42:u32 = call(calendar__source,v40,v41) {"function":"_auth_decimal"}
+  v43:usize = const() {"value":11}
+  v44:usize = const() {"value":2}
+  v45:u32 = call(calendar__source,v43,v44) {"function":"_auth_decimal"}
+  v46:usize = const() {"value":13}
+  v47:usize = const() {"value":2}
+  v48:u32 = call(calendar__source,v46,v47) {"function":"_auth_decimal"}
+  v49:u32 = const() {"value":4}
+  v50:u32 = int.rem.checked(v33,v49)
+  v51:u32 = const() {"value":0}
+  v52:bool = compare.eq(v50,v51)
+  v53:u32 = const() {"value":100}
+  v54:u32 = int.rem.checked(v33,v53)
+  v55:u32 = const() {"value":0}
+  v56:bool = compare.ne(v54,v55)
+  v57:u32 = const() {"value":400}
+  v58:u32 = int.rem.checked(v33,v57)
+  v59:u32 = const() {"value":0}
+  v60:bool = compare.eq(v58,v59)
+  v61:bool = bool.or(v56,v60)
+  v62:bool = bool.and(v52,v61)
+  v63:u32 = const() {"value":4}
+  v64:bool = compare.eq(v36,v63)
+  v65:u32 = const() {"value":6}
+  v66:bool = compare.eq(v36,v65)
+  v67:bool = bool.or(v64,v66)
+  v68:u32 = const() {"value":9}
+  v69:bool = compare.eq(v36,v68)
+  v70:bool = bool.or(v67,v69)
+  v71:u32 = const() {"value":11}
+  v72:bool = compare.eq(v36,v71)
+  v73:bool = bool.or(v70,v72)
+  v74:u32 = const() {"value":30}
+  v75:u32 = const() {"value":31}
+  v76:u32 = select(v73,v74,v75)
+  v77:u32 = const() {"value":2}
+  v78:bool = compare.eq(v36,v77)
+  v79:u32 = const() {"value":29}
+  v80:u32 = const() {"value":28}
+  v81:u32 = select(v62,v79,v80)
+  v82:u32 = select(v78,v81,v76)
+  v83:u32 = const() {"value":1}
+  v84:bool = compare.ge(v36,v83)
+  v85:u32 = const() {"value":12}
+  v86:bool = compare.le(v36,v85)
+  v87:bool = bool.and(v84,v86)
+  v88:u32 = const() {"value":1}
+  v89:bool = compare.ge(v39,v88)
+  v90:bool = compare.le(v39,v82)
+  v91:bool = bool.and(v89,v90)
+  v92:bool = bool.and(v87,v91)
+  v93:u32 = const() {"value":23}
+  v94:bool = compare.le(v42,v93)
+  v95:bool = bool.and(v92,v94)
+  v96:u32 = const() {"value":59}
+  v97:bool = compare.le(v45,v96)
+  v98:bool = bool.and(v95,v97)
+  v99:u32 = const() {"value":60}
+  v100:bool = compare.le(v48,v99)
+  v101:bool = bool.and(v98,v100)
+  branch v101 good() bad()
+block good()
+  v102:u32 = const() {"value":0}
+  ret(v102)
+block bad()
+  v103:u32 = const() {"value":2147483649}
+  ret(v103)
+end
+fn _auth_copy(src:readbuf,at:usize,length:usize,dst:mutbuf,offset:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,at:usize,length:usize,dst:mutbuf,offset:usize)
+  v1:usize = const() {"value":0}
+  jump loop(src,at,length,dst,offset,v1)
+block loop(loop__src:readbuf,loop__at:usize,loop__length:usize,loop__dst:mutbuf,loop__offset:usize,loop__index:usize)
+  v2:bool = compare.lt(loop__index,loop__length)
+  branch v2 byte(loop__src,loop__at,loop__length,loop__dst,loop__offset,loop__index) done()
+block byte(byte__src:readbuf,byte__at:usize,byte__length:usize,byte__dst:mutbuf,byte__offset:usize,byte__index:usize)
+  v3:usize = int.add.wrap(byte__offset,byte__index)
+  v4:usize = int.add.wrap(byte__at,byte__index)
+  v5:u8 = buffer.load(byte__src,v4)
+  _ = buffer.store(byte__dst,v3,v5)
+  v6:usize = const() {"value":1}
+  v7:usize = int.add.wrap(byte__index,v6)
+  jump loop(byte__src,byte__at,byte__length,byte__dst,byte__offset,v7)
+block done()
+  v8:u32 = const() {"value":0}
+  ret(v8)
+end
+fn pc_aws_timestamp_date(source:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,out:mutbuf)
+  v1:u32 = call(source) {"function":"pc_aws_timestamp_validate"}
+  v2:u32 = const() {"value":0}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 capacity(source,out) bad()
+block capacity(capacity__source:readbuf,capacity__out:mutbuf)
+  v4:usize = buffer.len(capacity__out)
+  v5:usize = const() {"value":8}
+  v6:bool = compare.ge(v4,v5)
+  branch v6 write(capacity__source,capacity__out) small()
+block write(write__source:readbuf,write__out:mutbuf)
+  v7:usize = const() {"value":0}
+  v8:usize = const() {"value":8}
+  v9:usize = const() {"value":0}
+  v10:u32 = call(write__source,v7,v8,write__out,v9) {"function":"_auth_copy"}
+  v11:u32 = const() {"value":8}
+  ret(v11)
+block bad()
+  v12:u32 = const() {"value":2147483649}
+  ret(v12)
+block small()
+  v13:u32 = const() {"value":2147483650}
+  ret(v13)
+end
+fn _auth_select_next(headers:readbuf,strings:readbuf,count:usize,last:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(headers:readbuf,strings:readbuf,count:usize,last:usize)
+  v1:usize = const() {"value":0}
+  jump loop(headers,strings,count,last,v1,count)
+block loop(loop__headers:readbuf,loop__strings:readbuf,loop__count:usize,loop__last:usize,loop__index:usize,loop__best:usize)
+  v2:bool = compare.lt(loop__index,loop__count)
+  branch v2 after(loop__headers,loop__strings,loop__count,loop__last,loop__index,loop__best) done(loop__best)
+block after(after__headers:readbuf,after__strings:readbuf,after__count:usize,after__last:usize,after__index:usize,after__best:usize)
+  v3:bool = compare.eq(after__last,after__count)
+  branch v3 candidate(after__headers,after__strings,after__count,after__last,after__index,after__best) later(after__headers,after__strings,after__count,after__last,after__index,after__best)
+block later(later__headers:readbuf,later__strings:readbuf,later__count:usize,later__last:usize,later__index:usize,later__best:usize)
+  v4:bool = call(later__headers,later__strings,later__last,later__index) {"function":"_auth_key_less"}
+  branch v4 candidate(later__headers,later__strings,later__count,later__last,later__index,later__best) next(later__headers,later__strings,later__count,later__last,later__index,later__best)
+block candidate(candidate__headers:readbuf,candidate__strings:readbuf,candidate__count:usize,candidate__last:usize,candidate__index:usize,candidate__best:usize)
+  v5:bool = compare.eq(candidate__best,candidate__count)
+  branch v5 replace(candidate__headers,candidate__strings,candidate__count,candidate__last,candidate__index,candidate__best) better(candidate__headers,candidate__strings,candidate__count,candidate__last,candidate__index,candidate__best)
+block better(better__headers:readbuf,better__strings:readbuf,better__count:usize,better__last:usize,better__index:usize,better__best:usize)
+  v6:bool = call(better__headers,better__strings,better__index,better__best) {"function":"_auth_key_less"}
+  branch v6 replace(better__headers,better__strings,better__count,better__last,better__index,better__best) next(better__headers,better__strings,better__count,better__last,better__index,better__best)
+block replace(replace__headers:readbuf,replace__strings:readbuf,replace__count:usize,replace__last:usize,replace__index:usize,replace__best:usize)
+  v7:usize = const() {"value":1}
+  v8:usize = int.add.wrap(replace__index,v7)
+  jump loop(replace__headers,replace__strings,replace__count,replace__last,v8,replace__index)
+block next(next__headers:readbuf,next__strings:readbuf,next__count:usize,next__last:usize,next__index:usize,next__best:usize)
+  v9:usize = const() {"value":1}
+  v10:usize = int.add.wrap(next__index,v9)
+  jump loop(next__headers,next__strings,next__count,next__last,v10,next__best)
+block done(done__best:usize)
+  ret(done__best)
+end
+fn pc_aws_query_encoded_size(headers:readbuf,strings:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(headers:readbuf,strings:readbuf)
+  v1:u32,v2:usize,v3:usize = call(headers,strings) {"function":"_auth_query_check"}
+  v4:u32 = const() {"value":0}
+  v5:bool = compare.eq(v1,v4)
+  v6:u32 = int.cast(v3) {"mode":"wrap"}
+  v7:u32 = select(v5,v6,v1)
+  ret(v7)
+end
+fn pc_aws_query_encode(headers:readbuf,strings:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(headers:readbuf,strings:readbuf,out:mutbuf)
+  v1:u32,v2:usize,v3:usize = call(headers,strings) {"function":"_auth_query_check"}
+  v4:u32 = const() {"value":0}
+  v5:bool = compare.eq(v1,v4)
+  branch v5 capacity(headers,strings,out,v2,v3) error(v1)
+block capacity(capacity__headers:readbuf,capacity__strings:readbuf,capacity__out:mutbuf,capacity__count:usize,capacity__size:usize)
+  v6:usize = buffer.len(capacity__out)
+  v7:bool = compare.ge(v6,capacity__size)
+  v8:usize = const() {"value":0}
+  v9:usize = const() {"value":0}
+  branch v7 loop(capacity__headers,capacity__strings,capacity__out,capacity__count,v8,capacity__count,v9) small()
+block loop(loop__headers:readbuf,loop__strings:readbuf,loop__out:mutbuf,loop__count:usize,loop__index:usize,loop__last:usize,loop__offset:usize)
+  v10:bool = compare.lt(loop__index,loop__count)
+  branch v10 select(loop__headers,loop__strings,loop__out,loop__count,loop__index,loop__last,loop__offset) done(loop__offset)
+block select(select__headers:readbuf,select__strings:readbuf,select__out:mutbuf,select__count:usize,select__index:usize,select__last:usize,select__offset:usize)
+  v11:usize = call(select__headers,select__strings,select__count,select__last) {"function":"_auth_select_next"}
+  v12:usize = const() {"value":0}
+  v13:bool = compare.eq(select__index,v12)
+  branch v13 key(select__headers,select__strings,select__out,select__count,select__index,v11,select__offset) separator(select__headers,select__strings,select__out,select__count,select__index,v11,select__offset)
+block separator(separator__headers:readbuf,separator__strings:readbuf,separator__out:mutbuf,separator__count:usize,separator__index:usize,separator__chosen:usize,separator__offset:usize)
+  v14:u8 = const() {"value":38}
+  _ = buffer.store(separator__out,separator__offset,v14)
+  v15:usize = const() {"value":1}
+  v16:usize = int.add.wrap(separator__offset,v15)
+  jump key(separator__headers,separator__strings,separator__out,separator__count,separator__index,separator__chosen,v16)
+block key(key__headers:readbuf,key__strings:readbuf,key__out:mutbuf,key__count:usize,key__index:usize,key__chosen:usize,key__offset:usize)
+  v17:usize,v18:usize,v19:usize,v20:usize = call(key__headers,key__chosen) {"function":"_auth_key"}
+  v21:u32 = const() {"value":0}
+  v22:usize = call(key__strings,v17,v18,v21,key__out,key__offset) {"function":"_auth_encode_range"}
+  v23:u8 = const() {"value":61}
+  _ = buffer.store(key__out,v22,v23)
+  v24:u32 = const() {"value":1}
+  v25:usize = const() {"value":1}
+  v26:usize = int.add.wrap(v22,v25)
+  v27:usize = call(key__strings,v19,v20,v24,key__out,v26) {"function":"_auth_encode_range"}
+  v28:usize = const() {"value":1}
+  v29:usize = int.add.wrap(key__index,v28)
+  jump loop(key__headers,key__strings,key__out,key__count,v29,key__chosen,v27)
+block done(done__length:usize)
+  v30:u32 = int.cast(done__length) {"mode":"wrap"}
+  ret(v30)
+block error(error__status:u32)
+  ret(error__status)
+block small()
+  v31:u32 = const() {"value":2147483650}
+  ret(v31)
+end

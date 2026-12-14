@@ -49,6 +49,8 @@ Tests compile sources and execute the emitted libraries.
   cursors, event backpressure and bounded UTF-8/event storage.
 - [AWS EventStream](docs/aws_eventstream.md): CRC32, all ten typed headers,
   sorted borrowed descriptors, string-header encoding and AudioEvent construction.
+  [AWS auth primitives](docs/aws_auth.md) add credential/name/timestamp validation,
+  component encoding and bounded sorted query formatting.
 - [`core/`](core/README.md): all 179 frame classifications, synchronous queue,
   interruption epochs, health state and ordered turn-stop policy components,
   plus [composition membership](docs/pipeline_lifecycle.md) and the

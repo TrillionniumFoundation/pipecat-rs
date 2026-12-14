@@ -1,0 +1,52 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/utf8"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_aws_credentials_validate",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_region_validate",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_service_validate",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_signing_names_validate",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_domain",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_component_encoded_size",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_component_encode",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_timestamp_validate",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_timestamp_date",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_query_encoded_size",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_query_encode",
+      "max_extent": 1048576
+    }
+  ]
+}
