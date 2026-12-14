@@ -1,0 +1,90 @@
+{
+  "schema": "pipecat.hia.toolchain-capability-review.v1",
+  "review_date": "2026-12-14",
+  "pipecat_locked_commit": "dafd797f12c3175241d5977166a243db51b2cea7",
+  "reviewed_upstream_commit": "29ce89eda8ecfaf914f458db23f361bee2314cf7",
+  "ahead_by": 3,
+  "behind_by": 0,
+  "review_profile": "pinned-direct-compiler-package-and-named-resources",
+  "full_upstream_checkout": false,
+  "locked_source_closure_files": 274,
+  "updated_github_blobs": {
+    "docs/HIA_SELFHOST_CORE_SUPPORT.json": "b91075b626fdcbfc4ff40cfbb3826f83c58f40a4",
+    "docs/HIA_SELFHOST_LANGUAGE_COVERAGE.json": "7d46aa181ce2a5e493bf7c1e84c117f942483da2",
+    "docs/HIA_SELFHOST_OWNED_EXEC.md": "a3d0f886d5d00b727c07579679fed5e9acc8516c",
+    "hepta/hia_arm64_object_proof.py": "5110a9d4476ffcc71d731a3c1ad74386da315168",
+    "tools/generate_hia_selfhost.py": "44d1ae49e513d4679aad83cf1733fd1c615b9eef",
+    "tools/hia_selfhost_owned_elf.py": "35a683d2e282fef619417c6857e7c0d230ae1a87",
+    "tools/hia_selfhost_owned_exec.py": "67859641c2190e4230f4a7d5d606d49583d63f89"
+  },
+  "negative_admission_probes": [
+    {
+      "name": "f32_type",
+      "status": "REJECTED",
+      "type": "HIAAssemblyRejected",
+      "message": "E_HIA_TYPE: type is outside the closed primitive profile"
+    },
+    {
+      "name": "f64_type",
+      "status": "REJECTED",
+      "type": "HIAAssemblyRejected",
+      "message": "E_HIA_TYPE: type is outside the closed primitive profile"
+    },
+    {
+      "name": "floating_opcode",
+      "status": "REJECTED",
+      "type": "HIAAssemblyRejected",
+      "message": "E_HIA_OPCODE: unsupported opcode float.add"
+    },
+    {
+      "name": "general_syscall_opcode",
+      "status": "REJECTED",
+      "type": "HIAAssemblyRejected",
+      "message": "E_HIA_OPCODE: unsupported opcode syscall"
+    },
+    {
+      "name": "os_io_effect",
+      "status": "REJECTED",
+      "type": "HIAAssemblyRejected",
+      "message": "E_HIA_EFFECT: unknown/duplicate function effect"
+    },
+    {
+      "name": "foreign_write_call",
+      "status": "REJECTED",
+      "type": "HIAAssemblyRejected",
+      "message": "E_HIA_CALL: unknown callee"
+    }
+  ],
+  "positive_native": {
+    "addone_41": 42,
+    "zeroed_owned_buffer": 0,
+    "artifact_sha256": "9ce1bfeb01f2fd1c53fa25f4ef14418e36c73eef08446cbf64f6cf8ad9099317"
+  },
+  "legal_types": [
+    "bool",
+    "buffer",
+    "chain",
+    "i16",
+    "i32",
+    "i64",
+    "i8",
+    "isize",
+    "mutbuf",
+    "readbuf",
+    "u16",
+    "u32",
+    "u64",
+    "u8",
+    "unit",
+    "usize"
+  ],
+  "legal_effects": [
+    "alloc",
+    "read",
+    "trap",
+    "write"
+  ],
+  "complete_cold_selfhost_qualification_executed": false,
+  "pipecat_lock_changed": false,
+  "whole_program_hia_established": false
+}

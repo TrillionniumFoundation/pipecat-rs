@@ -142,3 +142,7 @@ remaining whole-application gates. It deliberately separates completed native
 components from complete crate replacement. The current [effect integration
 review](docs/runtime_integration.md) identifies concrete HeptaRuntime sources and
 the remaining work to connect these owners to a native service.
+
+The [toolchain capability review](docs/toolchain_gaps.md) records an exact
+upstream snapshot and executed admission controls for the remaining native
+floating-point, general OS-effect and selfhost-interface boundaries.

@@ -1046,9 +1046,9 @@
       "area": "Native I/O and asynchronous payload/task ownership",
       "status": "OPEN",
       "closure_criteria": "Compose the verified HIA owners with a pinned native carrier and execute real partial-write, clock, readiness, EOF, cancellation and retirement tests.",
-      "evidence": "docs/queued_worker.md; docs/effect_runtime.md; docs/runtime_integration.md",
+      "evidence": "docs/queued_worker.md; docs/effect_runtime.md; docs/runtime_integration.md; docs/toolchain_gaps.md",
       "qualified_slice": "Direct HIA single-channel and queued-byte ownership with explicit static Linux assembly syscall carriers. The queued worker executes actual queue publication/dequeue, immutable body references, independently settled write attempts, leases, partial writes, EAGAIN, EINTR, CLOCK_MONOTONIC deadlines, EOF, cancellation, broken output and descriptor retirement, including child-before-root terminal publication/cleanup.",
-      "remaining_work": "Generalize beyond the bounded sequential opaque-byte profile to concurrent task generations, complete typed frame/processor effects and actual HTTP/TLS/WebSocket/provider/device routes. Replace the explicit assembly carriers before claiming whole-program HIA."
+      "remaining_work": "Generalize beyond the bounded sequential opaque-byte profile to concurrent task generations, complete typed frame/processor effects and actual HTTP/TLS/WebSocket/provider/device routes. Replace the explicit assembly carriers before claiming whole-program HIA. The reviewed upstream 29ce89e snapshot adds a fixed selfhost-executable allocator but has no general OS-call IR or compatible ordinary selfhost borrowed-public-ABI route."
     },
     {
       "id": "FRAME_AND_PIPELINE_PARITY",
