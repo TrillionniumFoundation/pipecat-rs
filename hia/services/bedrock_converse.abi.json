@@ -1,0 +1,17 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/json_access",
+    "protocol/json_string"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_bedrock_converse_text_size",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_bedrock_converse_text",
+      "max_extent": 1048576
+    }
+  ]
+}
