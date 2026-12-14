@@ -142,6 +142,10 @@ the tested source has not changed, and writes source hashes, build receipts,
 artifacts, test logs and `validation.json`. The GitHub `HIA native contracts`
 workflow runs the same entry on pushes and pull requests. CI run success must be
 observed separately; adding a workflow file is not evidence it has run.
+The verifier records stage wall-clock budgets: 600 seconds each for registry
+checking and building, and 1,200 seconds for the complete execution suite. The
+execution budget accommodates full-output PCM controls without dropping cases;
+source identity, compiler limits and the no-skipped-tests gate are unchanged.
 
 [`migration.json`](migration.json) inventories all 52 baseline crates and records
 remaining whole-application gates. It deliberately separates completed native

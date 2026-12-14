@@ -14,6 +14,9 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 HIA = ROOT / 'hia'
+# Whole-output PCM controls make the complete execution suite longer than a
+# single module. These are wall-clock budgets, not semantic acceptance limits.
+STAGE_TIMEOUTS = {'migration': 600, 'build': 600, 'execution': 1200}
 
 def write(path, value):
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n')
@@ -76,7 +79,7 @@ def main():
     for label, command in zip(('migration', 'build', 'execution'), commands):
         with (output / (label + '.stdout.log')).open('wb') as out, (output / (label + '.stderr.log')).open('wb') as err:
             try:
-                process = subprocess.run(command, cwd=ROOT, env=env, stdout=out, stderr=err, timeout=600)
+                process = subprocess.run(command, cwd=ROOT, env=env, stdout=out, stderr=err, timeout=STAGE_TIMEOUTS[label])
                 code = process.returncode
             except subprocess.TimeoutExpired:
                 code = 124
@@ -101,7 +104,8 @@ def main():
                                 inputs=m.get('inputs'), exports=m.get('exports'),
                                 shared_sha256=m.get('artifacts', {}).get('shared', {}).get('artifact_sha256'))
                            for m in build.get('modules', [])],
-                  command_returncodes=codes, elapsed_seconds=round(time.monotonic() - started, 3),
+                  command_returncodes=codes, command_timeouts_seconds=STAGE_TIMEOUTS,
+                  elapsed_seconds=round(time.monotonic() - started, 3),
                   hosted_build_and_test_driver=True, whole_project_rewritten=False,
                   live_provider_device_acceptance=False)
     write(output / 'validation.json', report)
