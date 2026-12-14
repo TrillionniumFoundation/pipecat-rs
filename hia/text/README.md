@@ -1,4 +1,4 @@
-# Native text markup operations
+# Native text operations
 
 `markup.hia` implements all four operations in the original
 [`markup_utils.rs`](../../rust/crates/pipecat-text/src/markup_utils.rs), plus
@@ -114,3 +114,19 @@ native UTF-8 cursor. Tests cover nested/empty/unfinished tags, whitespace token
 boundaries, exact 1 MiB input, capacity and invalid-input atomicity, output tails,
 canaries and borrowed-ABI refusals. Default CI always executes the original
 fixtures; it accurately reports whether the optional live oracle was used.
+
+## Literal tags and concatenation
+
+The separate [literal module](../docs/literal.md) implements the original
+proper-prefix suffix matcher, ordered start/end-tag state, whitespace-aware
+concatenation and sentence-punctuation predicate. It uses character counts for
+cursors and return values, and native KMP for non-overlapping delimiter matches.
+Its concatenation whitespace follows Rust and therefore preserves U+001C–U+001F.
+
+Thirteen native tests passed against 15,254 actual original Rust data calls;
+the punctuation predicate was compared across every valid Unicode scalar.
+All admission and capacity failures preserve caller output and work buffers.
+The explicit profile is at most 128 records, 256 UTF-8 bytes per delimiter or
+candidate, and 1 MiB per borrowed range and untrimmed concatenation result.
+SentenceX segmentation, language normalization and complete aggregators remain
+separate migration work.

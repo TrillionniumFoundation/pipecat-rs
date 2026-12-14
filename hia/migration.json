@@ -74,7 +74,8 @@
       "turns/controller_custom"
     ],
     "pipecat-text": [
-      "text/markup"
+      "text/markup",
+      "text/literal"
     ],
     "pipecat-services": [
       "services/sse",
@@ -856,7 +857,8 @@
       ],
       "status": "PARTIAL_NATIVE_COMPONENTS",
       "native_modules": [
-        "text/markup"
+        "text/markup",
+        "text/literal"
       ],
       "whole_crate_replaced": false
     },
@@ -1051,8 +1053,9 @@
       "area": "Complete frame payloads and pipeline lifecycle",
       "status": "OPEN",
       "closure_criteria": "Port all payload/value contracts, fanout/switching/task ownership and lifecycle behavior; compare original integration observations, not only kernel calls.",
-      "evidence": "docs/queued_worker.md; docs/owned_composition.md; docs/composition_queue.md; docs/payload_arena.md; docs/lifecycle_commit.md",
-      "qualified_slice": "Native membership, graceful commit, actual output queue publication/ACK and immutable payload references/leases are composed. Caller, staged and queued accounts transfer actual references; publication failure and retirement release inside HIA. Bounded root-plus-seven-child profile; full frame profiles, arbitrary processor execution and task effects remain open. A bounded sequential queued byte worker now executes the actual body/queue/lease/write/retirement chain, with root and child terminal payloads; this does not establish arbitrary processor execution or full typed payload parity."
+      "evidence": "docs/queued_worker.md; docs/owned_composition.md; docs/composition_queue.md; docs/payload_arena.md; docs/lifecycle_commit.md; docs/literal.md",
+      "qualified_slice": "Native membership, graceful commit, actual output queue publication/ACK and immutable payload references/leases are composed. Caller, staged and queued accounts transfer actual references; publication failure and retirement release inside HIA. Bounded root-plus-seven-child profile; full frame profiles, arbitrary processor execution and task effects remain open. A bounded sequential queued byte worker now executes the actual body/queue/lease/write/retirement chain, with root and child terminal payloads; this does not establish arbitrary processor execution or full typed payload parity. Native literal text operations now cover proper-prefix matching, ordered start/end tag state, concatenation flags/Unicode whitespace and sentence punctuation. Thirteen tests passed with 15,254 original Rust data calls and every valid Unicode scalar for punctuation; these components do not establish complete text aggregation or alignment.",
+      "remaining_work": "Complete typed payload/processor execution and asynchronous composition; SentenceX segmentation, normalization/case folding, aggregators, Markdown filtering, source/audio alignment and sequencers; integration of these contracts with provider and transport ownership."
     },
     {
       "id": "AUDIO_AND_MODELS",

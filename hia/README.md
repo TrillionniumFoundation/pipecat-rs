@@ -86,7 +86,9 @@ Tests compile sources and execute the emitted libraries.
 - `crypto/`: [SHA-256 and HMAC-SHA256](docs/sha256.md), including native key
   reduction, padding and caller-visible scratch erasure.
 - [`text/`](text/README.md): fragment and complete markup handling, original
-  text-run grouping and Unicode scalar cursor operations.
+  text-run grouping and Unicode scalar cursor operations, plus
+  [literal tags, proper-prefix matching and concatenation](docs/literal.md)
+  with original Unicode and ordering behavior.
 
 These native boundaries do not yet establish HTTP/WebSocket sessions or an
 asynchronous application runtime. Each module documents its exact ownership,
