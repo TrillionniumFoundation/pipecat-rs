@@ -104,6 +104,9 @@ Tests compile sources and execute the emitted libraries.
   An exact [binary64-by-PCM16 specialization](docs/float64_pcm16.md) preserves
   the generic multiplication contract, with independent scalar execution controls
   and measured scalar performance; whole-audio integration is qualified separately.
+  The [exact addition fast path](docs/float64_accum.md) preserves full-domain
+  binary64 results, including the old native helper for special/subnormal cases;
+  its scalar measurements do not establish an audio scheduling guarantee.
 - `crypto/`: [SHA-256 and HMAC-SHA256](docs/sha256.md), including native key
   reduction, padding and caller-visible scratch erasure.
 - [`text/`](text/README.md): fragment and complete markup handling, original
