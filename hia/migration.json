@@ -41,7 +41,8 @@
       "protocol/rtvi_receive",
       "protocol/json_access",
       "protocol/rtvi_version",
-      "protocol/rtvi_envelope"
+      "protocol/rtvi_envelope",
+      "protocol/telephony_session"
     ],
     "pipecat-turns": [
       "core/turn_stop",
@@ -601,7 +602,8 @@
         "protocol/rtvi_receive",
         "protocol/json_access",
         "protocol/rtvi_version",
-        "protocol/rtvi_envelope"
+        "protocol/rtvi_envelope",
+        "protocol/telephony_session"
       ],
       "whole_crate_replaced": false
     },

@@ -1,0 +1,17 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "borrowed_exports": [
+    {
+      "name": "pc_telephony_session_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_telephony_session_step",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_telephony_session_snapshot",
+      "max_extent": 1048576
+    }
+  ]
+}
