@@ -1,0 +1,97 @@
+{
+  "clock": "Python perf_counter_ns around one Rust native-driver invocation",
+  "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+  "machine": "x86_64",
+  "native_artifact": "/home/qq/work/pipecat-hia-ff19bbe34e00/pcm16-build-01/numeric/float64_pcm16.so",
+  "native_artifact_sha256": "ad122fa70d871ac2193845764ad3e85a5492e121173592d2887aa39ef6c56f8f",
+  "native_inputs": [
+    {
+      "abi_sha256": "50b2c705b56c7ad1ea7aec4b5b1cbfa68b6895993f85ccef6595f621dcce8146",
+      "module": "numeric/float64_ops",
+      "source_sha256": "e54a34314c240ddc3eb0bd95a0064bbe57d550c752d802d2706e2affaa78fde6"
+    },
+    {
+      "abi_sha256": "8d20fe70d92fc0e95b8293004acd11e8a57003f480c8af72703eac71ab85866d",
+      "module": "numeric/float64_pcm16",
+      "source_sha256": "c641a70b2838c2029f530d28eb23bdbd3a5352645dbce553c3459292551c5acc"
+    }
+  ],
+  "native_source_sha256": "c641a70b2838c2029f530d28eb23bdbd3a5352645dbce553c3459292551c5acc",
+  "oracle_artifact_sha256": "415ccf6d3eeca10a56fe798baa44b351af9eb48550526d8958617149545b769a",
+  "original_pipecat_pipeline": false,
+  "python": "3.14.4",
+  "schema": "pipecat.hia.float64-pcm16-benchmark.v1",
+  "scope": "Native scalar calls; synthetic audio-range/wide/fallback bit inputs; no Python inside timed loops",
+  "system": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "workloads": {
+    "audio": {
+      "checksum": "0x699516c4773f0909",
+      "fast_nanoseconds": [
+        71322660,
+        71211721,
+        71135540,
+        76334686,
+        77446719
+      ],
+      "fast_ns_per_operation": 68.01858901977539,
+      "input_sha256": "29ca63086656c9394db9c8e54df4387cd65f99d07bc71ca66017528d1cac8f37",
+      "old_nanoseconds": [
+        159884074,
+        159748280,
+        159773807,
+        159331149,
+        160181159
+      ],
+      "old_ns_per_operation": 152.37217617034912,
+      "operations_per_sample": 1048576,
+      "repeats": 5,
+      "speedup": 2.2401549100944917
+    },
+    "fallback": {
+      "checksum": "0x64810a3e74a59109",
+      "fast_nanoseconds": [
+        158172215,
+        158445661,
+        158398105,
+        158481577,
+        158520087
+      ],
+      "fast_ns_per_operation": 151.10555744171143,
+      "input_sha256": "edff0ac46978a7043a9610203cac1df407b28a44f82697d9ec5aca4ccb650a9e",
+      "old_nanoseconds": [
+        149005787,
+        148799002,
+        148771495,
+        148765416,
+        148909521
+      ],
+      "old_ns_per_operation": 141.90578651428223,
+      "operations_per_sample": 1048576,
+      "repeats": 5,
+      "speedup": 0.9391169253918541
+    },
+    "wide_normal": {
+      "checksum": "0xadb05c16cab49509",
+      "fast_nanoseconds": [
+        71413155,
+        71142838,
+        71206311,
+        71229190,
+        71315789
+      ],
+      "fast_ns_per_operation": 67.9294490814209,
+      "input_sha256": "260dcb48a485190ccb79289f01eb586addc105f17beac389eb6facd29cbfd37a",
+      "old_nanoseconds": [
+        158461880,
+        158388132,
+        158389053,
+        158189343,
+        158363296
+      ],
+      "old_ns_per_operation": 151.0506935119629,
+      "operations_per_sample": 1048576,
+      "repeats": 5,
+      "speedup": 2.2236407854701143
+    }
+  }
+}

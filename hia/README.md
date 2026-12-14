@@ -88,6 +88,9 @@ Tests compile sources and execute the emitted libraries.
   nearest-even arithmetic, saturating integer conversion and comparison, plus
   [finite decimal parsing](docs/decimal64.md) with exact rounding, and native
   [binary64 square root](docs/float64_sqrt.md) using integer restoring arithmetic.
+  An exact [binary64-by-PCM16 specialization](docs/float64_pcm16.md) preserves
+  the generic multiplication contract, with independent scalar execution controls
+  and measured scalar performance; whole-audio integration is qualified separately.
 - `crypto/`: [SHA-256 and HMAC-SHA256](docs/sha256.md), including native key
   reduction, padding and caller-visible scratch erasure.
 - [`text/`](text/README.md): fragment and complete markup handling, original
