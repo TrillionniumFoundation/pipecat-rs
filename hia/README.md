@@ -54,7 +54,9 @@ Tests compile sources and execute the emitted libraries.
 - [AWS EventStream](docs/aws_eventstream.md): CRC32, all ten typed headers,
   sorted borrowed descriptors, string-header encoding and AudioEvent construction.
   [AWS auth primitives](docs/aws_auth.md) add credential/name/timestamp validation,
-  component encoding and bounded sorted query formatting.
+  component encoding and bounded sorted query formatting; native
+  [POST SigV4 construction](docs/aws_sigv4.md) produces canonical requests,
+  derived signatures and sorted header values from explicit borrowed fields.
 - [`core/`](core/README.md): all 179 frame classifications, synchronous queue,
   interruption epochs, health state and ordered turn-stop policy components,
   plus [composition membership](docs/pipeline_lifecycle.md) and the
