@@ -1,0 +1,483 @@
+hia-asm.v1 hepta.hia.program.v8 pipecat_wav
+fn pc_wav_write_info(info:mutbuf,offset:usize,length:usize,rate:u32,channels:u16) -> (u32) effects(write,trap) entry(entry)
+block entry(info:mutbuf,offset:usize,length:usize,rate:u32,channels:u16)
+  at_offset:usize = const() {"value":0}
+  at_length:usize = const() {"value":8}
+  at_rate:usize = const() {"value":16}
+  at_channels:usize = const() {"value":20}
+  at_frame:usize = const() {"value":22}
+  offset64:u64 = int.cast(offset) {"mode":"wrap"}
+  length64:u64 = int.cast(length) {"mode":"wrap"}
+  two:u16 = const() {"value":2}
+  frame:u16 = int.mul.wrap(channels,two)
+  store_offset:u32 = call(info,at_offset,offset64) {"function":"pc_wav_write_u64"}
+  store_length:u32 = call(info,at_length,length64) {"function":"pc_wav_write_u64"}
+  store_rate:u32 = call(info,at_rate,rate) {"function":"pc_wav_write_u32"}
+  store_channels:u32 = call(info,at_channels,channels) {"function":"pc_wav_write_u16"}
+  store_frame:u32 = call(info,at_frame,frame) {"function":"pc_wav_write_u16"}
+  result:u32 = const() {"value":0}
+  ret(result)
+end
+
+fn pc_read_pcm16_wav(wav:readbuf,info:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(wav:readbuf,info:mutbuf)
+  available:usize = buffer.len(info)
+  minimum:usize = const() {"value":24}
+  fits:bool = compare.ge(available,minimum)
+  branch fits parse(wav,info) insufficient()
+block parse(p_wav:readbuf,p_info:mutbuf)
+  status:u32,offset:usize,length:usize,rate:u32,channels:u16 = call(p_wav) {"function":"pc_wav_parse"}
+  zero:u32 = const() {"value":0}
+  success:bool = compare.eq(status,zero)
+  branch success write_info(p_info,offset,length,rate,channels) failed(status)
+block write_info(w_info:mutbuf,w_offset:usize,w_length:usize,w_rate:u32,w_channels:u16)
+  stored:u32 = call(w_info,w_offset,w_length,w_rate,w_channels) {"function":"pc_wav_write_info"}
+  result:u32 = int.cast(w_length) {"mode":"wrap"}
+  ret(result)
+block failed(f_status:u32)
+  ret(f_status)
+block insufficient()
+  capacity_error:u32 = const() {"value":2147483650}
+  ret(capacity_error)
+end
+
+fn pc_wav_to_pcm(wav:readbuf,output:mutbuf,info:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(wav:readbuf,output:mutbuf,info:mutbuf)
+  available:usize = buffer.len(info)
+  minimum:usize = const() {"value":24}
+  fits:bool = compare.ge(available,minimum)
+  branch fits parse(wav,output,info) insufficient()
+block parse(p_wav:readbuf,p_output:mutbuf,p_info:mutbuf)
+  status:u32,offset:usize,length:usize,rate:u32,channels:u16 = call(p_wav) {"function":"pc_wav_parse"}
+  zero:u32 = const() {"value":0}
+  success:bool = compare.eq(status,zero)
+  branch success capacity(p_wav,p_output,p_info,offset,length,rate,channels) failed(status)
+block capacity(c_wav:readbuf,c_output:mutbuf,c_info:mutbuf,c_offset:usize,c_length:usize,c_rate:u32,c_channels:u16)
+  output_size:usize = buffer.len(c_output)
+  fits_output:bool = compare.le(c_length,output_size)
+  begin:usize = const() {"value":0}
+  branch fits_output copy(c_wav,c_output,c_info,c_offset,c_length,c_rate,c_channels,begin) insufficient()
+block copy(l_wav:readbuf,l_output:mutbuf,l_info:mutbuf,l_offset:usize,l_length:usize,l_rate:u32,l_channels:u16,l_at:usize)
+  more:bool = compare.lt(l_at,l_length)
+  branch more byte(l_wav,l_output,l_info,l_offset,l_length,l_rate,l_channels,l_at) done(l_info,l_offset,l_length,l_rate,l_channels)
+block byte(b_wav:readbuf,b_output:mutbuf,b_info:mutbuf,b_offset:usize,b_length:usize,b_rate:u32,b_channels:u16,b_at:usize)
+  input_at:usize = int.add.wrap(b_offset,b_at)
+  byte:u8 = buffer.load(b_wav,input_at)
+  _ = buffer.store(b_output,b_at,byte)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(b_at,one)
+  jump copy(b_wav,b_output,b_info,b_offset,b_length,b_rate,b_channels,next)
+block done(d_info:mutbuf,d_offset:usize,d_length:usize,d_rate:u32,d_channels:u16)
+  stored:u32 = call(d_info,d_offset,d_length,d_rate,d_channels) {"function":"pc_wav_write_info"}
+  result:u32 = int.cast(d_length) {"mode":"wrap"}
+  ret(result)
+block failed(f_status:u32)
+  ret(f_status)
+block insufficient()
+  capacity_error:u32 = const() {"value":2147483650}
+  ret(capacity_error)
+end
+
+fn pc_wav_parse(bytes:readbuf) -> (u32,usize,usize,u32,u16) effects(read,trap) entry(entry)
+block entry(bytes:readbuf)
+  length:usize = buffer.len(bytes)
+  twelve:usize = const() {"value":12}
+  enough:bool = compare.ge(length,twelve)
+  branch enough magic(bytes,length) invalid()
+block magic(m_bytes:readbuf,m_length:usize)
+  at0:usize = const() {"value":0}
+  at4:usize = const() {"value":4}
+  at8:usize = const() {"value":8}
+  header_riff:u32 = call(m_bytes,at0) {"function":"pc_wav_read_u32"}
+  declared_size:u32 = call(m_bytes,at4) {"function":"pc_wav_read_u32"}
+  header_wave:u32 = call(m_bytes,at8) {"function":"pc_wav_read_u32"}
+  riff:u32 = const() {"value":1179011410}
+  wave:u32 = const() {"value":1163280727}
+  riff_ok:bool = compare.eq(header_riff,riff)
+  wave_ok:bool = compare.eq(header_wave,wave)
+  tag_ok:bool = bool.and(riff_ok,wave_ok)
+  wide_size:usize = int.cast(declared_size) {"mode":"wrap"}
+  end:usize = int.add.wrap(wide_size,at8)
+  first:usize = const() {"value":12}
+  minimum:bool = compare.ge(end,first)
+  maximum:bool = compare.le(end,m_length)
+  sizes_ok:bool = bool.and(minimum,maximum)
+  valid:bool = bool.and(tag_ok,sizes_ok)
+  absent:bool = const() {"value":false}
+  nil:usize = const() {"value":0}
+  no_rate:u32 = const() {"value":0}
+  no_channels:u16 = const() {"value":0}
+  branch valid loop(m_bytes,end,first,absent,absent,no_rate,no_channels,nil,nil) invalid()
+block loop(l_bytes:readbuf,l_end:usize,l_at:usize,l_fmt:bool,l_data:bool,l_rate:u32,l_channels:u16,l_offset:usize,l_size:usize)
+  more:bool = compare.lt(l_at,l_end)
+  branch more chunk_header(l_bytes,l_end,l_at,l_fmt,l_data,l_rate,l_channels,l_offset,l_size) finish(l_fmt,l_data,l_rate,l_channels,l_offset,l_size)
+block chunk_header(h_bytes:readbuf,h_end:usize,h_at:usize,h_fmt:bool,h_data:bool,h_rate:u32,h_channels:u16,h_offset:usize,h_size:usize)
+  header_size:usize = const() {"value":8}
+  remaining:usize = int.sub.wrap(h_end,h_at)
+  enough_header:bool = compare.ge(remaining,header_size)
+  branch enough_header chunk_bounds(h_bytes,h_end,h_at,h_fmt,h_data,h_rate,h_channels,h_offset,h_size) invalid()
+block chunk_bounds(b_bytes:readbuf,b_end:usize,b_at:usize,b_fmt:bool,b_data:bool,b_rate:u32,b_channels:u16,b_offset:usize,b_size:usize)
+  four:usize = const() {"value":4}
+  eight:usize = const() {"value":8}
+  two:usize = const() {"value":2}
+  length_at:usize = int.add.wrap(b_at,four)
+  id:u32 = call(b_bytes,b_at) {"function":"pc_wav_read_u32"}
+  chunk_size32:u32 = call(b_bytes,length_at) {"function":"pc_wav_read_u32"}
+  chunk_size:usize = int.cast(chunk_size32) {"mode":"wrap"}
+  start:usize = int.add.wrap(b_at,eight)
+  unpadded_next:usize = int.add.wrap(start,chunk_size)
+  padding:usize = int.rem.checked(chunk_size,two)
+  next:usize = int.add.wrap(unpadded_next,padding)
+  fits_chunk:bool = compare.le(next,b_end)
+  branch fits_chunk dispatch(b_bytes,b_end,next,b_fmt,b_data,b_rate,b_channels,b_offset,b_size,id,start,chunk_size) invalid()
+block dispatch(d_bytes:readbuf,d_end:usize,d_next:usize,d_fmt:bool,d_data:bool,d_rate:u32,d_channels:u16,d_offset:usize,d_size:usize,d_id:u32,d_start:usize,d_length:usize)
+  fmt_id:u32 = const() {"value":544501094}
+  is_format:bool = compare.eq(d_id,fmt_id)
+  branch is_format format_bounds(d_bytes,d_end,d_next,d_fmt,d_data,d_offset,d_size,d_start,d_length) dispatch_data(d_bytes,d_end,d_next,d_fmt,d_data,d_rate,d_channels,d_offset,d_size,d_id,d_start,d_length)
+block format_bounds(f_bytes:readbuf,f_end:usize,f_next:usize,f_fmt:bool,f_data:bool,f_offset:usize,f_size:usize,f_start:usize,f_length:usize)
+  sixteen:usize = const() {"value":16}
+  enough_format:bool = compare.ge(f_length,sixteen)
+  fresh:bool = bool.not(f_fmt)
+  valid_format_chunk:bool = bool.and(enough_format,fresh)
+  branch valid_format_chunk format_fields(f_bytes,f_end,f_next,f_data,f_offset,f_size,f_start) invalid()
+block format_fields(g_bytes:readbuf,g_end:usize,g_next:usize,g_data:bool,g_offset:usize,g_size:usize,g_start:usize)
+  off2:usize = const() {"value":2}
+  off4:usize = const() {"value":4}
+  off8:usize = const() {"value":8}
+  off12:usize = const() {"value":12}
+  off14:usize = const() {"value":14}
+  pos_channels:usize = int.add.wrap(g_start,off2)
+  pos_rate:usize = int.add.wrap(g_start,off4)
+  pos_byte_rate:usize = int.add.wrap(g_start,off8)
+  pos_alignment:usize = int.add.wrap(g_start,off12)
+  pos_bits:usize = int.add.wrap(g_start,off14)
+  format:u16 = call(g_bytes,g_start) {"function":"pc_wav_read_u16"}
+  channels:u16 = call(g_bytes,pos_channels) {"function":"pc_wav_read_u16"}
+  rate:u32 = call(g_bytes,pos_rate) {"function":"pc_wav_read_u32"}
+  byte_rate:u32 = call(g_bytes,pos_byte_rate) {"function":"pc_wav_read_u32"}
+  alignment:u16 = call(g_bytes,pos_alignment) {"function":"pc_wav_read_u16"}
+  bits:u16 = call(g_bytes,pos_bits) {"function":"pc_wav_read_u16"}
+  pcm_code:u16 = const() {"value":1}
+  bits16:u16 = const() {"value":16}
+  pcm_ok:bool = compare.eq(format,pcm_code)
+  width_ok:bool = compare.eq(bits,bits16)
+  kind_ok:bool = bool.and(pcm_ok,width_ok)
+  branch kind_ok format_valid(g_bytes,g_end,g_next,g_data,g_offset,g_size,rate,channels,byte_rate,alignment) invalid()
+block format_valid(v_bytes:readbuf,v_end:usize,v_next:usize,v_data:bool,v_offset:usize,v_size:usize,v_rate:u32,v_channels:u16,v_byte_rate:u32,v_alignment:u16)
+  zero32:u32 = const() {"value":0}
+  zero16:u16 = const() {"value":0}
+  max_channels:u16 = const() {"value":32767}
+  rate_positive:bool = compare.gt(v_rate,zero32)
+  channels_positive:bool = compare.gt(v_channels,zero16)
+  channels_bounded:bool = compare.le(v_channels,max_channels)
+  channels_ok:bool = bool.and(channels_positive,channels_bounded)
+  configuration:bool = bool.and(rate_positive,channels_ok)
+  branch configuration format_rate(v_bytes,v_end,v_next,v_data,v_offset,v_size,v_rate,v_channels,v_byte_rate,v_alignment) invalid_format()
+block format_rate(r_bytes:readbuf,r_end:usize,r_next:usize,r_data:bool,r_offset:usize,r_size:usize,r_rate:u32,r_channels:u16,r_byte_rate:u32,r_alignment:u16)
+  wide_rate:u64 = int.cast(r_rate) {"mode":"wrap"}
+  wide_channels:u64 = int.cast(r_channels) {"mode":"wrap"}
+  two64:u64 = const() {"value":2}
+  frame_bytes:u64 = int.mul.wrap(wide_channels,two64)
+  expected_byte_rate:u64 = int.mul.wrap(wide_rate,frame_bytes)
+  max_rate:u64 = const() {"value":4294967295}
+  rate_fits:bool = compare.le(expected_byte_rate,max_rate)
+  branch rate_fits format_consistent(r_bytes,r_end,r_next,r_data,r_offset,r_size,r_rate,r_channels,r_byte_rate,r_alignment,frame_bytes,expected_byte_rate) size_overflow()
+block format_consistent(k_bytes:readbuf,k_end:usize,k_next:usize,k_data:bool,k_offset:usize,k_size:usize,k_rate:u32,k_channels:u16,k_byte_rate:u32,k_alignment:u16,k_frame_bytes:u64,k_expected_byte_rate:u64)
+  supplied_alignment:u64 = int.cast(k_alignment) {"mode":"wrap"}
+  supplied_byte_rate:u64 = int.cast(k_byte_rate) {"mode":"wrap"}
+  matching_alignment:bool = compare.eq(supplied_alignment,k_frame_bytes)
+  matching_byte_rate:bool = compare.eq(supplied_byte_rate,k_expected_byte_rate)
+  consistent:bool = bool.and(matching_alignment,matching_byte_rate)
+  found_format:bool = const() {"value":true}
+  branch consistent loop(k_bytes,k_end,k_next,found_format,k_data,k_rate,k_channels,k_offset,k_size) invalid()
+block dispatch_data(t_bytes:readbuf,t_end:usize,t_next:usize,t_fmt:bool,t_data:bool,t_rate:u32,t_channels:u16,t_offset:usize,t_size:usize,t_id:u32,t_start:usize,t_length:usize)
+  data_id:u32 = const() {"value":1635017060}
+  is_data:bool = compare.eq(t_id,data_id)
+  branch is_data data_fresh(t_bytes,t_end,t_next,t_fmt,t_data,t_rate,t_channels,t_start,t_length) loop(t_bytes,t_end,t_next,t_fmt,t_data,t_rate,t_channels,t_offset,t_size)
+block data_fresh(a_bytes:readbuf,a_end:usize,a_next:usize,a_fmt:bool,a_data:bool,a_rate:u32,a_channels:u16,a_start:usize,a_length:usize)
+  found_data:bool = const() {"value":true}
+  branch a_data invalid() loop(a_bytes,a_end,a_next,a_fmt,found_data,a_rate,a_channels,a_start,a_length)
+block finish(e_fmt:bool,e_data:bool,e_rate:u32,e_channels:u16,e_offset:usize,e_size:usize)
+  complete:bool = bool.and(e_fmt,e_data)
+  branch complete alignment(e_rate,e_channels,e_offset,e_size) invalid()
+block alignment(n_rate:u32,n_channels:u16,n_offset:usize,n_size:usize)
+  wide_channels_size:usize = int.cast(n_channels) {"mode":"wrap"}
+  two_size:usize = const() {"value":2}
+  channel_bytes:usize = int.mul.wrap(wide_channels_size,two_size)
+  partial_frame:usize = int.rem.checked(n_size,channel_bytes)
+  zero_size:usize = const() {"value":0}
+  frame_aligned:bool = compare.eq(partial_frame,zero_size)
+  branch frame_aligned success(n_rate,n_channels,n_offset,n_size) incomplete()
+block success(z_rate:u32,z_channels:u16,z_offset:usize,z_size:usize)
+  ok:u32 = const() {"value":0}
+  ret(ok,z_offset,z_size,z_rate,z_channels)
+block invalid()
+  error_container:u32 = const() {"value":2147483654}
+  invalid_zero_size:usize = const() {"value":0}
+  invalid_zero_rate:u32 = const() {"value":0}
+  invalid_zero_channels:u16 = const() {"value":0}
+  ret(error_container,invalid_zero_size,invalid_zero_size,invalid_zero_rate,invalid_zero_channels)
+block invalid_format()
+  error_format:u32 = const() {"value":2147483652}
+  format_zero_size:usize = const() {"value":0}
+  format_zero_rate:u32 = const() {"value":0}
+  format_zero_channels:u16 = const() {"value":0}
+  ret(error_format,format_zero_size,format_zero_size,format_zero_rate,format_zero_channels)
+block size_overflow()
+  error_size:u32 = const() {"value":2147483653}
+  overflow_zero_size:usize = const() {"value":0}
+  overflow_zero_rate:u32 = const() {"value":0}
+  overflow_zero_channels:u16 = const() {"value":0}
+  ret(error_size,overflow_zero_size,overflow_zero_size,overflow_zero_rate,overflow_zero_channels)
+block incomplete()
+  error_frame:u32 = const() {"value":2147483649}
+  frame_zero_size:usize = const() {"value":0}
+  frame_zero_rate:u32 = const() {"value":0}
+  frame_zero_channels:u16 = const() {"value":0}
+  ret(error_frame,frame_zero_size,frame_zero_size,frame_zero_rate,frame_zero_channels)
+end
+
+fn pc_pcm_to_wav(pcm:readbuf,output:mutbuf,sample_rate:u32,channels:u16) -> (u32) effects(read,write,trap) entry(entry)
+block entry(pcm:readbuf,output:mutbuf,sample_rate:u32,channels:u16)
+  rate_zero:u32 = const() {"value":0}
+  channel_zero:u16 = const() {"value":0}
+  channel_max:u16 = const() {"value":32767}
+  valid_rate:bool = compare.gt(sample_rate,rate_zero)
+  positive_channels:bool = compare.gt(channels,channel_zero)
+  bounded_channels:bool = compare.le(channels,channel_max)
+  valid_channels:bool = bool.and(positive_channels,bounded_channels)
+  valid:bool = bool.and(valid_rate,valid_channels)
+  branch valid sizes(pcm,output,sample_rate,channels) invalid_format()
+block sizes(s_pcm:readbuf,s_output:mutbuf,s_rate:u32,s_channels:u16)
+  two:usize = const() {"value":2}
+  channel_count:usize = int.cast(s_channels) {"mode":"wrap"}
+  frame_bytes:usize = int.mul.wrap(channel_count,two)
+  length:usize = buffer.len(s_pcm)
+  partial:usize = int.rem.checked(length,frame_bytes)
+  data_length:usize = int.sub.wrap(length,partial)
+  header_bytes:usize = const() {"value":44}
+  needed:usize = int.add.wrap(data_length,header_bytes)
+  wide_rate:u64 = int.cast(s_rate) {"mode":"wrap"}
+  wide_frame:u64 = int.cast(frame_bytes) {"mode":"wrap"}
+  byte_rate:u64 = int.mul.wrap(wide_rate,wide_frame)
+  maximum:u64 = const() {"value":4294967295}
+  byte_rate_fits:bool = compare.le(byte_rate,maximum)
+  branch byte_rate_fits capacity(s_pcm,s_output,s_rate,s_channels,frame_bytes,data_length,needed,byte_rate) size_overflow()
+block capacity(c_pcm:readbuf,c_output:mutbuf,c_rate:u32,c_channels:u16,c_frame:usize,c_data:usize,c_needed:usize,c_byte_rate:u64)
+  available:usize = buffer.len(c_output)
+  fits:bool = compare.le(c_needed,available)
+  branch fits header(c_pcm,c_output,c_rate,c_channels,c_frame,c_data,c_needed,c_byte_rate) insufficient()
+block header(h_pcm:readbuf,h_output:mutbuf,h_rate:u32,h_channels:u16,h_frame:usize,h_data:usize,h_needed:usize,h_byte_rate:u64)
+  at0:usize = const() {"value":0}
+  at4:usize = const() {"value":4}
+  at8:usize = const() {"value":8}
+  at12:usize = const() {"value":12}
+  at16:usize = const() {"value":16}
+  at20:usize = const() {"value":20}
+  at22:usize = const() {"value":22}
+  at24:usize = const() {"value":24}
+  at28:usize = const() {"value":28}
+  at32:usize = const() {"value":32}
+  at34:usize = const() {"value":34}
+  at36:usize = const() {"value":36}
+  at40:usize = const() {"value":40}
+  riff:u32 = const() {"value":1179011410}
+  wave:u32 = const() {"value":1163280727}
+  fmt:u32 = const() {"value":544501094}
+  data:u32 = const() {"value":1635017060}
+  fmt_length:u32 = const() {"value":16}
+  pcm_format:u16 = const() {"value":1}
+  bits:u16 = const() {"value":16}
+  riff_header:usize = const() {"value":36}
+  riff_size:usize = int.add.wrap(h_data,riff_header)
+  riff32:u32 = int.cast(riff_size) {"mode":"wrap"}
+  byte_rate32:u32 = int.cast(h_byte_rate) {"mode":"wrap"}
+  frame16:u16 = int.cast(h_frame) {"mode":"wrap"}
+  data32:u32 = int.cast(h_data) {"mode":"wrap"}
+  written0:u32 = call(h_output,at0,riff) {"function":"pc_wav_write_u32"}
+  written4:u32 = call(h_output,at4,riff32) {"function":"pc_wav_write_u32"}
+  written8:u32 = call(h_output,at8,wave) {"function":"pc_wav_write_u32"}
+  written12:u32 = call(h_output,at12,fmt) {"function":"pc_wav_write_u32"}
+  written16:u32 = call(h_output,at16,fmt_length) {"function":"pc_wav_write_u32"}
+  written20:u32 = call(h_output,at20,pcm_format) {"function":"pc_wav_write_u16"}
+  written22:u32 = call(h_output,at22,h_channels) {"function":"pc_wav_write_u16"}
+  written24:u32 = call(h_output,at24,h_rate) {"function":"pc_wav_write_u32"}
+  written28:u32 = call(h_output,at28,byte_rate32) {"function":"pc_wav_write_u32"}
+  written32:u32 = call(h_output,at32,frame16) {"function":"pc_wav_write_u16"}
+  written34:u32 = call(h_output,at34,bits) {"function":"pc_wav_write_u16"}
+  written36:u32 = call(h_output,at36,data) {"function":"pc_wav_write_u32"}
+  written40:u32 = call(h_output,at40,data32) {"function":"pc_wav_write_u32"}
+  jump copy(h_pcm,h_output,h_data,h_needed,at0)
+block copy(c_source:readbuf,c_target:mutbuf,c_length:usize,c_total:usize,c_at:usize)
+  more:bool = compare.lt(c_at,c_length)
+  branch more byte(c_source,c_target,c_length,c_total,c_at) done(c_total)
+block byte(b_source:readbuf,b_target:mutbuf,b_length:usize,b_total:usize,b_at:usize)
+  byte:u8 = buffer.load(b_source,b_at)
+  header_size:usize = const() {"value":44}
+  output_at:usize = int.add.wrap(b_at,header_size)
+  _ = buffer.store(b_target,output_at,byte)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(b_at,one)
+  jump copy(b_source,b_target,b_length,b_total,next)
+block done(d_total:usize)
+  result:u32 = int.cast(d_total) {"mode":"wrap"}
+  ret(result)
+block invalid_format()
+  format_error:u32 = const() {"value":2147483652}
+  ret(format_error)
+block size_overflow()
+  size_error:u32 = const() {"value":2147483653}
+  ret(size_error)
+block insufficient()
+  capacity_error:u32 = const() {"value":2147483650}
+  ret(capacity_error)
+end
+
+
+fn pc_wav_read_u16(bytes:readbuf,offset:usize) -> (u16) effects(read,trap) entry(entry)
+block entry(bytes:readbuf,offset:usize)
+  add0:usize = const() {"value":0}
+  at0:usize = int.add.wrap(offset,add0)
+  byte0:u8 = buffer.load(bytes,at0)
+  wide0:u16 = int.cast(byte0) {"mode":"wrap"}
+  add1:usize = const() {"value":1}
+  at1:usize = int.add.wrap(offset,add1)
+  byte1:u8 = buffer.load(bytes,at1)
+  wide1:u16 = int.cast(byte1) {"mode":"wrap"}
+  shift1:u16 = const() {"value":8}
+  high1:u16 = int.shl.checked(wide1,shift1)
+  value1:u16 = bit.or(wide0,high1)
+  ret(value1)
+end
+
+fn pc_wav_read_u32(bytes:readbuf,offset:usize) -> (u32) effects(read,trap) entry(entry)
+block entry(bytes:readbuf,offset:usize)
+  add0:usize = const() {"value":0}
+  at0:usize = int.add.wrap(offset,add0)
+  byte0:u8 = buffer.load(bytes,at0)
+  wide0:u32 = int.cast(byte0) {"mode":"wrap"}
+  add1:usize = const() {"value":1}
+  at1:usize = int.add.wrap(offset,add1)
+  byte1:u8 = buffer.load(bytes,at1)
+  wide1:u32 = int.cast(byte1) {"mode":"wrap"}
+  shift1:u32 = const() {"value":8}
+  high1:u32 = int.shl.checked(wide1,shift1)
+  value1:u32 = bit.or(wide0,high1)
+  add2:usize = const() {"value":2}
+  at2:usize = int.add.wrap(offset,add2)
+  byte2:u8 = buffer.load(bytes,at2)
+  wide2:u32 = int.cast(byte2) {"mode":"wrap"}
+  shift2:u32 = const() {"value":16}
+  high2:u32 = int.shl.checked(wide2,shift2)
+  value2:u32 = bit.or(value1,high2)
+  add3:usize = const() {"value":3}
+  at3:usize = int.add.wrap(offset,add3)
+  byte3:u8 = buffer.load(bytes,at3)
+  wide3:u32 = int.cast(byte3) {"mode":"wrap"}
+  shift3:u32 = const() {"value":24}
+  high3:u32 = int.shl.checked(wide3,shift3)
+  value3:u32 = bit.or(value2,high3)
+  ret(value3)
+end
+
+fn pc_wav_write_u16(bytes:mutbuf,offset:usize,value:u16) -> (u32) effects(write,trap) entry(entry)
+block entry(bytes:mutbuf,offset:usize,value:u16)
+  add0:usize = const() {"value":0}
+  at0:usize = int.add.wrap(offset,add0)
+  shift0:u16 = const() {"value":0}
+  high0:u16 = int.shr.checked(value,shift0)
+  byte0:u8 = int.cast(high0) {"mode":"wrap"}
+  _ = buffer.store(bytes,at0,byte0)
+  add1:usize = const() {"value":1}
+  at1:usize = int.add.wrap(offset,add1)
+  shift1:u16 = const() {"value":8}
+  high1:u16 = int.shr.checked(value,shift1)
+  byte1:u8 = int.cast(high1) {"mode":"wrap"}
+  _ = buffer.store(bytes,at1,byte1)
+  result:u32 = const() {"value":0}
+  ret(result)
+end
+
+fn pc_wav_write_u32(bytes:mutbuf,offset:usize,value:u32) -> (u32) effects(write,trap) entry(entry)
+block entry(bytes:mutbuf,offset:usize,value:u32)
+  add0:usize = const() {"value":0}
+  at0:usize = int.add.wrap(offset,add0)
+  shift0:u32 = const() {"value":0}
+  high0:u32 = int.shr.checked(value,shift0)
+  byte0:u8 = int.cast(high0) {"mode":"wrap"}
+  _ = buffer.store(bytes,at0,byte0)
+  add1:usize = const() {"value":1}
+  at1:usize = int.add.wrap(offset,add1)
+  shift1:u32 = const() {"value":8}
+  high1:u32 = int.shr.checked(value,shift1)
+  byte1:u8 = int.cast(high1) {"mode":"wrap"}
+  _ = buffer.store(bytes,at1,byte1)
+  add2:usize = const() {"value":2}
+  at2:usize = int.add.wrap(offset,add2)
+  shift2:u32 = const() {"value":16}
+  high2:u32 = int.shr.checked(value,shift2)
+  byte2:u8 = int.cast(high2) {"mode":"wrap"}
+  _ = buffer.store(bytes,at2,byte2)
+  add3:usize = const() {"value":3}
+  at3:usize = int.add.wrap(offset,add3)
+  shift3:u32 = const() {"value":24}
+  high3:u32 = int.shr.checked(value,shift3)
+  byte3:u8 = int.cast(high3) {"mode":"wrap"}
+  _ = buffer.store(bytes,at3,byte3)
+  result:u32 = const() {"value":0}
+  ret(result)
+end
+
+fn pc_wav_write_u64(bytes:mutbuf,offset:usize,value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(bytes:mutbuf,offset:usize,value:u64)
+  add0:usize = const() {"value":0}
+  at0:usize = int.add.wrap(offset,add0)
+  shift0:u64 = const() {"value":0}
+  high0:u64 = int.shr.checked(value,shift0)
+  byte0:u8 = int.cast(high0) {"mode":"wrap"}
+  _ = buffer.store(bytes,at0,byte0)
+  add1:usize = const() {"value":1}
+  at1:usize = int.add.wrap(offset,add1)
+  shift1:u64 = const() {"value":8}
+  high1:u64 = int.shr.checked(value,shift1)
+  byte1:u8 = int.cast(high1) {"mode":"wrap"}
+  _ = buffer.store(bytes,at1,byte1)
+  add2:usize = const() {"value":2}
+  at2:usize = int.add.wrap(offset,add2)
+  shift2:u64 = const() {"value":16}
+  high2:u64 = int.shr.checked(value,shift2)
+  byte2:u8 = int.cast(high2) {"mode":"wrap"}
+  _ = buffer.store(bytes,at2,byte2)
+  add3:usize = const() {"value":3}
+  at3:usize = int.add.wrap(offset,add3)
+  shift3:u64 = const() {"value":24}
+  high3:u64 = int.shr.checked(value,shift3)
+  byte3:u8 = int.cast(high3) {"mode":"wrap"}
+  _ = buffer.store(bytes,at3,byte3)
+  add4:usize = const() {"value":4}
+  at4:usize = int.add.wrap(offset,add4)
+  shift4:u64 = const() {"value":32}
+  high4:u64 = int.shr.checked(value,shift4)
+  byte4:u8 = int.cast(high4) {"mode":"wrap"}
+  _ = buffer.store(bytes,at4,byte4)
+  add5:usize = const() {"value":5}
+  at5:usize = int.add.wrap(offset,add5)
+  shift5:u64 = const() {"value":40}
+  high5:u64 = int.shr.checked(value,shift5)
+  byte5:u8 = int.cast(high5) {"mode":"wrap"}
+  _ = buffer.store(bytes,at5,byte5)
+  add6:usize = const() {"value":6}
+  at6:usize = int.add.wrap(offset,add6)
+  shift6:u64 = const() {"value":48}
+  high6:u64 = int.shr.checked(value,shift6)
+  byte6:u8 = int.cast(high6) {"mode":"wrap"}
+  _ = buffer.store(bytes,at6,byte6)
+  add7:usize = const() {"value":7}
+  at7:usize = int.add.wrap(offset,add7)
+  shift7:u64 = const() {"value":56}
+  high7:u64 = int.shr.checked(value,shift7)
+  byte7:u8 = int.cast(high7) {"mode":"wrap"}
+  _ = buffer.store(bytes,at7,byte7)
+  result:u32 = const() {"value":0}
+  ret(result)
+end

@@ -1,0 +1,7 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "borrowed_exports": [
+    {"name": "pc_scale_audio_f32_bits", "max_extent": 1048576}
+  ],
+  "expected_exports": ["pc_scale_audio_f32_bits", "pc_scale_sample_f32_bits"]
+}

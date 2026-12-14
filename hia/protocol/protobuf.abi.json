@@ -1,0 +1,21 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "borrowed_exports": [
+    {
+      "name": "pc_pb_varint_encode",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_pb_varint_decode",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_protobuf_validate",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_protobuf_scan",
+      "max_extent": 1048576
+    }
+  ]
+}

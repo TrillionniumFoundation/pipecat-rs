@@ -1,0 +1,1093 @@
+{
+  "schema": "pipecat.hia.frame-kinds.v1",
+  "source_commit": "11c9927e0595ec9474fb9157ac56166313b8ac8e",
+  "invalid_kind": 0,
+  "invalid_result": 4294967295,
+  "flags": {
+    "priority": 3,
+    "default_interruptible": 4,
+    "terminal": 8,
+    "sealed_control": 16,
+    "start": 32,
+    "cancel": 64,
+    "dtmf": 128,
+    "error": 256,
+    "interruption": 512
+  },
+  "kinds": [
+    {
+      "id": 1,
+      "variant": "OpenClawSend",
+      "source_class": "OpenClawSendFrame",
+      "properties": 6
+    },
+    {
+      "id": 2,
+      "variant": "OpenClawSteer",
+      "source_class": "OpenClawSteerFrame",
+      "properties": 6
+    },
+    {
+      "id": 3,
+      "variant": "OpenClawAbort",
+      "source_class": "OpenClawAbortFrame",
+      "properties": 5
+    },
+    {
+      "id": 4,
+      "variant": "OpenClawStarted",
+      "source_class": "OpenClawStartedFrame",
+      "properties": 6
+    },
+    {
+      "id": 5,
+      "variant": "OpenClawText",
+      "source_class": "OpenClawTextFrame",
+      "properties": 6
+    },
+    {
+      "id": 6,
+      "variant": "OpenClawEnd",
+      "source_class": "OpenClawEndFrame",
+      "properties": 6
+    },
+    {
+      "id": 7,
+      "variant": "Start",
+      "source_class": "StartFrame",
+      "properties": 36
+    },
+    {
+      "id": 8,
+      "variant": "End",
+      "source_class": "EndFrame",
+      "properties": 10
+    },
+    {
+      "id": 9,
+      "variant": "Stop",
+      "source_class": "StopFrame",
+      "properties": 10
+    },
+    {
+      "id": 10,
+      "variant": "Cancel",
+      "source_class": "CancelFrame",
+      "properties": 93
+    },
+    {
+      "id": 11,
+      "variant": "Interruption",
+      "source_class": "InterruptionFrame",
+      "properties": 533
+    },
+    {
+      "id": 12,
+      "variant": "Error",
+      "source_class": "ErrorFrame",
+      "properties": 261
+    },
+    {
+      "id": 13,
+      "variant": "Text",
+      "source_class": "TextFrame",
+      "properties": 6
+    },
+    {
+      "id": 14,
+      "variant": "LlmText",
+      "source_class": "LLMTextFrame",
+      "properties": 6
+    },
+    {
+      "id": 15,
+      "variant": "InputText",
+      "source_class": "InputTextRawFrame",
+      "properties": 5
+    },
+    {
+      "id": 16,
+      "variant": "VisionText",
+      "source_class": "VisionTextFrame",
+      "properties": 6
+    },
+    {
+      "id": 17,
+      "variant": "AggregatedText",
+      "source_class": "AggregatedTextFrame",
+      "properties": 6
+    },
+    {
+      "id": 18,
+      "variant": "TtsText",
+      "source_class": "TTSTextFrame",
+      "properties": 6
+    },
+    {
+      "id": 19,
+      "variant": "TtsTextInput",
+      "source_class": "NativeTtsTextInputFrame",
+      "properties": 6
+    },
+    {
+      "id": 20,
+      "variant": "TtsAlignmentDiagnostic",
+      "source_class": "NativeTtsAlignmentDiagnosticFrame",
+      "properties": 6
+    },
+    {
+      "id": 21,
+      "variant": "Transcription",
+      "source_class": "TranscriptionFrame",
+      "properties": 6
+    },
+    {
+      "id": 22,
+      "variant": "InterimTranscription",
+      "source_class": "InterimTranscriptionFrame",
+      "properties": 6
+    },
+    {
+      "id": 23,
+      "variant": "EagerTranscription",
+      "source_class": "EagerTranscriptionFrame",
+      "properties": 6
+    },
+    {
+      "id": 24,
+      "variant": "Translation",
+      "source_class": "TranslationFrame",
+      "properties": 6
+    },
+    {
+      "id": 25,
+      "variant": "InputAudio",
+      "source_class": "InputAudioRawFrame",
+      "properties": 5
+    },
+    {
+      "id": 26,
+      "variant": "OutputAudio",
+      "source_class": "OutputAudioRawFrame",
+      "properties": 6
+    },
+    {
+      "id": 27,
+      "variant": "TtsAudio",
+      "source_class": "TTSAudioRawFrame",
+      "properties": 6
+    },
+    {
+      "id": 28,
+      "variant": "InputImage",
+      "source_class": "InputImageRawFrame",
+      "properties": 5
+    },
+    {
+      "id": 29,
+      "variant": "OutputImage",
+      "source_class": "OutputImageRawFrame",
+      "properties": 6
+    },
+    {
+      "id": 30,
+      "variant": "InputFile",
+      "source_class": "InputFileRawFrame",
+      "properties": 5
+    },
+    {
+      "id": 31,
+      "variant": "UserFile",
+      "source_class": "UserFileRawFrame",
+      "properties": 5
+    },
+    {
+      "id": 32,
+      "variant": "TtsSpeak",
+      "source_class": "TTSSpeakFrame",
+      "properties": 6
+    },
+    {
+      "id": 33,
+      "variant": "TtsStarted",
+      "source_class": "TTSStartedFrame",
+      "properties": 6
+    },
+    {
+      "id": 34,
+      "variant": "TtsStopped",
+      "source_class": "TTSStoppedFrame",
+      "properties": 6
+    },
+    {
+      "id": 35,
+      "variant": "LlmResponseStart",
+      "source_class": "LLMFullResponseStartFrame",
+      "properties": 6
+    },
+    {
+      "id": 36,
+      "variant": "LlmResponseEnd",
+      "source_class": "LLMFullResponseEndFrame",
+      "properties": 6
+    },
+    {
+      "id": 37,
+      "variant": "LlmContinuationCheckpoint",
+      "source_class": "NativeLlmContinuationCheckpoint",
+      "properties": 6
+    },
+    {
+      "id": 38,
+      "variant": "LlmRun",
+      "source_class": "LLMRunFrame",
+      "properties": 6
+    },
+    {
+      "id": 39,
+      "variant": "LlmContext",
+      "source_class": "LLMContextFrame",
+      "properties": 6
+    },
+    {
+      "id": 40,
+      "variant": "LlmMarker",
+      "source_class": "LLMMarkerFrame",
+      "properties": 6
+    },
+    {
+      "id": 41,
+      "variant": "LlmMarkerResponse",
+      "source_class": "LLMMarkerResponseFrame",
+      "properties": 6
+    },
+    {
+      "id": 42,
+      "variant": "LlmThoughtStart",
+      "source_class": "LLMThoughtStartFrame",
+      "properties": 6
+    },
+    {
+      "id": 43,
+      "variant": "LlmThoughtText",
+      "source_class": "LLMThoughtTextFrame",
+      "properties": 6
+    },
+    {
+      "id": 44,
+      "variant": "LlmThoughtEnd",
+      "source_class": "LLMThoughtEndFrame",
+      "properties": 6
+    },
+    {
+      "id": 45,
+      "variant": "LlmMessagesAppend",
+      "source_class": "LLMMessagesAppendFrame",
+      "properties": 6
+    },
+    {
+      "id": 46,
+      "variant": "LlmMessagesUpdate",
+      "source_class": "LLMMessagesUpdateFrame",
+      "properties": 6
+    },
+    {
+      "id": 47,
+      "variant": "FunctionCallsStarted",
+      "source_class": "FunctionCallsStartedFrame",
+      "properties": 5
+    },
+    {
+      "id": 48,
+      "variant": "FunctionCallInProgress",
+      "source_class": "FunctionCallInProgressFrame",
+      "properties": 2
+    },
+    {
+      "id": 49,
+      "variant": "FunctionCallResult",
+      "source_class": "FunctionCallResultFrame",
+      "properties": 2
+    },
+    {
+      "id": 50,
+      "variant": "FunctionCallCancel",
+      "source_class": "FunctionCallCancelFrame",
+      "properties": 5
+    },
+    {
+      "id": 51,
+      "variant": "UserStartedSpeaking",
+      "source_class": "UserStartedSpeakingFrame",
+      "properties": 5
+    },
+    {
+      "id": 52,
+      "variant": "UserStoppedSpeaking",
+      "source_class": "UserStoppedSpeakingFrame",
+      "properties": 5
+    },
+    {
+      "id": 53,
+      "variant": "UserSpeaking",
+      "source_class": "UserSpeakingFrame",
+      "properties": 5
+    },
+    {
+      "id": 54,
+      "variant": "BotStartedSpeaking",
+      "source_class": "BotStartedSpeakingFrame",
+      "properties": 5
+    },
+    {
+      "id": 55,
+      "variant": "BotStoppedSpeaking",
+      "source_class": "BotStoppedSpeakingFrame",
+      "properties": 5
+    },
+    {
+      "id": 56,
+      "variant": "BotSpeaking",
+      "source_class": "BotSpeakingFrame",
+      "properties": 5
+    },
+    {
+      "id": 57,
+      "variant": "UserMuteStarted",
+      "source_class": "UserMuteStartedFrame",
+      "properties": 5
+    },
+    {
+      "id": 58,
+      "variant": "UserMuteStopped",
+      "source_class": "UserMuteStoppedFrame",
+      "properties": 5
+    },
+    {
+      "id": 59,
+      "variant": "SttMute",
+      "source_class": "STTMuteFrame",
+      "properties": 5
+    },
+    {
+      "id": 60,
+      "variant": "EagerEndOfTurnCancel",
+      "source_class": "EagerEndOfTurnCancelFrame",
+      "properties": 5
+    },
+    {
+      "id": 61,
+      "variant": "VadUserStartedSpeaking",
+      "source_class": "VADUserStartedSpeakingFrame",
+      "properties": 5
+    },
+    {
+      "id": 62,
+      "variant": "VadUserStoppedSpeaking",
+      "source_class": "VADUserStoppedSpeakingFrame",
+      "properties": 5
+    },
+    {
+      "id": 63,
+      "variant": "ProposedUserStartedSpeaking",
+      "source_class": "ProposedUserStartedSpeakingFrame",
+      "properties": 5
+    },
+    {
+      "id": 64,
+      "variant": "ProposedUserStoppedSpeaking",
+      "source_class": "ProposedUserStoppedSpeakingFrame",
+      "properties": 6
+    },
+    {
+      "id": 65,
+      "variant": "InputTransportMessage",
+      "source_class": "InputTransportMessageFrame",
+      "properties": 5
+    },
+    {
+      "id": 66,
+      "variant": "OutputTransportMessage",
+      "source_class": "OutputTransportMessageFrame",
+      "properties": 6
+    },
+    {
+      "id": 67,
+      "variant": "OutputTransportMessageUrgent",
+      "source_class": "OutputTransportMessageUrgentFrame",
+      "properties": 5
+    },
+    {
+      "id": 68,
+      "variant": "InputDtmf",
+      "source_class": "InputDTMFFrame",
+      "properties": 133
+    },
+    {
+      "id": 69,
+      "variant": "OutputDtmf",
+      "source_class": "OutputDTMFFrame",
+      "properties": 134
+    },
+    {
+      "id": 70,
+      "variant": "OutputDtmfUrgent",
+      "source_class": "OutputDTMFUrgentFrame",
+      "properties": 133
+    },
+    {
+      "id": 71,
+      "variant": "BotConnected",
+      "source_class": "BotConnectedFrame",
+      "properties": 5
+    },
+    {
+      "id": 72,
+      "variant": "ClientConnected",
+      "source_class": "ClientConnectedFrame",
+      "properties": 5
+    },
+    {
+      "id": 73,
+      "variant": "OutputTransportReady",
+      "source_class": "OutputTransportReadyFrame",
+      "properties": 6
+    },
+    {
+      "id": 74,
+      "variant": "InputTransportStartAudioStreaming",
+      "source_class": "InputTransportStartAudioStreamingFrame",
+      "properties": 6
+    },
+    {
+      "id": 75,
+      "variant": "Heartbeat",
+      "source_class": "HeartbeatFrame",
+      "properties": 6
+    },
+    {
+      "id": 76,
+      "variant": "Flush",
+      "source_class": "PipelineFlushFrame",
+      "properties": 2
+    },
+    {
+      "id": 77,
+      "variant": "FlushDetailed",
+      "source_class": "PipelineFlushFrame",
+      "properties": 2
+    },
+    {
+      "id": 78,
+      "variant": "VadUserStartedSpeakingDetailed",
+      "source_class": "VADUserStartedSpeakingFrame",
+      "properties": 5
+    },
+    {
+      "id": 79,
+      "variant": "VadUserStoppedSpeakingDetailed",
+      "source_class": "VADUserStoppedSpeakingFrame",
+      "properties": 5
+    },
+    {
+      "id": 80,
+      "variant": "ProcessorPause",
+      "source_class": "FrameProcessorPauseFrame",
+      "properties": 6
+    },
+    {
+      "id": 81,
+      "variant": "ProcessorResume",
+      "source_class": "FrameProcessorResumeFrame",
+      "properties": 21
+    },
+    {
+      "id": 82,
+      "variant": "ProcessorPauseUrgent",
+      "source_class": "FrameProcessorPauseUrgentFrame",
+      "properties": 21
+    },
+    {
+      "id": 83,
+      "variant": "AudioBufferStartRecording",
+      "source_class": "AudioBufferStartRecordingFrame",
+      "properties": 2
+    },
+    {
+      "id": 84,
+      "variant": "AudioBufferStopRecording",
+      "source_class": "AudioBufferStopRecordingFrame",
+      "properties": 2
+    },
+    {
+      "id": 85,
+      "variant": "FilterEnable",
+      "source_class": "FilterEnableFrame",
+      "properties": 6
+    },
+    {
+      "id": 86,
+      "variant": "MixerEnable",
+      "source_class": "MixerEnableFrame",
+      "properties": 6
+    },
+    {
+      "id": 87,
+      "variant": "Volume",
+      "source_class": "VolumeFrame",
+      "properties": 2
+    },
+    {
+      "id": 88,
+      "variant": "VolumeGain",
+      "source_class": "VolumeGainFrame",
+      "properties": 2
+    },
+    {
+      "id": 89,
+      "variant": "Metrics",
+      "source_class": "MetricsFrame",
+      "properties": 5
+    },
+    {
+      "id": 90,
+      "variant": "Base",
+      "source_class": "Frame",
+      "properties": 6
+    },
+    {
+      "id": 91,
+      "variant": "System",
+      "source_class": "SystemFrame",
+      "properties": 5
+    },
+    {
+      "id": 92,
+      "variant": "Data",
+      "source_class": "DataFrame",
+      "properties": 6
+    },
+    {
+      "id": 93,
+      "variant": "Control",
+      "source_class": "ControlFrame",
+      "properties": 6
+    },
+    {
+      "id": 94,
+      "variant": "SpeechOutputAudio",
+      "source_class": "SpeechOutputAudioRawFrame",
+      "properties": 6
+    },
+    {
+      "id": 95,
+      "variant": "OutputImageDetailed",
+      "source_class": "OutputImageRawFrame",
+      "properties": 6
+    },
+    {
+      "id": 96,
+      "variant": "UrlImage",
+      "source_class": "URLImageRawFrame",
+      "properties": 6
+    },
+    {
+      "id": 97,
+      "variant": "Sprite",
+      "source_class": "SpriteFrame",
+      "properties": 6
+    },
+    {
+      "id": 98,
+      "variant": "AggregatedTextProgress",
+      "source_class": "AggregatedTextProgressFrame",
+      "properties": 6
+    },
+    {
+      "id": 99,
+      "variant": "TranscriptionDetailed",
+      "source_class": "TranscriptionFrame",
+      "properties": 6
+    },
+    {
+      "id": 100,
+      "variant": "InterimTranscriptionDetailed",
+      "source_class": "InterimTranscriptionFrame",
+      "properties": 6
+    },
+    {
+      "id": 101,
+      "variant": "EagerTranscriptionDetailed",
+      "source_class": "EagerTranscriptionFrame",
+      "properties": 6
+    },
+    {
+      "id": 102,
+      "variant": "TranslationDetailed",
+      "source_class": "TranslationFrame",
+      "properties": 6
+    },
+    {
+      "id": 103,
+      "variant": "LlmContextAssistantTimestamp",
+      "source_class": "LLMContextAssistantTimestampFrame",
+      "properties": 6
+    },
+    {
+      "id": 104,
+      "variant": "LlmContextAssistantTurn",
+      "source_class": "LLMContextAssistantTurnFrame",
+      "properties": 6
+    },
+    {
+      "id": 105,
+      "variant": "LlmContextDetailed",
+      "source_class": "LLMContextFrame",
+      "properties": 6
+    },
+    {
+      "id": 106,
+      "variant": "LlmThoughtStartDetailed",
+      "source_class": "LLMThoughtStartFrame",
+      "properties": 6
+    },
+    {
+      "id": 107,
+      "variant": "LlmThoughtEndDetailed",
+      "source_class": "LLMThoughtEndFrame",
+      "properties": 6
+    },
+    {
+      "id": 108,
+      "variant": "LlmMessagesAppendDetailed",
+      "source_class": "LLMMessagesAppendFrame",
+      "properties": 6
+    },
+    {
+      "id": 109,
+      "variant": "LlmMessagesUpdateDetailed",
+      "source_class": "LLMMessagesUpdateFrame",
+      "properties": 6
+    },
+    {
+      "id": 110,
+      "variant": "LlmMessagesTransform",
+      "source_class": "LLMMessagesTransformFrame",
+      "properties": 6
+    },
+    {
+      "id": 111,
+      "variant": "LlmSetTools",
+      "source_class": "LLMSetToolsFrame",
+      "properties": 6
+    },
+    {
+      "id": 112,
+      "variant": "LlmSetToolChoice",
+      "source_class": "LLMSetToolChoiceFrame",
+      "properties": 6
+    },
+    {
+      "id": 113,
+      "variant": "LlmEnablePromptCaching",
+      "source_class": "LLMEnablePromptCachingFrame",
+      "properties": 6
+    },
+    {
+      "id": 114,
+      "variant": "LlmConfigureOutput",
+      "source_class": "LLMConfigureOutputFrame",
+      "properties": 6
+    },
+    {
+      "id": 115,
+      "variant": "FunctionCallResultDetailed",
+      "source_class": "FunctionCallResultFrame",
+      "properties": 2
+    },
+    {
+      "id": 116,
+      "variant": "FunctionCallsStartedDetailed",
+      "source_class": "FunctionCallsStartedFrame",
+      "properties": 5
+    },
+    {
+      "id": 117,
+      "variant": "OutputDtmfSequence",
+      "source_class": "OutputDTMFFrame",
+      "properties": 134
+    },
+    {
+      "id": 118,
+      "variant": "OutputDtmfUrgentSequence",
+      "source_class": "OutputDTMFUrgentFrame",
+      "properties": 133
+    },
+    {
+      "id": 119,
+      "variant": "StartDetailed",
+      "source_class": "StartFrame",
+      "properties": 36
+    },
+    {
+      "id": 120,
+      "variant": "EndDetailed",
+      "source_class": "EndFrame",
+      "properties": 10
+    },
+    {
+      "id": 121,
+      "variant": "CancelDetailed",
+      "source_class": "CancelFrame",
+      "properties": 93
+    },
+    {
+      "id": 122,
+      "variant": "ErrorDetailed",
+      "source_class": "ErrorFrame",
+      "properties": 261
+    },
+    {
+      "id": 123,
+      "variant": "FatalError",
+      "source_class": "FatalErrorFrame",
+      "properties": 261
+    },
+    {
+      "id": 124,
+      "variant": "ProcessorPauseTarget",
+      "source_class": "FrameProcessorPauseFrame",
+      "properties": 6
+    },
+    {
+      "id": 125,
+      "variant": "ProcessorPauseUrgentTarget",
+      "source_class": "FrameProcessorPauseUrgentFrame",
+      "properties": 5
+    },
+    {
+      "id": 126,
+      "variant": "ProcessorResumeTarget",
+      "source_class": "FrameProcessorResumeFrame",
+      "properties": 21
+    },
+    {
+      "id": 127,
+      "variant": "ProcessorResumeUrgent",
+      "source_class": "FrameProcessorResumeUrgentFrame",
+      "properties": 21
+    },
+    {
+      "id": 128,
+      "variant": "UserTurnInferenceCompleted",
+      "source_class": "UserTurnInferenceCompletedFrame",
+      "properties": 5
+    },
+    {
+      "id": 129,
+      "variant": "ExternalFunctionCallsStarted",
+      "source_class": "ExternalFunctionCallsStartedFrame",
+      "properties": 5
+    },
+    {
+      "id": 130,
+      "variant": "ExternalFunctionCallInProgress",
+      "source_class": "ExternalFunctionCallInProgressFrame",
+      "properties": 5
+    },
+    {
+      "id": 131,
+      "variant": "ExternalFunctionCallResult",
+      "source_class": "ExternalFunctionCallResultFrame",
+      "properties": 5
+    },
+    {
+      "id": 132,
+      "variant": "ExternalFunctionCallCancel",
+      "source_class": "ExternalFunctionCallCancelFrame",
+      "properties": 5
+    },
+    {
+      "id": 133,
+      "variant": "UserImageRequest",
+      "source_class": "UserImageRequestFrame",
+      "properties": 5
+    },
+    {
+      "id": 134,
+      "variant": "UserAudio",
+      "source_class": "UserAudioRawFrame",
+      "properties": 5
+    },
+    {
+      "id": 135,
+      "variant": "UserImage",
+      "source_class": "UserImageRawFrame",
+      "properties": 5
+    },
+    {
+      "id": 136,
+      "variant": "UserFileDetailed",
+      "source_class": "UserFileRawFrame",
+      "properties": 5
+    },
+    {
+      "id": 137,
+      "variant": "AssistantImage",
+      "source_class": "AssistantImageRawFrame",
+      "properties": 6
+    },
+    {
+      "id": 138,
+      "variant": "SpeechControlParams",
+      "source_class": "SpeechControlParamsFrame",
+      "properties": 5
+    },
+    {
+      "id": 139,
+      "variant": "ServiceMetadata",
+      "source_class": "ServiceMetadataFrame",
+      "properties": 5
+    },
+    {
+      "id": 140,
+      "variant": "SttMetadata",
+      "source_class": "STTMetadataFrame",
+      "properties": 5
+    },
+    {
+      "id": 141,
+      "variant": "LlmServiceMetadata",
+      "source_class": "LLMServiceMetadataFrame",
+      "properties": 5
+    },
+    {
+      "id": 142,
+      "variant": "ServiceSwitcherRequestMetadata",
+      "source_class": "ServiceSwitcherRequestMetadataFrame",
+      "properties": 6
+    },
+    {
+      "id": 143,
+      "variant": "Worker",
+      "source_class": "WorkerFrame",
+      "properties": 6
+    },
+    {
+      "id": 144,
+      "variant": "WorkerSystem",
+      "source_class": "WorkerSystemFrame",
+      "properties": 5
+    },
+    {
+      "id": 145,
+      "variant": "EndWorker",
+      "source_class": "EndWorkerFrame",
+      "properties": 2
+    },
+    {
+      "id": 146,
+      "variant": "StopWorker",
+      "source_class": "StopWorkerFrame",
+      "properties": 2
+    },
+    {
+      "id": 147,
+      "variant": "CancelWorker",
+      "source_class": "CancelWorkerFrame",
+      "properties": 5
+    },
+    {
+      "id": 148,
+      "variant": "InterruptionWorker",
+      "source_class": "InterruptionWorkerFrame",
+      "properties": 21
+    },
+    {
+      "id": 149,
+      "variant": "Task",
+      "source_class": "TaskFrame",
+      "properties": 6
+    },
+    {
+      "id": 150,
+      "variant": "TaskSystem",
+      "source_class": "TaskSystemFrame",
+      "properties": 5
+    },
+    {
+      "id": 151,
+      "variant": "LlmFullResponseStart",
+      "source_class": "LLMFullResponseStartFrame",
+      "properties": 6
+    },
+    {
+      "id": 152,
+      "variant": "LlmFullResponseEnd",
+      "source_class": "LLMFullResponseEndFrame",
+      "properties": 6
+    },
+    {
+      "id": 153,
+      "variant": "LlmAssistantPushAggregation",
+      "source_class": "LLMAssistantPushAggregationFrame",
+      "properties": 6
+    },
+    {
+      "id": 154,
+      "variant": "LlmSummarizeContext",
+      "source_class": "LLMSummarizeContextFrame",
+      "properties": 6
+    },
+    {
+      "id": 155,
+      "variant": "LlmContextSummaryRequest",
+      "source_class": "LLMContextSummaryRequestFrame",
+      "properties": 6
+    },
+    {
+      "id": 156,
+      "variant": "LlmContextSummaryResult",
+      "source_class": "LLMContextSummaryResultFrame",
+      "properties": 2
+    },
+    {
+      "id": 157,
+      "variant": "VisionFullResponseStart",
+      "source_class": "VisionFullResponseStartFrame",
+      "properties": 6
+    },
+    {
+      "id": 158,
+      "variant": "VisionFullResponseEnd",
+      "source_class": "VisionFullResponseEndFrame",
+      "properties": 6
+    },
+    {
+      "id": 159,
+      "variant": "ServiceUpdateSettings",
+      "source_class": "ServiceUpdateSettingsFrame",
+      "properties": 2
+    },
+    {
+      "id": 160,
+      "variant": "LlmUpdateSettings",
+      "source_class": "LLMUpdateSettingsFrame",
+      "properties": 2
+    },
+    {
+      "id": 161,
+      "variant": "TtsUpdateSettings",
+      "source_class": "TTSUpdateSettingsFrame",
+      "properties": 2
+    },
+    {
+      "id": 162,
+      "variant": "SttUpdateSettings",
+      "source_class": "STTUpdateSettingsFrame",
+      "properties": 2
+    },
+    {
+      "id": 163,
+      "variant": "UserIdleTimeoutUpdate",
+      "source_class": "UserIdleTimeoutUpdateFrame",
+      "properties": 5
+    },
+    {
+      "id": 164,
+      "variant": "VadParamsUpdate",
+      "source_class": "VADParamsUpdateFrame",
+      "properties": 6
+    },
+    {
+      "id": 165,
+      "variant": "FilterControl",
+      "source_class": "FilterControlFrame",
+      "properties": 6
+    },
+    {
+      "id": 166,
+      "variant": "FilterUpdateSettings",
+      "source_class": "FilterUpdateSettingsFrame",
+      "properties": 6
+    },
+    {
+      "id": 167,
+      "variant": "MixerControl",
+      "source_class": "MixerControlFrame",
+      "properties": 6
+    },
+    {
+      "id": 168,
+      "variant": "MixerUpdateSettings",
+      "source_class": "MixerUpdateSettingsFrame",
+      "properties": 6
+    },
+    {
+      "id": 169,
+      "variant": "ServiceSwitcher",
+      "source_class": "ServiceSwitcherFrame",
+      "properties": 6
+    },
+    {
+      "id": 170,
+      "variant": "ManuallySwitchService",
+      "source_class": "ManuallySwitchServiceFrame",
+      "properties": 6
+    },
+    {
+      "id": 171,
+      "variant": "RtviClientMessage",
+      "source_class": "RTVIClientMessageFrame",
+      "properties": 5
+    },
+    {
+      "id": 172,
+      "variant": "RtviServerMessage",
+      "source_class": "RTVIServerMessageFrame",
+      "properties": 5
+    },
+    {
+      "id": 173,
+      "variant": "RtviServerResponse",
+      "source_class": "RTVIServerResponseFrame",
+      "properties": 5
+    },
+    {
+      "id": 174,
+      "variant": "RtviConfigureObserver",
+      "source_class": "RTVIConfigureObserverFrame",
+      "properties": 5
+    },
+    {
+      "id": 175,
+      "variant": "RtviUiCommand",
+      "source_class": "RTVIUICommandFrame",
+      "properties": 5
+    },
+    {
+      "id": 176,
+      "variant": "RtviUiJobGroup",
+      "source_class": "RTVIUIJobGroupFrame",
+      "properties": 5
+    },
+    {
+      "id": 177,
+      "variant": "RtviUiEvent",
+      "source_class": "RTVIUIEventFrame",
+      "properties": 5
+    },
+    {
+      "id": 178,
+      "variant": "RtviUiSnapshot",
+      "source_class": "RTVIUISnapshotFrame",
+      "properties": 5
+    },
+    {
+      "id": 179,
+      "variant": "RtviUiCancelJobGroup",
+      "source_class": "RTVIUICancelJobGroupFrame",
+      "properties": 5
+    }
+  ]
+}

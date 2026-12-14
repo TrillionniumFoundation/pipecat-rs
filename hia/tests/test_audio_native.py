@@ -2,10 +2,13 @@
 from __future__ import annotations
 
 import ctypes as C
+import io
+import math
 from pathlib import Path
 import random
 import struct
 import unittest
+import wave
 
 from native import load_module
 
@@ -227,6 +230,273 @@ class AudioNativeTests(unittest.TestCase):
         self.apply("pc_ulaw_to_pcm", [b"\xff" * (EXTENT // 2)], b"\x00" * EXTENT, extra=0)
         self.apply("pc_mix_audio", [b"\x00" * EXTENT, b""], b"\x00" * EXTENT, extra=0)
         self.reject("pc_ulaw_to_pcm", [b"\xff" * ((EXTENT // 2) + 1)], EXTENT, CAPACITY_ERROR)
+
+
+def make_wav(data, rate=24000, channels=2):
+    stream = io.BytesIO()
+    with wave.open(stream, "wb") as writer:
+        writer.setnchannels(channels)
+        writer.setsampwidth(2)
+        writer.setframerate(rate)
+        writer.writeframes(data[:len(data) - len(data) % (2 * channels)])
+    return stream.getvalue()
+
+
+def riff(chunks):
+    body = b"WAVE" + b"".join(chunks)
+    return b"RIFF" + struct.pack("<I", len(body)) + body
+
+
+def chunk(name, data):
+    return name + struct.pack("<I", len(data)) + data + (b"\x00" if len(data) % 2 else b"")
+
+
+class WavNativeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.module = load_module("audio/wav")
+
+    def encode(self, data, rate, channels, expected):
+        source = Guarded(data)
+        output = Guarded(capacity=len(expected) + 9)
+        result = self.module.pc_pcm_to_wav(*source.arguments(), *output.arguments(), rate, channels)
+        self.assertEqual(result, len(expected))
+        self.assertEqual(output.bytes(), expected + b"\xcc" * 9)
+        source.check(self, unchanged=True)
+        output.check(self)
+
+    def decode(self, encoded, expected, rate=24000, channels=2, offset=44):
+        source = Guarded(encoded)
+        info = Guarded(capacity=31)
+        output = Guarded(capacity=len(expected) + 17)
+        result = self.module.pc_read_pcm16_wav(*source.arguments(), *info.arguments())
+        self.assertEqual(result, len(expected))
+        wanted = struct.pack("<QQIHH", offset, len(expected), rate, channels, channels * 2)
+        self.assertEqual(info.bytes(), wanted + b"\xcc" * 7)
+        info2 = Guarded(capacity=31)
+        result = self.module.pc_wav_to_pcm(*source.arguments(), *output.arguments(), *info2.arguments())
+        self.assertEqual(result, len(expected))
+        self.assertEqual(output.bytes(), expected + b"\xcc" * 17)
+        self.assertEqual(info2.bytes(), wanted + b"\xcc" * 7)
+        source.check(self, unchanged=True)
+        info.check(self)
+        info2.check(self)
+        output.check(self)
+
+    def reject(self, encoded, expected=None):
+        source = Guarded(encoded)
+        info = Guarded(capacity=32)
+        output = Guarded(capacity=max(100, len(encoded)))
+        result = self.module.pc_read_pcm16_wav(*source.arguments(), *info.arguments())
+        self.assertEqual(result >> 32, 0)
+        self.assertTrue(result & 0x80000000, result)
+        if expected is not None:
+            self.assertEqual(result, expected)
+        self.assertEqual(self.module.pc_wav_to_pcm(*source.arguments(), *output.arguments(),
+                                                   *info.arguments()), result)
+        source.check(self, unchanged=True)
+        info.check(self, unchanged=True)
+        output.check(self, unchanged=True)
+
+    def test_wave_golden_and_trailing_partial_channel_frame(self):
+        original = (FIXTURES / "stereo.wav").read_bytes()
+        data = pcm([1, -2, 3, -4, 5])
+        self.encode(data, 24000, 2, original)
+        self.decode(original, data[:8])
+        for data, channels in ((b"", 1), (b"\x01", 1), (b"\x01\x00\x99", 1),
+                               (pcm([1, -2, 3]), 2), (bytes(range(17)), 3)):
+            expected = make_wav(data, 16000, channels)
+            self.encode(data, 16000, channels, expected)
+            whole = data[:len(data) - len(data) % (channels * 2)]
+            self.decode(expected, whole, 16000, channels)
+
+    def test_python_wave_producer_randomized_formats(self):
+        rng = random.Random(0x57415645)
+        for _ in range(90):
+            rate = rng.choice([1, 8000, 16000, 22050, 44100, 48000, 192000])
+            channels = rng.choice([1, 2, 3, 6, 8, 32])
+            data = rng.randbytes(rng.randrange(1024))
+            expected = make_wav(data, rate, channels)
+            self.encode(data, rate, channels, expected)
+            self.decode(expected, data[:len(data) - len(data) % (channels * 2)], rate, channels)
+
+    def test_unknown_chunks_odd_padding_extensions_and_data_before_format(self):
+        raw = make_wav(pcm([1, -2]), 8000, 1)
+        fmt_data, data = raw[20:36], raw[44:]
+        self.decode(riff([chunk(b"JUNK", b"x"), chunk(b"fmt ", fmt_data),
+                          chunk(b"data", data)]), data, 8000, 1, offset=54)
+        self.decode(riff([chunk(b"data", data), chunk(b"fmt ", fmt_data)]),
+                    data, 8000, 1, offset=20)
+        self.decode(riff([chunk(b"fmt ", fmt_data + b"extension"), chunk(b"data", data)]),
+                    data, 8000, 1, offset=54)
+        self.decode(raw + b"ignored bytes beyond the declared RIFF extent", data, 8000, 1)
+        rng = random.Random(0x43484B53)
+        for _ in range(100):
+            prefix = [chunk(b"JUNK", rng.randbytes(rng.randrange(31))) for _ in range(rng.randrange(5))]
+            suffix = [chunk(b"LIST", rng.randbytes(rng.randrange(31))) for _ in range(rng.randrange(5))]
+            chunks = prefix + [chunk(b"fmt ", fmt_data), chunk(b"data", data)] + suffix
+            self.decode(riff(chunks), data, 8000, 1, offset=44 + sum(map(len, prefix)))
+
+    def test_every_truncated_prefix_and_malformed_chunk_extent(self):
+        original = make_wav(pcm([1, -2]), 8000, 1)
+        for length in range(len(original)):
+            self.reject(original[:length], 0x80000006)
+        for offset, replacement in ((0, b"RF64"), (8, b"AVI "),
+                                    (4, struct.pack("<I", 3)),
+                                    (4, struct.pack("<I", 0xFFFFFFFF)),
+                                    (16, struct.pack("<I", 15)),
+                                    (16, struct.pack("<I", 0xFFFFFFFF)),
+                                    (40, struct.pack("<I", 0xFFFFFFFF))):
+            corrupted = bytearray(original)
+            corrupted[offset:offset + len(replacement)] = replacement
+            self.reject(bytes(corrupted))
+        fmt, data = original[12:36], original[36:]
+        self.reject(riff([fmt, data, b"x"]))
+        self.reject(riff([fmt, data, b"JUNK\x01\x00\x00\x00x"]))
+        self.reject(riff([chunk(b"fmt ", original[20:35]), data]))
+
+    def test_reject_duplicate_missing_and_unsupported_chunks(self):
+        original = make_wav(pcm([1, -2]), 8000, 1)
+        fmt, data = original[12:36], original[36:]
+        for chunks in ([fmt], [data], [], [fmt, fmt, data], [fmt, data, data],
+                       [data, data, fmt], [fmt, data, chunk(b"fmt ", b"")]):
+            self.reject(riff(chunks), 0x80000006)
+        for offset, value in ((20, 3), (20, 0xFFFE), (34, 8), (34, 32), (32, 4)):
+            bad = bytearray(original)
+            struct.pack_into("<H", bad, offset, value)
+            self.reject(bytes(bad), 0x80000006)
+        bad = bytearray(original)
+        struct.pack_into("<I", bad, 28, 16001)
+        self.reject(bytes(bad), 0x80000006)
+
+    def test_reader_format_errors_and_channel_alignment(self):
+        original = make_wav(pcm([1, -2]), 8000, 1)
+        for offset, fmt, value in ((22, "<H", 0), (22, "<H", 32768), (24, "<I", 0)):
+            bad = bytearray(original)
+            struct.pack_into(fmt, bad, offset, value)
+            self.reject(bytes(bad), FORMAT_ERROR)
+        bad = bytearray(original)
+        struct.pack_into("<I", bad, 24, 0xFFFFFFFF)
+        self.reject(bytes(bad), 0x80000005)
+        self.reject(riff([original[12:36], chunk(b"data", b"x")]), FRAME_ERROR)
+        stereo = make_wav(pcm([1, -2]), 24000, 2)
+        self.reject(riff([stereo[12:36], chunk(b"data", b"\x01\x00")]), FRAME_ERROR)
+
+    def test_writer_capacity_format_and_overflow_errors_are_atomic(self):
+        for rate, channels, capacity, status in ((0, 1, 100, FORMAT_ERROR),
+                                                 (8000, 0, 100, FORMAT_ERROR),
+                                                 (8000, 32768, 100, FORMAT_ERROR),
+                                                 (0xFFFFFFFF, 2, 100, 0x80000005),
+                                                 (8000, 1, 47, CAPACITY_ERROR),
+                                                 (8000, 1, 0, CAPACITY_ERROR)):
+            source = Guarded(pcm([1, -2]))
+            output = Guarded(capacity=capacity)
+            self.assertEqual(self.module.pc_pcm_to_wav(*source.arguments(), *output.arguments(),
+                                                       rate, channels), status)
+            source.check(self, unchanged=True)
+            output.check(self, unchanged=True)
+
+    def test_reader_capacity_and_alias_errors_are_atomic(self):
+        source = Guarded(make_wav(pcm([1, -2]), 8000, 1))
+        for info_size, output_size in ((23, 4), (24, 3)):
+            info, output = Guarded(capacity=info_size), Guarded(capacity=output_size)
+            self.assertEqual(self.module.pc_wav_to_pcm(*source.arguments(), *output.arguments(),
+                                                       *info.arguments()), CAPACITY_ERROR)
+            info.check(self, unchanged=True)
+            output.check(self, unchanged=True)
+        info = Guarded(capacity=24)
+        self.assertEqual(self.module.pc_wav_to_pcm(*source.arguments(), info.pointer, 4,
+                                                   *info.arguments()), 4 << 32)
+        self.assertEqual(self.module.pc_read_pcm16_wav(*source.arguments(), source.pointer, 24), 4 << 32)
+        info.check(self, unchanged=True)
+        source.check(self, unchanged=True)
+
+
+def f32_gain_reference(sample, bits):
+    """Independent host IEEE-754 multiplication, rounded to f32 before truncation."""
+    factor = struct.unpack("<f", struct.pack("<I", bits))[0]
+    if not math.isfinite(factor):
+        return -(1 << 31)
+    exact = sample * factor
+    try:
+        rounded = struct.unpack("<f", struct.pack("<f", exact))[0]
+    except OverflowError:
+        rounded = math.copysign(math.inf, exact)
+    return int(max(-32768, min(32767, rounded)))
+
+
+class GainNativeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.module = load_module("audio/gain")
+
+    def test_float32_rounding_occurs_before_truncation(self):
+        # These would each lose one unit if the exact real product were simply
+        # truncated, without the original float32 multiplication's rounding.
+        cases = [(820, 0x41ED12BB, 24300), (9013, 0x3F63EFFB, 8025),
+                 (7315, 0x3F200A14, 4573), (29235, 0x3F1C7D5C, 17871),
+                 (2849, 0x40D956E4, 19350)]
+        for sample, bits, expected in cases:
+            self.assertEqual(self.module.pc_scale_sample_f32_bits(sample, bits), expected)
+            self.assertEqual(self.module.pc_scale_sample_f32_bits(-sample, bits), -expected)
+            self.assertEqual(self.module.pc_scale_sample_f32_bits(sample, bits ^ 0x80000000), -expected)
+
+    def test_every_sample_at_selected_float32_factors(self):
+        samples = list(range(-32768, 32768))
+        data = pcm(samples)
+        for bits in (0, 0x80000000, 1, 0x007FFFFF, 0x00800000,
+                     0x3F000000, 0x3F800000, 0x3DCCCCCD, 0xBF000000,
+                     0xC0000000, 0x3F7FFFFF, 0x3F800001, 0x7F7FFFFF, 0xFF7FFFFF):
+            source, output = Guarded(data), Guarded(capacity=len(data) + 13)
+            self.assertEqual(self.module.pc_scale_audio_f32_bits(*source.arguments(),
+                                                                 *output.arguments(), bits), len(data))
+            expected = pcm(f32_gain_reference(sample, bits) for sample in samples)
+            self.assertEqual(output.bytes(), expected + b"\xcc" * 13, hex(bits))
+            source.check(self, unchanged=True)
+            output.check(self)
+
+    def test_random_float32_patterns_and_pcm_samples(self):
+        rng = random.Random(0x46333247)
+        for _ in range(100000):
+            sample, bits = rng.randrange(-32768, 32768), rng.getrandbits(32)
+            self.assertEqual(self.module.pc_scale_sample_f32_bits(sample, bits),
+                             f32_gain_reference(sample, bits), (sample, hex(bits)))
+
+    def test_exponent_mantissa_sign_boundaries(self):
+        for exponent in range(256):
+            for fraction in (0, 1, 2, 0x3FFFFF, 0x400000, 0x7FFFFE, 0x7FFFFF):
+                for sign in (0, 0x80000000):
+                    bits = sign | (exponent << 23) | fraction
+                    for sample in (-32768, -32767, -3, -1, 0, 1, 3, 32767):
+                        self.assertEqual(self.module.pc_scale_sample_f32_bits(sample, bits),
+                                         f32_gain_reference(sample, bits), (sample, hex(bits)))
+
+    def test_nonfinite_factor_and_invalid_buffers_are_atomic(self):
+        for bits in (0x7F800000, 0xFF800000, 0x7F800001, 0x7FC00000, 0xFFFFFFFF):
+            for data in (b"", b"x", pcm([-32768, 0, 32767])):
+                source, output = Guarded(data), Guarded(capacity=20)
+                self.assertEqual(self.module.pc_scale_audio_f32_bits(*source.arguments(),
+                                                                     *output.arguments(), bits), FORMAT_ERROR)
+                source.check(self, unchanged=True)
+                output.check(self, unchanged=True)
+        for data, capacity, status in ((b"x", 10, FRAME_ERROR), (pcm([1, -2]), 3, CAPACITY_ERROR)):
+            source, output = Guarded(data), Guarded(capacity=capacity)
+            self.assertEqual(self.module.pc_scale_audio_f32_bits(*source.arguments(),
+                                                                 *output.arguments(), 0x3F800000), status)
+            source.check(self, unchanged=True)
+            output.check(self, unchanged=True)
+        self.assertEqual(self.module.pc_scale_audio_f32_bits(None, 0, None, 0, 0x3F800000), 0)
+
+    def test_original_gain_examples(self):
+        values = [-32768, -3, -1, 0, 1, 3, 32767]
+        for bits, expected in ((0x3F000000, [-16384, -1, 0, 0, 0, 1, 16383]),
+                               (0xC0000000, [32767, 6, 2, 0, -2, -6, -32768])):
+            source, output = Guarded(pcm(values)), Guarded(capacity=2 * len(values))
+            self.assertEqual(self.module.pc_scale_audio_f32_bits(*source.arguments(),
+                                                                 *output.arguments(), bits), len(values) * 2)
+            self.assertEqual(output.bytes(), pcm(expected))
+            source.check(self, unchanged=True)
+            output.check(self)
 
 
 if __name__ == "__main__":

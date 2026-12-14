@@ -1,0 +1,172 @@
+hia-asm.v1 hepta.hia.program.v8 pipecat_gain
+fn pc_scale_sample_f32_bits(sample:i16,factor_bits:u32) -> (i32) effects(trap) entry(entry)
+block entry(sample:i16,factor_bits:u32)
+  exponent_shift:u32 = const() {"value":23}
+  exponent_mask:u32 = const() {"value":255}
+  shifted:u32 = int.shr.checked(factor_bits,exponent_shift)
+  exponent:u32 = bit.and(shifted,exponent_mask)
+  finite:bool = compare.ne(exponent,exponent_mask)
+  branch finite product(sample,factor_bits,exponent) invalid()
+block product(p_sample:i16,p_bits:u32,p_exponent:u32)
+  zero32:u32 = const() {"value":0}
+  zeroi:i32 = const() {"value":0}
+  zerou:u64 = const() {"value":0}
+  fraction_mask:u32 = const() {"value":8388607}
+  implicit:u32 = const() {"value":8388608}
+  sign_mask:u32 = const() {"value":2147483648}
+  bias:i32 = const() {"value":150}
+  subnormal_power:i32 = const() {"value":-149}
+  sample32:i32 = int.cast(p_sample) {"mode":"wrap"}
+  sample_negative:bool = compare.lt(sample32,zeroi)
+  sample_abs:i32 = int.sub.wrap(zeroi,sample32)
+  sample_magnitude:i32 = select(sample_negative,sample_abs,sample32)
+  wide_sample:u64 = int.cast(sample_magnitude) {"mode":"wrap"}
+  fraction:u32 = bit.and(p_bits,fraction_mask)
+  normal_significand:u32 = bit.or(fraction,implicit)
+  subnormal:bool = compare.eq(p_exponent,zero32)
+  significand:u32 = select(subnormal,fraction,normal_significand)
+  wide_significand:u64 = int.cast(significand) {"mode":"wrap"}
+  exact:u64 = int.mul.wrap(wide_sample,wide_significand)
+  exponent_i:i32 = int.cast(p_exponent) {"mode":"wrap"}
+  normal_power:i32 = int.sub.wrap(exponent_i,bias)
+  power:i32 = select(subnormal,subnormal_power,normal_power)
+  sign:u32 = bit.and(p_bits,sign_mask)
+  factor_negative:bool = compare.ne(sign,zero32)
+  factor_positive:bool = bool.not(factor_negative)
+  negative:bool = select(sample_negative,factor_positive,factor_negative)
+  empty:bool = compare.eq(exact,zerou)
+  branch empty zero() normalize(exact,exact,zerou,power,negative)
+block normalize(n_exact:u64,n_retained:u64,n_drop:u64,n_power:i32,n_negative:bool)
+  first_excess:u64 = const() {"value":16777216}
+  excess:bool = compare.ge(n_retained,first_excess)
+  branch excess shift(n_exact,n_retained,n_drop,n_power,n_negative) round_dispatch(n_exact,n_retained,n_drop,n_power,n_negative)
+block shift(s_exact:u64,s_retained:u64,s_drop:u64,s_power:i32,s_negative:bool)
+  one:u64 = const() {"value":1}
+  shorter:u64 = int.shr.checked(s_retained,one)
+  next_drop:u64 = int.add.wrap(s_drop,one)
+  jump normalize(s_exact,shorter,next_drop,s_power,s_negative)
+block round_dispatch(d_exact:u64,d_retained:u64,d_drop:u64,d_power:i32,d_negative:bool)
+  zero64:u64 = const() {"value":0}
+  exact_float:bool = compare.eq(d_drop,zero64)
+  branch exact_float scaled(d_retained,d_drop,d_power,d_negative) rounding(d_exact,d_retained,d_drop,d_power,d_negative)
+block rounding(r_exact:u64,r_retained:u64,r_drop:u64,r_power:i32,r_negative:bool)
+  unit:u64 = const() {"value":1}
+  nil:u64 = const() {"value":0}
+  modulus:u64 = int.shl.checked(unit,r_drop)
+  mask:u64 = int.sub.wrap(modulus,unit)
+  discarded:u64 = bit.and(r_exact,mask)
+  half:u64 = int.shr.checked(modulus,unit)
+  odd_bit:u64 = bit.and(r_retained,unit)
+  odd:bool = compare.ne(odd_bit,nil)
+  above_half:bool = compare.gt(discarded,half)
+  at_half:bool = compare.eq(discarded,half)
+  tie_up:bool = bool.and(at_half,odd)
+  round_up:bool = bool.or(above_half,tie_up)
+  increment:u64 = select(round_up,unit,nil)
+  rounded:u64 = int.add.wrap(r_retained,increment)
+  jump scaled(rounded,r_drop,r_power,r_negative)
+block scaled(v_retained:u64,v_drop:u64,v_power:i32,v_negative:bool)
+  dropi:i32 = int.cast(v_drop) {"mode":"wrap"}
+  scale:i32 = int.add.wrap(v_power,dropi)
+  zero_scale:i32 = const() {"value":0}
+  left:bool = compare.ge(scale,zero_scale)
+  branch left left_guard(v_retained,scale,v_negative) right_guard(v_retained,scale,v_negative)
+block left_guard(l_retained:u64,l_scale:i32,l_negative:bool)
+  sixteen:i32 = const() {"value":16}
+  saturated:bool = compare.ge(l_scale,sixteen)
+  branch saturated clip(l_negative) left_shift(l_retained,l_scale,l_negative)
+block left_shift(a_retained:u64,a_scale:i32,a_negative:bool)
+  left_count:u64 = int.cast(a_scale) {"mode":"wrap"}
+  magnitude_left:u64 = int.shl.checked(a_retained,left_count)
+  jump clamp(magnitude_left,a_negative)
+block right_guard(g_retained:u64,g_scale:i32,g_negative:bool)
+  zero_power:i32 = const() {"value":0}
+  right_count:i32 = int.sub.wrap(zero_power,g_scale)
+  sixtyfour:i32 = const() {"value":64}
+  underflow:bool = compare.ge(right_count,sixtyfour)
+  branch underflow zero() right_shift(g_retained,right_count,g_negative)
+block right_shift(b_retained:u64,b_shift:i32,b_negative:bool)
+  count:u64 = int.cast(b_shift) {"mode":"wrap"}
+  magnitude_right:u64 = int.shr.checked(b_retained,count)
+  jump clamp(magnitude_right,b_negative)
+block clamp(c_magnitude:u64,c_negative:bool)
+  positive_limit:u64 = const() {"value":32767}
+  negative_limit:u64 = const() {"value":32768}
+  limit:u64 = select(c_negative,negative_limit,positive_limit)
+  over:bool = compare.gt(c_magnitude,limit)
+  clipped:u64 = select(over,limit,c_magnitude)
+  value:i32 = int.cast(clipped) {"mode":"wrap"}
+  zero_value:i32 = const() {"value":0}
+  negated:i32 = int.sub.wrap(zero_value,value)
+  result:i32 = select(c_negative,negated,value)
+  ret(result)
+block clip(k_negative:bool)
+  minimum:i32 = const() {"value":-32768}
+  maximum:i32 = const() {"value":32767}
+  saturated_sample:i32 = select(k_negative,minimum,maximum)
+  ret(saturated_sample)
+block zero()
+  zero_result:i32 = const() {"value":0}
+  ret(zero_result)
+block invalid()
+  invalid_factor:i32 = const() {"value":-2147483648}
+  ret(invalid_factor)
+end
+
+fn pc_scale_audio_f32_bits(pcm:readbuf,output:mutbuf,factor_bits:u32) -> (u32) effects(read,write,trap) entry(entry)
+block entry(pcm:readbuf,output:mutbuf,factor_bits:u32)
+  shift:u32 = const() {"value":23}
+  mask:u32 = const() {"value":255}
+  shifted:u32 = int.shr.checked(factor_bits,shift)
+  exponent:u32 = bit.and(shifted,mask)
+  finite:bool = compare.ne(exponent,mask)
+  branch finite alignment(pcm,output,factor_bits) invalid_factor()
+block alignment(a_pcm:readbuf,a_output:mutbuf,a_bits:u32)
+  length:usize = buffer.len(a_pcm)
+  two:usize = const() {"value":2}
+  zero:usize = const() {"value":0}
+  remainder:usize = int.rem.checked(length,two)
+  aligned:bool = compare.eq(remainder,zero)
+  branch aligned capacity(a_pcm,a_output,a_bits,length) incomplete()
+block capacity(c_pcm:readbuf,c_output:mutbuf,c_bits:u32,c_length:usize)
+  available:usize = buffer.len(c_output)
+  fits:bool = compare.le(c_length,available)
+  begin:usize = const() {"value":0}
+  branch fits loop(c_pcm,c_output,c_bits,c_length,begin) insufficient()
+block loop(l_pcm:readbuf,l_output:mutbuf,l_bits:u32,l_length:usize,l_at:usize)
+  more:bool = compare.lt(l_at,l_length)
+  branch more body(l_pcm,l_output,l_bits,l_length,l_at) done(l_length)
+block body(b_pcm:readbuf,b_output:mutbuf,b_bits:u32,b_length:usize,b_at:usize)
+  one:usize = const() {"value":1}
+  two_bytes:usize = const() {"value":2}
+  high_at:usize = int.add.wrap(b_at,one)
+  lo:u8 = buffer.load(b_pcm,b_at)
+  hi:u8 = buffer.load(b_pcm,high_at)
+  low:u16 = int.cast(lo) {"mode":"wrap"}
+  high:u16 = int.cast(hi) {"mode":"wrap"}
+  eight:u16 = const() {"value":8}
+  high_shifted:u16 = int.shl.checked(high,eight)
+  word:u16 = bit.or(low,high_shifted)
+  sample:i16 = int.cast(word) {"mode":"wrap"}
+  scaled:i32 = call(sample,b_bits) {"function":"pc_scale_sample_f32_bits"}
+  scaled_word:u16 = int.cast(scaled) {"mode":"wrap"}
+  out_low:u8 = int.cast(scaled_word) {"mode":"wrap"}
+  out_shifted:u16 = int.shr.checked(scaled_word,eight)
+  out_high:u8 = int.cast(out_shifted) {"mode":"wrap"}
+  _ = buffer.store(b_output,b_at,out_low)
+  _ = buffer.store(b_output,high_at,out_high)
+  next:usize = int.add.wrap(b_at,two_bytes)
+  jump loop(b_pcm,b_output,b_bits,b_length,next)
+block done(d_length:usize)
+  result:u32 = int.cast(d_length) {"mode":"wrap"}
+  ret(result)
+block invalid_factor()
+  factor_error:u32 = const() {"value":2147483652}
+  ret(factor_error)
+block incomplete()
+  frame_error:u32 = const() {"value":2147483649}
+  ret(frame_error)
+block insufficient()
+  capacity_error:u32 = const() {"value":2147483650}
+  ret(capacity_error)
+end

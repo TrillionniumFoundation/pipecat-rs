@@ -1,0 +1,94 @@
+hia-asm.v1 hepta.hia.program.v8 pipecat_utf8
+fn pc_utf8_validate(src:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf)
+  v1:usize = buffer.len(src)
+  v2:usize = const() {"value":0}
+  v3:u32 = const() {"value":0}
+  v4:u8 = const() {"value":128}
+  v5:u8 = const() {"value":191}
+  jump loop(src,v1,v2,v3,v4,v5)
+block loop(l_s:readbuf,l_n:usize,l_i:usize,l_need:u32,l_lo:u8,l_hi:u8)
+  v6:bool = compare.lt(l_i,l_n)
+  branch v6 byte(l_s,l_n,l_i,l_need,l_lo,l_hi) done(l_need)
+block byte(s:readbuf,n:usize,i:usize,need:u32,lo:u8,hi:u8)
+  v7:u8 = buffer.load(s,i)
+  v8:usize = const() {"value":1}
+  v9:usize = int.add.wrap(i,v8)
+  v10:u32 = const() {"value":0}
+  v11:bool = compare.ne(need,v10)
+  branch v11 continuation(s,n,v9,need,lo,hi,v7) lead(s,n,v9,v7)
+block continuation(cs:readbuf,cn:usize,ci:usize,cned:u32,clo:u8,chi:u8,cc:u8)
+  v12:bool = compare.ge(cc,clo)
+  v13:bool = compare.le(cc,chi)
+  v14:bool = bool.and(v12,v13)
+  v15:u32 = const() {"value":1}
+  v16:u32 = int.sub.wrap(cned,v15)
+  v17:u8 = const() {"value":128}
+  v18:u8 = const() {"value":191}
+  branch v14 loop(cs,cn,ci,v16,v17,v18) invalid()
+block lead(ls:readbuf,ln:usize,li:usize,lc:u8)
+  v19:u8 = const() {"value":128}
+  v20:bool = compare.lt(lc,v19)
+  branch v20 ascii(ls,ln,li) two(ls,ln,li,lc)
+block ascii(as:readbuf,an:usize,ai:usize)
+  v21:u32 = const() {"value":0}
+  v22:u8 = const() {"value":128}
+  v23:u8 = const() {"value":191}
+  jump loop(as,an,ai,v21,v22,v23)
+block two(ts:readbuf,tn:usize,ti:usize,tc:u8)
+  v24:u8 = const() {"value":194}
+  v25:bool = compare.ge(tc,v24)
+  v26:u8 = const() {"value":223}
+  v27:bool = compare.le(tc,v26)
+  v28:bool = bool.and(v25,v27)
+  v29:u32 = const() {"value":1}
+  v30:u8 = const() {"value":128}
+  v31:u8 = const() {"value":191}
+  branch v28 loop(ts,tn,ti,v29,v30,v31) three(ts,tn,ti,tc)
+block three(vs:readbuf,vn:usize,vi:usize,vc:u8)
+  v32:u8 = const() {"value":224}
+  v33:bool = compare.ge(vc,v32)
+  v34:u8 = const() {"value":239}
+  v35:bool = compare.le(vc,v34)
+  v36:bool = bool.and(v33,v35)
+  v37:u8 = const() {"value":224}
+  v38:bool = compare.eq(vc,v37)
+  v39:u8 = const() {"value":160}
+  v40:u8 = const() {"value":128}
+  v41:u8 = select(v38,v39,v40)
+  v42:u8 = const() {"value":237}
+  v43:bool = compare.eq(vc,v42)
+  v44:u8 = const() {"value":159}
+  v45:u8 = const() {"value":191}
+  v46:u8 = select(v43,v44,v45)
+  v47:u32 = const() {"value":2}
+  branch v36 loop(vs,vn,vi,v47,v41,v46) four(vs,vn,vi,vc)
+block four(fs:readbuf,fnn:usize,fi:usize,fc:u8)
+  v48:u8 = const() {"value":240}
+  v49:bool = compare.ge(fc,v48)
+  v50:u8 = const() {"value":244}
+  v51:bool = compare.le(fc,v50)
+  v52:bool = bool.and(v49,v51)
+  v53:u8 = const() {"value":240}
+  v54:bool = compare.eq(fc,v53)
+  v55:u8 = const() {"value":144}
+  v56:u8 = const() {"value":128}
+  v57:u8 = select(v54,v55,v56)
+  v58:u8 = const() {"value":244}
+  v59:bool = compare.eq(fc,v58)
+  v60:u8 = const() {"value":143}
+  v61:u8 = const() {"value":191}
+  v62:u8 = select(v59,v60,v61)
+  v63:u32 = const() {"value":3}
+  branch v52 loop(fs,fnn,fi,v63,v57,v62) invalid()
+block done(remaining:u32)
+  v64:u32 = const() {"value":0}
+  v65:bool = compare.eq(remaining,v64)
+  branch v65 valid() invalid()
+block valid()
+  v66:u32 = const() {"value":0}
+  ret(v66)
+block invalid()
+  v67:u32 = const() {"value":2147483649}
+  ret(v67)
+end
