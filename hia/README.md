@@ -36,7 +36,8 @@ Tests compile sources and execute the emitted libraries.
 - [`core/`](core/README.md): all 179 frame classifications, synchronous queue,
   interruption epochs, health state and ordered turn-stop policy components.
 - [`turns/`](turns/README.md): default turn-controller deadlines and lifecycle,
-  with a separate ordered [start-strategy profile](turns/START.md).
+  with a separate ordered [start-strategy profile](turns/START.md) and
+  [WakePhrase gate](turns/WAKE.md) with exact pinned Unicode and regex-size admission.
 - [`text/`](text/README.md): fragment and complete markup handling, original
   text-run grouping and Unicode scalar cursor operations.
 

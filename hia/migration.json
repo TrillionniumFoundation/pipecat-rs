@@ -46,7 +46,10 @@
     "pipecat-turns": [
       "core/turn_stop",
       "turns/controller",
-      "turns/start"
+      "turns/start",
+      "turns/wake",
+      "turns/wake_support",
+      "turns/wake_unicode"
     ],
     "pipecat-text": [
       "text/markup"
@@ -827,7 +830,10 @@
       "native_modules": [
         "core/turn_stop",
         "turns/controller",
-        "turns/start"
+        "turns/start",
+        "turns/wake",
+        "turns/wake_support",
+        "turns/wake_unicode"
       ],
       "whole_crate_replaced": false
     },

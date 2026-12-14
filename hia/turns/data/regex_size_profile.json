@@ -1,0 +1,74 @@
+{
+  "schema": "pipecat.hia.regex_size_profile.v1",
+  "pointer_bits": 64,
+  "versions": {
+    "regex": "1.13.1",
+    "regex-automata": "0.4.18",
+    "regex-syntax": "0.8.11"
+  },
+  "builder_state_bytes": 32,
+  "transition_bytes": 8,
+  "state_id_bytes": 4,
+  "forward_base": 160,
+  "reverse_base": 176,
+  "forward_gap": 464,
+  "reverse_gap": 720,
+  "limit": 65536,
+  "sources": [
+    {
+      "crate": "regex-automata",
+      "commit": "e6ad938198e68339a593f85d228f2d44cb54718f",
+      "path": "regex-automata/src/nfa/thompson/compiler.rs",
+      "git_blob": "96a39ac4ebac08db7c50d44a7fdaf18ca0f825ce",
+      "sha256": "cc1fbc44f0106049f6c0020ee8beb879415bc2951bb53c9efdf76c8b6c2af816"
+    },
+    {
+      "crate": "regex-automata",
+      "commit": "e6ad938198e68339a593f85d228f2d44cb54718f",
+      "path": "regex-automata/src/nfa/thompson/builder.rs",
+      "git_blob": "6b69e8784ded8af14e1cae08f17bb331d5c2e269",
+      "sha256": "7adf6aba69171f6acd47fea0fec85ba589154fead83f2042a1c6fe9486aa4dbd"
+    },
+    {
+      "crate": "regex-automata",
+      "commit": "e6ad938198e68339a593f85d228f2d44cb54718f",
+      "path": "regex-automata/src/meta/strategy.rs",
+      "git_blob": "c1214430395f703952edec664c852ac86ef37215",
+      "sha256": "ae5f22a6435c0e0d99f22a506e578fc95275e98fd0f7fe424ee6474730a09a5f"
+    },
+    {
+      "crate": "regex-automata",
+      "commit": "e6ad938198e68339a593f85d228f2d44cb54718f",
+      "path": "regex-automata/src/meta/regex.rs",
+      "git_blob": "453b2afc0ab266996d759f392ffbc98562dbad81",
+      "sha256": "da85acff388ff352f4ddc2ce282c9b63c5581f25f3aa2ca9af6ee43811f9d864"
+    },
+    {
+      "crate": "regex-syntax",
+      "commit": "140167995737fa11dfe11b8af8b9aa143b790b4e",
+      "path": "regex-syntax/src/utf8.rs",
+      "git_blob": "537035ed1d99b3f50c01078b885c25cacfb61ae7",
+      "sha256": "193f280f3b48116ed6ca8b5fe80b9d6401b6e733dfa138caf64ec1b017b6f175"
+    },
+    {
+      "crate": "regex",
+      "commit": "2b527599eb9eea0dcc288c704584f242f26a5c61",
+      "path": "src/builders.rs",
+      "git_blob": "3bb08de8bfe5e57586f98717867667196a35d2de",
+      "sha256": "d08f5867d8b994395546e318860d05e00cd70347223505b43d578b8d1477fe8f"
+    },
+    {
+      "crate": "regex-automata",
+      "commit": "e6ad938198e68339a593f85d228f2d44cb54718f",
+      "path": "regex-automata/src/nfa/thompson/map.rs",
+      "git_blob": "7f074a353b93dafdc78437effc2a5969b7d4968e",
+      "sha256": "fcd17ce7359b5179ef2e809fc9152dfa0b6c61d3d849d8c502497e1d0d8b0fa9"
+    }
+  ],
+  "reverse_suffix_cache_capacity": 1000,
+  "fnv_prime": 1099511628211,
+  "fnv_initial": 14695981039346656037,
+  "first_class_state": 3,
+  "exclusive_class_state_bound": 2048,
+  "reverse_gap_states": 21
+}

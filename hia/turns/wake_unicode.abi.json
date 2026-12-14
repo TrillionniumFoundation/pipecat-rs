@@ -1,0 +1,14 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "borrowed_exports": [],
+  "expected_exports": [
+    "pc_wake_word_page",
+    "pc_wake_word_char",
+    "pc_wake_simple_fold",
+    "pc_wake_literal_cost",
+    "pc_wake_cache_profile",
+    "pc_wake_cache_bitmap",
+    "pc_wake_cache_extra",
+    "pc_wake_gap_extra"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "turns/wake_support",
+    "turns/wake_unicode",
+    "protocol/utf8"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_wake_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_wake_process",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_wake_advance",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_wake_notify_started",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_wake_notify_stopped",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_wake_reset",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_wake_deadline",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_wake_phrase",
+      "max_extent": 1048576
+    }
+  ]
+}

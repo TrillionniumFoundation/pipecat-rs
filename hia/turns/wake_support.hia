@@ -1,0 +1,283 @@
+hia-asm.v1 hepta.hia.program.v8 pipecat_wake_support
+
+fn pc_wake_support_start_decode(text:readbuf,at:usize) -> (u64,usize) effects(read,trap) entry(entry)
+block entry(text:readbuf,at:usize)
+  raw:u8 = buffer.load(text,at)
+  byte:u64 = int.cast(raw) {"mode":"wrap"}
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(at,one)
+  ascii_limit:u64 = const() {"value":128}
+  ascii:bool = compare.lt(byte,ascii_limit)
+  branch ascii done(byte,next) multibyte(text,next,byte)
+block multibyte(multibyte__text:readbuf,multibyte__at:usize,multibyte__byte:u64)
+  multibyte__two_limit:u64 = const() {"value":224}
+  multibyte__two:bool = compare.lt(multibyte__byte,multibyte__two_limit)
+  branch multibyte__two setup(multibyte__text,multibyte__at,multibyte__byte) three(multibyte__text,multibyte__at,multibyte__byte)
+block setup(setup__text:readbuf,setup__at:usize,setup__byte:u64)
+  setup__mask:u64 = const() {"value":31}
+  setup__cp:u64 = bit.and(setup__byte,setup__mask)
+  setup__remaining:u64 = const() {"value":1}
+  jump continuation(setup__text,setup__at,setup__cp,setup__remaining)
+block three(three__text:readbuf,three__at:usize,three__byte:u64)
+  three__three_limit:u64 = const() {"value":240}
+  three__is_three:bool = compare.lt(three__byte,three__three_limit)
+  three__three_mask:u64 = const() {"value":15}
+  three__four_mask:u64 = const() {"value":7}
+  three__mask:u64 = select(three__is_three,three__three_mask,three__four_mask)
+  three__cp:u64 = bit.and(three__byte,three__mask)
+  three__two:u64 = const() {"value":2}
+  three__three:u64 = const() {"value":3}
+  three__remaining:u64 = select(three__is_three,three__two,three__three)
+  jump continuation(three__text,three__at,three__cp,three__remaining)
+block continuation(continuation__text:readbuf,continuation__at:usize,continuation__cp:u64,continuation__remaining:u64)
+  continuation__raw:u8 = buffer.load(continuation__text,continuation__at)
+  continuation__byte:u64 = int.cast(continuation__raw) {"mode":"wrap"}
+  continuation__mask:u64 = const() {"value":63}
+  continuation__shift:u64 = const() {"value":6}
+  continuation__high:u64 = int.shl.checked(continuation__cp,continuation__shift)
+  continuation__low:u64 = bit.and(continuation__byte,continuation__mask)
+  continuation__value:u64 = bit.or(continuation__high,continuation__low)
+  continuation__one:usize = const() {"value":1}
+  continuation__next:usize = int.add.wrap(continuation__at,continuation__one)
+  continuation__decrease:u64 = const() {"value":1}
+  continuation__left:u64 = int.sub.wrap(continuation__remaining,continuation__decrease)
+  continuation__zero:u64 = const() {"value":0}
+  continuation__complete:bool = compare.eq(continuation__left,continuation__zero)
+  branch continuation__complete done(continuation__value,continuation__next) continuation(continuation__text,continuation__next,continuation__value,continuation__left)
+block done(done__cp:u64,done__next:usize)
+  ret(done__cp,done__next)
+end
+
+fn pc_wake_support_start_whitespace(cp:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(cp:u64)
+  unicode:bool = call(cp) {"function":"pc_wake_support_turn_whitespace"}
+  low:u64 = const() {"value":28}
+  high:u64 = const() {"value":31}
+  after:bool = compare.ge(cp,low)
+  before:bool = compare.le(cp,high)
+  control:bool = bool.and(after,before)
+  result:bool = bool.or(unicode,control)
+  ret(result)
+end
+
+fn pc_wake_support_turn_config_read(state:readbuf,offset:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(state:readbuf,offset:usize)
+  add0:usize = const() {"value":0}
+  at0:usize = int.add.wrap(offset,add0)
+  byte0:u8 = buffer.load(state,at0)
+  wide0:u64 = int.cast(byte0) {"mode":"wrap"}
+  add1:usize = const() {"value":1}
+  at1:usize = int.add.wrap(offset,add1)
+  byte1:u8 = buffer.load(state,at1)
+  wide1:u64 = int.cast(byte1) {"mode":"wrap"}
+  shift1:u64 = const() {"value":8}
+  high1:u64 = int.shl.checked(wide1,shift1)
+  value1:u64 = bit.or(wide0,high1)
+  add2:usize = const() {"value":2}
+  at2:usize = int.add.wrap(offset,add2)
+  byte2:u8 = buffer.load(state,at2)
+  wide2:u64 = int.cast(byte2) {"mode":"wrap"}
+  shift2:u64 = const() {"value":16}
+  high2:u64 = int.shl.checked(wide2,shift2)
+  value2:u64 = bit.or(value1,high2)
+  add3:usize = const() {"value":3}
+  at3:usize = int.add.wrap(offset,add3)
+  byte3:u8 = buffer.load(state,at3)
+  wide3:u64 = int.cast(byte3) {"mode":"wrap"}
+  shift3:u64 = const() {"value":24}
+  high3:u64 = int.shl.checked(wide3,shift3)
+  value3:u64 = bit.or(value2,high3)
+  add4:usize = const() {"value":4}
+  at4:usize = int.add.wrap(offset,add4)
+  byte4:u8 = buffer.load(state,at4)
+  wide4:u64 = int.cast(byte4) {"mode":"wrap"}
+  shift4:u64 = const() {"value":32}
+  high4:u64 = int.shl.checked(wide4,shift4)
+  value4:u64 = bit.or(value3,high4)
+  add5:usize = const() {"value":5}
+  at5:usize = int.add.wrap(offset,add5)
+  byte5:u8 = buffer.load(state,at5)
+  wide5:u64 = int.cast(byte5) {"mode":"wrap"}
+  shift5:u64 = const() {"value":40}
+  high5:u64 = int.shl.checked(wide5,shift5)
+  value5:u64 = bit.or(value4,high5)
+  add6:usize = const() {"value":6}
+  at6:usize = int.add.wrap(offset,add6)
+  byte6:u8 = buffer.load(state,at6)
+  wide6:u64 = int.cast(byte6) {"mode":"wrap"}
+  shift6:u64 = const() {"value":48}
+  high6:u64 = int.shl.checked(wide6,shift6)
+  value6:u64 = bit.or(value5,high6)
+  add7:usize = const() {"value":7}
+  at7:usize = int.add.wrap(offset,add7)
+  byte7:u8 = buffer.load(state,at7)
+  wide7:u64 = int.cast(byte7) {"mode":"wrap"}
+  shift7:u64 = const() {"value":56}
+  high7:u64 = int.shl.checked(wide7,shift7)
+  value7:u64 = bit.or(value6,high7)
+  ret(value7)
+end
+
+fn pc_wake_support_turn_read(state:mutbuf,offset:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(state:mutbuf,offset:usize)
+  add0:usize = const() {"value":0}
+  at0:usize = int.add.wrap(offset,add0)
+  byte0:u8 = buffer.load(state,at0)
+  wide0:u64 = int.cast(byte0) {"mode":"wrap"}
+  add1:usize = const() {"value":1}
+  at1:usize = int.add.wrap(offset,add1)
+  byte1:u8 = buffer.load(state,at1)
+  wide1:u64 = int.cast(byte1) {"mode":"wrap"}
+  shift1:u64 = const() {"value":8}
+  high1:u64 = int.shl.checked(wide1,shift1)
+  value1:u64 = bit.or(wide0,high1)
+  add2:usize = const() {"value":2}
+  at2:usize = int.add.wrap(offset,add2)
+  byte2:u8 = buffer.load(state,at2)
+  wide2:u64 = int.cast(byte2) {"mode":"wrap"}
+  shift2:u64 = const() {"value":16}
+  high2:u64 = int.shl.checked(wide2,shift2)
+  value2:u64 = bit.or(value1,high2)
+  add3:usize = const() {"value":3}
+  at3:usize = int.add.wrap(offset,add3)
+  byte3:u8 = buffer.load(state,at3)
+  wide3:u64 = int.cast(byte3) {"mode":"wrap"}
+  shift3:u64 = const() {"value":24}
+  high3:u64 = int.shl.checked(wide3,shift3)
+  value3:u64 = bit.or(value2,high3)
+  add4:usize = const() {"value":4}
+  at4:usize = int.add.wrap(offset,add4)
+  byte4:u8 = buffer.load(state,at4)
+  wide4:u64 = int.cast(byte4) {"mode":"wrap"}
+  shift4:u64 = const() {"value":32}
+  high4:u64 = int.shl.checked(wide4,shift4)
+  value4:u64 = bit.or(value3,high4)
+  add5:usize = const() {"value":5}
+  at5:usize = int.add.wrap(offset,add5)
+  byte5:u8 = buffer.load(state,at5)
+  wide5:u64 = int.cast(byte5) {"mode":"wrap"}
+  shift5:u64 = const() {"value":40}
+  high5:u64 = int.shl.checked(wide5,shift5)
+  value5:u64 = bit.or(value4,high5)
+  add6:usize = const() {"value":6}
+  at6:usize = int.add.wrap(offset,add6)
+  byte6:u8 = buffer.load(state,at6)
+  wide6:u64 = int.cast(byte6) {"mode":"wrap"}
+  shift6:u64 = const() {"value":48}
+  high6:u64 = int.shl.checked(wide6,shift6)
+  value6:u64 = bit.or(value5,high6)
+  add7:usize = const() {"value":7}
+  at7:usize = int.add.wrap(offset,add7)
+  byte7:u8 = buffer.load(state,at7)
+  wide7:u64 = int.cast(byte7) {"mode":"wrap"}
+  shift7:u64 = const() {"value":56}
+  high7:u64 = int.shl.checked(wide7,shift7)
+  value7:u64 = bit.or(value6,high7)
+  ret(value7)
+end
+
+fn pc_wake_support_turn_saturating_add(first:u64,second:u64) -> (u64) effects(trap) entry(entry)
+block entry(first:u64,second:u64)
+  sum:u64 = int.add.wrap(first,second)
+  overflow:bool = compare.lt(sum,first)
+  maximum:u64 = const() {"value":18446744073709551615}
+  result:u64 = select(overflow,maximum,sum)
+  ret(result)
+end
+
+fn pc_wake_support_turn_whitespace(v0:u64) -> (bool) effects(read,write,trap) entry(b0)
+block b0(v0:u64)
+  v1:u64 = const() {"value":9}
+  v2:bool = compare.ge(v0,v1)
+  v3:u64 = const() {"value":13}
+  v4:bool = compare.le(v0,v3)
+  v5:bool = bool.and(v2,v4)
+  v6:u64 = const() {"value":32}
+  v7:bool = compare.eq(v0,v6)
+  v8:u64 = const() {"value":133}
+  v9:bool = compare.eq(v0,v8)
+  v10:u64 = const() {"value":160}
+  v11:bool = compare.eq(v0,v10)
+  v12:u64 = const() {"value":5760}
+  v13:bool = compare.eq(v0,v12)
+  v14:u64 = const() {"value":8192}
+  v15:bool = compare.ge(v0,v14)
+  v16:u64 = const() {"value":8202}
+  v17:bool = compare.le(v0,v16)
+  v18:bool = bool.and(v15,v17)
+  v19:u64 = const() {"value":8232}
+  v20:bool = compare.eq(v0,v19)
+  v21:u64 = const() {"value":8233}
+  v22:bool = compare.eq(v0,v21)
+  v23:u64 = const() {"value":8239}
+  v24:bool = compare.eq(v0,v23)
+  v25:u64 = const() {"value":8287}
+  v26:bool = compare.eq(v0,v25)
+  v27:u64 = const() {"value":12288}
+  v28:bool = compare.eq(v0,v27)
+  v29:bool = bool.or(v5,v7)
+  v30:bool = bool.or(v29,v9)
+  v31:bool = bool.or(v30,v11)
+  v32:bool = bool.or(v31,v13)
+  v33:bool = bool.or(v32,v18)
+  v34:bool = bool.or(v33,v20)
+  v35:bool = bool.or(v34,v22)
+  v36:bool = bool.or(v35,v24)
+  v37:bool = bool.or(v36,v26)
+  v38:bool = bool.or(v37,v28)
+  ret(v38)
+end
+
+fn pc_wake_support_turn_write(state:mutbuf,offset:usize,value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(state:mutbuf,offset:usize,value:u64)
+  add0:usize = const() {"value":0}
+  at0:usize = int.add.wrap(offset,add0)
+  shift0:u64 = const() {"value":0}
+  high0:u64 = int.shr.checked(value,shift0)
+  byte0:u8 = int.cast(high0) {"mode":"wrap"}
+  _ = buffer.store(state,at0,byte0)
+  add1:usize = const() {"value":1}
+  at1:usize = int.add.wrap(offset,add1)
+  shift1:u64 = const() {"value":8}
+  high1:u64 = int.shr.checked(value,shift1)
+  byte1:u8 = int.cast(high1) {"mode":"wrap"}
+  _ = buffer.store(state,at1,byte1)
+  add2:usize = const() {"value":2}
+  at2:usize = int.add.wrap(offset,add2)
+  shift2:u64 = const() {"value":16}
+  high2:u64 = int.shr.checked(value,shift2)
+  byte2:u8 = int.cast(high2) {"mode":"wrap"}
+  _ = buffer.store(state,at2,byte2)
+  add3:usize = const() {"value":3}
+  at3:usize = int.add.wrap(offset,add3)
+  shift3:u64 = const() {"value":24}
+  high3:u64 = int.shr.checked(value,shift3)
+  byte3:u8 = int.cast(high3) {"mode":"wrap"}
+  _ = buffer.store(state,at3,byte3)
+  add4:usize = const() {"value":4}
+  at4:usize = int.add.wrap(offset,add4)
+  shift4:u64 = const() {"value":32}
+  high4:u64 = int.shr.checked(value,shift4)
+  byte4:u8 = int.cast(high4) {"mode":"wrap"}
+  _ = buffer.store(state,at4,byte4)
+  add5:usize = const() {"value":5}
+  at5:usize = int.add.wrap(offset,add5)
+  shift5:u64 = const() {"value":40}
+  high5:u64 = int.shr.checked(value,shift5)
+  byte5:u8 = int.cast(high5) {"mode":"wrap"}
+  _ = buffer.store(state,at5,byte5)
+  add6:usize = const() {"value":6}
+  at6:usize = int.add.wrap(offset,add6)
+  shift6:u64 = const() {"value":48}
+  high6:u64 = int.shr.checked(value,shift6)
+  byte6:u8 = int.cast(high6) {"mode":"wrap"}
+  _ = buffer.store(state,at6,byte6)
+  add7:usize = const() {"value":7}
+  at7:usize = int.add.wrap(offset,add7)
+  shift7:u64 = const() {"value":56}
+  high7:u64 = int.shr.checked(value,shift7)
+  byte7:u8 = int.cast(high7) {"mode":"wrap"}
+  _ = buffer.store(state,at7,byte7)
+  result:u32 = const() {"value":0}
+  ret(result)
+end
