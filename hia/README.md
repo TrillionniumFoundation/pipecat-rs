@@ -36,6 +36,9 @@ Tests compile sources and execute the emitted libraries.
   [phase-cached sinc](docs/sinc_cached.md) and
   [cached resource loading](docs/dtmf_assets_cached.md) retain direct-HIA bytes
   while reducing repeated filter-weight calculation.
+  [Cached streaming process and flush](docs/sinc_cached_stream.md) preserve the
+  existing decoder, state, backpressure and reset contracts; measured service
+  times leave explicit real-time performance gaps.
 - `protocol/`: Base64, UTF-8, protobuf wire traversal, JSON tokenization and
   [default-serde numeric admission](docs/json_value.md), plus all five borrowed
   Frame [encoders](docs/frame_encode.md) and [decoders](docs/frame_decode.md),

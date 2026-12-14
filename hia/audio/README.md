@@ -123,10 +123,17 @@ explicitly qualified numeric implementations, rather than assumed float codegen.
 ## Native phase caches
 
 The [complete-buffer cached resampler](../docs/sinc_cached.md) and
-[cached DTMF resource loader](../docs/dtmf_assets_cached.md) rebuild their
-phase tables inside HIA on each call. Original ordered floating operations
-and sample bytes are preserved; short caches fall back to native direct
-calculation. The observed 16 kHz resource median improves from 6.010799 to
-0.171935 seconds, and 48 kHz from 18.341015 to 0.509235 seconds for 0.5 seconds
-of source audio. These host-specific measurements do not close streaming or
-all-profile real-time acceptance.
+[cached DTMF resource loader](../docs/dtmf_assets_cached.md) rebuild phase tables
+inside HIA. The exact PCM16 multiplication specialization preserves all output
+bits; its separately paired full-resource measurements add about 1.04–1.05x
+speedup over the initial cache implementation. Current fixed-resource medians
+are 0.149787 seconds at 16 kHz and 0.451601 seconds at 48 kHz for 0.5 seconds
+of mono input on the recorded host. The linked reports retain both baselines.
+
+[Cached streaming process/flush](../docs/sinc_cached_stream.md) preserve the
+original ring state, byte fragmentation, backpressure, flush recovery and reset.
+Each applicable call rebuilds its native phase bank. A short or oversized bank
+falls back to the original direct path without changing cache bytes. Complete
+state/work/PCM comparisons pass; measured small-chunk service times still leave
+real-time gaps, including 48.159 ms median for 20 ms mono 8-to-48 kHz chunks.
+These observations do not establish all-profile or end-to-end audio acceptance.

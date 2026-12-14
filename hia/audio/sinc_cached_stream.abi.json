@@ -1,0 +1,17 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "audio/sinc_cached",
+    "numeric/float64_pcm16"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_sinc_cached_stream_process",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_sinc_cached_stream_flush",
+      "max_extent": 1048576
+    }
+  ]
+}
