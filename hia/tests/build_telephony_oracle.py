@@ -8,7 +8,7 @@ import subprocess
 import tomllib
 
 
-def build(destination, cargo='cargo', rustc=None):
+def build(destination, cargo='cargo', rustc=None, *, bridge=None):
     destination=Path(destination).resolve()
     destination.mkdir(parents=True,exist_ok=False)
     (destination/'src').mkdir()
@@ -22,6 +22,8 @@ def build(destination, cargo='cargo', rustc=None):
         'lock':'rust/Cargo.lock',
         'bridge':'hia/tests/telephony_session_oracle.rs',
     }.items()}
+    if bridge is not None:
+        paths['bridge'] = Path(bridge).resolve()
     inputs={name:path.read_bytes() for name,path in paths.items()}
     protocol=inputs['protocol'].decode()
     dtmf=protocol[protocol.index('#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]'):

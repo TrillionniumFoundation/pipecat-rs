@@ -34,7 +34,8 @@ Tests compile sources and execute the emitted libraries.
   [RTVI version negotiation](docs/rtvi_version.md) and typed
   [RTVI envelope parsing](docs/rtvi_envelope.md), all twelve
   [RTVI client command schemas](docs/rtvi_client.md), plus
-  [telephony session state and sequencing](docs/telephony_session.md).
+  [telephony session state and sequencing](docs/telephony_session.md) and
+  provider-specific [clear/mark encoding](docs/telephony_control.md).
 - [`core/`](core/README.md): all 179 frame classifications, synchronous queue,
   interruption epochs, health state and ordered turn-stop policy components.
 - [`turns/`](turns/README.md): default turn-controller deadlines and lifecycle,

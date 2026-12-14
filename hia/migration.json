@@ -43,7 +43,8 @@
       "protocol/rtvi_version",
       "protocol/rtvi_envelope",
       "protocol/telephony_session",
-      "protocol/rtvi_client"
+      "protocol/rtvi_client",
+      "protocol/telephony_control"
     ],
     "pipecat-turns": [
       "core/turn_stop",
@@ -605,7 +606,8 @@
         "protocol/rtvi_version",
         "protocol/rtvi_envelope",
         "protocol/telephony_session",
-        "protocol/rtvi_client"
+        "protocol/rtvi_client",
+        "protocol/telephony_control"
       ],
       "whole_crate_replaced": false
     },
