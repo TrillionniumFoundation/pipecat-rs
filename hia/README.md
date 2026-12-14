@@ -38,7 +38,8 @@ Tests compile sources and execute the emitted libraries.
   [RTVI client command schemas](docs/rtvi_client.md), plus
   [telephony session state and sequencing](docs/telephony_session.md) and
   provider-specific [clear/mark](docs/telephony_control.md) and
-  [audio encoding](docs/telephony_audio.md).
+  [audio encoding](docs/telephony_audio.md), plus all five providers'
+  [borrowed incoming event schemas](docs/telephony_parse.md).
 - [`core/`](core/README.md): all 179 frame classifications, synchronous queue,
   interruption epochs, health state and ordered turn-stop policy components,
   plus [composition membership](docs/pipeline_lifecycle.md) and the

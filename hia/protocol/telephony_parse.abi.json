@@ -1,0 +1,14 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/telephony_control",
+    "protocol/json_access",
+    "protocol/base64"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_telephony_parse",
+      "max_extent": 1048576
+    }
+  ]
+}

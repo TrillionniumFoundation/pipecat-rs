@@ -47,7 +47,8 @@
       "protocol/telephony_session",
       "protocol/rtvi_client",
       "protocol/telephony_control",
-      "protocol/telephony_audio"
+      "protocol/telephony_audio",
+      "protocol/telephony_parse"
     ],
     "pipecat-turns": [
       "core/turn_stop",
@@ -614,7 +615,8 @@
         "protocol/telephony_session",
         "protocol/rtvi_client",
         "protocol/telephony_control",
-        "protocol/telephony_audio"
+        "protocol/telephony_audio",
+        "protocol/telephony_parse"
       ],
       "whole_crate_replaced": false
     },
