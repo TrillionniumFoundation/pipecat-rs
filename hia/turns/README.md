@@ -22,6 +22,11 @@ five ordered start kinds with the original default stop controller, including
 Wake gates, phase ordering, independent proposal resolvers and lifecycle. This
 file continues to document the unchanged default-only module.
 
+The separate [custom start/stop controller](CONTROLLER_CUSTOM.md) combines all
+five start kinds and all four stop kinds, with native deferred request
+allocation and correlated completion admission. Its explicit Some/Some profile
+does not imply runtime strategy replacement or external inference execution.
+
 ## Calling convention
 
 Every `readbuf` or `mutbuf` argument lowers to a pointer followed by a `u64`

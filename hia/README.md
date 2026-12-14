@@ -50,7 +50,8 @@ Tests compile sources and execute the emitted libraries.
   with a separate ordered [start-strategy profile](turns/START.md) and
   [WakePhrase gate](turns/WAKE.md) with exact pinned Unicode and regex-size admission,
   plus the [complete five-kind ordered start profile](turns/FULL_START.md) and
-  its [controller/default-stop composition](turns/CONTROLLER_START.md).
+  its [controller/default-stop composition](turns/CONTROLLER_START.md), plus
+  the [complete custom start/stop controller](turns/CONTROLLER_CUSTOM.md).
 - `runtime/`: an executed [read/write/readiness effect owner](docs/effect_runtime.md)
   with actual short-write, backpressure, cancellation, clock and retirement cases,
   plus a [native immutable payload arena](docs/payload_arena.md) with references

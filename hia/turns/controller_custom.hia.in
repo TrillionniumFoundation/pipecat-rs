@@ -1,0 +1,1101 @@
+fn pc_cc_flag(state:mutbuf,mask:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,mask:u64)
+  at:u64 = const() {"value":7}
+  zero:u64 = const() {"value":0}
+  flags:u64 = call(state,at) {"function":"ts_load64"}
+  raw:u64 = bit.and(flags,mask)
+  present:bool = compare.ne(raw,zero)
+  ret(present)
+end
+
+fn pc_cc_stop_resolves(stops:mutbuf) -> (bool) effects(read,write,trap) entry(entry)
+block entry(stops:mutbuf)
+  at:u64 = const() {"value":7}
+  one:u64 = const() {"value":1}
+  flags:u64 = call(stops,at) {"function":"ts_load64"}
+  raw:u64 = bit.and(flags,one)
+  yes:bool = compare.eq(raw,one)
+  ret(yes)
+end
+
+fn pc_cc_counter_valid(counter:mutbuf) -> (bool) effects(read,write,trap) entry(entry)
+block entry(counter:mutbuf)
+  size:usize = buffer.len(counter)
+  minimum:usize = const() {"value":16}
+  enough:bool = compare.ge(size,minimum)
+  branch enough header(counter) invalid()
+block header(counter:mutbuf)
+  at:u64 = const() {"value":0}
+  expected:u64 = const() {"value":3544422264915183944}
+  magic:u64 = call(counter,at) {"function":"ts_load64"}
+  valid:bool = compare.eq(magic,expected)
+  ret(valid)
+block invalid()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn pc_cc_counter_init(counter:mutbuf,next:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(counter:mutbuf,next:u64)
+  size:usize = buffer.len(counter)
+  minimum:usize = const() {"value":16}
+  enough:bool = compare.ge(size,minimum)
+  branch enough init(counter,next) capacity()
+block init(counter:mutbuf,next:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  magic:u64 = const() {"value":3544422264915183944}
+  _ = call(counter,zero,magic) {"function":"ts_store64"}
+  result:u32 = call(counter,one,next) {"function":"ts_store64"}
+  ret(result)
+block capacity()
+  error:u32 = const() {"value":2147483651}
+  ret(error)
+end
+
+fn pc_cc_counter_value(counter:mutbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(counter:mutbuf,output:mutbuf)
+  valid:bool = call(counter) {"function":"pc_cc_counter_valid"}
+  branch valid capacity(counter,output) invalid()
+block capacity(counter:mutbuf,output:mutbuf)
+  size:usize = buffer.len(output)
+  minimum:usize = const() {"value":8}
+  enough:bool = compare.ge(size,minimum)
+  branch enough query(counter,output) insufficient()
+block query(counter:mutbuf,output:mutbuf)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  next:u64 = call(counter,one) {"function":"ts_load64"}
+  result:u32 = call(output,zero,next) {"function":"ts_store64"}
+  ret(result)
+block invalid()
+  error:u32 = const() {"value":2147483649}
+  ret(error)
+block insufficient()
+  error:u32 = const() {"value":2147483651}
+  ret(error)
+end
+
+fn pc_cc_valid(state:mutbuf,starts:mutbuf,stops:mutbuf) -> (bool) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,starts:mutbuf,stops:mutbuf)
+  size:usize = buffer.len(state)
+  minimum:usize = const() {"value":144}
+  enough:bool = compare.ge(size,minimum)
+  branch enough children(state,starts,stops) invalid()
+block children(state:mutbuf,starts:mutbuf,stops:mutbuf)
+  parent:bool = call(state,starts) {"function":"pc_cs_valid"}
+  child:bool = call(stops) {"function":"ts_state_valid"}
+  valid:bool = bool.and(parent,child)
+  branch valid extension(state,stops) invalid()
+block extension(state:mutbuf,stops:mutbuf)
+  fourteen:u64 = const() {"value":14}
+  fifteen:u64 = const() {"value":15}
+  seventeen:u64 = const() {"value":17}
+  expected:u64 = const() {"value":3626044574775986504}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  magic:u64 = call(state,fourteen) {"function":"ts_load64"}
+  pending:u64 = call(state,fifteen) {"function":"ts_load64"}
+  reserved:u64 = call(state,seventeen) {"function":"ts_load64"}
+  a:bool = compare.eq(magic,expected)
+  b:bool = compare.le(pending,one)
+  c:bool = compare.eq(reserved,zero)
+  ab:bool = bool.and(a,b)
+  valid:bool = bool.and(ab,c)
+  branch valid coherent(state,stops,pending) invalid()
+block coherent(state:mutbuf,stops:mutbuf,pending:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  five:u64 = const() {"value":5}
+  six:u64 = const() {"value":6}
+  eight:u64 = const() {"value":8}
+  active:bool = call(state,one) {"function":"pc_cc_flag"}
+  speaking:bool = call(state,eight) {"function":"pc_cc_flag"}
+  active64:u64 = select(active,one,zero)
+  speaking64:u64 = select(speaking,one,zero)
+  child_active:u64 = call(stops,two) {"function":"ts_load64"}
+  child_speaking:u64 = call(stops,three) {"function":"ts_load64"}
+  now:u64 = call(state,six) {"function":"ts_load64"}
+  child_now:u64 = call(stops,four) {"function":"ts_load64"}
+  stt:u64 = call(state,two) {"function":"ts_load64"}
+  vad:u64 = call(state,three) {"function":"ts_load64"}
+  child_stt:u64 = call(stops,five) {"function":"ts_load64"}
+  child_vad:u64 = call(stops,six) {"function":"ts_load64"}
+  a:bool = compare.eq(active64,child_active)
+  b:bool = compare.eq(speaking64,child_speaking)
+  c:bool = compare.le(child_now,now)
+  d:bool = compare.eq(stt,child_stt)
+  e:bool = compare.eq(vad,child_vad)
+  absent:bool = compare.eq(pending,zero)
+  silent:bool = bool.not(speaking)
+  eligible:bool = bool.and(active,silent)
+  f:bool = bool.or(absent,eligible)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ef:bool = bool.and(e,f)
+  abcd:bool = bool.and(ab,cd)
+  valid:bool = bool.and(abcd,ef)
+  ret(valid)
+block invalid()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn pc_cc_clear_pending(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  present:u64 = const() {"value":15}
+  id:u64 = const() {"value":16}
+  zero:u64 = const() {"value":0}
+  _ = call(state,present,zero) {"function":"ts_store64"}
+  result:u32 = call(state,id,zero) {"function":"ts_store64"}
+  ret(result)
+end
+
+fn pc_cc_stop_configure(state:mutbuf,stops:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,stops:mutbuf)
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  five:u64 = const() {"value":5}
+  six:u64 = const() {"value":6}
+  stt:u64 = call(state,two) {"function":"ts_load64"}
+  vad:u64 = call(state,three) {"function":"ts_load64"}
+  _ = call(stops,five,stt) {"function":"ts_store64"}
+  result:u32 = call(stops,six,vad) {"function":"ts_store64"}
+  ret(result)
+end
+
+fn pc_cc_stop_reset(stops:mutbuf,reset_clock:bool) -> (u32) effects(read,write,trap) entry(entry)
+block entry(stops:mutbuf,reset_clock:bool)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  count:u64 = call(stops,one) {"function":"ts_load64"}
+  clock:u64 = call(stops,four) {"function":"ts_load64"}
+  now:u64 = select(reset_clock,zero,clock)
+  _ = call(stops,two,zero) {"function":"ts_store64"}
+  _ = call(stops,three,zero) {"function":"ts_store64"}
+  _ = call(stops,four,now) {"function":"ts_store64"}
+  jump loop(stops,count,zero)
+block loop(stops:mutbuf,count:u64,index:u64)
+  more:bool = compare.lt(index,count)
+  branch more row(stops,count,index) done()
+block row(stops:mutbuf,count:u64,index:u64)
+  one:u64 = const() {"value":1}
+  eight:u64 = const() {"value":8}
+  stride:u64 = const() {"value":20}
+  relative:u64 = int.mul.wrap(index,stride)
+  offset:u64 = int.add.wrap(eight,relative)
+  _ = call(stops,offset) {"function":"ts_reset_entry"}
+  next:u64 = int.add.wrap(index,one)
+  jump loop(stops,count,next)
+block done()
+  zero:u32 = const() {"value":0}
+  ret(zero)
+end
+
+fn pc_cc_stop_start(state:mutbuf,stops:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,stops:mutbuf)
+  no:bool = const() {"value":false}
+  _ = call(stops,no) {"function":"pc_cc_stop_reset"}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  six:u64 = const() {"value":6}
+  eight:u64 = const() {"value":8}
+  speaking:bool = call(state,eight) {"function":"pc_cc_flag"}
+  value:u64 = select(speaking,one,zero)
+  now:u64 = call(state,six) {"function":"ts_load64"}
+  clock:u64 = call(stops,four) {"function":"ts_load64"}
+  later:bool = compare.gt(now,clock)
+  retained:u64 = select(later,now,clock)
+  _ = call(stops,two,one) {"function":"ts_store64"}
+  _ = call(stops,three,value) {"function":"ts_store64"}
+  result:u32 = call(stops,four,retained) {"function":"ts_store64"}
+  ret(result)
+end
+
+fn pc_cc_capacities(events:mutbuf,work:mutbuf,decisions:mutbuf) -> (bool) effects(read,write,trap) entry(entry)
+block entry(events:mutbuf,work:mutbuf,decisions:mutbuf)
+  event_size:usize = buffer.len(events)
+  work_size:usize = buffer.len(work)
+  stop_size:usize = buffer.len(decisions)
+  event_min:usize = const() {"value":4360}
+  work_min:usize = const() {"value":1568}
+  stop_min:usize = const() {"value":2112}
+  a:bool = compare.ge(event_size,event_min)
+  b:bool = compare.ge(work_size,work_min)
+  c:bool = compare.ge(stop_size,stop_min)
+  ab:bool = bool.and(a,b)
+  valid:bool = bool.and(ab,c)
+  ret(valid)
+end
+
+fn pc_cc_emit(events:mutbuf,kind:u64,a:u64,b:u64,c:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(events:mutbuf,kind:u64,a:u64,b:u64,c:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  four:u64 = const() {"value":4}
+  count:u64 = call(events,zero) {"function":"ts_load64"}
+  relative:u64 = int.mul.wrap(count,four)
+  row:u64 = int.add.wrap(relative,one)
+  first:u64 = int.add.wrap(row,one)
+  second:u64 = int.add.wrap(first,one)
+  third:u64 = int.add.wrap(second,one)
+  _ = call(events,row,kind) {"function":"ts_store64"}
+  _ = call(events,first,a) {"function":"ts_store64"}
+  _ = call(events,second,b) {"function":"ts_store64"}
+  _ = call(events,third,c) {"function":"ts_store64"}
+  next:u64 = int.add.wrap(count,one)
+  result:u32 = call(events,zero,next) {"function":"ts_store64"}
+  ret(result)
+end
+
+fn pc_cc_copy_wake(events:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(events:mutbuf,work:mutbuf)
+  zero:u64 = const() {"value":0}
+  count:u64 = call(work,zero) {"function":"ts_load64"}
+  jump loop(events,work,count,zero)
+block loop(events:mutbuf,work:mutbuf,count:u64,index:u64)
+  more:bool = compare.lt(index,count)
+  branch more row(events,work,count,index) done()
+block row(events:mutbuf,work:mutbuf,count:u64,index:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  relative:u64 = int.mul.wrap(index,three)
+  offset:u64 = int.add.wrap(relative,one)
+  at_strategy:u64 = int.add.wrap(offset,one)
+  at_phrase:u64 = int.add.wrap(at_strategy,one)
+  kind:u64 = call(work,offset) {"function":"ts_load64"}
+  strategy:u64 = call(work,at_strategy) {"function":"ts_load64"}
+  phrase:u64 = call(work,at_phrase) {"function":"ts_load64"}
+  expired:bool = compare.eq(kind,one)
+  event:u64 = select(expired,three,two)
+  _ = call(events,event,strategy,phrase,zero) {"function":"pc_cc_emit"}
+  next:u64 = int.add.wrap(index,one)
+  jump loop(events,work,count,next)
+block done()
+  zero:u32 = const() {"value":0}
+  ret(zero)
+end
+
+fn pc_cc_finish_inner(state:mutbuf,starts:mutbuf,stops:mutbuf,emit:bool,reason:u32,events:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,starts:mutbuf,stops:mutbuf,emit:bool,reason:u32,events:mutbuf)
+  _ = call(state) {"function":"pc_cc_clear_pending"}
+  no:bool = const() {"value":false}
+  _ = call(stops,no) {"function":"pc_cc_stop_reset"}
+  stopped:u32 = call(state,emit,reason) {"function":"pc_turn_finish_inner"}
+  mask:u32 = const() {"value":8}
+  raw:u32 = bit.and(stopped,mask)
+  active:bool = compare.eq(raw,mask)
+  branch active output(starts,emit,reason,events) done()
+block output(starts:mutbuf,emit:bool,reason:u32,events:mutbuf)
+  _ = call(starts) {"function":"pc_full_start_notify_stopped"}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  five:u64 = const() {"value":5}
+  emit_value:u64 = select(emit,one,zero)
+  reason_value:u64 = int.cast(reason) {"mode":"wrap"}
+  _ = call(events,five,emit_value,reason_value,zero) {"function":"pc_cc_emit"}
+  jump done()
+block done()
+  zero:u32 = const() {"value":0}
+  ret(zero)
+end
+
+fn pc_cc_start(state:mutbuf,starts:mutbuf,stops:mutbuf,decision:u32,events:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,starts:mutbuf,stops:mutbuf,decision:u32,events:mutbuf)
+  one:u32 = const() {"value":1}
+  raw:u32 = bit.and(decision,one)
+  trigger:bool = compare.eq(raw,one)
+  branch trigger apply(state,starts,stops,decision,events) done()
+block apply(state:mutbuf,starts:mutbuf,stops:mutbuf,decision:u32,events:mutbuf)
+  emit_bit:u32 = const() {"value":2}
+  raw_emit:u32 = bit.and(decision,emit_bit)
+  emit:bool = compare.eq(raw_emit,emit_bit)
+  result:u32 = call(state,emit) {"function":"pc_turn_start_inner"}
+  one:u32 = const() {"value":1}
+  raw:u32 = bit.and(result,one)
+  started:bool = compare.eq(raw,one)
+  branch started notify(state,starts,stops,decision,events,result,emit) done()
+block notify(state:mutbuf,starts:mutbuf,stops:mutbuf,decision:u32,events:mutbuf,result:u32,emit:bool)
+  six:u64 = const() {"value":6}
+  now:u64 = call(state,six) {"function":"ts_load64"}
+  _ = call(starts,now) {"function":"pc_full_start_notify_started"}
+  _ = call(state,stops) {"function":"pc_cc_stop_start"}
+  four:u32 = const() {"value":4}
+  common:u32 = bit.and(decision,result)
+  raw_interrupt:u32 = bit.and(common,four)
+  interrupt:bool = compare.eq(raw_interrupt,four)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  kind:u64 = const() {"value":4}
+  emit64:u64 = select(emit,one,zero)
+  interrupt64:u64 = select(interrupt,one,zero)
+  _ = call(events,kind,emit64,interrupt64,zero) {"function":"pc_cc_emit"}
+  jump done()
+block done()
+  zero:u32 = const() {"value":0}
+  ret(zero)
+end
+
+fn pc_cc_apply(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,events:mutbuf,decisions:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,events:mutbuf,decisions:mutbuf)
+  zero:u64 = const() {"value":0}
+  base:u64 = call(events,zero) {"function":"ts_load64"}
+  count:u64 = call(decisions,zero) {"function":"ts_load64"}
+  jump loop(state,starts,stops,counter,events,decisions,base,count,zero)
+block loop(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,events:mutbuf,decisions:mutbuf,base:u64,count:u64,index:u64)
+  one:u64 = const() {"value":1}
+  eight:u64 = const() {"value":8}
+  active:bool = call(state,one) {"function":"pc_cc_flag"}
+  speaking:bool = call(state,eight) {"function":"pc_cc_flag"}
+  silent:bool = bool.not(speaking)
+  more:bool = compare.lt(index,count)
+  live:bool = bool.and(active,silent)
+  next:bool = bool.and(live,more)
+  branch next row(state,starts,stops,counter,events,decisions,base,count,index) done()
+block row(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,events:mutbuf,decisions:mutbuf,base:u64,count:u64,index:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  four:u64 = const() {"value":4}
+  eight:u64 = const() {"value":8}
+  relative:u64 = int.mul.wrap(index,four)
+  row:u64 = int.add.wrap(eight,relative)
+  at_deferred:u64 = int.add.wrap(row,one)
+  at_emit:u64 = int.add.wrap(at_deferred,one)
+  at_reason:u64 = int.add.wrap(at_emit,one)
+  strategy:u64 = call(decisions,row) {"function":"ts_load64"}
+  deferred:u64 = call(decisions,at_deferred) {"function":"ts_load64"}
+  emit:u64 = call(decisions,at_emit) {"function":"ts_load64"}
+  reason0:u64 = call(decisions,at_reason) {"function":"ts_load64"}
+  reason:u64 = int.add.wrap(reason0,one)
+  request:bool = compare.eq(deferred,one)
+  branch request pending(state,starts,stops,counter,events,decisions,base,count,index,strategy,reason) immediate(state,starts,stops,events,base,emit,reason)
+block pending(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,events:mutbuf,decisions:mutbuf,base:u64,count:u64,index:u64,strategy:u64,reason:u64)
+  at:u64 = const() {"value":15}
+  zero:u64 = const() {"value":0}
+  pending:u64 = call(state,at) {"function":"ts_load64"}
+  absent:bool = compare.eq(pending,zero)
+  branch absent allocate(state,starts,stops,counter,events,decisions,base,count,index,strategy,reason) next(state,starts,stops,counter,events,decisions,base,count,index)
+block allocate(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,events:mutbuf,decisions:mutbuf,base:u64,count:u64,index:u64,strategy:u64,reason:u64)
+  one:u64 = const() {"value":1}
+  six:u64 = const() {"value":6}
+  present:u64 = const() {"value":15}
+  at_id:u64 = const() {"value":16}
+  id:u64 = call(counter,one) {"function":"ts_load64"}
+  following:u64 = int.add.wrap(id,one)
+  _ = call(counter,one,following) {"function":"ts_store64"}
+  _ = call(state,present,one) {"function":"ts_store64"}
+  _ = call(state,at_id,id) {"function":"ts_store64"}
+  _ = call(state) {"function":"pc_turn_touch"}
+  _ = call(events,six,id,strategy,reason) {"function":"pc_cc_emit"}
+  jump next(state,starts,stops,counter,events,decisions,base,count,index)
+block next(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,events:mutbuf,decisions:mutbuf,base:u64,count:u64,index:u64)
+  one:u64 = const() {"value":1}
+  following:u64 = int.add.wrap(index,one)
+  jump loop(state,starts,stops,counter,events,decisions,base,count,following)
+block immediate(state:mutbuf,starts:mutbuf,stops:mutbuf,events:mutbuf,base:u64,emit:u64,reason:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  _ = call(events,zero,base) {"function":"ts_store64"}
+  emitting:bool = compare.eq(emit,one)
+  code:u32 = int.cast(reason) {"mode":"wrap"}
+  _ = call(state,starts,stops,emitting,code,events) {"function":"pc_cc_finish_inner"}
+  jump done()
+block done()
+  zero:u32 = const() {"value":0}
+  ret(zero)
+end
+
+fn pc_cc_watchdog(state:mutbuf,starts:mutbuf,stops:mutbuf,events:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,starts:mutbuf,stops:mutbuf,events:mutbuf)
+  one:u64 = const() {"value":1}
+  eight:u64 = const() {"value":8}
+  watch:u64 = const() {"value":2048}
+  active:bool = call(state,one) {"function":"pc_cc_flag"}
+  speaking:bool = call(state,eight) {"function":"pc_cc_flag"}
+  present:bool = call(state,watch) {"function":"pc_cc_flag"}
+  silent:bool = bool.not(speaking)
+  live:bool = bool.and(active,silent)
+  eligible:bool = bool.and(live,present)
+  branch eligible clock(state,starts,stops,events) done()
+block clock(state:mutbuf,starts:mutbuf,stops:mutbuf,events:mutbuf)
+  at_now:u64 = const() {"value":6}
+  at_deadline:u64 = const() {"value":12}
+  now:u64 = call(state,at_now) {"function":"ts_load64"}
+  deadline:u64 = call(state,at_deadline) {"function":"ts_load64"}
+  expired:bool = compare.ge(now,deadline)
+  branch expired finish(state,starts,stops,events) done()
+block finish(state:mutbuf,starts:mutbuf,stops:mutbuf,events:mutbuf)
+  yes:bool = const() {"value":true}
+  reason:u32 = const() {"value":5}
+  _ = call(state,starts,stops,yes,reason,events) {"function":"pc_cc_finish_inner"}
+  jump done()
+block done()
+  zero:u32 = const() {"value":0}
+  ret(zero)
+end
+
+fn pc_cc_frame(kind:u32) -> (u64) effects() entry(entry)
+block entry(kind:u32)
+  result0:u64 = const() {"value":13}
+  kind1:u32 = const() {"value":1}
+  frame1:u64 = const() {"value":61}
+  is1:bool = compare.eq(kind,kind1)
+  result1:u64 = select(is1,frame1,result0)
+  kind2:u32 = const() {"value":2}
+  frame2:u64 = const() {"value":62}
+  is2:bool = compare.eq(kind,kind2)
+  result2:u64 = select(is2,frame2,result1)
+  kind3:u32 = const() {"value":3}
+  frame3:u64 = const() {"value":51}
+  is3:bool = compare.eq(kind,kind3)
+  result3:u64 = select(is3,frame3,result2)
+  kind4:u32 = const() {"value":4}
+  frame4:u64 = const() {"value":52}
+  is4:bool = compare.eq(kind,kind4)
+  result4:u64 = select(is4,frame4,result3)
+  kind5:u32 = const() {"value":5}
+  frame5:u64 = const() {"value":63}
+  is5:bool = compare.eq(kind,kind5)
+  result5:u64 = select(is5,frame5,result4)
+  kind6:u32 = const() {"value":6}
+  frame6:u64 = const() {"value":64}
+  is6:bool = compare.eq(kind,kind6)
+  result6:u64 = select(is6,frame6,result5)
+  kind7:u32 = const() {"value":7}
+  frame7:u64 = const() {"value":21}
+  is7:bool = compare.eq(kind,kind7)
+  result7:u64 = select(is7,frame7,result6)
+  kind8:u32 = const() {"value":8}
+  frame8:u64 = const() {"value":21}
+  is8:bool = compare.eq(kind,kind8)
+  result8:u64 = select(is8,frame8,result7)
+  kind9:u32 = const() {"value":9}
+  frame9:u64 = const() {"value":22}
+  is9:bool = compare.eq(kind,kind9)
+  result9:u64 = select(is9,frame9,result8)
+  kind10:u32 = const() {"value":10}
+  frame10:u64 = const() {"value":140}
+  is10:bool = compare.eq(kind,kind10)
+  result10:u64 = select(is10,frame10,result9)
+  kind11:u32 = const() {"value":11}
+  frame11:u64 = const() {"value":79}
+  is11:bool = compare.eq(kind,kind11)
+  result11:u64 = select(is11,frame11,result10)
+  kind12:u32 = const() {"value":12}
+  frame12:u64 = const() {"value":54}
+  is12:bool = compare.eq(kind,kind12)
+  result12:u64 = select(is12,frame12,result11)
+  kind13:u32 = const() {"value":13}
+  frame13:u64 = const() {"value":55}
+  is13:bool = compare.eq(kind,kind13)
+  result13:u64 = select(is13,frame13,result12)
+  kind14:u32 = const() {"value":14}
+  frame14:u64 = const() {"value":53}
+  is14:bool = compare.eq(kind,kind14)
+  result14:u64 = select(is14,frame14,result13)
+  kind15:u32 = const() {"value":15}
+  frame15:u64 = const() {"value":56}
+  is15:bool = compare.eq(kind,kind15)
+  result15:u64 = select(is15,frame15,result14)
+  kind16:u32 = const() {"value":16}
+  frame16:u64 = const() {"value":128}
+  is16:bool = compare.eq(kind,kind16)
+  result16:u64 = select(is16,frame16,result15)
+  ret(result16)
+end
+
+fn pc_cc_stop_run(state:mutbuf,stops:mutbuf,operation:u64,kind:u32,traits:u32,work:mutbuf,decisions:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,stops:mutbuf,operation:u64,kind:u32,traits:u32,work:mutbuf,decisions:mutbuf)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  five:u64 = const() {"value":5}
+  six:u64 = const() {"value":6}
+  seven:u64 = const() {"value":7}
+  eight:u64 = const() {"value":8}
+  eleven:u64 = const() {"value":11}
+  safety_bit:u64 = const() {"value":1024}
+  final_kind:u32 = const() {"value":8}
+  finalized:bool = compare.eq(kind,final_kind)
+  final:u64 = select(finalized,one,zero)
+  speaking:bool = call(state,eight) {"function":"pc_cc_flag"}
+  audible:u64 = select(speaking,one,zero)
+  safety:bool = call(state,safety_bit) {"function":"pc_cc_flag"}
+  present:u64 = select(safety,one,zero)
+  deadline:u64 = call(state,eleven) {"function":"ts_load64"}
+  now:u64 = call(state,six) {"function":"ts_load64"}
+  frame:u64 = call(kind) {"function":"pc_cc_frame"}
+  _ = call(work,zero,operation) {"function":"ts_store64"}
+  _ = call(work,one,now) {"function":"ts_store64"}
+  _ = call(work,two,audible) {"function":"ts_store64"}
+  _ = call(work,three,frame) {"function":"ts_store64"}
+  _ = call(work,four,final) {"function":"ts_store64"}
+  _ = call(work,five,present) {"function":"ts_store64"}
+  _ = call(work,six,deadline) {"function":"ts_store64"}
+  _ = call(work,seven,zero) {"function":"ts_store64"}
+  result:u32 = call(work,traits,stops,decisions) {"function":"pc_cc_stop_step"}
+  ret(result)
+end
+
+fn pc_cc_advance_inner(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,now:u64,events:mutbuf,work:mutbuf,decisions:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,now:u64,events:mutbuf,work:mutbuf,decisions:mutbuf)
+  clock:u64 = call(state,now) {"function":"pc_turn_sync_now"}
+  _ = call(starts,clock,work) {"function":"pc_full_advance_inner"}
+  _ = call(events,work) {"function":"pc_cc_copy_wake"}
+  zero:u32 = const() {"value":0}
+  advance:u64 = const() {"value":5}
+  _ = call(state,stops,advance,zero,zero,work,decisions) {"function":"pc_cc_stop_run"}
+  _ = call(state,starts,stops,counter,events,decisions) {"function":"pc_cc_apply"}
+  result:u32 = call(state,starts,stops,events) {"function":"pc_cc_watchdog"}
+  ret(result)
+end
+
+fn pc_cc_initialize_runtime(state:mutbuf,starts:mutbuf,stops:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,starts:mutbuf,stops:mutbuf)
+  at_magic:u64 = const() {"value":14}
+  at_reserved:u64 = const() {"value":17}
+  magic:u64 = const() {"value":3626044574775986504}
+  zero:u64 = const() {"value":0}
+  yes:bool = const() {"value":true}
+  _ = call(state,at_magic,magic) {"function":"ts_store64"}
+  _ = call(state,at_reserved,zero) {"function":"ts_store64"}
+  _ = call(state) {"function":"pc_cc_clear_pending"}
+  _ = call(starts) {"function":"pc_full_start_reset"}
+  _ = call(stops,yes) {"function":"pc_cc_stop_reset"}
+  result:u32 = call(state,stops) {"function":"pc_cc_stop_configure"}
+  ret(result)
+end
+
+fn pc_cc_init(state:mutbuf,starts:mutbuf,stops:mutbuf,config:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,starts:mutbuf,stops:mutbuf,config:readbuf)
+  start_valid:bool = call(starts) {"function":"pc_full_valid"}
+  stop_valid:bool = call(stops) {"function":"ts_state_valid"}
+  valid:bool = bool.and(start_valid,stop_valid)
+  branch valid capacity(state,starts,stops,config) invalid()
+block capacity(state:mutbuf,starts:mutbuf,stops:mutbuf,config:readbuf)
+  size:usize = buffer.len(state)
+  required:usize = const() {"value":144}
+  enough:bool = compare.ge(size,required)
+  branch enough initialize(state,starts,stops,config) insufficient()
+block initialize(state:mutbuf,starts:mutbuf,stops:mutbuf,config:readbuf)
+  result:u32 = call(state,config) {"function":"pc_turn_init"}
+  zero:u32 = const() {"value":0}
+  success:bool = compare.eq(result,zero)
+  branch success runtime(state,starts,stops) error(result)
+block runtime(state:mutbuf,starts:mutbuf,stops:mutbuf)
+  result:u32 = call(state,starts,stops) {"function":"pc_cc_initialize_runtime"}
+  ret(result)
+block invalid()
+  error:u32 = const() {"value":2147483649}
+  ret(error)
+block insufficient()
+  error:u32 = const() {"value":2147483651}
+  ret(error)
+block error(value:u32)
+  ret(value)
+end
+
+fn pc_cc_init_default(state:mutbuf,starts:mutbuf,stops:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,starts:mutbuf,stops:mutbuf)
+  start_valid:bool = call(starts) {"function":"pc_full_valid"}
+  stop_valid:bool = call(stops) {"function":"ts_state_valid"}
+  valid:bool = bool.and(start_valid,stop_valid)
+  branch valid capacity(state,starts,stops) invalid()
+block capacity(state:mutbuf,starts:mutbuf,stops:mutbuf)
+  size:usize = buffer.len(state)
+  required:usize = const() {"value":144}
+  enough:bool = compare.ge(size,required)
+  branch enough initialize(state,starts,stops) insufficient()
+block initialize(state:mutbuf,starts:mutbuf,stops:mutbuf)
+  result:u32 = call(state) {"function":"pc_turn_init_default"}
+  zero:u32 = const() {"value":0}
+  success:bool = compare.eq(result,zero)
+  branch success runtime(state,starts,stops) error(result)
+block runtime(state:mutbuf,starts:mutbuf,stops:mutbuf)
+  result:u32 = call(state,starts,stops) {"function":"pc_cc_initialize_runtime"}
+  ret(result)
+block invalid()
+  error:u32 = const() {"value":2147483649}
+  ret(error)
+block insufficient()
+  error:u32 = const() {"value":2147483651}
+  ret(error)
+block error(value:u32)
+  ret(value)
+end
+
+fn pc_cc_process(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,kind:u32,text:readbuf,now:u64,argument:u64,delay:u64,events:mutbuf,work:mutbuf,decisions:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,kind:u32,text:readbuf,now:u64,argument:u64,delay:u64,events:mutbuf,work:mutbuf,decisions:mutbuf)
+  state_valid:bool = call(state,starts,stops) {"function":"pc_cc_valid"}
+  counter_valid:bool = call(counter) {"function":"pc_cc_counter_valid"}
+  valid:bool = bool.and(state_valid,counter_valid)
+  branch valid capacity(state,starts,stops,counter,kind,text,now,argument,delay,events,work,decisions) invalid_state()
+block capacity(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,kind:u32,text:readbuf,now:u64,argument:u64,delay:u64,events:mutbuf,work:mutbuf,decisions:mutbuf)
+  enough:bool = call(events,work,decisions) {"function":"pc_cc_capacities"}
+  branch enough event_check(state,starts,stops,counter,kind,text,now,argument,delay,events,work,decisions) insufficient()
+block event_check(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,kind:u32,text:readbuf,now:u64,argument:u64,delay:u64,events:mutbuf,work:mutbuf,decisions:mutbuf)
+  maximum:u32 = const() {"value":16}
+  valid:bool = compare.le(kind,maximum)
+  branch valid text_check(state,starts,stops,counter,kind,text,now,argument,delay,events,work,decisions) invalid_argument()
+block text_check(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,kind:u32,text:readbuf,now:u64,argument:u64,delay:u64,events:mutbuf,work:mutbuf,decisions:mutbuf)
+  first:u32 = const() {"value":7}
+  last:u32 = const() {"value":9}
+  zero:u32 = const() {"value":0}
+  lower:bool = compare.ge(kind,first)
+  upper:bool = compare.le(kind,last)
+  transcript:bool = bool.and(lower,upper)
+  branch transcript traits(state,starts,stops,counter,kind,text,now,argument,delay,events,work,decisions) begin(state,starts,stops,counter,kind,text,now,argument,delay,events,work,decisions,zero)
+block traits(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,kind:u32,text:readbuf,now:u64,argument:u64,delay:u64,events:mutbuf,work:mutbuf,decisions:mutbuf)
+  traits:u32 = call(text) {"function":"pc_turn_text_traits"}
+  invalid:u32 = const() {"value":4294967295}
+  valid:bool = compare.ne(traits,invalid)
+  branch valid begin(state,starts,stops,counter,kind,text,now,argument,delay,events,work,decisions,traits) invalid_text()
+block begin(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,kind:u32,text:readbuf,now:u64,argument:u64,delay:u64,events:mutbuf,work:mutbuf,decisions:mutbuf,traits:u32)
+  _ = call(events) {"function":"pc_cs_clear_events"}
+  clock:u64 = call(state,now) {"function":"pc_turn_sync_now"}
+  one:u32 = const() {"value":1}
+  three:u32 = const() {"value":3}
+  five:u32 = const() {"value":5}
+  seven:u32 = const() {"value":7}
+  nine:u32 = const() {"value":9}
+  vad:bool = compare.eq(kind,one)
+  adopted:bool = compare.eq(kind,three)
+  proposed:bool = compare.eq(kind,five)
+  low:bool = compare.ge(kind,seven)
+  high:bool = compare.le(kind,nine)
+  transcript:bool = bool.and(low,high)
+  a:bool = bool.or(vad,adopted)
+  b:bool = bool.or(proposed,transcript)
+  clear:bool = bool.or(a,b)
+  branch clear clear(state,starts,stops,counter,kind,text,clock,argument,delay,events,work,decisions,traits) policies(state,starts,stops,counter,kind,text,clock,argument,delay,events,work,decisions,traits)
+block clear(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,kind:u32,text:readbuf,now:u64,argument:u64,delay:u64,events:mutbuf,work:mutbuf,decisions:mutbuf,traits:u32)
+  _ = call(state) {"function":"pc_cc_clear_pending"}
+  jump policies(state,starts,stops,counter,kind,text,now,argument,delay,events,work,decisions,traits)
+block policies(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,kind:u32,text:readbuf,now:u64,argument:u64,delay:u64,events:mutbuf,work:mutbuf,decisions:mutbuf,traits:u32)
+  event:u32 = call(kind) {"function":"pc_cs_map_event"}
+  decision:u32 = call(starts,event,text,now,work) {"function":"pc_full_start_process"}
+  _ = call(events,work) {"function":"pc_cc_copy_wake"}
+  reset_bit:u32 = const() {"value":8}
+  raw:u32 = bit.and(decision,reset_bit)
+  reset:bool = compare.eq(raw,reset_bit)
+  branch reset reset_aggregation(state,starts,stops,counter,kind,now,argument,delay,events,work,decisions,traits,decision) activate(state,starts,stops,counter,kind,now,argument,delay,events,work,decisions,traits,decision)
+block reset_aggregation(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,kind:u32,now:u64,argument:u64,delay:u64,events:mutbuf,work:mutbuf,decisions:mutbuf,traits:u32,decision:u32)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  _ = call(events,one,zero,zero,zero) {"function":"pc_cc_emit"}
+  jump activate(state,starts,stops,counter,kind,now,argument,delay,events,work,decisions,traits,decision)
+block activate(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,kind:u32,now:u64,argument:u64,delay:u64,events:mutbuf,work:mutbuf,decisions:mutbuf,traits:u32,decision:u32)
+  _ = call(state,starts,stops,decision,events) {"function":"pc_cc_start"}
+  two:u32 = const() {"value":2}
+  raw:u32 = bit.and(traits,two)
+  nonblank:bool = compare.eq(raw,two)
+  _ = call(state,kind,nonblank,argument,delay,stops) {"function":"pc_cc_event_inner"}
+  _ = call(state,stops) {"function":"pc_cc_stop_configure"}
+  operation:u64 = const() {"value":4}
+  _ = call(state,stops,operation,kind,traits,work,decisions) {"function":"pc_cc_stop_run"}
+  _ = call(state,starts,stops,counter,events,decisions) {"function":"pc_cc_apply"}
+  result:u32 = call(state,starts,stops,counter,now,events,work,decisions) {"function":"pc_cc_advance_inner"}
+  ret(result)
+block invalid_state()
+  error:u32 = const() {"value":2147483649}
+  ret(error)
+block invalid_argument()
+  error:u32 = const() {"value":2147483650}
+  ret(error)
+block insufficient()
+  error:u32 = const() {"value":2147483651}
+  ret(error)
+block invalid_text()
+  error:u32 = const() {"value":2147483652}
+  ret(error)
+end
+
+fn pc_cc_advance(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,now:u64,events:mutbuf,work:mutbuf,decisions:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,now:u64,events:mutbuf,work:mutbuf,decisions:mutbuf)
+  state_valid:bool = call(state,starts,stops) {"function":"pc_cc_valid"}
+  counter_valid:bool = call(counter) {"function":"pc_cc_counter_valid"}
+  valid:bool = bool.and(state_valid,counter_valid)
+  branch valid capacity(state,starts,stops,counter,now,events,work,decisions) invalid()
+block capacity(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,now:u64,events:mutbuf,work:mutbuf,decisions:mutbuf)
+  enough:bool = call(events,work,decisions) {"function":"pc_cc_capacities"}
+  branch enough run(state,starts,stops,counter,now,events,work,decisions) insufficient()
+block run(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,now:u64,events:mutbuf,work:mutbuf,decisions:mutbuf)
+  _ = call(events) {"function":"pc_cs_clear_events"}
+  result:u32 = call(state,starts,stops,counter,now,events,work,decisions) {"function":"pc_cc_advance_inner"}
+  ret(result)
+block invalid()
+  error:u32 = const() {"value":2147483649}
+  ret(error)
+block insufficient()
+  error:u32 = const() {"value":2147483651}
+  ret(error)
+end
+
+fn pc_cc_mark_model_complete(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,now:u64,events:mutbuf,work:mutbuf,decisions:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,now:u64,events:mutbuf,work:mutbuf,decisions:mutbuf)
+  state_valid:bool = call(state,starts,stops) {"function":"pc_cc_valid"}
+  counter_valid:bool = call(counter) {"function":"pc_cc_counter_valid"}
+  valid:bool = bool.and(state_valid,counter_valid)
+  branch valid capacity(state,starts,stops,counter,now,events,work,decisions) invalid()
+block capacity(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,now:u64,events:mutbuf,work:mutbuf,decisions:mutbuf)
+  enough:bool = call(events,work,decisions) {"function":"pc_cc_capacities"}
+  branch enough run(state,starts,stops,counter,now,events,work,decisions) insufficient()
+block run(state:mutbuf,starts:mutbuf,stops:mutbuf,counter:mutbuf,now:u64,events:mutbuf,work:mutbuf,decisions:mutbuf)
+  _ = call(events) {"function":"pc_cs_clear_events"}
+  clock:u64 = call(state,now) {"function":"pc_turn_sync_now"}
+  operation:u64 = const() {"value":6}
+  zero:u32 = const() {"value":0}
+  _ = call(state,stops,operation,zero,zero,work,decisions) {"function":"pc_cc_stop_run"}
+  _ = call(state,starts,stops,counter,events,decisions) {"function":"pc_cc_apply"}
+  result:u32 = call(state,starts,stops,counter,now,events,work,decisions) {"function":"pc_cc_advance_inner"}
+  ret(result)
+block invalid()
+  error:u32 = const() {"value":2147483649}
+  ret(error)
+block insufficient()
+  error:u32 = const() {"value":2147483651}
+  ret(error)
+end
+
+fn pc_cc_finish(state:mutbuf,starts:mutbuf,stops:mutbuf,emit:bool,reason:u32,events:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,starts:mutbuf,stops:mutbuf,emit:bool,reason:u32,events:mutbuf)
+  valid:bool = call(state,starts,stops) {"function":"pc_cc_valid"}
+  branch valid reason_check(state,starts,stops,emit,reason,events) invalid_state()
+block reason_check(state:mutbuf,starts:mutbuf,stops:mutbuf,emit:bool,reason:u32,events:mutbuf)
+  one:u32 = const() {"value":1}
+  seven:u32 = const() {"value":7}
+  lower:bool = compare.ge(reason,one)
+  upper:bool = compare.le(reason,seven)
+  valid:bool = bool.and(lower,upper)
+  branch valid capacity(state,starts,stops,emit,reason,events) invalid_argument()
+block capacity(state:mutbuf,starts:mutbuf,stops:mutbuf,emit:bool,reason:u32,events:mutbuf)
+  length:usize = buffer.len(events)
+  required:usize = const() {"value":4360}
+  enough:bool = compare.ge(length,required)
+  branch enough finish(state,starts,stops,emit,reason,events) insufficient()
+block finish(state:mutbuf,starts:mutbuf,stops:mutbuf,emit:bool,reason:u32,events:mutbuf)
+  _ = call(events) {"function":"pc_cs_clear_events"}
+  result:u32 = call(state,starts,stops,emit,reason,events) {"function":"pc_cc_finish_inner"}
+  ret(result)
+block invalid_state()
+  error:u32 = const() {"value":2147483649}
+  ret(error)
+block invalid_argument()
+  error:u32 = const() {"value":2147483650}
+  ret(error)
+block insufficient()
+  error:u32 = const() {"value":2147483651}
+  ret(error)
+end
+
+fn pc_cc_complete_inference(state:mutbuf,starts:mutbuf,stops:mutbuf,request:u64,now:u64,events:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,starts:mutbuf,stops:mutbuf,request:u64,now:u64,events:mutbuf)
+  valid:bool = call(state,starts,stops) {"function":"pc_cc_valid"}
+  branch valid capacity(state,starts,stops,request,now,events) invalid()
+block capacity(state:mutbuf,starts:mutbuf,stops:mutbuf,request:u64,now:u64,events:mutbuf)
+  length:usize = buffer.len(events)
+  required:usize = const() {"value":4360}
+  enough:bool = compare.ge(length,required)
+  branch enough admission(state,starts,stops,request,now,events) insufficient()
+block admission(state:mutbuf,starts:mutbuf,stops:mutbuf,request:u64,now:u64,events:mutbuf)
+  _ = call(events) {"function":"pc_cs_clear_events"}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  four:u64 = const() {"value":4}
+  seven:u64 = const() {"value":7}
+  eight:u64 = const() {"value":8}
+  fifteen:u64 = const() {"value":15}
+  sixteen:u64 = const() {"value":16}
+  present:u64 = call(state,fifteen) {"function":"ts_load64"}
+  id:u64 = call(state,sixteen) {"function":"ts_load64"}
+  flags:u64 = call(stops,seven) {"function":"ts_load64"}
+  raw:u64 = bit.and(flags,four)
+  accepts:bool = compare.eq(raw,four)
+  pending:bool = compare.eq(present,one)
+  matches:bool = compare.eq(id,request)
+  speaking:bool = call(state,eight) {"function":"pc_cc_flag"}
+  silent:bool = bool.not(speaking)
+  a:bool = bool.and(pending,matches)
+  b:bool = bool.and(accepts,silent)
+  eligible:bool = bool.and(a,b)
+  branch eligible finish(state,starts,stops,now,events) done()
+block finish(state:mutbuf,starts:mutbuf,stops:mutbuf,now:u64,events:mutbuf)
+  clock:u64 = call(state,now) {"function":"pc_turn_sync_now"}
+  yes:bool = const() {"value":true}
+  reason:u32 = const() {"value":4}
+  _ = call(state,starts,stops,yes,reason,events) {"function":"pc_cc_finish_inner"}
+  jump done()
+block done()
+  zero:u32 = const() {"value":0}
+  ret(zero)
+block invalid()
+  error:u32 = const() {"value":2147483649}
+  ret(error)
+block insufficient()
+  error:u32 = const() {"value":2147483651}
+  ret(error)
+end
+
+fn pc_cc_reset(state:mutbuf,starts:mutbuf,stops:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,starts:mutbuf,stops:mutbuf)
+  valid:bool = call(state,starts,stops) {"function":"pc_cc_valid"}
+  branch valid run(state,starts,stops) invalid()
+block run(state:mutbuf,starts:mutbuf,stops:mutbuf)
+  _ = call(state) {"function":"pc_turn_reset"}
+  result:u32 = call(state,starts,stops) {"function":"pc_cc_initialize_runtime"}
+  ret(result)
+block invalid()
+  error:u32 = const() {"value":2147483649}
+  ret(error)
+end
+
+fn pc_cc_cleanup(state:mutbuf,starts:mutbuf,stops:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,starts:mutbuf,stops:mutbuf)
+  valid:bool = call(state,starts,stops) {"function":"pc_cc_valid"}
+  branch valid run(state,starts,stops) invalid()
+block run(state:mutbuf,starts:mutbuf,stops:mutbuf)
+  no:bool = const() {"value":false}
+  session:u32 = const() {"value":6}
+  _ = call(state) {"function":"pc_cc_clear_pending"}
+  _ = call(stops,no) {"function":"pc_cc_stop_reset"}
+  _ = call(state,no,session) {"function":"pc_turn_finish_inner"}
+  result:u32 = call(starts) {"function":"pc_full_start_reset"}
+  ret(result)
+block invalid()
+  error:u32 = const() {"value":2147483649}
+  ret(error)
+end
+
+fn pc_cc_apply_realtime_mode(state:mutbuf,starts:mutbuf,stops:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,starts:mutbuf,stops:mutbuf)
+  valid:bool = call(state,starts,stops) {"function":"pc_cc_valid"}
+  branch valid run(state,starts,stops) invalid()
+block run(state:mutbuf,starts:mutbuf,stops:mutbuf)
+  _ = call(state) {"function":"pc_turn_apply_realtime_mode"}
+  _ = call(starts) {"function":"pc_full_start_remove_transcription"}
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  count:u64 = call(stops,one) {"function":"ts_load64"}
+  jump loop(stops,count,zero)
+block loop(stops:mutbuf,count:u64,index:u64)
+  more:bool = compare.lt(index,count)
+  branch more row(stops,count,index) done()
+block row(stops:mutbuf,count:u64,index:u64)
+  stride:u64 = const() {"value":20}
+  header:u64 = const() {"value":8}
+  three:u64 = const() {"value":3}
+  relative:u64 = int.mul.wrap(index,stride)
+  offset:u64 = int.add.wrap(header,relative)
+  kind:u64 = call(stops,offset) {"function":"ts_load64"}
+  change:bool = compare.ne(kind,three)
+  branch change wait(stops,count,index,offset) next(stops,count,index)
+block wait(stops:mutbuf,count:u64,index:u64,offset:u64)
+  zero:u64 = const() {"value":0}
+  two:u64 = const() {"value":2}
+  at_wait:u64 = int.add.wrap(offset,two)
+  _ = call(stops,at_wait,zero) {"function":"ts_store64"}
+  jump next(stops,count,index)
+block next(stops:mutbuf,count:u64,index:u64)
+  one:u64 = const() {"value":1}
+  following:u64 = int.add.wrap(index,one)
+  jump loop(stops,count,following)
+block done()
+  zero:u32 = const() {"value":0}
+  ret(zero)
+block invalid()
+  error:u32 = const() {"value":2147483649}
+  ret(error)
+end
+
+fn pc_cc_configure_model_gate(state:mutbuf,starts:mutbuf,stops:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,starts:mutbuf,stops:mutbuf)
+  valid:bool = call(state,starts,stops) {"function":"pc_cc_valid"}
+  branch valid active(state,stops) invalid()
+block active(state:mutbuf,stops:mutbuf)
+  one:u64 = const() {"value":1}
+  active:bool = call(state,one) {"function":"pc_cc_flag"}
+  branch active already_active() analyzer(state,stops)
+block analyzer(state:mutbuf,stops:mutbuf)
+  seven:u64 = const() {"value":7}
+  two:u64 = const() {"value":2}
+  flags:u64 = call(stops,seven) {"function":"ts_load64"}
+  raw:u64 = bit.and(flags,two)
+  supported:bool = compare.eq(raw,two)
+  branch supported configure(state) missing_analyzer()
+block configure(state:mutbuf)
+  result:u32 = call(state) {"function":"pc_turn_configure_model_gate"}
+  ret(result)
+block invalid()
+  error:u32 = const() {"value":2147483649}
+  ret(error)
+block already_active()
+  error:u32 = const() {"value":2147483653}
+  ret(error)
+block missing_analyzer()
+  error:u32 = const() {"value":2147483654}
+  ret(error)
+end
+
+fn pc_cc_state_flags(state:mutbuf,starts:mutbuf,stops:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,starts:mutbuf,stops:mutbuf)
+  valid:bool = call(state,starts,stops) {"function":"pc_cc_valid"}
+  branch valid query(state) invalid()
+block query(state:mutbuf)
+  result:u32 = call(state) {"function":"pc_turn_state_flags"}
+  ret(result)
+block invalid()
+  error:u32 = const() {"value":2147483649}
+  ret(error)
+end
+
+fn pc_cc_resolves_proposals(state:mutbuf,starts:mutbuf,stops:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,starts:mutbuf,stops:mutbuf)
+  valid:bool = call(state,starts,stops) {"function":"pc_cc_valid"}
+  branch valid query(starts,stops) invalid()
+block query(starts:mutbuf,stops:mutbuf)
+  start:u32 = call(starts) {"function":"pc_full_start_resolves_proposals"}
+  stop:bool = call(stops) {"function":"pc_cc_stop_resolves"}
+  zero:u32 = const() {"value":0}
+  two:u32 = const() {"value":2}
+  stop_bit:u32 = select(stop,two,zero)
+  result:u32 = bit.or(start,stop_bit)
+  ret(result)
+block invalid()
+  error:u32 = const() {"value":2147483649}
+  ret(error)
+end
+
+fn pc_cc_pending_inference(state:mutbuf,starts:mutbuf,stops:mutbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,starts:mutbuf,stops:mutbuf,output:mutbuf)
+  valid:bool = call(state,starts,stops) {"function":"pc_cc_valid"}
+  branch valid capacity(state,output) invalid()
+block capacity(state:mutbuf,output:mutbuf)
+  size:usize = buffer.len(output)
+  required:usize = const() {"value":16}
+  enough:bool = compare.ge(size,required)
+  branch enough query(state,output) insufficient()
+block query(state:mutbuf,output:mutbuf)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  fifteen:u64 = const() {"value":15}
+  sixteen:u64 = const() {"value":16}
+  present:u64 = call(state,fifteen) {"function":"ts_load64"}
+  raw:u64 = call(state,sixteen) {"function":"ts_load64"}
+  pending:bool = compare.eq(present,one)
+  id:u64 = select(pending,raw,zero)
+  _ = call(output,zero,present) {"function":"ts_store64"}
+  result:u32 = call(output,one,id) {"function":"ts_store64"}
+  ret(result)
+block invalid()
+  error:u32 = const() {"value":2147483649}
+  ret(error)
+block insufficient()
+  error:u32 = const() {"value":2147483651}
+  ret(error)
+end
+
+fn pc_cc_merge_deadline(output:mutbuf,value:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(output:mutbuf,value:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  present:u64 = call(output,zero) {"function":"ts_load64"}
+  current:u64 = call(output,one) {"function":"ts_load64"}
+  absent:bool = compare.eq(present,zero)
+  earlier:bool = compare.lt(value,current)
+  take:bool = bool.or(absent,earlier)
+  selected:u64 = select(take,value,current)
+  _ = call(output,zero,one) {"function":"ts_store64"}
+  result:u32 = call(output,one,selected) {"function":"ts_store64"}
+  ret(result)
+end
+
+fn pc_cc_deadline(state:mutbuf,starts:mutbuf,stops:mutbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,starts:mutbuf,stops:mutbuf,output:mutbuf)
+  valid:bool = call(state,starts,stops) {"function":"pc_cc_valid"}
+  branch valid capacity(state,starts,stops,output) invalid()
+block capacity(state:mutbuf,starts:mutbuf,stops:mutbuf,output:mutbuf)
+  size:usize = buffer.len(output)
+  required:usize = const() {"value":16}
+  enough:bool = compare.ge(size,required)
+  branch enough query(state,starts,stops,output) insufficient()
+block query(state:mutbuf,starts:mutbuf,stops:mutbuf,output:mutbuf)
+  _ = call(starts,output) {"function":"pc_full_start_deadline"}
+  one:u64 = const() {"value":1}
+  eight:u64 = const() {"value":8}
+  active:bool = call(state,one) {"function":"pc_cc_flag"}
+  speaking:bool = call(state,eight) {"function":"pc_cc_flag"}
+  silent:bool = bool.not(speaking)
+  eligible:bool = bool.and(active,silent)
+  branch eligible watchdog(state,stops,output) done()
+block watchdog(state:mutbuf,stops:mutbuf,output:mutbuf)
+  bit:u64 = const() {"value":2048}
+  present:bool = call(state,bit) {"function":"pc_cc_flag"}
+  branch present merge_watchdog(state,stops,output) policies(stops,output)
+block merge_watchdog(state:mutbuf,stops:mutbuf,output:mutbuf)
+  at:u64 = const() {"value":12}
+  deadline:u64 = call(state,at) {"function":"ts_load64"}
+  _ = call(output,deadline) {"function":"pc_cc_merge_deadline"}
+  jump policies(stops,output)
+block policies(stops:mutbuf,output:mutbuf)
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  four:u64 = const() {"value":4}
+  count:u64 = call(stops,one) {"function":"ts_load64"}
+  now:u64 = call(stops,four) {"function":"ts_load64"}
+  jump loop(stops,output,count,now,zero)
+block loop(stops:mutbuf,output:mutbuf,count:u64,now:u64,index:u64)
+  more:bool = compare.lt(index,count)
+  branch more row(stops,output,count,now,index) done()
+block row(stops:mutbuf,output:mutbuf,count:u64,now:u64,index:u64)
+  stride:u64 = const() {"value":20}
+  header:u64 = const() {"value":8}
+  relative:u64 = int.mul.wrap(index,stride)
+  offset:u64 = int.add.wrap(header,relative)
+  ready:bool = call(stops,offset) {"function":"ts_ready"}
+  branch ready merge(stops,output,count,now,index,offset) next(stops,output,count,now,index)
+block merge(stops:mutbuf,output:mutbuf,count:u64,now:u64,index:u64,offset:u64)
+  deadline:u64 = call(stops,offset,now) {"function":"ts_ready_deadline"}
+  _ = call(output,deadline) {"function":"pc_cc_merge_deadline"}
+  jump next(stops,output,count,now,index)
+block next(stops:mutbuf,output:mutbuf,count:u64,now:u64,index:u64)
+  one:u64 = const() {"value":1}
+  following:u64 = int.add.wrap(index,one)
+  jump loop(stops,output,count,now,following)
+block done()
+  zero:u32 = const() {"value":0}
+  ret(zero)
+block invalid()
+  error:u32 = const() {"value":2147483649}
+  ret(error)
+block insufficient()
+  error:u32 = const() {"value":2147483651}
+  ret(error)
+end
+
+fn pc_cc_phrase(state:mutbuf,starts:mutbuf,stops:mutbuf,strategy:u32,phrase:u32,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,starts:mutbuf,stops:mutbuf,strategy:u32,phrase:u32,output:mutbuf)
+  valid:bool = call(state,starts,stops) {"function":"pc_cc_valid"}
+  branch valid query(starts,strategy,phrase,output) invalid()
+block query(starts:mutbuf,strategy:u32,phrase:u32,output:mutbuf)
+  result:u32 = call(starts,strategy,phrase,output) {"function":"pc_full_start_phrase"}
+  ret(result)
+block invalid()
+  error:u32 = const() {"value":2147483649}
+  ret(error)
+end
+
+
+

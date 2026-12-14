@@ -60,7 +60,8 @@
       "turns/wake_support",
       "turns/wake_unicode",
       "turns/start_full",
-      "turns/controller_start"
+      "turns/controller_start",
+      "turns/controller_custom"
     ],
     "pipecat-text": [
       "text/markup"
@@ -855,7 +856,8 @@
         "turns/wake_support",
         "turns/wake_unicode",
         "turns/start_full",
-        "turns/controller_start"
+        "turns/controller_start",
+        "turns/controller_custom"
       ],
       "whole_crate_replaced": false
     },

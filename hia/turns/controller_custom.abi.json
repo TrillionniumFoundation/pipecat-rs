@@ -1,0 +1,77 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "borrowed_exports": [
+    {
+      "name": "pc_cc_counter_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cc_counter_value",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cc_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cc_init_default",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cc_process",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cc_advance",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cc_mark_model_complete",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cc_finish",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cc_complete_inference",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cc_cleanup",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cc_reset",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cc_apply_realtime_mode",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cc_configure_model_gate",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cc_state_flags",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cc_resolves_proposals",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cc_pending_inference",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cc_deadline",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_cc_phrase",
+      "max_extent": 1048576
+    }
+  ]
+}
