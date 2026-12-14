@@ -16,6 +16,10 @@ PROFILES={
         "2c6f6f112479e35e2d344c3f475df4aaa693d085dd98837581dc99baf6c7fcfe",
         "8ef9701d115ee7e4a4c3a4e1cbd5b311e5ec0b73352089ced3ad7e8c97edbb3d",
         "9acff62c36f732f224e37206ea1e54da3858e6e6e678f7723f9e9a66fcd3d535"),
+    "pcm16_fast_v1":(
+        "b2deea377d6923545cda61190fef5ac32d47ec788c2904503f1913650fd7e804",
+        "96a282fff73ba738f52f0277ef640f486f8a2f058452de6a5b09003e386e1872",
+        "6407725c9f50809df628d31dfd93100a0a464b4d963294103685332e1d7730cf"),
 }
 def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def receipt_for(build,profile="prepared_v1"):

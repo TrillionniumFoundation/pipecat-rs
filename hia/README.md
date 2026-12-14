@@ -44,10 +44,11 @@ Tests compile sources and execute the emitted libraries.
   times leave explicit real-time performance gaps.
   [Prepared streaming banks](docs/sinc_prepared_stream.md) move native coefficient
   generation into an explicit immutable-owner initialization step. The measured
-  8-to-48 kHz mono chunk profiles meet their service-time windows; the recorded
-  44.1-to-48 kHz stereo profile still requires further per-sample optimization.
-  Exact addition and compact PCM16 multiplication preserve complete state and
-  output; the latest 48-to-8 kHz stereo 10 ms row stayed below duration on ai395.
+  eight mono/stereo chunk profiles meet their service-time windows on ai395.
+  Exact addition, compact PCM16 multiplication and accumulator loop refinement
+  preserve complete state and output. The latest paired run retained all 480
+  process calls below duration; other hosts and scheduler loads require separate
+  qualification.
 - `protocol/`: Base64, UTF-8, protobuf wire traversal, JSON tokenization and
   [default-serde numeric admission](docs/json_value.md), plus all five borrowed
   Frame [encoders](docs/frame_encode.md) and [decoders](docs/frame_decode.md),

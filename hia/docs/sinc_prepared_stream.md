@@ -11,6 +11,11 @@ flush recovery and reset semantics come from the frozen native sinc modules.
 Python supplies test transport, building and measurements. It does not generate
 production coefficients or PCM.
 
+The latest source-bound regression and paired timing qualification is in the
+[accumulator loop rewrite](#exact-accumulator-loop-control-rewrite) below.
+Earlier performance sections preserve the observations for their historical
+implementations.
+
 ## Ownership and numerical provenance
 
 A valid prepared bank has two separate properties:
@@ -579,3 +584,167 @@ Both historical build directories must contain their source-bound
 before modifying the checkout. The fast-add snapshot uses
 `sinc_prepared_baseline.py --profile fast_add_v1`. A snapshot made from a
 different current source tree is rejected.
+
+
+## Exact accumulator loop control rewrite
+
+The following refinement changes only the private `_sps_accumulate`
+function. The public API and ABI dependency list are unchanged. Native
+coefficient generation, descriptor version, state-machine preflights,
+arithmetic helpers, per-channel accumulation order, output normalization and
+work-buffer writes remain the same.
+
+The accumulator now carries the current coefficient byte offset and
+absolute signed sample index directly. It tests for another iteration after
+each term, instead of forwarding the same invariants through separate
+loop, weight, index, ring and increment blocks. The function has five blocks
+instead of eight. A steady non-skipped term with a nonnegative sample index
+previously transferred 77 HIA block arguments through six transitions;
+the new loop transfers 23 through two. Those counts describe source-level
+block arguments, with a borrowed buffer counted once; they are not claims
+about a universal machine-cycle cost.
+
+The skip marker retains an explicit branch. No floating-point operation or
+PCM load is performed for a skipped weight, and the prior accumulator bits,
+including either signed zero, are returned unchanged when the final weight
+is skipped. This keeps the original skip semantics direct.
+
+### Loop and sample-address equivalence
+
+For radius `r`, channel-row address `row`, fixed `center` and iteration
+`n = 0 ... 2r`, the new loop has:
+
+```text
+coefficient address = row + 8*n
+signed sample index = center - r + n
+last coefficient address = row + 16*r
+```
+
+The previous offset was `-r+n`; its coefficient address was
+`row+8*(offset+r)`, and its sample index was `center+offset`.
+Thus both implementations read the same coefficient and sample on every
+non-skipped term, in the same sequence. Incrementing the byte offset by
+eight and testing it against the last coefficient address executes exactly
+`2r+1` iterations. The following weight-sum field is never read by this
+loop.
+
+For a nonnegative sample index, both versions use
+`min(index,total-1) % capacity` to select the ring slot. A negative index
+selects the first-frame address. The new version computes a candidate ring
+address before this selection. Under the existing validated-state
+precondition, `total >= 1`, `capacity > 0` and every selected slot lies
+within the ring extent, so computing the unselected candidate cannot cause
+a division-by-zero or out-of-bounds access. Only the selected address is
+loaded. The first-frame and ring base addresses and channel offsets are
+unchanged.
+
+The prepared emit path is the only caller of this private helper. It enters
+the helper only when an output frame is required, after public state,
+descriptor, configuration and capacity validation. Valid prepared banks
+already bound the complete coefficient row within the maximum 1 MiB
+extent. This argument uses the documented valid-state and immutable-native
+bank lifecycle contract; descriptor shape alone still does not establish
+numerical provenance.
+
+All exact multiplication and addition calls retain their previous order.
+`_sps_emit` still writes each channel's final accumulator once, preserving
+the complete work buffer as well as the final PCM.
+
+The direct-native compiler's recorded accumulator frame shrank from
+1,312 to 928 bytes. The full native closure remains 114 functions. This is
+a control-flow refinement; it adds no approximate arithmetic and changes
+no fallback or owner policy.
+
+### Original and historical execution qualification
+
+Before editing the accumulator, the immediate compact-PCM16 implementation
+was captured with all 19 source, ABI and compiler-lock files in its own
+`source_snapshot`. The baseline loader adds an explicit
+`pcm16_fast_v1` profile, preserving both earlier profiles and their default
+behavior.
+
+A fresh original Rust library was compiled for this refinement. The native
+gate passed 14/14 tests with zero skips in 66.122 seconds. It replayed
+124 original scenarios / 609 steps and compared 23,349 PCM samples with
+maximum observed error 0 LSB. In addition, 3,451 operations were compared
+byte for byte against each of the direct HIA path, the initial prepared
+implementation, the fast-add predecessor and the compact-PCM16 predecessor.
+Every comparison included full state, snapshot, work buffer, status and
+PCM; the complete lifecycle, owner, capacity and malformed-descriptor
+matrix stayed enabled.
+
+### Paired process-call measurements
+
+The benchmark again compares the immediate predecessor and new implementation
+inside one process, alternating their order at every call while holding
+the shared timing lock. It retains all startup calls and uses the same
+eight configurations, three repetitions, 20 process calls and final flush,
+for 504 exact pairs. Initialization and state attachment are separate
+timings; all native public guards remain inside the measured calls.
+
+Observed on ai395 during 2026-12-14T14:13:03.405643+00:00 to 2026-12-14T14:13:08.449952+00:00.
+Times are milliseconds.
+
+| Input → output | Channels | Chunk ms | Previous p50 | New p50 | New p95 | New max | New calls over duration |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 8000 → 16000 | 1 | 5 | 0.766 | 0.668 | 0.687 | 0.688 | 0/60 |
+| 8000 → 16000 | 1 | 10 | 1.532 | 1.339 | 1.347 | 1.348 | 0/60 |
+| 8000 → 16000 | 1 | 20 | 3.049 | 2.664 | 2.683 | 3.082 | 0/60 |
+| 8000 → 48000 | 1 | 5 | 2.172 | 1.882 | 1.925 | 1.932 | 0/60 |
+| 8000 → 48000 | 1 | 10 | 4.362 | 3.781 | 3.800 | 3.835 | 0/60 |
+| 8000 → 48000 | 1 | 20 | 8.710 | 7.540 | 7.577 | 7.644 | 0/60 |
+| 44100 → 48000 | 2 | 10 | 9.249 | 8.096 | 8.187 | 8.282 | 0/60 |
+| 48000 → 8000 | 2 | 10 | 7.641 | 6.659 | 6.774 | 6.833 | 0/60 |
+
+The new loop's median service-time improvement against the immediate
+predecessor is 1.142x–1.155x in these paired observations. All 480 measured
+process calls complete within their respective input chunk durations,
+including both stereo 10 ms configurations. The observed stereo maxima are
+8.282 ms for 44.1 kHz → 48 kHz and 6.833 ms for 48 kHz → 8 kHz.
+
+Cross-run host variation is visible and must not be attributed to this code
+change. In the earlier compact-multiply run, its 44.1 kHz → 48 kHz median
+was 10.861 ms; the very same artifact is 9.249 ms as this run's predecessor.
+The recorded one-minute load before measurement changed from 3.252 to
+0.629. This association does not by itself prove the cause of the timing
+difference, but it prevents interpreting the entire historical reduction as
+the loop rewrite's effect. The defensible code comparison is the same-process
+paired 9.249 → 8.096 ms result, with both artifacts verified by source and
+native-library hashes.
+
+These measurements close the two previously observed stereo service-time
+gaps for this recorded host/run. They do not establish worst-case real-time
+behavior under arbitrary scheduler load or on other hardware. The shared
+lock excludes cooperating performance and full-regression jobs; it does
+not isolate the host from unrelated workloads.
+
+Preparation remains outside the streaming timing. Native bank-init medians
+are about 1.404 ms for 8 → 16 kHz, 4.278–4.286 ms for 8 → 48 kHz,
+115.554 ms for 44.1 → 48 kHz and 4.151 ms for 48 → 8 kHz. New state
+attachment is about 0.009–0.014 ms median. This makes the one-time
+44.1 → 48 kHz preparation cost explicit instead of hiding it in steady-state
+throughput. Individual preparation, process and flush observations, wall/CPU
+times and output hashes are in
+`hia/tests/data/sinc_prepared_loop_benchmark_ai395.json`.
+
+| Loop-refined artifact | SHA-256 |
+| --- | --- |
+| HIA source | `2210f389559fdd3ded5689d31cdba7f85e4ac622228400b2bb2841b87e5f8cd1` |
+| Unchanged ABI | `96a282fff73ba738f52f0277ef640f486f8a2f058452de6a5b09003e386e1872` |
+| Assembled source | `15bf28cef3d6b8e3b8d92c0e0f752a14ff19198f3d100f7e7c82cc0a71ba63cd` |
+| Native library | `975ad85d90d933bb03b0ad7cdd63256faad491bfb7a68cef2839b300a00fae48` |
+| Fresh original Rust oracle | `ca3071c5ad9980f643315d57c9761e497f98c6bdd35ffa78671024ff5083bbb1` |
+| Paired benchmark JSON | `f407b709879c5c478b1b647addc2849d688f57c02ff0fc6b43a36fa211a52e14` |
+
+Run the same 14-test gate with the fresh original oracle and all available
+historical builds. In addition to the earlier baseline variables, set
+`PIPECAT_SINC_PREPARED_PCMFAST_BASELINE_BUILD` to the compact-PCM16 build
+whose source snapshot was captured using
+`sinc_prepared_baseline.py --profile pcm16_fast_v1`. The benchmark compares
+this immediate predecessor:
+
+```sh
+python3 -B hia/tests/benchmark_sinc_prepared_loop.py \
+  --build /path/to/loop-build --baseline-build /path/to/compact-pcm16-build \
+  --timing-lock /path/to/shared/native-timing.lock --output /path/to/new-result.json
+```

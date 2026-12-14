@@ -84,56 +84,54 @@ block entry(state:mutbuf,at:u64)
 end
 fn _sps_accumulate(state:mutbuf,cache:readbuf,center:u64,total:u64,capacity:u64,width:u64,radius:u64,row:u64,channel:u64) -> (u64) effects(read,write,trap) entry(entry)
 block entry(state:mutbuf,cache:readbuf,center:u64,total:u64,capacity:u64,width:u64,radius:u64,row:u64,channel:u64)
-  v1:u64 = const() {"value":2}
-  v2:u64 = int.mul.wrap(channel,v1)
-  v3:u64 = const() {"value":144}
-  v4:u64 = int.add.wrap(v3,v2)
+  v1:u64 = const() {"value":144}
+  v2:u64 = const() {"value":2}
+  v3:u64 = int.mul.wrap(channel,v2)
+  v4:u64 = int.add.wrap(v1,v3)
   v5:u64 = const() {"value":2}
   v6:u64 = int.mul.wrap(width,v5)
   v7:u64 = int.add.wrap(v4,v6)
-  v8:i64 = int.cast(radius) {"mode":"wrap"}
-  v9:i64 = const() {"value":0}
-  v10:i64 = int.sub.wrap(v9,v8)
-  v11:i64 = int.cast(center) {"mode":"wrap"}
-  v12:u64 = const() {"value":1}
-  v13:u64 = int.sub.wrap(total,v12)
-  v14:u64 = const() {"value":0}
-  jump loop(state,cache,v11,v13,capacity,width,v8,row,v4,v7,v10,v14)
-block loop(loop__state:mutbuf,loop__cache:readbuf,loop__center:i64,loop__last:u64,loop__capacity:u64,loop__width:u64,loop__limit:i64,loop__row:u64,loop__first:u64,loop__ring:u64,loop__offset:i64,loop__accum:u64)
-  v15:bool = compare.le(loop__offset,loop__limit)
-  branch v15 weight(loop__state,loop__cache,loop__center,loop__last,loop__capacity,loop__width,loop__limit,loop__row,loop__first,loop__ring,loop__offset,loop__accum) done(loop__accum)
-block weight(weight__state:mutbuf,weight__cache:readbuf,weight__center:i64,weight__last:u64,weight__capacity:u64,weight__width:u64,weight__limit:i64,weight__row:u64,weight__first:u64,weight__ring:u64,weight__offset:i64,weight__accum:u64)
-  v16:i64 = int.add.wrap(weight__offset,weight__limit)
-  v17:u64 = int.cast(v16) {"mode":"wrap"}
-  v18:u64 = const() {"value":8}
-  v19:u64 = int.mul.wrap(v17,v18)
-  v20:u64 = int.add.wrap(weight__row,v19)
-  v21:u64 = call(weight__cache,v20) {"function":"_sps_read"}
-  v22:u64 = const() {"value":9221120237041090561}
-  v23:bool = compare.eq(v21,v22)
-  branch v23 next(weight__state,weight__cache,weight__center,weight__last,weight__capacity,weight__width,weight__limit,weight__row,weight__first,weight__ring,weight__offset,weight__accum) index(weight__state,weight__cache,weight__center,weight__last,weight__capacity,weight__width,weight__limit,weight__row,weight__first,weight__ring,weight__offset,weight__accum,v21)
-block index(index__state:mutbuf,index__cache:readbuf,index__center:i64,index__last:u64,index__capacity:u64,index__width:u64,index__limit:i64,index__row:u64,index__first:u64,index__ring:u64,index__offset:i64,index__accum:u64,index__weight:u64)
-  v24:i64 = int.add.wrap(index__center,index__offset)
-  v25:i64 = const() {"value":0}
-  v26:bool = compare.lt(v24,v25)
-  v27:u64 = int.cast(v24) {"mode":"wrap"}
-  branch v26 term(index__state,index__cache,index__center,index__last,index__capacity,index__width,index__limit,index__row,index__first,index__ring,index__offset,index__accum,index__weight,index__first) ring(index__state,index__cache,index__center,index__last,index__capacity,index__width,index__limit,index__row,index__first,index__ring,index__offset,index__accum,index__weight,v27)
-block ring(ring__state:mutbuf,ring__cache:readbuf,ring__center:i64,ring__last:u64,ring__capacity:u64,ring__width:u64,ring__limit:i64,ring__row:u64,ring__first:u64,ring__ring:u64,ring__offset:i64,ring__accum:u64,ring__weight:u64,ring__index:u64)
-  v28:bool = compare.lt(ring__index,ring__last)
-  v29:u64 = select(v28,ring__index,ring__last)
-  v30:u64 = int.rem.checked(v29,ring__capacity)
-  v31:u64 = int.mul.wrap(v30,ring__width)
-  v32:u64 = int.add.wrap(ring__ring,v31)
-  jump term(ring__state,ring__cache,ring__center,ring__last,ring__capacity,ring__width,ring__limit,ring__row,ring__first,ring__ring,ring__offset,ring__accum,ring__weight,v32)
-block term(term__state:mutbuf,term__cache:readbuf,term__center:i64,term__last:u64,term__capacity:u64,term__width:u64,term__limit:i64,term__row:u64,term__first:u64,term__ring:u64,term__offset:i64,term__accum:u64,term__weight:u64,term__at:u64)
-  v33:i16 = call(term__state,term__at) {"function":"_sps_pcm"}
-  v34:u64 = call(term__weight,v33) {"function":"pc_f64_mul_i16_fast"}
-  v35:u64 = call(term__accum,v34) {"function":"pc_f64_add_fast"}
-  jump next(term__state,term__cache,term__center,term__last,term__capacity,term__width,term__limit,term__row,term__first,term__ring,term__offset,v35)
-block next(next__state:mutbuf,next__cache:readbuf,next__center:i64,next__last:u64,next__capacity:u64,next__width:u64,next__limit:i64,next__row:u64,next__first:u64,next__ring:u64,next__offset:i64,next__accum:u64)
-  v36:i64 = const() {"value":1}
-  v37:i64 = int.add.wrap(next__offset,v36)
-  jump loop(next__state,next__cache,next__center,next__last,next__capacity,next__width,next__limit,next__row,next__first,next__ring,v37,next__accum)
+  v8:i64 = int.cast(center) {"mode":"wrap"}
+  v9:i64 = int.cast(radius) {"mode":"wrap"}
+  v10:i64 = int.sub.wrap(v8,v9)
+  v11:u64 = const() {"value":2}
+  v12:u64 = int.mul.wrap(radius,v11)
+  v13:u64 = const() {"value":8}
+  v14:u64 = int.mul.wrap(v12,v13)
+  v15:u64 = int.add.wrap(row,v14)
+  v16:u64 = const() {"value":1}
+  v17:u64 = int.sub.wrap(total,v16)
+  v18:u64 = const() {"value":0}
+  jump loop(state,cache,v17,capacity,width,v4,v7,v15,row,v10,v18)
+block loop(loop__state:mutbuf,loop__cache:readbuf,loop__last:u64,loop__capacity:u64,loop__width:u64,loop__first:u64,loop__ring:u64,loop__end:u64,loop__at:u64,loop__index:i64,loop__accum:u64)
+  v19:u64 = call(loop__cache,loop__at) {"function":"_sps_read"}
+  v20:u64 = const() {"value":8}
+  v21:u64 = int.add.wrap(loop__at,v20)
+  v22:i64 = const() {"value":1}
+  v23:i64 = int.add.wrap(loop__index,v22)
+  v24:u64 = const() {"value":9221120237041090561}
+  v25:bool = compare.eq(v19,v24)
+  branch v25 skip(loop__state,loop__cache,loop__last,loop__capacity,loop__width,loop__first,loop__ring,loop__end,v21,v23,loop__accum) term(loop__state,loop__cache,loop__last,loop__capacity,loop__width,loop__first,loop__ring,loop__end,v21,loop__index,loop__accum,v19)
+block term(term__state:mutbuf,term__cache:readbuf,term__last:u64,term__capacity:u64,term__width:u64,term__first:u64,term__ring:u64,term__end:u64,term__next_at:u64,term__index:i64,term__accum:u64,term__weight:u64)
+  v26:i64 = const() {"value":0}
+  v27:bool = compare.lt(term__index,v26)
+  v28:u64 = int.cast(term__index) {"mode":"wrap"}
+  v29:bool = compare.lt(v28,term__last)
+  v30:u64 = select(v29,v28,term__last)
+  v31:u64 = int.rem.checked(v30,term__capacity)
+  v32:u64 = int.mul.wrap(v31,term__width)
+  v33:u64 = int.add.wrap(term__ring,v32)
+  v34:u64 = select(v27,term__first,v33)
+  v35:i16 = call(term__state,v34) {"function":"_sps_pcm"}
+  v36:u64 = call(term__weight,v35) {"function":"pc_f64_mul_i16_fast"}
+  v37:u64 = call(term__accum,v36) {"function":"pc_f64_add_fast"}
+  v38:i64 = const() {"value":1}
+  v39:i64 = int.add.wrap(term__index,v38)
+  v40:bool = compare.le(term__next_at,term__end)
+  branch v40 loop(term__state,term__cache,term__last,term__capacity,term__width,term__first,term__ring,term__end,term__next_at,v39,v37) done(v37)
+block skip(skip__state:mutbuf,skip__cache:readbuf,skip__last:u64,skip__capacity:u64,skip__width:u64,skip__first:u64,skip__ring:u64,skip__end:u64,skip__at:u64,skip__index:i64,skip__accum:u64)
+  v41:bool = compare.le(skip__at,skip__end)
+  branch v41 loop(skip__state,skip__cache,skip__last,skip__capacity,skip__width,skip__first,skip__ring,skip__end,skip__at,skip__index,skip__accum) done(skip__accum)
 block done(done__accum:u64)
   ret(done__accum)
 end
