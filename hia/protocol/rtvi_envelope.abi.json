@@ -1,0 +1,17 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/json_value",
+    "protocol/json_string"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_rtvi_envelope_parse",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_rtvi_envelope_parse_with_limit",
+      "max_extent": 1048576
+    }
+  ]
+}

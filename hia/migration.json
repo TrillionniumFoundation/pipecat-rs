@@ -40,7 +40,8 @@
       "protocol/rtvi_audio",
       "protocol/rtvi_receive",
       "protocol/json_access",
-      "protocol/rtvi_version"
+      "protocol/rtvi_version",
+      "protocol/rtvi_envelope"
     ],
     "pipecat-turns": [
       "core/turn_stop",
@@ -596,7 +597,8 @@
         "protocol/rtvi_audio",
         "protocol/rtvi_receive",
         "protocol/json_access",
-        "protocol/rtvi_version"
+        "protocol/rtvi_version",
+        "protocol/rtvi_envelope"
       ],
       "whole_crate_replaced": false
     },
