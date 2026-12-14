@@ -1,0 +1,162 @@
+fn pc_sinc_trig(value:u64,mode:u32) -> (u64) effects(read,write,trap) entry(entry)
+block entry(value:u64,mode:u32)
+  mask:u64 = const() {"value":9223372036854775807}
+  absolute:u64 = bit.and(value,mask)
+  maximum:u64 = const() {"value":4637089135075524608}
+  one:u32 = const() {"value":1}
+  bounded:bool = compare.le(absolute,maximum)
+  valid_mode:bool = compare.le(mode,one)
+  valid:bool = bool.and(bounded,valid_mode)
+  branch valid reduce(value,absolute,mode) invalid()
+block reduce(value:u64,absolute:u64,mode:u32)
+  invpio2:u64 = const() {"value":4603909380684499075}
+  half:u64 = const() {"value":4602678819172646912}
+  pio2high:u64 = const() {"value":4609753056924401664}
+  pio2tail:u64 = const() {"value":4454258360616903473}
+  product:u64 = call(absolute,invpio2) {"function":"pc_f64_mul"}
+  shifted:u64 = call(product,half) {"function":"pc_f64_add"}
+  turns:u64 = call(shifted) {"function":"pc_f64_to_u64"}
+  turns_float:u64 = call(turns) {"function":"pc_f64_from_u64"}
+  large:u64 = call(turns_float,pio2high) {"function":"pc_f64_mul"}
+  small:u64 = call(turns_float,pio2tail) {"function":"pc_f64_mul"}
+  remainder_high:u64 = call(absolute,large) {"function":"pc_f64_sub"}
+  remainder:u64 = call(remainder_high,small) {"function":"pc_f64_sub"}
+  mode64:u64 = int.cast(mode) {"mode":"wrap"}
+  adjustment:u64 = int.add.wrap(turns,mode64)
+  three:u64 = const() {"value":3}
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  quadrant:u64 = bit.and(adjustment,three)
+  odd:u64 = bit.and(quadrant,one)
+  sine:bool = compare.eq(odd,zero)
+  branch sine sine(value,mode,quadrant,remainder) cosine(value,mode,quadrant,remainder)
+block sine(value:u64,mode:u32,quadrant:u64,remainder:u64)
+  result:u64 = call(remainder) {"function":"pc_sinc_sin_reduced"}
+  jump sign(value,mode,quadrant,result)
+block cosine(value:u64,mode:u32,quadrant:u64,remainder:u64)
+  result:u64 = call(remainder) {"function":"pc_sinc_cos_reduced"}
+  jump sign(value,mode,quadrant,result)
+block sign(value:u64,mode:u32,quadrant:u64,result:u64)
+  sign_bit:u64 = const() {"value":9223372036854775808}
+  zero:u64 = const() {"value":0}
+  zero32:u32 = const() {"value":0}
+  two:u64 = const() {"value":2}
+  sine:bool = compare.eq(mode,zero32)
+  original:u64 = bit.and(value,sign_bit)
+  odd_sign:u64 = select(sine,original,zero)
+  opposite:bool = compare.ge(quadrant,two)
+  quadrant_sign:u64 = select(opposite,sign_bit,zero)
+  flip:u64 = bit.xor(odd_sign,quadrant_sign)
+  signed:u64 = bit.xor(result,flip)
+  ret(signed)
+block invalid()
+  nan:u64 = const() {"value":9221120237041090560}
+  ret(nan)
+end
+
+fn pc_sinc_sin(value:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(value:u64)
+  mode:u32 = const() {"value":0}
+  result:u64 = call(value,mode) {"function":"pc_sinc_trig"}
+  ret(result)
+end
+
+fn pc_sinc_cos(value:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(value:u64)
+  mode:u32 = const() {"value":1}
+  result:u64 = call(value,mode) {"function":"pc_sinc_trig"}
+  ret(result)
+end
+
+fn pc_sinc_weight(cutoff:u64,radius:u64,distance:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(cutoff:u64,radius:u64,distance:u64)
+  mask:u64 = const() {"value":9223372036854775807}
+  absolute:u64 = bit.and(distance,mask)
+  radius_float:u64 = call(radius) {"function":"pc_f64_from_u64"}
+  within:bool = compare.lt(absolute,radius_float)
+  branch within scaled(cutoff,radius_float,distance) zero()
+block scaled(cutoff:u64,radius:u64,distance:u64)
+  scaled:u64 = call(cutoff,distance) {"function":"pc_f64_mul"}
+  mask:u64 = const() {"value":9223372036854775807}
+  absolute:u64 = bit.and(scaled,mask)
+  threshold:u64 = const() {"value":4397347889687374747}
+  near:bool = compare.lt(absolute,threshold)
+  branch near near(cutoff,radius,distance) sinc(cutoff,radius,distance,scaled)
+block near(cutoff:u64,radius:u64,distance:u64)
+  one:u64 = const() {"value":4607182418800017408}
+  jump window(cutoff,radius,distance,one)
+block sinc(cutoff:u64,radius:u64,distance:u64,scaled:u64)
+  pi:u64 = const() {"value":4614256656552045848}
+  argument:u64 = call(pi,scaled) {"function":"pc_f64_mul"}
+  sinus:u64 = call(argument) {"function":"pc_sinc_sin"}
+  sinc:u64 = call(sinus,argument) {"function":"pc_f64_div"}
+  jump window(cutoff,radius,distance,sinc)
+block window(cutoff:u64,radius:u64,distance:u64,sinc:u64)
+  pi:u64 = const() {"value":4614256656552045848}
+  two:u64 = const() {"value":4611686018427387904}
+  base:u64 = const() {"value":4601237667291888353}
+  half:u64 = const() {"value":4602678819172646912}
+  small:u64 = const() {"value":4590429028186199163}
+  numerator:u64 = call(pi,distance) {"function":"pc_f64_mul"}
+  phase:u64 = call(numerator,radius) {"function":"pc_f64_div"}
+  double:u64 = call(two,phase) {"function":"pc_f64_mul"}
+  first:u64 = call(phase) {"function":"pc_sinc_cos"}
+  second:u64 = call(double) {"function":"pc_sinc_cos"}
+  part_one:u64 = call(half,first) {"function":"pc_f64_mul"}
+  part_two:u64 = call(small,second) {"function":"pc_f64_mul"}
+  partial:u64 = call(base,part_one) {"function":"pc_f64_add"}
+  window:u64 = call(partial,part_two) {"function":"pc_f64_add"}
+  scaled_sinc:u64 = call(cutoff,sinc) {"function":"pc_f64_mul"}
+  weight:u64 = call(scaled_sinc,window) {"function":"pc_f64_mul"}
+  ret(weight)
+block zero()
+  zero:u64 = const() {"value":0}
+  ret(zero)
+end
+
+fn pc_sinc_pcm_round(value:u64) -> (i16) effects(read,write,trap) entry(entry)
+block entry(value:u64)
+  upper:u64 = const() {"value":4674736138332667904}
+  relation:u32 = call(value,upper) {"function":"pc_f64_compare"}
+  unordered:u32 = const() {"value":3}
+  nan:bool = compare.eq(relation,unordered)
+  branch nan zero() upper(value,relation)
+block upper(value:u64,relation:u32)
+  one:u32 = const() {"value":1}
+  saturate:bool = compare.ge(relation,one)
+  branch saturate maximum() lower(value)
+block lower(value:u64)
+  lower:u64 = const() {"value":13898108450065350656}
+  relation:u32 = call(value,lower) {"function":"pc_f64_compare"}
+  one:u32 = const() {"value":1}
+  saturate:bool = compare.le(relation,one)
+  branch saturate minimum() rounded(value)
+block rounded(value:u64)
+  mask:u64 = const() {"value":9223372036854775807}
+  sign:u64 = const() {"value":9223372036854775808}
+  half:u64 = const() {"value":4602678819172646912}
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  absolute:u64 = bit.and(value,mask)
+  integer:u64 = call(absolute) {"function":"pc_f64_to_u64"}
+  truncated:u64 = call(integer) {"function":"pc_f64_from_u64"}
+  fraction:u64 = call(absolute,truncated) {"function":"pc_f64_sub"}
+  increment:bool = compare.ge(fraction,half)
+  added:u64 = int.add.wrap(integer,one)
+  magnitude:u64 = select(increment,added,integer)
+  raw_sign:u64 = bit.and(value,sign)
+  negative:bool = compare.ne(raw_sign,zero)
+  opposite:u64 = int.sub.wrap(zero,magnitude)
+  signed:u64 = select(negative,opposite,magnitude)
+  result:i16 = int.cast(signed) {"mode":"wrap"}
+  ret(result)
+block minimum()
+  minimum:i16 = const() {"value":-32768}
+  ret(minimum)
+block maximum()
+  maximum:i16 = const() {"value":32767}
+  ret(maximum)
+block zero()
+  zero:i16 = const() {"value":0}
+  ret(zero)
+end

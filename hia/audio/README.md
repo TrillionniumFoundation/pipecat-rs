@@ -103,9 +103,11 @@ The [gain module](GAIN.md) implements float32 PCM16 scaling with exact integer
 significand arithmetic and a raw float32-bit ABI.
 The [stream module](STREAM.md) implements caller-owned, byte-boundary-safe PCM
 decoding/reblocking state, recoverable flush failures, reset and backpressure.
-This module does not implement float64 exponential smoothing,
-sinc resampling, onset detection, or DTMF. Those
-functions remain in the existing Rust implementation. The current direct HIA
-backend has integer and boolean scalars; f32/f64 code cannot be assumed to
-compile through this path. Model-based audio processing and device/network
-integration are separate migration work.
+The [sinc module](SINC.md) now implements bounded streaming windowed-sinc
+resampling, including integer-only binary64 arithmetic and its required bounded
+sin/cos approximation. Its native execution is compared with the original Rust
+resampler and an independent spectral/streaming contract suite.
+Float64 exponential smoothing, onset detection, DTMF, model-based audio
+processing and device/network integration remain migration work. The backend
+has integer and boolean scalars; floating-point behavior is supplied by the
+explicitly qualified numeric implementations, rather than assumed float codegen.

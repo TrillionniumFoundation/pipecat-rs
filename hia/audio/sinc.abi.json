@@ -1,0 +1,37 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "audio/sinc_math"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_sinc_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_sinc_reset",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_sinc_process_required",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_sinc_flush_required",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_sinc_process",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_sinc_flush",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_sinc_snapshot",
+      "max_extent": 1048576
+    }
+  ]
+}
+

@@ -26,7 +26,8 @@ Tests compile sources and execute the emitted libraries.
 ## Native boundaries
 
 - [`audio/`](audio/README.md): G.711, integer PCM operations, exact float32 gain,
-  PCM WAV handling and bounded streaming reblocking.
+  PCM WAV handling, bounded streaming reblocking and
+  [streaming windowed-sinc resampling](audio/SINC.md).
 - `protocol/`: Base64, UTF-8, protobuf wire traversal, JSON tokenization and
   [default-serde numeric admission](docs/json_value.md), plus all five borrowed
   Frame [encoders](docs/frame_encode.md) and [decoders](docs/frame_decode.md),

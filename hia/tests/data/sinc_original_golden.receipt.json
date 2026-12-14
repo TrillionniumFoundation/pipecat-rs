@@ -1,0 +1,57 @@
+{
+  "adapter_sha256": "eb783d0a2875ccfa37e2b1f4886d9b6ee5ffc69454dd7b9ca654b13d06206d78",
+  "builder_sha256": "03d55ce14aa97359f43317ccc8fde8c97c788faa1a45ebc4a7ba9335ef09c5a3",
+  "case_count": 124,
+  "evidence": "Actual original Rust execution only; no HIA module is imported or loaded while recording",
+  "golden_sha256": "ae9a9d8959e412e0fdc7fdecdc1d96db2ec5357238c71ca7fa11eea2281726b4",
+  "oracle": {
+    "adapter_role": "AudioError type shell, observation accessors and C transport only; process/flush clone for adapter output-capacity atomicity",
+    "adapter_sha256": "eb783d0a2875ccfa37e2b1f4886d9b6ee5ffc69454dd7b9ca654b13d06206d78",
+    "artifact_sha256": "adbf612ded3f5be6ba07b26dcda45f1adffd8b789c84706cb19bb70af7ad7252",
+    "builder_sha256": "03d55ce14aa97359f43317ccc8fde8c97c788faa1a45ebc4a7ba9335ef09c5a3",
+    "command": [
+      "/workspace/scratch/6f5061bdd2f1/rust-oracle-toolchain/install/bin/rustc",
+      "--edition=2021",
+      "--crate-name",
+      "pipecat_sinc_original",
+      "--crate-type=cdylib",
+      "-C",
+      "opt-level=2",
+      "-C",
+      "panic=abort",
+      "-C",
+      "target-cpu=x86-64",
+      "/home/agent/pipecat-53e85-sinc-oracle-v1/sinc_oracle.rs",
+      "-o",
+      "/home/agent/pipecat-53e85-sinc-oracle-v1/libsinc_oracle.so"
+    ],
+    "extracted_sources": {
+      "pcm": "b81d4f8db76bc480f3624945884050dfd76928f9c609fd64d4c1dade4c58780a",
+      "resample": "4bae9b74d1d9eea3b7f8b01c9a2eaa5e7b743a726633804ba1a2088787fea047",
+      "stream": "cd10ce6dbd14b3e6d88f39803e3db022af1a3aa6d5f06889b96183bb1254b0b4"
+    },
+    "original_sources": {
+      "rust/crates/pipecat-audio/src/lib.rs": "c5dd8494275301b4738d7770bca2c9b838437db6eb4f91a6b2f895ea128efdcb",
+      "rust/crates/pipecat-audio/src/pcm.rs": "678548923751c8e84063e2f92f9c62dc836ab0c1fa54ba5611464c115c6dd93e",
+      "rust/crates/pipecat-audio/src/resample.rs": "d4f3eb38ee4496d403bd0adbc7017a7e260a5df35f3741f8d7b9e941f1f09ec1",
+      "rust/crates/pipecat-audio/src/stream.rs": "8bd186584a50cc322bdf3d8003f211fd5cc81d0faca532003f1c5b2ea99f20fd"
+    },
+    "production_dependency": false,
+    "rust_release": "1.98.0",
+    "rustc_sha256": "3690cc576ede140504698405d5d8fa3826aaadbe71699c6c4ed0a565d6f493e2",
+    "rustc_verbose_version": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+    "schema": "pipecat.hia.sinc-original-oracle.v1",
+    "source_transform": "Complete original PCM, stream and resample modules; module doc comments changed to ordinary comments"
+  },
+  "original_sources": {
+    "rust/crates/pipecat-audio/src/lib.rs": "c5dd8494275301b4738d7770bca2c9b838437db6eb4f91a6b2f895ea128efdcb",
+    "rust/crates/pipecat-audio/src/pcm.rs": "678548923751c8e84063e2f92f9c62dc836ab0c1fa54ba5611464c115c6dd93e",
+    "rust/crates/pipecat-audio/src/resample.rs": "d4f3eb38ee4496d403bd0adbc7017a7e260a5df35f3741f8d7b9e941f1f09ec1",
+    "rust/crates/pipecat-audio/src/stream.rs": "8bd186584a50cc322bdf3d8003f211fd5cc81d0faca532003f1c5b2ea99f20fd"
+  },
+  "recorder_sha256": "187e56b0a536b155bf99ada7089db9ee5e366ef0ce19fe45ce1eaa8ba8461fae",
+  "round_count": 196614,
+  "schema": "pipecat.hia.sinc-original-golden-receipt.v1",
+  "step_count": 609,
+  "trig_count": 11428
+}

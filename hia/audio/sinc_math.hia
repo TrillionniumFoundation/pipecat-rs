@@ -1,0 +1,237 @@
+hia-asm.v1 hepta.hia.program.v8 pipecat_sinc_math
+
+fn pc_sinc_trig(value:u64,mode:u32) -> (u64) effects(read,write,trap) entry(entry)
+block entry(value:u64,mode:u32)
+  mask:u64 = const() {"value":9223372036854775807}
+  absolute:u64 = bit.and(value,mask)
+  maximum:u64 = const() {"value":4637089135075524608}
+  one:u32 = const() {"value":1}
+  bounded:bool = compare.le(absolute,maximum)
+  valid_mode:bool = compare.le(mode,one)
+  valid:bool = bool.and(bounded,valid_mode)
+  branch valid reduce(value,absolute,mode) invalid()
+block reduce(reduce__value:u64,reduce__absolute:u64,reduce__mode:u32)
+  reduce__invpio2:u64 = const() {"value":4603909380684499075}
+  reduce__half:u64 = const() {"value":4602678819172646912}
+  reduce__pio2high:u64 = const() {"value":4609753056924401664}
+  reduce__pio2tail:u64 = const() {"value":4454258360616903473}
+  reduce__product:u64 = call(reduce__absolute,reduce__invpio2) {"function":"pc_f64_mul"}
+  reduce__shifted:u64 = call(reduce__product,reduce__half) {"function":"pc_f64_add"}
+  reduce__turns:u64 = call(reduce__shifted) {"function":"pc_f64_to_u64"}
+  reduce__turns_float:u64 = call(reduce__turns) {"function":"pc_f64_from_u64"}
+  reduce__large:u64 = call(reduce__turns_float,reduce__pio2high) {"function":"pc_f64_mul"}
+  reduce__small:u64 = call(reduce__turns_float,reduce__pio2tail) {"function":"pc_f64_mul"}
+  reduce__remainder_high:u64 = call(reduce__absolute,reduce__large) {"function":"pc_f64_sub"}
+  reduce__remainder:u64 = call(reduce__remainder_high,reduce__small) {"function":"pc_f64_sub"}
+  reduce__mode64:u64 = int.cast(reduce__mode) {"mode":"wrap"}
+  reduce__adjustment:u64 = int.add.wrap(reduce__turns,reduce__mode64)
+  reduce__three:u64 = const() {"value":3}
+  reduce__one:u64 = const() {"value":1}
+  reduce__zero:u64 = const() {"value":0}
+  reduce__quadrant:u64 = bit.and(reduce__adjustment,reduce__three)
+  reduce__odd:u64 = bit.and(reduce__quadrant,reduce__one)
+  reduce__sine:bool = compare.eq(reduce__odd,reduce__zero)
+  branch reduce__sine sine(reduce__value,reduce__mode,reduce__quadrant,reduce__remainder) cosine(reduce__value,reduce__mode,reduce__quadrant,reduce__remainder)
+block sine(sine__value:u64,sine__mode:u32,sine__quadrant:u64,sine__remainder:u64)
+  sine__result:u64 = call(sine__remainder) {"function":"pc_sinc_sin_reduced"}
+  jump sign(sine__value,sine__mode,sine__quadrant,sine__result)
+block cosine(cosine__value:u64,cosine__mode:u32,cosine__quadrant:u64,cosine__remainder:u64)
+  cosine__result:u64 = call(cosine__remainder) {"function":"pc_sinc_cos_reduced"}
+  jump sign(cosine__value,cosine__mode,cosine__quadrant,cosine__result)
+block sign(sign__value:u64,sign__mode:u32,sign__quadrant:u64,sign__result:u64)
+  sign__sign_bit:u64 = const() {"value":9223372036854775808}
+  sign__zero:u64 = const() {"value":0}
+  sign__zero32:u32 = const() {"value":0}
+  sign__two:u64 = const() {"value":2}
+  sign__sine:bool = compare.eq(sign__mode,sign__zero32)
+  sign__original:u64 = bit.and(sign__value,sign__sign_bit)
+  sign__odd_sign:u64 = select(sign__sine,sign__original,sign__zero)
+  sign__opposite:bool = compare.ge(sign__quadrant,sign__two)
+  sign__quadrant_sign:u64 = select(sign__opposite,sign__sign_bit,sign__zero)
+  sign__flip:u64 = bit.xor(sign__odd_sign,sign__quadrant_sign)
+  sign__signed:u64 = bit.xor(sign__result,sign__flip)
+  ret(sign__signed)
+block invalid()
+  invalid__nan:u64 = const() {"value":9221120237041090560}
+  ret(invalid__nan)
+end
+
+fn pc_sinc_sin(value:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(value:u64)
+  mode:u32 = const() {"value":0}
+  result:u64 = call(value,mode) {"function":"pc_sinc_trig"}
+  ret(result)
+end
+
+fn pc_sinc_cos(value:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(value:u64)
+  mode:u32 = const() {"value":1}
+  result:u64 = call(value,mode) {"function":"pc_sinc_trig"}
+  ret(result)
+end
+
+fn pc_sinc_weight(cutoff:u64,radius:u64,distance:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(cutoff:u64,radius:u64,distance:u64)
+  mask:u64 = const() {"value":9223372036854775807}
+  absolute:u64 = bit.and(distance,mask)
+  radius_float:u64 = call(radius) {"function":"pc_f64_from_u64"}
+  within:bool = compare.lt(absolute,radius_float)
+  branch within scaled(cutoff,radius_float,distance) zero()
+block scaled(scaled__cutoff:u64,scaled__radius:u64,scaled__distance:u64)
+  scaled__scaled:u64 = call(scaled__cutoff,scaled__distance) {"function":"pc_f64_mul"}
+  scaled__mask:u64 = const() {"value":9223372036854775807}
+  scaled__absolute:u64 = bit.and(scaled__scaled,scaled__mask)
+  scaled__threshold:u64 = const() {"value":4397347889687374747}
+  scaled__near:bool = compare.lt(scaled__absolute,scaled__threshold)
+  branch scaled__near near(scaled__cutoff,scaled__radius,scaled__distance) sinc(scaled__cutoff,scaled__radius,scaled__distance,scaled__scaled)
+block near(near__cutoff:u64,near__radius:u64,near__distance:u64)
+  near__one:u64 = const() {"value":4607182418800017408}
+  jump window(near__cutoff,near__radius,near__distance,near__one)
+block sinc(sinc__cutoff:u64,sinc__radius:u64,sinc__distance:u64,sinc__scaled:u64)
+  sinc__pi:u64 = const() {"value":4614256656552045848}
+  sinc__argument:u64 = call(sinc__pi,sinc__scaled) {"function":"pc_f64_mul"}
+  sinc__sinus:u64 = call(sinc__argument) {"function":"pc_sinc_sin"}
+  sinc__sinc:u64 = call(sinc__sinus,sinc__argument) {"function":"pc_f64_div"}
+  jump window(sinc__cutoff,sinc__radius,sinc__distance,sinc__sinc)
+block window(window__cutoff:u64,window__radius:u64,window__distance:u64,window__sinc:u64)
+  window__pi:u64 = const() {"value":4614256656552045848}
+  window__two:u64 = const() {"value":4611686018427387904}
+  window__base:u64 = const() {"value":4601237667291888353}
+  window__half:u64 = const() {"value":4602678819172646912}
+  window__small:u64 = const() {"value":4590429028186199163}
+  window__numerator:u64 = call(window__pi,window__distance) {"function":"pc_f64_mul"}
+  window__phase:u64 = call(window__numerator,window__radius) {"function":"pc_f64_div"}
+  window__double:u64 = call(window__two,window__phase) {"function":"pc_f64_mul"}
+  window__first:u64 = call(window__phase) {"function":"pc_sinc_cos"}
+  window__second:u64 = call(window__double) {"function":"pc_sinc_cos"}
+  window__part_one:u64 = call(window__half,window__first) {"function":"pc_f64_mul"}
+  window__part_two:u64 = call(window__small,window__second) {"function":"pc_f64_mul"}
+  window__partial:u64 = call(window__base,window__part_one) {"function":"pc_f64_add"}
+  window__window:u64 = call(window__partial,window__part_two) {"function":"pc_f64_add"}
+  window__scaled_sinc:u64 = call(window__cutoff,window__sinc) {"function":"pc_f64_mul"}
+  window__weight:u64 = call(window__scaled_sinc,window__window) {"function":"pc_f64_mul"}
+  ret(window__weight)
+block zero()
+  zero__zero:u64 = const() {"value":0}
+  ret(zero__zero)
+end
+
+fn pc_sinc_pcm_round(value:u64) -> (i16) effects(read,write,trap) entry(entry)
+block entry(value:u64)
+  upper:u64 = const() {"value":4674736138332667904}
+  relation:u32 = call(value,upper) {"function":"pc_f64_compare"}
+  unordered:u32 = const() {"value":3}
+  nan:bool = compare.eq(relation,unordered)
+  branch nan zero() upper(value,relation)
+block upper(upper__value:u64,upper__relation:u32)
+  upper__one:u32 = const() {"value":1}
+  upper__saturate:bool = compare.ge(upper__relation,upper__one)
+  branch upper__saturate maximum() lower(upper__value)
+block lower(lower__value:u64)
+  lower__lower:u64 = const() {"value":13898108450065350656}
+  lower__relation:u32 = call(lower__value,lower__lower) {"function":"pc_f64_compare"}
+  lower__one:u32 = const() {"value":1}
+  lower__saturate:bool = compare.le(lower__relation,lower__one)
+  branch lower__saturate minimum() rounded(lower__value)
+block rounded(rounded__value:u64)
+  rounded__mask:u64 = const() {"value":9223372036854775807}
+  rounded__sign:u64 = const() {"value":9223372036854775808}
+  rounded__half:u64 = const() {"value":4602678819172646912}
+  rounded__one:u64 = const() {"value":1}
+  rounded__zero:u64 = const() {"value":0}
+  rounded__absolute:u64 = bit.and(rounded__value,rounded__mask)
+  rounded__integer:u64 = call(rounded__absolute) {"function":"pc_f64_to_u64"}
+  rounded__truncated:u64 = call(rounded__integer) {"function":"pc_f64_from_u64"}
+  rounded__fraction:u64 = call(rounded__absolute,rounded__truncated) {"function":"pc_f64_sub"}
+  rounded__increment:bool = compare.ge(rounded__fraction,rounded__half)
+  rounded__added:u64 = int.add.wrap(rounded__integer,rounded__one)
+  rounded__magnitude:u64 = select(rounded__increment,rounded__added,rounded__integer)
+  rounded__raw_sign:u64 = bit.and(rounded__value,rounded__sign)
+  rounded__negative:bool = compare.ne(rounded__raw_sign,rounded__zero)
+  rounded__opposite:u64 = int.sub.wrap(rounded__zero,rounded__magnitude)
+  rounded__signed:u64 = select(rounded__negative,rounded__opposite,rounded__magnitude)
+  rounded__result:i16 = int.cast(rounded__signed) {"mode":"wrap"}
+  ret(rounded__result)
+block minimum()
+  minimum__minimum:i16 = const() {"value":-32768}
+  ret(minimum__minimum)
+block maximum()
+  maximum__maximum:i16 = const() {"value":32767}
+  ret(maximum__maximum)
+block zero()
+  zero__zero:i16 = const() {"value":0}
+  ret(zero__zero)
+end
+
+fn pc_sinc_sin_reduced(x:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(x:u64)
+  z:u64 = call(x,x) {"function":"pc_f64_mul"}
+  c9:u64 = const() {"value":13574681174588080471}
+  p9:u64 = bit.or(c9,c9)
+  c8:u64 = const() {"value":4389130328383466826}
+  m8:u64 = call(z,p9) {"function":"pc_f64_mul"}
+  p8:u64 = call(c8,m8) {"function":"pc_f64_add"}
+  c7:u64 = const() {"value":13648976655441704991}
+  m7:u64 = call(z,p8) {"function":"pc_f64_mul"}
+  p7:u64 = call(c7,m7) {"function":"pc_f64_add"}
+  c6:u64 = const() {"value":4460272573143870729}
+  m6:u64 = call(z,p7) {"function":"pc_f64_mul"}
+  p6:u64 = call(c6,m6) {"function":"pc_f64_add"}
+  c5:u64 = const() {"value":13716528800881525988}
+  m5:u64 = call(z,p6) {"function":"pc_f64_mul"}
+  p5:u64 = call(c5,m5) {"function":"pc_f64_add"}
+  c4:u64 = const() {"value":4523617214285662004}
+  m4:u64 = call(z,p5) {"function":"pc_f64_mul"}
+  p4:u64 = call(c4,m4) {"function":"pc_f64_add"}
+  c3:u64 = const() {"value":13774824197408792602}
+  m3:u64 = call(z,p4) {"function":"pc_f64_mul"}
+  p3:u64 = call(c3,m3) {"function":"pc_f64_add"}
+  c2:u64 = const() {"value":4575957461383581969}
+  m2:u64 = call(z,p3) {"function":"pc_f64_mul"}
+  p2:u64 = call(c2,m2) {"function":"pc_f64_add"}
+  c1:u64 = const() {"value":13818544856648471893}
+  m1:u64 = call(z,p2) {"function":"pc_f64_mul"}
+  p1:u64 = call(c1,m1) {"function":"pc_f64_add"}
+  xz:u64 = call(x,z) {"function":"pc_f64_mul"}
+  correction:u64 = call(xz,p1) {"function":"pc_f64_mul"}
+  result:u64 = call(x,correction) {"function":"pc_f64_add"}
+  ret(result)
+end
+
+fn pc_sinc_cos_reduced(x:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(x:u64)
+  z:u64 = call(x,x) {"function":"pc_f64_mul"}
+  c10:u64 = const() {"value":4331992437988917797}
+  p10:u64 = bit.or(c10,c10)
+  c9:u64 = const() {"value":13593695978845207959}
+  m9:u64 = call(z,p10) {"function":"pc_f64_mul"}
+  p9:u64 = call(c9,m9) {"function":"pc_f64_add"}
+  c8:u64 = const() {"value":4407590220077447199}
+  m8:u64 = call(z,p9) {"function":"pc_f64_mul"}
+  p8:u64 = call(c8,m8) {"function":"pc_f64_add"}
+  c7:u64 = const() {"value":13666517717442657437}
+  m7:u64 = call(z,p8) {"function":"pc_f64_mul"}
+  p7:u64 = call(c7,m7) {"function":"pc_f64_add"}
+  c6:u64 = const() {"value":4477122120089393304}
+  m6:u64 = call(z,p7) {"function":"pc_f64_mul"}
+  p6:u64 = call(c6,m6) {"function":"pc_f64_add"}
+  c5:u64 = const() {"value":13732177094651715420}
+  m5:u64 = call(z,p6) {"function":"pc_f64_mul"}
+  p5:u64 = call(c5,m5) {"function":"pc_f64_add"}
+  c4:u64 = const() {"value":4537941361671905306}
+  m4:u64 = call(z,p5) {"function":"pc_f64_mul"}
+  p4:u64 = call(c4,m4) {"function":"pc_f64_add"}
+  c3:u64 = const() {"value":13787419979223755799}
+  m3:u64 = call(z,p4) {"function":"pc_f64_mul"}
+  p3:u64 = call(c3,m3) {"function":"pc_f64_add"}
+  c2:u64 = const() {"value":4586165620538955093}
+  m2:u64 = call(z,p3) {"function":"pc_f64_mul"}
+  p2:u64 = call(c2,m2) {"function":"pc_f64_add"}
+  c1:u64 = const() {"value":13826050856027422720}
+  m1:u64 = call(z,p2) {"function":"pc_f64_mul"}
+  p1:u64 = call(c1,m1) {"function":"pc_f64_add"}
+  one:u64 = const() {"value":4607182418800017408}
+  correction:u64 = call(z,p1) {"function":"pc_f64_mul"}
+  result:u64 = call(one,correction) {"function":"pc_f64_add"}
+  ret(result)
+end

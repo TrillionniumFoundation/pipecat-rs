@@ -20,7 +20,9 @@
       "audio/audio",
       "audio/wav",
       "audio/gain",
-      "audio/stream"
+      "audio/stream",
+      "audio/sinc_math",
+      "audio/sinc"
     ],
     "pipecat-core": [
       "core/frames",
@@ -123,7 +125,9 @@
         "audio/audio",
         "audio/wav",
         "audio/gain",
-        "audio/stream"
+        "audio/stream",
+        "audio/sinc_math",
+        "audio/sinc"
       ],
       "whole_crate_replaced": false
     },
@@ -1039,7 +1043,9 @@
       "area": "Remaining DSP, inference and physical audio",
       "status": "OPEN",
       "closure_criteria": "Port/qualify sinc resampling, onset, DTMF, smoothing, model inference and device integration; complete independent numerical and real-output acceptance.",
-      "evidence": "audio/README.md"
+      "evidence": "audio/README.md; audio/SINC.md",
+      "qualified_slice": "Bounded streaming sinc resampling is implemented in HIA with integer-only binary64 arithmetic and bounded sin/cos. Fourteen native tests passed, including a freshly compiled original Rust oracle: 27,777 compared PCM samples, observed maximum 0 LSB and zero differing samples. The numerical qualification is finite and retains a <=1 LSB acceptance tolerance; it is not a proof over all inputs.",
+      "remaining_work": "Smoothing, onset, DTMF, inference/model integration, physical audio and network/device end-to-end acceptance; complete original unbounded configuration coverage is not established by the bounded sinc profile."
     },
     {
       "id": "PROTOCOL_AND_PROVIDER_PARITY",
