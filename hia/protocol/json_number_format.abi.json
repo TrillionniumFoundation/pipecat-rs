@@ -1,0 +1,13 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "borrowed_exports": [
+    {
+      "name": "pc_json_number_format",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_json_f64_format",
+      "max_extent": 1048576
+    }
+  ]
+}

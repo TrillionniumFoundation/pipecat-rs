@@ -62,7 +62,8 @@ Tests compile sources and execute the emitted libraries.
   [atomic receive owner](docs/telephony_receive.md), plus
   exact [AudioHook position fields](docs/audiohook_position.md), typed
   [AudioHook controls](docs/audiohook_control.md), and exact default-serde
-  [JSON Number representation and accessors](docs/json_number.md).
+  [JSON Number representation and accessors](docs/json_number.md), with
+  [byte-exact native number serialization](docs/json_number_format.md).
 - `services/`: [incremental SSE decoding](docs/sse.md), with explicit consumed-input
   cursors, event backpressure and bounded UTF-8/event storage; the
   [native batch owner](docs/sse_batch.md) stages and commits an entire chunk

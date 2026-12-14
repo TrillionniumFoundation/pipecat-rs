@@ -1,0 +1,1216 @@
+{
+  "examples": [
+    {
+      "bits": 0,
+      "group": "special",
+      "output": "0.0",
+      "status": 3,
+      "tag": 0
+    },
+    {
+      "bits": 9223372036854775808,
+      "group": "special",
+      "output": "-0.0",
+      "status": 4,
+      "tag": 0
+    },
+    {
+      "bits": 9218868437227405312,
+      "group": "special",
+      "output": "null",
+      "status": 4,
+      "tag": 0
+    },
+    {
+      "bits": 18442240474082181120,
+      "group": "special",
+      "output": "null",
+      "status": 4,
+      "tag": 0
+    },
+    {
+      "bits": 9218868437227405313,
+      "group": "special",
+      "output": "null",
+      "status": 4,
+      "tag": 0
+    },
+    {
+      "bits": 9221120237041090560,
+      "group": "special",
+      "output": "null",
+      "status": 4,
+      "tag": 0
+    },
+    {
+      "bits": 18444492273895866369,
+      "group": "special",
+      "output": "null",
+      "status": 4,
+      "tag": 0
+    },
+    {
+      "bits": 9223372036854775807,
+      "group": "special",
+      "output": "null",
+      "status": 4,
+      "tag": 0
+    },
+    {
+      "bits": 1,
+      "group": "special",
+      "output": "5e-324",
+      "status": 6,
+      "tag": 0
+    },
+    {
+      "bits": 9223372036854775809,
+      "group": "special",
+      "output": "-5e-324",
+      "status": 7,
+      "tag": 0
+    },
+    {
+      "bits": 9218868437227405311,
+      "group": "special",
+      "output": "1.7976931348623157e+308",
+      "status": 23,
+      "tag": 0
+    },
+    {
+      "bits": 18442240474082181119,
+      "group": "special",
+      "output": "-1.7976931348623157e+308",
+      "status": 24,
+      "tag": 0
+    },
+    {
+      "bits": 0,
+      "group": "special",
+      "output": "0.0",
+      "status": 3,
+      "tag": 3
+    },
+    {
+      "bits": 9223372036854775808,
+      "group": "special",
+      "output": "-0.0",
+      "status": 4,
+      "tag": 3
+    },
+    {
+      "bits": 9218868437227405312,
+      "group": "special",
+      "output": "",
+      "status": 2147485698,
+      "tag": 3
+    },
+    {
+      "bits": 18442240474082181120,
+      "group": "special",
+      "output": "",
+      "status": 2147485698,
+      "tag": 3
+    },
+    {
+      "bits": 9218868437227405313,
+      "group": "special",
+      "output": "",
+      "status": 2147485698,
+      "tag": 3
+    },
+    {
+      "bits": 9221120237041090560,
+      "group": "special",
+      "output": "",
+      "status": 2147485698,
+      "tag": 3
+    },
+    {
+      "bits": 18444492273895866369,
+      "group": "special",
+      "output": "",
+      "status": 2147485698,
+      "tag": 3
+    },
+    {
+      "bits": 9223372036854775807,
+      "group": "special",
+      "output": "",
+      "status": 2147485698,
+      "tag": 3
+    },
+    {
+      "bits": 1,
+      "group": "special",
+      "output": "5e-324",
+      "status": 6,
+      "tag": 3
+    },
+    {
+      "bits": 9223372036854775809,
+      "group": "special",
+      "output": "-5e-324",
+      "status": 7,
+      "tag": 3
+    },
+    {
+      "bits": 9218868437227405311,
+      "group": "special",
+      "output": "1.7976931348623157e+308",
+      "status": 23,
+      "tag": 3
+    },
+    {
+      "bits": 18442240474082181119,
+      "group": "special",
+      "output": "-1.7976931348623157e+308",
+      "status": 24,
+      "tag": 3
+    },
+    {
+      "bits": 0,
+      "group": "all_exponents",
+      "output": "0.0",
+      "status": 3,
+      "tag": 0
+    },
+    {
+      "bits": 9223372036854775808,
+      "group": "all_exponents",
+      "output": "-0.0",
+      "status": 4,
+      "tag": 0
+    },
+    {
+      "bits": 1,
+      "group": "all_exponents",
+      "output": "5e-324",
+      "status": 6,
+      "tag": 0
+    },
+    {
+      "bits": 9223372036854775809,
+      "group": "all_exponents",
+      "output": "-5e-324",
+      "status": 7,
+      "tag": 0
+    },
+    {
+      "bits": 2,
+      "group": "all_exponents",
+      "output": "1e-323",
+      "status": 6,
+      "tag": 0
+    },
+    {
+      "bits": 9223372036854775810,
+      "group": "all_exponents",
+      "output": "-1e-323",
+      "status": 7,
+      "tag": 0
+    },
+    {
+      "bits": 3,
+      "group": "all_exponents",
+      "output": "1.5e-323",
+      "status": 8,
+      "tag": 0
+    },
+    {
+      "bits": 9223372036854775811,
+      "group": "all_exponents",
+      "output": "-1.5e-323",
+      "status": 9,
+      "tag": 0
+    },
+    {
+      "bits": 1,
+      "group": "small_subnormals",
+      "output": "5e-324",
+      "status": 6,
+      "tag": 0
+    },
+    {
+      "bits": 9223372036854775809,
+      "group": "small_subnormals",
+      "output": "-5e-324",
+      "status": 7,
+      "tag": 0
+    },
+    {
+      "bits": 2,
+      "group": "small_subnormals",
+      "output": "1e-323",
+      "status": 6,
+      "tag": 0
+    },
+    {
+      "bits": 9223372036854775810,
+      "group": "small_subnormals",
+      "output": "-1e-323",
+      "status": 7,
+      "tag": 0
+    },
+    {
+      "bits": 3,
+      "group": "small_subnormals",
+      "output": "1.5e-323",
+      "status": 8,
+      "tag": 0
+    },
+    {
+      "bits": 9223372036854775811,
+      "group": "small_subnormals",
+      "output": "-1.5e-323",
+      "status": 9,
+      "tag": 0
+    },
+    {
+      "bits": 4,
+      "group": "small_subnormals",
+      "output": "2e-323",
+      "status": 6,
+      "tag": 0
+    },
+    {
+      "bits": 9223372036854775812,
+      "group": "small_subnormals",
+      "output": "-2e-323",
+      "status": 7,
+      "tag": 0
+    },
+    {
+      "bits": 1,
+      "group": "decimal_boundaries",
+      "output": "5e-324",
+      "status": 6,
+      "tag": 0
+    },
+    {
+      "bits": 9223372036854775809,
+      "group": "decimal_boundaries",
+      "output": "-5e-324",
+      "status": 7,
+      "tag": 0
+    },
+    {
+      "bits": 2,
+      "group": "decimal_boundaries",
+      "output": "1e-323",
+      "status": 6,
+      "tag": 0
+    },
+    {
+      "bits": 9223372036854775810,
+      "group": "decimal_boundaries",
+      "output": "-1e-323",
+      "status": 7,
+      "tag": 0
+    },
+    {
+      "bits": 3,
+      "group": "decimal_boundaries",
+      "output": "1.5e-323",
+      "status": 8,
+      "tag": 0
+    },
+    {
+      "bits": 9223372036854775811,
+      "group": "decimal_boundaries",
+      "output": "-1.5e-323",
+      "status": 9,
+      "tag": 0
+    },
+    {
+      "bits": 4,
+      "group": "decimal_boundaries",
+      "output": "2e-323",
+      "status": 6,
+      "tag": 0
+    },
+    {
+      "bits": 9223372036854775812,
+      "group": "decimal_boundaries",
+      "output": "-2e-323",
+      "status": 7,
+      "tag": 0
+    },
+    {
+      "bits": 4591870180066957722,
+      "group": "directed",
+      "output": "0.1",
+      "status": 3,
+      "tag": 0
+    },
+    {
+      "bits": 13815242216921733530,
+      "group": "directed",
+      "output": "-0.1",
+      "status": 4,
+      "tag": 0
+    },
+    {
+      "bits": 4591870180066957722,
+      "group": "directed",
+      "output": "0.1",
+      "status": 3,
+      "tag": 3
+    },
+    {
+      "bits": 13815242216921733530,
+      "group": "directed",
+      "output": "-0.1",
+      "status": 4,
+      "tag": 3
+    },
+    {
+      "bits": 4596373779694328218,
+      "group": "directed",
+      "output": "0.2",
+      "status": 3,
+      "tag": 0
+    },
+    {
+      "bits": 13819745816549104026,
+      "group": "directed",
+      "output": "-0.2",
+      "status": 4,
+      "tag": 0
+    },
+    {
+      "bits": 4596373779694328218,
+      "group": "directed",
+      "output": "0.2",
+      "status": 3,
+      "tag": 3
+    },
+    {
+      "bits": 13819745816549104026,
+      "group": "directed",
+      "output": "-0.2",
+      "status": 4,
+      "tag": 3
+    },
+    {
+      "bits": 4599075939470750515,
+      "group": "directed",
+      "output": "0.3",
+      "status": 3,
+      "tag": 0
+    },
+    {
+      "bits": 13822447976325526323,
+      "group": "directed",
+      "output": "-0.3",
+      "status": 4,
+      "tag": 0
+    },
+    {
+      "bits": 4599075939470750515,
+      "group": "directed",
+      "output": "0.3",
+      "status": 3,
+      "tag": 3
+    },
+    {
+      "bits": 13822447976325526323,
+      "group": "directed",
+      "output": "-0.3",
+      "status": 4,
+      "tag": 3
+    },
+    {
+      "bits": 4607182418800017408,
+      "group": "directed",
+      "output": "1.0",
+      "status": 3,
+      "tag": 0
+    },
+    {
+      "bits": 13830554455654793216,
+      "group": "directed",
+      "output": "-1.0",
+      "status": 4,
+      "tag": 0
+    },
+    {
+      "bits": 4607182418800017408,
+      "group": "directed",
+      "output": "1.0",
+      "status": 3,
+      "tag": 3
+    },
+    {
+      "bits": 13830554455654793216,
+      "group": "directed",
+      "output": "-1.0",
+      "status": 4,
+      "tag": 3
+    },
+    {
+      "bits": 4609434218613702656,
+      "group": "directed",
+      "output": "1.5",
+      "status": 3,
+      "tag": 0
+    },
+    {
+      "bits": 13832806255468478464,
+      "group": "directed",
+      "output": "-1.5",
+      "status": 4,
+      "tag": 0
+    },
+    {
+      "bits": 4609434218613702656,
+      "group": "directed",
+      "output": "1.5",
+      "status": 3,
+      "tag": 3
+    },
+    {
+      "bits": 13832806255468478464,
+      "group": "directed",
+      "output": "-1.5",
+      "status": 4,
+      "tag": 3
+    },
+    {
+      "bits": 4612811918334230528,
+      "group": "directed",
+      "output": "2.5",
+      "status": 3,
+      "tag": 0
+    },
+    {
+      "bits": 13836183955189006336,
+      "group": "directed",
+      "output": "-2.5",
+      "status": 4,
+      "tag": 0
+    },
+    {
+      "bits": 4612811918334230528,
+      "group": "directed",
+      "output": "2.5",
+      "status": 3,
+      "tag": 3
+    },
+    {
+      "bits": 13836183955189006336,
+      "group": "directed",
+      "output": "-2.5",
+      "status": 4,
+      "tag": 3
+    },
+    {
+      "bits": 4532020583610935537,
+      "group": "directed",
+      "output": "0.00001",
+      "status": 7,
+      "tag": 0
+    },
+    {
+      "bits": 13755392620465711345,
+      "group": "directed",
+      "output": "-0.00001",
+      "status": 8,
+      "tag": 0
+    },
+    {
+      "bits": 4532020583610935537,
+      "group": "directed",
+      "output": "0.00001",
+      "status": 7,
+      "tag": 3
+    },
+    {
+      "bits": 13755392620465711345,
+      "group": "directed",
+      "output": "-0.00001",
+      "status": 8,
+      "tag": 3
+    },
+    {
+      "bits": 4517329193108106637,
+      "group": "directed",
+      "output": "1e-6",
+      "status": 4,
+      "tag": 0
+    },
+    {
+      "bits": 13740701229962882445,
+      "group": "directed",
+      "output": "-1e-6",
+      "status": 5,
+      "tag": 0
+    },
+    {
+      "bits": 4517329193108106637,
+      "group": "directed",
+      "output": "1e-6",
+      "status": 4,
+      "tag": 3
+    },
+    {
+      "bits": 13740701229962882445,
+      "group": "directed",
+      "output": "-1e-6",
+      "status": 5,
+      "tag": 3
+    },
+    {
+      "bits": 4831355200913801216,
+      "group": "directed",
+      "output": "1000000000000000.0",
+      "status": 18,
+      "tag": 0
+    },
+    {
+      "bits": 14054727237768577024,
+      "group": "directed",
+      "output": "-1000000000000000.0",
+      "status": 19,
+      "tag": 0
+    },
+    {
+      "bits": 4831355200913801216,
+      "group": "directed",
+      "output": "1000000000000000.0",
+      "status": 18,
+      "tag": 3
+    },
+    {
+      "bits": 14054727237768577024,
+      "group": "directed",
+      "output": "-1000000000000000.0",
+      "status": 19,
+      "tag": 3
+    },
+    {
+      "bits": 4846369599423283200,
+      "group": "directed",
+      "output": "1e+16",
+      "status": 5,
+      "tag": 0
+    },
+    {
+      "bits": 14069741636278059008,
+      "group": "directed",
+      "output": "-1e+16",
+      "status": 6,
+      "tag": 0
+    },
+    {
+      "bits": 4846369599423283200,
+      "group": "directed",
+      "output": "1e+16",
+      "status": 5,
+      "tag": 3
+    },
+    {
+      "bits": 14069741636278059008,
+      "group": "directed",
+      "output": "-1e+16",
+      "status": 6,
+      "tag": 3
+    },
+    {
+      "bits": 4503599627370496,
+      "group": "directed",
+      "output": "2.2250738585072014e-308",
+      "status": 23,
+      "tag": 0
+    },
+    {
+      "bits": 9227875636482146304,
+      "group": "directed",
+      "output": "-2.2250738585072014e-308",
+      "status": 24,
+      "tag": 0
+    },
+    {
+      "bits": 4503599627370496,
+      "group": "directed",
+      "output": "2.2250738585072014e-308",
+      "status": 23,
+      "tag": 3
+    },
+    {
+      "bits": 9227875636482146304,
+      "group": "directed",
+      "output": "-2.2250738585072014e-308",
+      "status": 24,
+      "tag": 3
+    },
+    {
+      "bits": 4503599627370496,
+      "group": "directed",
+      "output": "2.2250738585072014e-308",
+      "status": 23,
+      "tag": 0
+    },
+    {
+      "bits": 9227875636482146304,
+      "group": "directed",
+      "output": "-2.2250738585072014e-308",
+      "status": 24,
+      "tag": 0
+    },
+    {
+      "bits": 4503599627370496,
+      "group": "directed",
+      "output": "2.2250738585072014e-308",
+      "status": 23,
+      "tag": 3
+    },
+    {
+      "bits": 9227875636482146304,
+      "group": "directed",
+      "output": "-2.2250738585072014e-308",
+      "status": 24,
+      "tag": 3
+    },
+    {
+      "bits": 9218868437227405311,
+      "group": "directed",
+      "output": "1.7976931348623157e+308",
+      "status": 23,
+      "tag": 0
+    },
+    {
+      "bits": 18442240474082181119,
+      "group": "directed",
+      "output": "-1.7976931348623157e+308",
+      "status": 24,
+      "tag": 0
+    },
+    {
+      "bits": 9218868437227405311,
+      "group": "directed",
+      "output": "1.7976931348623157e+308",
+      "status": 23,
+      "tag": 3
+    },
+    {
+      "bits": 18442240474082181119,
+      "group": "directed",
+      "output": "-1.7976931348623157e+308",
+      "status": 24,
+      "tag": 3
+    },
+    {
+      "bits": 4213401817049959270,
+      "group": "directed",
+      "output": "5.0507837461e-27",
+      "status": 16,
+      "tag": 0
+    },
+    {
+      "bits": 13436773853904735078,
+      "group": "directed",
+      "output": "-5.0507837461e-27",
+      "status": 17,
+      "tag": 0
+    },
+    {
+      "bits": 4213401817049959270,
+      "group": "directed",
+      "output": "5.0507837461e-27",
+      "status": 16,
+      "tag": 3
+    },
+    {
+      "bits": 13436773853904735078,
+      "group": "directed",
+      "output": "-5.0507837461e-27",
+      "status": 17,
+      "tag": 3
+    },
+    {
+      "bits": 4213401817049959271,
+      "group": "directed",
+      "output": "5.050783746100001e-27",
+      "status": 21,
+      "tag": 0
+    },
+    {
+      "bits": 13436773853904735079,
+      "group": "directed",
+      "output": "-5.050783746100001e-27",
+      "status": 22,
+      "tag": 0
+    },
+    {
+      "bits": 4213401817049959271,
+      "group": "directed",
+      "output": "5.050783746100001e-27",
+      "status": 21,
+      "tag": 3
+    },
+    {
+      "bits": 13436773853904735079,
+      "group": "directed",
+      "output": "-5.050783746100001e-27",
+      "status": 22,
+      "tag": 3
+    },
+    {
+      "bits": 4608238818662570491,
+      "group": "directed",
+      "output": "1.2345678901234567",
+      "status": 18,
+      "tag": 0
+    },
+    {
+      "bits": 13831610855517346299,
+      "group": "directed",
+      "output": "-1.2345678901234567",
+      "status": 19,
+      "tag": 0
+    },
+    {
+      "bits": 4608238818662570491,
+      "group": "directed",
+      "output": "1.2345678901234567",
+      "status": 18,
+      "tag": 3
+    },
+    {
+      "bits": 13831610855517346299,
+      "group": "directed",
+      "output": "-1.2345678901234567",
+      "status": 19,
+      "tag": 3
+    },
+    {
+      "bits": 4607182418800017409,
+      "group": "directed",
+      "output": "1.0000000000000002",
+      "status": 18,
+      "tag": 0
+    },
+    {
+      "bits": 13830554455654793217,
+      "group": "directed",
+      "output": "-1.0000000000000002",
+      "status": 19,
+      "tag": 0
+    },
+    {
+      "bits": 4607182418800017409,
+      "group": "directed",
+      "output": "1.0000000000000002",
+      "status": 18,
+      "tag": 3
+    },
+    {
+      "bits": 13830554455654793217,
+      "group": "directed",
+      "output": "-1.0000000000000002",
+      "status": 19,
+      "tag": 3
+    },
+    {
+      "bits": 11375742192674359433,
+      "group": "raw_random",
+      "output": "-8.3448133137738825e-165",
+      "status": 24,
+      "tag": 0
+    },
+    {
+      "bits": 11375742192674359433,
+      "group": "raw_random",
+      "output": "-8.3448133137738825e-165",
+      "status": 24,
+      "tag": 3
+    },
+    {
+      "bits": 7879025722003424163,
+      "group": "raw_random",
+      "output": "5.277918424543547e+218",
+      "status": 22,
+      "tag": 0
+    },
+    {
+      "bits": 7879025722003424163,
+      "group": "raw_random",
+      "output": "5.277918424543547e+218",
+      "status": 22,
+      "tag": 3
+    },
+    {
+      "bits": 15091071942509110547,
+      "group": "raw_random",
+      "output": "-1.8368977294488826e+84",
+      "status": 23,
+      "tag": 0
+    },
+    {
+      "bits": 15091071942509110547,
+      "group": "raw_random",
+      "output": "-1.8368977294488826e+84",
+      "status": 23,
+      "tag": 3
+    },
+    {
+      "bits": 12491202833489261682,
+      "group": "raw_random",
+      "output": "-3.1500635613542683e-90",
+      "status": 23,
+      "tag": 0
+    },
+    {
+      "bits": 12491202833489261682,
+      "group": "raw_random",
+      "output": "-3.1500635613542683e-90",
+      "status": 23,
+      "tag": 3
+    },
+    {
+      "bits": 0,
+      "group": "integers",
+      "output": "0",
+      "status": 1,
+      "tag": 1
+    },
+    {
+      "bits": 0,
+      "group": "integers",
+      "output": "",
+      "status": 2147485698,
+      "tag": 2
+    },
+    {
+      "bits": 1,
+      "group": "integers",
+      "output": "1",
+      "status": 1,
+      "tag": 1
+    },
+    {
+      "bits": 1,
+      "group": "integers",
+      "output": "",
+      "status": 2147485698,
+      "tag": 2
+    },
+    {
+      "bits": 2,
+      "group": "integers",
+      "output": "2",
+      "status": 1,
+      "tag": 1
+    },
+    {
+      "bits": 2,
+      "group": "integers",
+      "output": "",
+      "status": 2147485698,
+      "tag": 2
+    },
+    {
+      "bits": 9,
+      "group": "integers",
+      "output": "9",
+      "status": 1,
+      "tag": 1
+    },
+    {
+      "bits": 9,
+      "group": "integers",
+      "output": "",
+      "status": 2147485698,
+      "tag": 2
+    },
+    {
+      "bits": 0,
+      "group": "bad_tags",
+      "output": "",
+      "status": 2147485697,
+      "tag": 4
+    },
+    {
+      "bits": 9223372036854775808,
+      "group": "bad_tags",
+      "output": "",
+      "status": 2147485697,
+      "tag": 4
+    },
+    {
+      "bits": 18446744073709551615,
+      "group": "bad_tags",
+      "output": "",
+      "status": 2147485697,
+      "tag": 4
+    },
+    {
+      "bits": 0,
+      "group": "bad_tags",
+      "output": "",
+      "status": 2147485697,
+      "tag": 5
+    },
+    {
+      "bits": 9223372036854775808,
+      "group": "bad_tags",
+      "output": "",
+      "status": 2147485697,
+      "tag": 5
+    },
+    {
+      "bits": 18446744073709551615,
+      "group": "bad_tags",
+      "output": "",
+      "status": 2147485697,
+      "tag": 5
+    },
+    {
+      "bits": 0,
+      "group": "bad_tags",
+      "output": "",
+      "status": 2147485697,
+      "tag": 4294967295
+    },
+    {
+      "bits": 9223372036854775808,
+      "group": "bad_tags",
+      "output": "",
+      "status": 2147485697,
+      "tag": 4294967295
+    },
+    {
+      "bits": 18446744073709551615,
+      "group": "bad_tags",
+      "output": "",
+      "status": 2147485697,
+      "tag": 4294967295
+    }
+  ],
+  "groups": [
+    {
+      "cases": 24,
+      "input_sha256": "818bf1aeab4cca2fd8a4a61196fc7b4ce0542db9dff06da6b8f75cfd96337f84",
+      "name": "special",
+      "output_sha256": "df139629150b5eeb65d05b5465fcbaf21f75a33e2bfe1cc36c2f2a8a56abd9f8"
+    },
+    {
+      "cases": 57344,
+      "input_sha256": "730a5e4a0d57aebb61db259f1231c6e33e322a53c123b619ba3ffba1873cd3e1",
+      "name": "all_exponents",
+      "output_sha256": "74d088ee501aae8fb1a57b960a5dbac8800be229f2391ed03108582b76e2db00"
+    },
+    {
+      "cases": 32768,
+      "input_sha256": "0b8515f8ceb6fc6911b2404bd07885c37961eff858d4fd1cc3160c1d879744ec",
+      "name": "small_subnormals",
+      "output_sha256": "4b0fa25d69ac5093ae47ae89876c20efd04e2de48613ed2bb05956e9c27b01d5"
+    },
+    {
+      "cases": 41714,
+      "input_sha256": "ab9f4ef6b291f4cae61c611d73c652c4a56bfb19fac6cd1de4783fe509790669",
+      "name": "decimal_boundaries",
+      "output_sha256": "49cc3177cd9c1efb598a6b48671821176696cd2e8d6cd6da113638bcd1688014"
+    },
+    {
+      "cases": 68,
+      "input_sha256": "26519ba3ff6f8f3ddd230b870bee2b65c7b6be1e5501864a87d1d0d8532a1469",
+      "name": "directed",
+      "output_sha256": "b1c0ac4ec933c0496562ce7f96cd3d784fccd0bfddce3383ecfdf377a8d18d5a"
+    },
+    {
+      "cases": 262144,
+      "input_sha256": "c85f7aa6d80823b222ed7633f22b2bf355d1811b70e97e395269f0a06275aee9",
+      "name": "raw_random",
+      "output_sha256": "095df8f713b10048e91054aa4b500a10a7eec15bba051d8ee788e2cad2d9fcc4"
+    },
+    {
+      "cases": 8338,
+      "input_sha256": "cb027e4785efdf08e7ad48708e3981b67952989e991339e5045596fc54ed7813",
+      "name": "integers",
+      "output_sha256": "ff5dfa20945812b6602b6433d243a3be913a4c2b836c1322352e3b2c9315fc50"
+    },
+    {
+      "cases": 9,
+      "input_sha256": "c747cd6cabf4e09dc8a98a2185b227811f22a68f3b7cef62e5402dadc1be79b2",
+      "name": "bad_tags",
+      "output_sha256": "2edd8347cb715c90f02a534ee104e92aec91dd7cd696279c33a666aa08eb4749"
+    }
+  ],
+  "receipt": {
+    "artifact_sha256": "ca7e219044d1e6faedb942a7fe4927e50ef9af11754393c28ff7ce817a0d8f1d",
+    "bridge_sha256": "baf5572d1131d37c64744fa57c98d9e26941a92b34d8a22af256edcd9490ecc5",
+    "builder_sha256": "9ce358e693e56729b5be8dd12710211baff55d74f4563474848501e27c152e04",
+    "cargo_sha256": "ff3022fcbd13b08434ea7afde9a0ef9d5b3f5c17b5fc7a40031be3ee000a6a24",
+    "cases_sha256": "03997b1d835693c0d644104a956a95efe62d028821830dc431e60c3afd660a75",
+    "command": [
+      "/home/qq/.rustup/toolchains/1.98.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "build",
+      "--release",
+      "--offline"
+    ],
+    "compiled_original_sources": [
+      {
+        "crate_checksum": "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14",
+        "files": {
+          "src/de.rs": "4998d7e252eb513be85b298e287048b4fb283882e9ba7df905f572f07200f3f3",
+          "src/error.rs": "a13add05a63adf53d89e37effa03221d897a60486cfe360a5a958c0dd2a7e90d",
+          "src/io/core.rs": "60ba28f67a9acaecf8964b611efba416b13f9f2bae4befc329fdf0e037293802",
+          "src/io/mod.rs": "fd1ed5080495cab21117f6f7d3c2c9e3687cad0c69a0cd087b08a145a9e672da",
+          "src/iter.rs": "f832c469cd7999d26ba9b76baa69b257a212a7edb3dfdf9b1d1bb35e8da85fa9",
+          "src/lexical/algorithm.rs": "54d599033e5a182a3076a0ba23a3550bf8680c99399b0313166b3c42c85b35b9",
+          "src/lexical/bhcomp.rs": "26f39d52008225a6b377d7246d326940d44200e160a7b4652733e712e1a45a04",
+          "src/lexical/bignum.rs": "db688e8112389998d0f91906f6857e28f9b510a8b4065ad476c8e8be2f77becf",
+          "src/lexical/cached.rs": "0e127398691f8042c19cde209e7f4b0161f0f3150342430145929f711e6fdac8",
+          "src/lexical/cached_float80.rs": "0f8f74a22cb7d871322a9893bffd0255ca10bf9dffd13afb2462dd3d7f51805f",
+          "src/lexical/digit.rs": "9502805adbc3da059131d1fac0a802e17065b36cd7472606b3af24e3241d5cb8",
+          "src/lexical/errors.rs": "3d9f6de6245533bcb101dfd718cfed61d59dc293f6768cedae28aa13ace164f5",
+          "src/lexical/exponent.rs": "51f19443008e8884b15c7d5d4b1f1cfbd5673a9d1da02f1af39fcf20e315f01f",
+          "src/lexical/float.rs": "fe356213c92a049f4bef2f58bc0e3a26866ca06b8c1d74d0f961c5b883852cad",
+          "src/lexical/large_powers.rs": "18d697b846b44ecb61bfaaa3b881e0696f9b7bb6be582623e9d3a8a176a48d2f",
+          "src/lexical/large_powers32.rs": "c70b57a727960beec258758a4d4a1050f8eaf3b4e60027c663a2bfb0246e0153",
+          "src/lexical/large_powers64.rs": "e7af83ce3159b5fc4669fc5a231e767d8af21bacaece52a0a48951198965b197",
+          "src/lexical/math.rs": "c5452d3ef9cc9ebd74a99f22dcabf74f4f062bbaeade46301260b79e4662d5df",
+          "src/lexical/mod.rs": "ace2ccea2cd541f019a84b9eeb3b9ecd88daf6bccbe9edf0eac00b62704f47c4",
+          "src/lexical/num.rs": "2d06111d28616221995f7b4d4f13625b8d902884921268b0e02e544f871a5339",
+          "src/lexical/parse.rs": "c2bfac4c70a19938ced61e991f4ec606764887cf12bac1a0978b5b5318a56aac",
+          "src/lexical/rounding.rs": "4762af3612880b17468ff2a1bb800c8e99f08330ae439699dd53d8dc5463ad13",
+          "src/lexical/shift.rs": "bc1ed053dd63d45ac9c35302f18de9f00d94027f28af4ab749c9248439de832a",
+          "src/lexical/small_powers.rs": "73c56b7b83310c6fefa898fb94771c65bdc251c1579ab105151da43935ea02be",
+          "src/lib.rs": "34a1ddabdcf4759d9a6c64a2e851372546d635d1a578ad902d962fef3c45de58",
+          "src/macros.rs": "94dda91c847e819a95e64d655eb066dfa44ed69712064016c3fe862c34ef92e6",
+          "src/map.rs": "b5a2fd1ee865e6cfd83ef2da0a2e1057f892465ac7ede8a78a11354a60526f33",
+          "src/number.rs": "70b83c36286f6c58123f544f27db2b54a1135f928fe33b08b521b2997773f862",
+          "src/raw.rs": "0e6ae2ade492a3c5c090dfaf31f03ff4e54123a5a47b59def5f1b3dcc035a2e3",
+          "src/read.rs": "17a2efe49e5a6937c8d7d4a5c0b9eac84453de0f86bf8e7ee421387e82341bb3",
+          "src/ser.rs": "f2b8cc0b97e30c49dbc58698fa22c14a7d56ea616cdb57b067835a59af49a75f",
+          "src/value/de.rs": "ceda1bf415aafde89caa83bf275811b70d393717d4e1038e0c61822d2da02993",
+          "src/value/from.rs": "ae4b5f93b27e578fa40e3a8d25d0df2032fe40b680cddb15963e47cbd56db613",
+          "src/value/index.rs": "f1404ed12e795a5553da4bdf72835c441a5e0cc0f6e794fee875eaa887d65319",
+          "src/value/mod.rs": "6331d59ea362a74b6cd3d302d08114a63a73a384ff56fef737de29edea2f8d91",
+          "src/value/partial_eq.rs": "c565f7886d3bdf5dd39b8c99acca17091c251f15b3c257addf5d02f414fd0571",
+          "src/value/ser.rs": "11f2b7daa1eba826d4086d5497f73729478dd7647bff77deccde5e47b0f126f2"
+        },
+        "name": "serde_json",
+        "version": "1.0.151"
+      },
+      {
+        "crate_checksum": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b",
+        "files": {
+          "src/lib.rs": "0bdb8cd6a8835af08b5ca60956df283732f1b5aa940c750b1ec5dc78bf245b61",
+          "src/stdarch_x86.rs": "b19b4c54f0c08c92f96d18c152f796d85cc17f9e6195f3e7d5612f05f28836fb",
+          "src/tests.rs": "7b4c56f3b79836ca00de82952f246a303e7a9754849a6e5939a2c5aa6d62a6fb",
+          "src/traits.rs": "c88b2b8282b423cd925f1999e2de9b03cef4d5d4d17b035d20c0708a5692a935"
+        },
+        "name": "zmij",
+        "version": "1.0.23"
+      }
+    ],
+    "dependencies": [
+      {
+        "checksum": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682",
+        "name": "itoa",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.18"
+      },
+      {
+        "checksum": "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98",
+        "name": "memchr",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "2.8.3"
+      },
+      {
+        "checksum": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+        "dependencies": [
+          "unicode-ident"
+        ],
+        "name": "proc-macro2",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.107"
+      },
+      {
+        "checksum": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+        "dependencies": [
+          "proc-macro2"
+        ],
+        "name": "quote",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.47"
+      },
+      {
+        "checksum": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+        "dependencies": [
+          "serde_core"
+        ],
+        "name": "serde",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.229"
+      },
+      {
+        "checksum": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+        "dependencies": [
+          "serde_derive"
+        ],
+        "name": "serde_core",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.229"
+      },
+      {
+        "checksum": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
+        "dependencies": [
+          "proc-macro2",
+          "quote",
+          "syn"
+        ],
+        "name": "serde_derive",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.229"
+      },
+      {
+        "checksum": "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14",
+        "dependencies": [
+          "itoa",
+          "memchr",
+          "serde",
+          "serde_core",
+          "zmij"
+        ],
+        "name": "serde_json",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.151"
+      },
+      {
+        "checksum": "8593e8e72159ed2257d083c7a454a85cbf854f37a0966d8d483aff8c8a3ebcee",
+        "dependencies": [
+          "proc-macro2",
+          "quote",
+          "unicode-ident"
+        ],
+        "name": "syn",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "3.0.6"
+      },
+      {
+        "checksum": "d245f478577f809a851594d02313b640fb437e0bb33866753cff937863096954",
+        "name": "unicode-ident",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.26"
+      },
+      {
+        "checksum": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b",
+        "name": "zmij",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.23"
+      }
+    ],
+    "lock_sha256": "e1f6d9b131043309cf8b165b18806ebd38f3d99e5742dda5e0ed90a1398a748a",
+    "production_dependency": false,
+    "rust_release": "1.98.0",
+    "rustc_sha256": "3690cc576ede140504698405d5d8fa3826aaadbe71699c6c4ed0a565d6f493e2",
+    "rustc_verbose": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+    "schema": "pipecat.hia.json-number-format-original.v1",
+    "source_transform": "None: full locked upstream crates compiled without modifications"
+  },
+  "schema": "pipecat.hia.json-number-format-fixture.v1"
+}
