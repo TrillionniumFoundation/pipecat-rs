@@ -45,7 +45,7 @@ Unused tails and external canaries are preserved. Input remains read-only. Contr
 
 The processing loop follows the frozen decoder: append one pending byte, admit complete interleaved frames, append to the ring, calculate the nonfinal target, emit, and retire history using the existing helper. The output loop advances remainder, center, next-output index and output cursor in the original order. Flush uses the original target helper and reset.
 
-Only coefficient resolution changes. For each output, native remainder/gcd selects the rebuilt bank row. The offset loop still traverses negative through positive radius, skips the same excluded terms, visits channels in the same order, accumulates in identical work slots, divides by the original ordered sum and applies frozen PCM rounding/saturation.
+For each output, native remainder/gcd selects the rebuilt bank row. The optimized emitter visits each channel independently and traverses offsets from negative through positive radius in the original order. It skips identical excluded terms, accumulates in a scalar beginning with positive zero, writes that channel's final accumulator to the original work slot once, divides by the original ordered sum and applies frozen PCM rounding/saturation. Independent channels have no cross-channel data dependency; the changed traversal preserves each channel's arithmetic sequence and every observable final work byte.
 
 The generic streaming implementation was qualified first. After that gate passed, sample conversion/multiplication was replaced with `pc_f64_mul_i16(weight_bits, sample)`. The unchanged ring sampler returns an exact i16-domain value. The dedicated exact primitive is documented in [float64_pcm16.md](float64_pcm16.md). Complete generic direct streams remain the test reference, including accumulator bytes.
 
@@ -91,9 +91,9 @@ python3 hia/tests/benchmark_sinc_cached_stream.py \
   --output /absolute/path/to/observations.json
 ```
 
-## Final dependency-bound gate and observed small-chunk latency
+## Initial streaming baseline: dependency-bound gate and small-chunk latency
 
-The final build, including the stable exact-PCM16 full-buffer cache dependency, passed **8/8 tests, 0 skips, in 83.471 seconds**. It re-executed all 609 original steps and retained 3141 exact direct-HIA operation comparisons; maximum original PCM error remained 0 LSB.
+The initial streaming build, including the stable exact-PCM16 full-buffer cache dependency, passed **8/8 tests, 0 skips, in 83.471 seconds**. It re-executed all 609 original steps and retained 3141 exact direct-HIA operation comparisons; maximum original PCM error remained 0 LSB.
 
 The following are target-host service times on AMD RYZEN AI MAX+ 395, Linux x86-64. Each row contains 60 process observations and three separately recorded flush calls. Timed native calls include every required bank rebuild.
 
@@ -112,4 +112,33 @@ All **504 paired operations** (480 process plus 24 flush pairs) produced identic
 
 [Raw per-call observations](../tests/data/sinc_cached_stream_benchmark_ai395.json) bind the source, artifact, script, machine/load metadata and complete wall/CPU timings. Call arrays use the file's explicit column names; pair order alternates by repetition plus call index, with flush last. Unpaced service times are not a scheduling or end-to-end audio-latency guarantee.
 
-Final cached shared artifact SHA-256: `91514526a8e6347cf2decfea48803029708d385a8c3c2630096c381bf557262b`.
+Initial streaming cached shared artifact SHA-256: `91514526a8e6347cf2decfea48803029708d385a8c3c2630096c381bf557262b`.
+
+## Hoisted ring reads and scalar accumulation
+
+The follow-up patch retains the public API, bank layout and per-call native rebuild policy. Each private emit invocation first checks whether it has work. It then reads immutable total-frame count, ring capacity, channel count, radius and rates once. Output center/remainder/next index are tracked in scalars and written back in the original per-output order. An emit invocation never appends or retires ring data; those original operations still surround it in the process loop, so the hoisted fields stay invariant while emitting.
+
+For a signed sample index below zero, the new sampler reads the unchanged first-frame region. Otherwise it clamps to total_frames-1, uses the original absolute ring slot clamped_index % capacity, and reads little-endian i16 from 144 + 2*frame_bytes + slot*frame_bytes + 2*channel. This is exactly the frozen pc_sinc_sample addressing rule. It removes repeated header decoding from every filter term.
+
+The channel loop now surrounds the offset loop. Per-channel multiply/add order and all roundings remain unchanged, but intermediate accumulators stay in scalar u64 bit patterns. Only the final accumulator is written to work. This removes per-term work reads/writes without changing final work, PCM, ring history or counters under the exclusive-owner contract.
+
+The unchanged eight-test matrix passed again: **8/8 tests, 0 skips, 80.771 seconds**, 609 live original operations, 23349 original PCM sample comparisons at observed maximum 0 LSB, and 3141 exact direct-HIA state/work/PCM operations. The original benchmark JSON above is retained byte-for-byte; the follow-up measurements use a distinct file.
+
+### Follow-up observations
+
+The identical eight-case matrix was rerun on the same target host, with 60 process and three flush observations per case. The table compares cached p50 from the initial run with the follow-up. Each run independently counterbalanced direct/cached pairs; these are separate-run cached medians, not a same-process initial-cache-versus-follow-up-cache experiment. Raw machine/load and direct-reference timings are retained.
+
+| Rates (Hz) | Ch | Chunk ms | Initial cached p50 ms | Follow-up p50 ms | Follow-up p95 ms | Follow-up max ms | Follow-up over duration |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 8000 -> 16000 | 1 | 5.0 | 5.059 | 2.923 | 2.977 | 3.035 | 0/60 |
+| 8000 -> 16000 | 1 | 10.0 | 8.757 | 4.349 | 4.381 | 4.421 | 0/60 |
+| 8000 -> 16000 | 1 | 20.0 | 16.176 | 7.253 | 7.301 | 7.415 | 0/60 |
+| 8000 -> 48000 | 1 | 5.0 | 15.301 | 8.712 | 8.799 | 8.831 | 59/60 |
+| 8000 -> 48000 | 1 | 10.0 | 26.384 | 12.953 | 13.020 | 13.094 | 57/60 |
+| 8000 -> 48000 | 1 | 20.0 | 48.159 | 21.440 | 21.543 | 21.763 | 57/60 |
+| 44100 -> 48000 | 2 | 10.0 | 158.315 | 138.531 | 142.121 | 142.708 | 60/60 |
+| 48000 -> 8000 | 2 | 10.0 | 40.592 | 20.375 | 20.897 | 27.953 | 60/60 |
+
+All 504 follow-up paired operations again matched direct HIA PCM, full state and work exactly. The 8->16 kHz mono 5 ms case changed from 55/60 calls over its audio duration to 0/60. All three 8->16 kHz mono chunk sizes stayed under their durations in this run. The 8->48 kHz, 44.1->48 kHz stereo and 48->8 kHz stereo cases still exceeded their durations in many or all calls. The remaining CPU-budget gate is therefore open. This patch does not introduce a reusable trusted-bank protocol; the large-period per-call rebuild remains in place.
+
+[Follow-up raw observations](../tests/data/sinc_cached_stream_hoisted_benchmark_ai395.json) retain every paired timing and source/artifact identity; the [initial baseline](../tests/data/sinc_cached_stream_benchmark_ai395.json) is unchanged. Final follow-up shared SHA-256: `dccebd8e6710f93eac61ebe2fd75562c4883e45c9cdc0434bb0bb37450d62a64`.

@@ -135,5 +135,8 @@ original ring state, byte fragmentation, backpressure, flush recovery and reset.
 Each applicable call rebuilds its native phase bank. A short or oversized bank
 falls back to the original direct path without changing cache bytes. Complete
 state/work/PCM comparisons pass; measured small-chunk service times still leave
-real-time gaps, including 48.159 ms median for 20 ms mono 8-to-48 kHz chunks.
+real-time gaps, including 21.440 ms median for 20 ms mono 8-to-48 kHz chunks after the
+invariant-field and scalar-accumulator optimization. The tested 8-to-16 kHz
+mono 5/10/20 ms configurations now stay below chunk duration in all 60 measured
+process calls per configuration.
 These observations do not establish all-profile or end-to-end audio acceptance.
