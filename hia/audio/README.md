@@ -101,8 +101,10 @@ error atomicity, exact 1 MiB limits, nulls, overflow and mutable alias rejection
 The separate [WAV module](WAV.md) implements the PCM16 RIFF/WAVE reader and writer.
 The [gain module](GAIN.md) implements float32 PCM16 scaling with exact integer
 significand arithmetic and a raw float32-bit ABI.
+The [stream module](STREAM.md) implements caller-owned, byte-boundary-safe PCM
+decoding/reblocking state, recoverable flush failures, reset and backpressure.
 This module does not implement float64 exponential smoothing,
-stream buffering/chunking, sinc resampling, onset detection, or DTMF. Those
+sinc resampling, onset detection, or DTMF. Those
 functions remain in the existing Rust implementation. The current direct HIA
 backend has integer and boolean scalars; f32/f64 code cannot be assumed to
 compile through this path. Model-based audio processing and device/network

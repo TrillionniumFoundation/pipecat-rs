@@ -4,6 +4,10 @@
     {
       "name": "pc_utf8_validate",
       "max_extent": 1048576
+    },
+    {
+      "name": "pc_utf8_validate_range",
+      "max_extent": 1048576
     }
   ]
 }

@@ -499,5 +499,175 @@ class GainNativeTests(unittest.TestCase):
             output.check(self)
 
 
+class StreamNativeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.module = load_module("audio/stream")
+
+    def state(self, channels=1, frames=1, rate=48000, extra=0):
+        state = Guarded(capacity=48 + channels * frames * 2 - 1 + extra)
+        self.assertEqual(self.module.pc_pcm_stream_init(*state.arguments(), rate, channels, frames), 0)
+        self.assertEqual(struct.unpack("<6Q", state.bytes()[:48]),
+                         (int.from_bytes(b"HIAPCMS1", "little"), rate, channels,
+                          channels * 2, channels * frames * 2, 0))
+        state.check(self)
+        return state
+
+    def push(self, state, data, expected, pending):
+        source, output = Guarded(data), Guarded(capacity=len(expected) + 13)
+        result = self.module.pc_pcm_stream_push(*state.arguments(), *source.arguments(), *output.arguments())
+        self.assertEqual(result, len(expected))
+        self.assertEqual(output.bytes(), expected + b"\xcc" * 13)
+        self.assertEqual(self.module.pc_pcm_stream_pending(*state.arguments()), len(pending))
+        self.assertEqual(state.bytes()[48:48 + len(pending)], pending)
+        self.assertEqual(struct.unpack_from("<Q", state.bytes(), 40)[0], len(pending))
+        state.check(self)
+        source.check(self, unchanged=True)
+        output.check(self)
+
+    def test_decoder_arbitrary_byte_splits_match_whole_pcm(self):
+        data = pcm([-32768, -30000, -3, -1, 0, 1, 3, 30000, 32767] * 8)
+        for channels in (1, 2, 3, 4, 8):
+            for split in range(len(data) + 1):
+                state = self.state(channels=channels)
+                retained = b""
+                emitted = b""
+                for incoming in (data[:split], b"", data[split:]):
+                    joined = retained + incoming
+                    count = len(joined) - len(joined) % (channels * 2)
+                    output, retained = joined[:count], joined[count:]
+                    self.push(state, incoming, output, retained)
+                    emitted += output
+                self.assertEqual(emitted, data)
+                self.assertEqual(self.module.pc_pcm_stream_finish(*state.arguments()), 0)
+
+    def test_chunker_random_chunk_boundaries_and_recoverable_flush(self):
+        rng = random.Random(0x5354524D)
+        for channels, frames in ((1, 1), (1, 13), (2, 3), (3, 7), (8, 9)):
+            chunk_bytes = channels * frames * 2
+            state = self.state(channels, frames)
+            retained = b""
+            whole_input = b""
+            whole_output = b""
+            for _ in range(180):
+                incoming = rng.randbytes(rng.randrange(135))
+                joined = retained + incoming
+                count = len(joined) - len(joined) % chunk_bytes
+                output, retained = joined[:count], joined[count:]
+                self.push(state, incoming, output, retained)
+                whole_input += incoming
+                whole_output += output
+            needed = (-len(retained)) % (channels * 2)
+            incoming = rng.randbytes(needed)
+            joined = retained + incoming
+            count = len(joined) - len(joined) % chunk_bytes
+            output, retained = joined[:count], joined[count:]
+            self.push(state, incoming, output, retained)
+            whole_input += incoming
+            whole_output += output
+            final = Guarded(capacity=len(retained) + 7)
+            self.assertEqual(self.module.pc_pcm_stream_flush(*state.arguments(), *final.arguments()), len(retained))
+            self.assertEqual(final.bytes(), retained + b"\xcc" * 7)
+            self.assertEqual(whole_output + retained, whole_input)
+            self.assertEqual(self.module.pc_pcm_stream_pending(*state.arguments()), 0)
+            self.assertEqual(self.module.pc_pcm_stream_finish(*state.arguments()), 0)
+            final.check(self)
+            state.check(self)
+
+    def test_incomplete_finish_and_flush_preserve_tail_for_retry(self):
+        state = self.state(channels=2, frames=3)
+        self.push(state, b"abcde", b"", b"abcde")
+        before = state.storage.raw
+        output = Guarded(capacity=30)
+        self.assertEqual(self.module.pc_pcm_stream_finish(*state.arguments()), FRAME_ERROR)
+        self.assertEqual(self.module.pc_pcm_stream_flush(*state.arguments(), *output.arguments()), FRAME_ERROR)
+        self.assertEqual(state.storage.raw, before)
+        output.check(self, unchanged=True)
+        self.push(state, b"fgh", b"", b"abcdefgh")
+        self.assertEqual(self.module.pc_pcm_stream_flush(*state.arguments(), *output.arguments()), 8)
+        self.assertEqual(output.bytes(), b"abcdefgh" + b"\xcc" * 22)
+        self.assertEqual(self.module.pc_pcm_stream_pending(*state.arguments()), 0)
+        self.push(state, b"ijklmnopqrst", b"ijklmnopqrst", b"")
+
+    def test_output_backpressure_is_atomic_and_can_retry(self):
+        state = self.state(channels=1, frames=4)
+        self.push(state, b"abc", b"", b"abc")
+        source, output = Guarded(b"defghijklmnopq"), Guarded(capacity=15)
+        before = state.storage.raw
+        self.assertEqual(self.module.pc_pcm_stream_push(*state.arguments(), *source.arguments(),
+                                                        *output.arguments()), CAPACITY_ERROR)
+        self.assertEqual(state.storage.raw, before)
+        source.check(self, unchanged=True)
+        output.check(self, unchanged=True)
+        self.push(state, b"defghijklmnopq", b"abcdefghijklmnop", b"q")
+        self.push(state, b"r", b"", b"qr")
+        too_short = Guarded(capacity=1)
+        before = state.storage.raw
+        self.assertEqual(self.module.pc_pcm_stream_flush(*state.arguments(), *too_short.arguments()), CAPACITY_ERROR)
+        self.assertEqual(state.storage.raw, before)
+        too_short.check(self, unchanged=True)
+        enough = Guarded(capacity=2)
+        self.assertEqual(self.module.pc_pcm_stream_flush(*state.arguments(), *enough.arguments()), 2)
+        self.assertEqual(enough.bytes(), b"qr")
+
+    def test_reset_drops_only_pending_audio_and_preserves_format(self):
+        state = self.state(channels=2, frames=3)
+        self.push(state, b"abcde", b"", b"abcde")
+        header = state.bytes()[:40]
+        self.assertEqual(self.module.pc_pcm_stream_reset(*state.arguments()), 0)
+        self.assertEqual(state.bytes()[:40], header)
+        self.assertEqual(self.module.pc_pcm_stream_pending(*state.arguments()), 0)
+        self.assertEqual(self.module.pc_pcm_stream_finish(*state.arguments()), 0)
+        self.push(state, b"123456789abc", b"123456789abc", b"")
+
+    def test_invalid_state_is_rejected_by_every_operation_before_writes(self):
+        good = self.state(channels=2, frames=3).bytes()
+        cases = [b"", bytes(47), bytes(len(good))]
+        for index, value in ((0, 0), (1, 0), (1, 1 << 32), (2, 0), (2, 32768),
+                             (3, 0), (3, 2), (4, 0), (4, 3), (4, 16),
+                             (4, (1 << 64) - 1), (5, 12), (5, (1 << 64) - 1)):
+            bad = bytearray(good)
+            struct.pack_into("<Q", bad, index * 8, value)
+            cases.append(bytes(bad))
+        for bad in cases:
+            state, source, output = Guarded(bad), Guarded(b"audio"), Guarded(capacity=50)
+            for fn in (self.module.pc_pcm_stream_finish, self.module.pc_pcm_stream_pending,
+                       self.module.pc_pcm_stream_reset):
+                self.assertEqual(fn(*state.arguments()), 0x80000007)
+                state.check(self, unchanged=True)
+            self.assertEqual(self.module.pc_pcm_stream_push(*state.arguments(), *source.arguments(),
+                                                            *output.arguments()), 0x80000007)
+            self.assertEqual(self.module.pc_pcm_stream_flush(*state.arguments(), *output.arguments()), 0x80000007)
+            state.check(self, unchanged=True)
+            source.check(self, unchanged=True)
+            output.check(self, unchanged=True)
+
+    def test_init_configuration_and_exact_state_capacity(self):
+        for rate, channels, frames, capacity, expected in (
+                (0, 1, 1, 100, FORMAT_ERROR), (48000, 0, 1, 100, FORMAT_ERROR),
+                (48000, 32768, 1, 100, FORMAT_ERROR), (48000, 1, 0, 100, FORMAT_ERROR),
+                (48000, 1, 1, 48, CAPACITY_ERROR), (48000, 1, 1, 0, CAPACITY_ERROR),
+                (48000, 32767, 0xFFFFFFFF, 100, CAPACITY_ERROR),
+                (48000, 2, 3, 58, CAPACITY_ERROR)):
+            state = Guarded(capacity=capacity)
+            self.assertEqual(self.module.pc_pcm_stream_init(*state.arguments(), rate, channels, frames), expected)
+            state.check(self, unchanged=True)
+        self.state(channels=2, frames=3)
+        large = self.state(channels=32767, frames=1, rate=0xFFFFFFFF)
+        data = b"\x7f" * (2 * 32767 - 1)
+        self.push(large, data, b"", data)
+        self.push(large, b"\x00", data + b"\x00", b"")
+
+    def test_borrowed_alias_failure_preserves_stream_state(self):
+        state = self.state(channels=1, frames=4)
+        before = state.storage.raw
+        output = Guarded(capacity=20)
+        self.assertEqual(self.module.pc_pcm_stream_push(*state.arguments(), state.pointer + 48, 2,
+                                                        *output.arguments()), 4 << 32)
+        self.assertEqual(self.module.pc_pcm_stream_flush(*state.arguments(), state.pointer + 48, 2), 4 << 32)
+        self.assertEqual(state.storage.raw, before)
+        output.check(self, unchanged=True)
+
+
 if __name__ == "__main__":
     unittest.main()

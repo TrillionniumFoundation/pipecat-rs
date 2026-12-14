@@ -7,6 +7,10 @@ queue admission and removal, priorities, capacity, interruption generations,
 bounded deduplication, pause/busy arbitration, close, drain accounting and
 stable interruption filtering. The native tests execute both modules.
 
+`health.hia` implements processor health generation verdicts, and
+`turn_stop.hia` implements the ordered four-kind stop-policy engine described
+in [turn_stop.md](turn_stop.md).
+
 This is a port of these core behaviors. It does not implement typed frame
 payloads, allocation and reference counting of frames, Tokio tasks, locking,
 notifications, async waits, or the complete pipeline lifecycle. A caller owns

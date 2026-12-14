@@ -4,6 +4,7 @@ from __future__ import annotations
 import atexit
 import ctypes as C
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -15,6 +16,9 @@ import tempfile
 HIA_ROOT = Path(__file__).resolve().parents[1]
 _TEMPORARIES = []
 _MODULES = {}
+_spec = importlib.util.spec_from_file_location("pipecat_hia_build", HIA_ROOT / "tools" / "build.py")
+_build = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_build)
 _TYPES = {"i8": C.c_int8, "u8": C.c_uint8, "i16": C.c_int16, "u16": C.c_uint16,
           "i32": C.c_int32, "u32": C.c_uint32, "i64": C.c_int64, "u64": C.c_uint64,
           "isize": C.c_int64, "usize": C.c_uint64, "bool": C.c_uint8, "unit": None}
@@ -50,7 +54,10 @@ def load_module(name):
     abi = source.with_suffix(".abi.json")
     abi_hash = _digest(abi) if abi.is_file() else None
     lock_hash = _digest(HIA_ROOT / "toolchain.lock.json")
-    identity = (source_hash, abi_hash, lock_hash)
+    assembled, inputs = _build.module_inputs(source, HIA_ROOT)
+    assembled_hash = hashlib.sha256(assembled).hexdigest()
+    identity = (source_hash, abi_hash, lock_hash, assembled_hash,
+                hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest())
     if name in _MODULES:
         library, previous = _MODULES[name]
         if previous != identity:
@@ -77,6 +84,8 @@ def load_module(name):
     if (receipt.get("schema") != "pipecat.hia.module-build.v1"
             or receipt.get("module") != name or receipt.get("status") != "NATIVE_EMITTED"
             or receipt.get("source_sha256") != source_hash or receipt.get("abi_sha256") != abi_hash
+            or receipt.get("inputs") != inputs
+            or receipt.get("assembled_source_sha256") != assembled_hash
             or receipt.get("compiler", {}).get("lock_sha256") != lock_hash):
         raise RuntimeError("native receipt does not match current module inputs: " + name)
     artifact = stem.with_suffix(".so")

@@ -1,0 +1,37 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "borrowed_exports": [
+    {
+      "name": "pc_pcm_stream_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_pcm_stream_push",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_pcm_stream_flush",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_pcm_stream_finish",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_pcm_stream_reset",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_pcm_stream_pending",
+      "max_extent": 1048576
+    }
+  ],
+  "expected_exports": [
+    "pc_pcm_stream_finish",
+    "pc_pcm_stream_flush",
+    "pc_pcm_stream_init",
+    "pc_pcm_stream_pending",
+    "pc_pcm_stream_push",
+    "pc_pcm_stream_reset"
+  ]
+}

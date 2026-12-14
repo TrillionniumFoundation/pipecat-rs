@@ -1,0 +1,17 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "borrowed_exports": [
+    {
+      "name": "turn_stop_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "turn_stop_step",
+      "max_extent": 1048576
+    },
+    {
+      "name": "ts_text_traits",
+      "max_extent": 1048576
+    }
+  ]
+}

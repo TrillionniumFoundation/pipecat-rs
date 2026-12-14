@@ -1,12 +1,17 @@
 hia-asm.v1 hepta.hia.program.v8 pipecat_utf8
-fn pc_utf8_validate(src:readbuf) -> (u32) effects(read,write,trap) entry(entry)
-block entry(src:readbuf)
+fn pc_utf8_validate_range(src:readbuf,start:usize,stop:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,start:usize,stop:usize)
   v1:usize = buffer.len(src)
+  range_order:bool = compare.le(start,stop)
+  range_bound:bool = compare.le(stop,v1)
+  range_valid:bool = bool.and(range_order,range_bound)
+  branch range_valid range(src,start,stop) invalid()
+block range(range_src:readbuf,range_start:usize,range_stop:usize)
   v2:usize = const() {"value":0}
   v3:u32 = const() {"value":0}
   v4:u8 = const() {"value":128}
   v5:u8 = const() {"value":191}
-  jump loop(src,v1,v2,v3,v4,v5)
+  jump loop(range_src,range_stop,range_start,v3,v4,v5)
 block loop(l_s:readbuf,l_n:usize,l_i:usize,l_need:u32,l_lo:u8,l_hi:u8)
   v6:bool = compare.lt(l_i,l_n)
   branch v6 byte(l_s,l_n,l_i,l_need,l_lo,l_hi) done(l_need)
@@ -91,4 +96,11 @@ block valid()
 block invalid()
   v67:u32 = const() {"value":2147483649}
   ret(v67)
+end
+fn pc_utf8_validate(src:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf)
+  n:usize = buffer.len(src)
+  zero:usize = const() {"value":0}
+  result:u32 = call(src,zero,n) {"function":"pc_utf8_validate_range"}
+  ret(result)
 end

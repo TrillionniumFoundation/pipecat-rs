@@ -44,3 +44,29 @@ establishes only those boundaries. Async scheduling, full frame payloads,
 network/service integrations, inference, device playback, browser flows and
 deployment remain work until implemented and executed in HIA. Existing Rust
 code supplies differential references and application use during the migration.
+
+## Reusable modules and reproducible qualification
+
+ABI manifests may declare `dependencies`, a list of other HIA module names.
+Their HIA function bodies are composed before verification; this does not permit
+new host imports. Dependency cycles, ambiguous source names and source paths
+outside the source root are rejected. The build and loader bind every dependency
+source/ABI hash, so changing a helper invalidates the consuming artifact.
+
+For a complete build and execution record, use a new output directory:
+
+```sh
+python3 -B hia/tools/verify.py --output /tmp/pipecat-hia-validation
+```
+
+This builds all committed HIA modules, executes the contract suite, checks that
+the tested source has not changed, and writes source hashes, build receipts,
+artifacts, test logs and `validation.json`. The GitHub `HIA native contracts`
+workflow runs the same entry on pushes and pull requests. CI run success must be
+observed separately; adding a workflow file is not evidence it has run.
+
+[`migration.json`](migration.json) inventories all 52 baseline crates and records
+remaining whole-application gates. It deliberately separates completed native
+components from complete crate replacement. The current [effect integration
+review](docs/runtime_integration.md) identifies concrete HeptaRuntime sources and
+the remaining work to connect these owners to a native service.

@@ -1,0 +1,998 @@
+{
+  "schema": "pipecat.hia.migration.v1",
+  "baseline_commit": "11c9927e0595ec9474fb9157ac56166313b8ac8e",
+  "inventory_kind": "fixed Rust source baseline plus explicit component mapping; not a completion percentage",
+  "crate_count": 52,
+  "complete_crates": 0,
+  "partial_crates": 4,
+  "not_started_crates": 48,
+  "first_party_crate_src_files": 395,
+  "first_party_crate_src_lines": 155538,
+  "all_tracked_rust_files": 1035,
+  "additional_surfaces": {
+    "browser_workspace": "rust/client-templates",
+    "rust_vendor_files": 245,
+    "remaining_python_files": 17,
+    "source_model_assets": "src/pipecat/audio"
+  },
+  "native_component_mapping": {
+    "pipecat-audio": [
+      "audio/audio",
+      "audio/wav",
+      "audio/gain",
+      "audio/stream"
+    ],
+    "pipecat-core": [
+      "core/frames",
+      "core/queue",
+      "core/health"
+    ],
+    "pipecat-protocol": [
+      "protocol/base64",
+      "protocol/utf8",
+      "protocol/protobuf",
+      "protocol/json",
+      "protocol/frame_encode"
+    ],
+    "pipecat-turns": [
+      "core/turn_stop"
+    ]
+  },
+  "crates": [
+    {
+      "crate": "pipecat-agent-workers",
+      "manifest": "rust/crates/pipecat-agent-workers/Cargo.toml",
+      "manifest_git_blob": "f6709ac5e28c188e44f9827f27e7e2c07dd688e8",
+      "source_files": 5,
+      "source_lines": 2295,
+      "source_inventory_sha256": "f4440c78714276c377e393e2bdcbb487e476e5bf7173c53301b15bafa1c6fc77",
+      "local_dependencies": [
+        "pipecat-core",
+        "pipecat-services",
+        "pipecat-workers"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-assemblyai",
+      "manifest": "rust/crates/pipecat-assemblyai/Cargo.toml",
+      "manifest_git_blob": "85a96725e9f7b3e98e3b4697bdd3b11ad78ff58e",
+      "source_files": 6,
+      "source_lines": 3005,
+      "source_inventory_sha256": "c99415f3a295d5051497e3b56c25a7165f2889263ae2ec1f5e7a60186e56b5f6",
+      "local_dependencies": [
+        "pipecat-audio",
+        "pipecat-core",
+        "pipecat-services"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-audio",
+      "manifest": "rust/crates/pipecat-audio/Cargo.toml",
+      "manifest_git_blob": "890142cbef80f198d9ed9864d45e134e7a16a275",
+      "source_files": 8,
+      "source_lines": 976,
+      "source_inventory_sha256": "7085a0052115f31b2f90b3b46a88b27cf1488e692ad63ff6fb2ae150e22b1ffe",
+      "local_dependencies": [],
+      "status": "PARTIAL_NATIVE_COMPONENTS",
+      "native_modules": [
+        "audio/audio",
+        "audio/wav",
+        "audio/gain",
+        "audio/stream"
+      ],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-aws-bedrock",
+      "manifest": "rust/crates/pipecat-aws-bedrock/Cargo.toml",
+      "manifest_git_blob": "cd01f2166a88a1538cb165f74f3788d5dde92be5",
+      "source_files": 6,
+      "source_lines": 2052,
+      "source_inventory_sha256": "4d7ab81fc8da0004afcbfe404a168c6fd075001c3a553ac9ded6a3786d874260",
+      "local_dependencies": [
+        "pipecat-aws-common",
+        "pipecat-core",
+        "pipecat-pipeline",
+        "pipecat-processors",
+        "pipecat-services",
+        "pipecat-turns"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-aws-common",
+      "manifest": "rust/crates/pipecat-aws-common/Cargo.toml",
+      "manifest_git_blob": "f9e8a7bcda3943326eccbc7e3bef62da49ffc174",
+      "source_files": 3,
+      "source_lines": 541,
+      "source_inventory_sha256": "e6cfb93380fe39028128b949d919d99960895a5beab8020eb9dedd3a99d6ed97",
+      "local_dependencies": [],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-aws-speech",
+      "manifest": "rust/crates/pipecat-aws-speech/Cargo.toml",
+      "manifest_git_blob": "63c9606b20f9286fc7882ff23b1e32ca3466aeb0",
+      "source_files": 12,
+      "source_lines": 2844,
+      "source_inventory_sha256": "6e64171bf89d315931a25cf028c7993162f573d2b1c9bb454d900bfe9d96a13b",
+      "local_dependencies": [
+        "pipecat-audio",
+        "pipecat-aws-common",
+        "pipecat-core",
+        "pipecat-pipeline",
+        "pipecat-services",
+        "pipecat-speech",
+        "pipecat-streaming-speech",
+        "pipecat-text"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-classifiers",
+      "manifest": "rust/crates/pipecat-classifiers/Cargo.toml",
+      "manifest_git_blob": "dec36f4d0c543dbf8f40c8ea8bb8abf00b667d8b",
+      "source_files": 5,
+      "source_lines": 1676,
+      "source_inventory_sha256": "c774378d99c52d4fecba482e77f7b5372f6672058be6f55a5442abde9bd1dadd",
+      "local_dependencies": [
+        "pipecat-core",
+        "pipecat-services"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-cli",
+      "manifest": "rust/crates/pipecat-cli/Cargo.toml",
+      "manifest_git_blob": "e8e3cbdb38d2cf67ee0130298297312525d31bd3",
+      "source_files": 6,
+      "source_lines": 1750,
+      "source_inventory_sha256": "5f41d8f64f4d954db1a2244438bc81f29ecd7bf29f79cde48bf346b0b90d3a50",
+      "local_dependencies": [
+        "pipecat-core",
+        "pipecat-protocol",
+        "pipecat-services",
+        "pipecat-streaming-speech",
+        "pipecat-transports",
+        "pipecat-turns",
+        "pipecat-vad"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-client-server",
+      "manifest": "rust/crates/pipecat-client-server/Cargo.toml",
+      "manifest_git_blob": "579e583a8771ac69e13bf5f98a3e004de4076124",
+      "source_files": 2,
+      "source_lines": 636,
+      "source_inventory_sha256": "4455c124a4f8be4f2c982c626936b7a20fc0243dffa706b010733894581a936e",
+      "local_dependencies": [],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-core",
+      "manifest": "rust/crates/pipecat-core/Cargo.toml",
+      "manifest_git_blob": "a2df3f2eee2f3306fba34eb94af3c7b22d974110",
+      "source_files": 22,
+      "source_lines": 12286,
+      "source_inventory_sha256": "f55dd414d2199650041fceef5a43d91de2018dbac035944d47f419f5771cbba7",
+      "local_dependencies": [],
+      "status": "PARTIAL_NATIVE_COMPONENTS",
+      "native_modules": [
+        "core/frames",
+        "core/queue",
+        "core/health"
+      ],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-deepgram-flux",
+      "manifest": "rust/crates/pipecat-deepgram-flux/Cargo.toml",
+      "manifest_git_blob": "2ef428abb2ea1baa1ac3f61939f8e239a6fa8893",
+      "source_files": 6,
+      "source_lines": 1646,
+      "source_inventory_sha256": "03a8b3680d91ee20384c678d447d563d3b21c8b6d4fefe43b9753bc50437f04c",
+      "local_dependencies": [
+        "pipecat-core",
+        "pipecat-processors",
+        "pipecat-services",
+        "pipecat-turns"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-elevenlabs",
+      "manifest": "rust/crates/pipecat-elevenlabs/Cargo.toml",
+      "manifest_git_blob": "be0807e99ab7db9e30df78dc0d69568bf1b19e89",
+      "source_files": 7,
+      "source_lines": 3410,
+      "source_inventory_sha256": "086672988de4016dcfe1a2029a0344b748af8a837fc56c8ee8cd56a4f1715545",
+      "local_dependencies": [
+        "pipecat-audio",
+        "pipecat-core",
+        "pipecat-media-transport",
+        "pipecat-services",
+        "pipecat-streaming-speech",
+        "pipecat-text"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-evals",
+      "manifest": "rust/crates/pipecat-evals/Cargo.toml",
+      "manifest_git_blob": "337ccb28a8606b111155f02a61c5801e4b8dc095",
+      "source_files": 12,
+      "source_lines": 4671,
+      "source_inventory_sha256": "f0b6d69867800f9739808b2ca4643d0ef8dcc87242ebf3887526c76bfa2b68cc",
+      "local_dependencies": [
+        "pipecat-classifiers",
+        "pipecat-protocol",
+        "pipecat-transports"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-flows",
+      "manifest": "rust/crates/pipecat-flows/Cargo.toml",
+      "manifest_git_blob": "22798b36cc86079ed1a9a1d71b18158fb4238fd4",
+      "source_files": 9,
+      "source_lines": 3371,
+      "source_inventory_sha256": "aa56d2dc15d6043c9f34987a27ac2a966c40ea251e63fe4cf480ceec09b2a8ba",
+      "local_dependencies": [
+        "pipecat-audio",
+        "pipecat-core",
+        "pipecat-media-transport",
+        "pipecat-services",
+        "pipecat-streaming-speech",
+        "pipecat-turns"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-gemini-live",
+      "manifest": "rust/crates/pipecat-gemini-live/Cargo.toml",
+      "manifest_git_blob": "845af032d98590c5453571b9cad53bd54869966d",
+      "source_files": 5,
+      "source_lines": 2339,
+      "source_inventory_sha256": "bdccca9acbd08725690ce7fcfa25ff2326ad31e24ef76e5c91f7ebb2d1fb0fad",
+      "local_dependencies": [
+        "pipecat-core"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-gladia",
+      "manifest": "rust/crates/pipecat-gladia/Cargo.toml",
+      "manifest_git_blob": "e1a627b60869902ed8c49e64c58d4449383c6ef5",
+      "source_files": 7,
+      "source_lines": 1877,
+      "source_inventory_sha256": "53e3a6ecddd604f6e632b2484cebd0d0b8e76972dacbe286bac101a18d721707",
+      "local_dependencies": [
+        "pipecat-core",
+        "pipecat-services",
+        "pipecat-turns"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-gradium",
+      "manifest": "rust/crates/pipecat-gradium/Cargo.toml",
+      "manifest_git_blob": "a1c460097279bcc205ba8be6469087c581f5e696",
+      "source_files": 8,
+      "source_lines": 2316,
+      "source_inventory_sha256": "94bb59b9df323e7379f229971c3c228307371c7b9e52a10cad60c9117fd9d46d",
+      "local_dependencies": [
+        "pipecat-audio",
+        "pipecat-core",
+        "pipecat-services",
+        "pipecat-turns"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-grok-realtime",
+      "manifest": "rust/crates/pipecat-grok-realtime/Cargo.toml",
+      "manifest_git_blob": "fa0c85d1dc805766e61a1f706e5bdd25cebbadb7",
+      "source_files": 4,
+      "source_lines": 4719,
+      "source_inventory_sha256": "29d8fc371d06ad36044df98ebd2cb3151a924be3d862e8640a6fe3857a0b1036",
+      "local_dependencies": [
+        "pipecat-audio",
+        "pipecat-core",
+        "pipecat-media-transport",
+        "pipecat-processors",
+        "pipecat-services",
+        "pipecat-turns"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-images",
+      "manifest": "rust/crates/pipecat-images/Cargo.toml",
+      "manifest_git_blob": "ebbc7a440ec06e9daec759b9ff9db94def724ded",
+      "source_files": 12,
+      "source_lines": 2942,
+      "source_inventory_sha256": "9f25363909b874ebbb4a2971cd3d099f0275a00176ee319ebdc42d10144636c2",
+      "local_dependencies": [
+        "pipecat-audio",
+        "pipecat-core",
+        "pipecat-media-transport",
+        "pipecat-services"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-livekit",
+      "manifest": "rust/crates/pipecat-livekit/Cargo.toml",
+      "manifest_git_blob": "b60256ee8aaf180cf672a0ea03cf1087a33c7452",
+      "source_files": 7,
+      "source_lines": 1924,
+      "source_inventory_sha256": "5792525b43db9b4ed1f9ed7ada242256b3c4344e6fbf32f4ce47fdf96747b6e8",
+      "local_dependencies": [
+        "pipecat-audio",
+        "pipecat-core"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-local-audio",
+      "manifest": "rust/crates/pipecat-local-audio/Cargo.toml",
+      "manifest_git_blob": "66eea758a78b538dedd1125843b903a99b39c114",
+      "source_files": 5,
+      "source_lines": 1744,
+      "source_inventory_sha256": "f335783523118c5e608e4374c58440c0200ca035bb082105835104b82cbeac6e",
+      "local_dependencies": [
+        "pipecat-audio",
+        "pipecat-core",
+        "pipecat-media-transport"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-mcp",
+      "manifest": "rust/crates/pipecat-mcp/Cargo.toml",
+      "manifest_git_blob": "61b39fb875a82c1bf3c0ee3f67f77ad9a51b3ff8",
+      "source_files": 8,
+      "source_lines": 1624,
+      "source_inventory_sha256": "70bfcc9e90b3ed5c86b5977e01e2f9b8f4d056d734fea5494be0b01e3ddfc631",
+      "local_dependencies": [
+        "pipecat-agent-workers",
+        "pipecat-core",
+        "pipecat-processors",
+        "pipecat-services"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-media-transport",
+      "manifest": "rust/crates/pipecat-media-transport/Cargo.toml",
+      "manifest_git_blob": "6685bb80b6768af5207113a44d09140c56eb623b",
+      "source_files": 12,
+      "source_lines": 7074,
+      "source_inventory_sha256": "7f4f6830eed16b9cb90a243c2216aa56ec72d56cbf988b0e2f4858f7376fbd2b",
+      "local_dependencies": [
+        "pipecat-audio",
+        "pipecat-core",
+        "pipecat-observers",
+        "pipecat-services",
+        "pipecat-streaming-speech",
+        "pipecat-turns"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-moonshine",
+      "manifest": "rust/crates/pipecat-moonshine/Cargo.toml",
+      "manifest_git_blob": "2a1df4f6a623c4dffb3a60fb2b064c04b701af2d",
+      "source_files": 6,
+      "source_lines": 2174,
+      "source_inventory_sha256": "dae807a5a463a7b7c26638892cb57676aed942b8bec7fd6c3aa0626f25886cd5",
+      "local_dependencies": [
+        "pipecat-audio",
+        "pipecat-core",
+        "pipecat-pipeline"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-moq",
+      "manifest": "rust/crates/pipecat-moq/Cargo.toml",
+      "manifest_git_blob": "0e944ca7af491f047a013e70227fb7eb7bbfa596",
+      "source_files": 15,
+      "source_lines": 5692,
+      "source_inventory_sha256": "66ed241f9791f268a905f65923e5de226e2feade283a9e8bb13ff0cfba198220",
+      "local_dependencies": [
+        "pipecat-audio",
+        "pipecat-core"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-network-bus",
+      "manifest": "rust/crates/pipecat-network-bus/Cargo.toml",
+      "manifest_git_blob": "67c5adafa6a75b07342c3e08cf2f7b08d5667c0d",
+      "source_files": 11,
+      "source_lines": 4607,
+      "source_inventory_sha256": "79402c2c7c44a417775a7ccc438a1845644a1534cc14c00e962b7661a5053199",
+      "local_dependencies": [
+        "pipecat-core",
+        "pipecat-workers"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-observers",
+      "manifest": "rust/crates/pipecat-observers/Cargo.toml",
+      "manifest_git_blob": "0efd114d3a03aee0618c780f7e7f64e36f0ba7c1",
+      "source_files": 11,
+      "source_lines": 3198,
+      "source_inventory_sha256": "3aec3ae82056523eaa5fe56ca6bbf76d57f08754e2e64b644c34a783b3712631",
+      "local_dependencies": [
+        "pipecat-core"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-openclaw",
+      "manifest": "rust/crates/pipecat-openclaw/Cargo.toml",
+      "manifest_git_blob": "41af6394dd7c341406622e89a373700c9e97776d",
+      "source_files": 5,
+      "source_lines": 1831,
+      "source_inventory_sha256": "526891ff72f8f29efde666ed27a2756388443bd5b410d64823c8ab225a8d84fd",
+      "local_dependencies": [
+        "pipecat-core"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-pipeline",
+      "manifest": "rust/crates/pipecat-pipeline/Cargo.toml",
+      "manifest_git_blob": "a0cc956ab554d3aa4c257271d4f5238d39869fee",
+      "source_files": 2,
+      "source_lines": 1728,
+      "source_inventory_sha256": "82f542def687ed4cfe427faf28089d1ee2a8bb505a0f654cf4d82bd732996a96",
+      "local_dependencies": [
+        "pipecat-core",
+        "pipecat-processors",
+        "pipecat-services"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-piper",
+      "manifest": "rust/crates/pipecat-piper/Cargo.toml",
+      "manifest_git_blob": "0a6deb64488c5d638cdf2d2a90ae2d49d18d8f96",
+      "source_files": 7,
+      "source_lines": 3817,
+      "source_inventory_sha256": "80d9712cb2c6c05d21f7e53282bf7aed89db883b3a3c3c04a26497d240dfa4ca",
+      "local_dependencies": [
+        "pipecat-audio",
+        "pipecat-core",
+        "pipecat-media-transport",
+        "pipecat-services",
+        "pipecat-text"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-processors",
+      "manifest": "rust/crates/pipecat-processors/Cargo.toml",
+      "manifest_git_blob": "c6a48a91ff3f4bac3ee6558d906a2687e58f0a02",
+      "source_files": 4,
+      "source_lines": 1466,
+      "source_inventory_sha256": "27f4e1a42277fdfed361256420a994a815f6f2d506bfb52350a6629906c17d20",
+      "local_dependencies": [
+        "pipecat-core"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-project",
+      "manifest": "rust/crates/pipecat-project/Cargo.toml",
+      "manifest_git_blob": "ee836c48bcadf413edee74e76f2d8d131dd45f8f",
+      "source_files": 5,
+      "source_lines": 1070,
+      "source_inventory_sha256": "3f5f0d94ca620a0895f5074a77486a5b9bab634b92e11721d93417549ec51797",
+      "local_dependencies": [],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-protocol",
+      "manifest": "rust/crates/pipecat-protocol/Cargo.toml",
+      "manifest_git_blob": "0d9bbd0c2bebfc7e51562fb077f6acc50cdbfd5f",
+      "source_files": 6,
+      "source_lines": 2435,
+      "source_inventory_sha256": "e77eecc6cbe8575cde802fc6336668e11664d2dac77df472d3a294d3eaf67309",
+      "local_dependencies": [
+        "pipecat-audio",
+        "pipecat-core"
+      ],
+      "status": "PARTIAL_NATIVE_COMPONENTS",
+      "native_modules": [
+        "protocol/base64",
+        "protocol/utf8",
+        "protocol/protobuf",
+        "protocol/json",
+        "protocol/frame_encode"
+      ],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-realtime",
+      "manifest": "rust/crates/pipecat-realtime/Cargo.toml",
+      "manifest_git_blob": "1f1f6a51491c7e332a28d25b1a84d65e34459687",
+      "source_files": 6,
+      "source_lines": 4355,
+      "source_inventory_sha256": "b5ca702ba53e1b8597aad18136ca8545229b4743da794cc2d59abc41212d33e7",
+      "local_dependencies": [
+        "pipecat-core",
+        "pipecat-processors",
+        "pipecat-services",
+        "pipecat-turns"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-responses",
+      "manifest": "rust/crates/pipecat-responses/Cargo.toml",
+      "manifest_git_blob": "10eeea01ca66167c409dcf177b85f67a8291eb89",
+      "source_files": 8,
+      "source_lines": 2829,
+      "source_inventory_sha256": "5431ebebb6db47903279cefd47d12e6f76ab88d9bc8a2e3f693cf1a6f1c05c43",
+      "local_dependencies": [
+        "pipecat-core",
+        "pipecat-services"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-rnnoise",
+      "manifest": "rust/crates/pipecat-rnnoise/Cargo.toml",
+      "manifest_git_blob": "c177259759fbd02a0e0dfb215ac5fcd802ed9ae5",
+      "source_files": 6,
+      "source_lines": 1515,
+      "source_inventory_sha256": "1636c9fbcaaf08a477df8edd488a2a7a26b1a4a14a636c23a0ac130f36dc6e95",
+      "local_dependencies": [
+        "pipecat-audio",
+        "pipecat-core",
+        "pipecat-media-transport"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-rtvi",
+      "manifest": "rust/crates/pipecat-rtvi/Cargo.toml",
+      "manifest_git_blob": "6840eeceee14ec5e458934fc3edbb7586edceea1",
+      "source_files": 3,
+      "source_lines": 1583,
+      "source_inventory_sha256": "21ade9b6adc05a63b365168713b150e738464eacffa0c00d90342eb73af98a9a",
+      "local_dependencies": [
+        "pipecat-core",
+        "pipecat-protocol",
+        "pipecat-text",
+        "pipecat-transports"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-runner",
+      "manifest": "rust/crates/pipecat-runner/Cargo.toml",
+      "manifest_git_blob": "52a32dc4d16d09f2450245f221d34075863027b3",
+      "source_files": 10,
+      "source_lines": 3020,
+      "source_inventory_sha256": "ac071eb36a97e443a8d097c2c396297bc7acc0846fdb171dbd761a03200be356",
+      "local_dependencies": [
+        "pipecat-audio",
+        "pipecat-browser-client",
+        "pipecat-cli",
+        "pipecat-client-server",
+        "pipecat-core",
+        "pipecat-protocol",
+        "pipecat-rtvi",
+        "pipecat-services",
+        "pipecat-streaming-speech",
+        "pipecat-transports",
+        "pipecat-turns",
+        "pipecat-vad",
+        "pipecat-webrtc",
+        "pipecat-whisper"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-services",
+      "manifest": "rust/crates/pipecat-services/Cargo.toml",
+      "manifest_git_blob": "b31e08992917a79fea74a8b7fed9255df520cdf6",
+      "source_files": 14,
+      "source_lines": 5911,
+      "source_inventory_sha256": "6981ee47e486fd19dbb55f27bdd71c7d58b93c6983daf3af75556466c02309a5",
+      "local_dependencies": [
+        "pipecat-core"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-soniox",
+      "manifest": "rust/crates/pipecat-soniox/Cargo.toml",
+      "manifest_git_blob": "96a69a8248366b10b0a081e9ae9bf1b842bf4f3b",
+      "source_files": 7,
+      "source_lines": 3760,
+      "source_inventory_sha256": "ebaf9385b494e841cd04fad1ec1b0c8bdc927fa99d9090fd1e56e1e50f1f3f71",
+      "local_dependencies": [
+        "pipecat-audio",
+        "pipecat-core",
+        "pipecat-media-transport",
+        "pipecat-processors",
+        "pipecat-services",
+        "pipecat-text",
+        "pipecat-turns"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-speech",
+      "manifest": "rust/crates/pipecat-speech/Cargo.toml",
+      "manifest_git_blob": "f795d106ed8272ca82d985751530fc4733e4c754",
+      "source_files": 9,
+      "source_lines": 4131,
+      "source_inventory_sha256": "0d89892aba1d8e924665d66cd18bb83c9f292e449d017aa613b96ff33823335b",
+      "local_dependencies": [
+        "pipecat-audio",
+        "pipecat-core",
+        "pipecat-media-transport",
+        "pipecat-pipeline",
+        "pipecat-services",
+        "pipecat-text",
+        "pipecat-turns",
+        "pipecat-vad"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-speechmatics",
+      "manifest": "rust/crates/pipecat-speechmatics/Cargo.toml",
+      "manifest_git_blob": "a71a27d62a0ac346dd8668f68a8190219483da42",
+      "source_files": 6,
+      "source_lines": 1943,
+      "source_inventory_sha256": "79af6d9fad3fdf7d757f19b7d418ce02ecd398f0651c902dda7ce914e8d00938",
+      "local_dependencies": [
+        "pipecat-core",
+        "pipecat-processors",
+        "pipecat-services",
+        "pipecat-turns"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-streaming-speech",
+      "manifest": "rust/crates/pipecat-streaming-speech/Cargo.toml",
+      "manifest_git_blob": "850d11942034ba699ae51719b1c24fc253930b0d",
+      "source_files": 7,
+      "source_lines": 3176,
+      "source_inventory_sha256": "802bd958c9e19d6868bb521770c012b3fc2d4e210ce365cdd6d46ed90a426d43",
+      "local_dependencies": [
+        "pipecat-core",
+        "pipecat-services",
+        "pipecat-text"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-text",
+      "manifest": "rust/crates/pipecat-text/Cargo.toml",
+      "manifest_git_blob": "ea46707aae3e77d8dc97518c2ab27375e6a630f9",
+      "source_files": 19,
+      "source_lines": 6193,
+      "source_inventory_sha256": "b6f0ed3930eb34e791b509ebd4a0b4ac3a1f9d0953ccece2d91645f4ff40dfb4",
+      "local_dependencies": [
+        "pipecat-core"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-transports",
+      "manifest": "rust/crates/pipecat-transports/Cargo.toml",
+      "manifest_git_blob": "7e9ec6ad65cc12ed827591e2d3081c5d81af02b1",
+      "source_files": 1,
+      "source_lines": 643,
+      "source_inventory_sha256": "48c7e3d90a5f459610c0a4dbbc3c7a50d7178dda15ac6eff7a084907f88751cd",
+      "local_dependencies": [],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-turns",
+      "manifest": "rust/crates/pipecat-turns/Cargo.toml",
+      "manifest_git_blob": "9296d9355bf2cbb2ac1721b7af9aecbd9c0cd73f",
+      "source_files": 20,
+      "source_lines": 10914,
+      "source_inventory_sha256": "19e387ca01f48cd6495be6cb51b1448d57d5833eaf2e05bb0900c3d1d37c26f8",
+      "local_dependencies": [
+        "pipecat-core",
+        "pipecat-processors",
+        "pipecat-services",
+        "pipecat-vad"
+      ],
+      "status": "PARTIAL_NATIVE_COMPONENTS",
+      "native_modules": [
+        "core/turn_stop"
+      ],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-vad",
+      "manifest": "rust/crates/pipecat-vad/Cargo.toml",
+      "manifest_git_blob": "76be65b5c4fe729f4a8c7efadaa583032f11b2ff",
+      "source_files": 8,
+      "source_lines": 2197,
+      "source_inventory_sha256": "2ac1352950da092ed885be0a60815a7de3a9645be5f9da78667657c78d3c1e1a",
+      "local_dependencies": [
+        "pipecat-audio",
+        "pipecat-core"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-webrtc",
+      "manifest": "rust/crates/pipecat-webrtc/Cargo.toml",
+      "manifest_git_blob": "4bee4b3a229d1b5468d59e0eb1ed2a5e99541e32",
+      "source_files": 4,
+      "source_lines": 2068,
+      "source_inventory_sha256": "8d5c16be2f830b2c87700f25b28e7729aaf2f87a839bf4514f0a908f058d1f1f",
+      "local_dependencies": [
+        "pipecat-audio",
+        "pipecat-core"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-whisper",
+      "manifest": "rust/crates/pipecat-whisper/Cargo.toml",
+      "manifest_git_blob": "7f8188d2124bfc2f871dd55f752aec2c39707431",
+      "source_files": 5,
+      "source_lines": 1675,
+      "source_inventory_sha256": "63af75d5efeabdc72734151b346d2507ec3d7fe47a7c04ea4c31d2251c7edc92",
+      "local_dependencies": [
+        "pipecat-audio",
+        "pipecat-core"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-worker-proxy",
+      "manifest": "rust/crates/pipecat-worker-proxy/Cargo.toml",
+      "manifest_git_blob": "b67669c78f3eb77dc93c95eb18fe6faba776d096",
+      "source_files": 3,
+      "source_lines": 788,
+      "source_inventory_sha256": "9abada71d416fef2300db353d0eff3830a1687315a5226e6beec402d0e4d5348",
+      "local_dependencies": [
+        "pipecat-core",
+        "pipecat-network-bus",
+        "pipecat-transports",
+        "pipecat-workers"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat-workers",
+      "manifest": "rust/crates/pipecat-workers/Cargo.toml",
+      "manifest_git_blob": "c65c5a2bd8e8cefe7083c73d6d0178d87a79a6e9",
+      "source_files": 8,
+      "source_lines": 2848,
+      "source_inventory_sha256": "3dfaf770fdafb954694dc4af839d77eb21553d97eda00c148f4c45adfb167394",
+      "local_dependencies": [
+        "pipecat-core"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    },
+    {
+      "crate": "pipecat",
+      "manifest": "rust/crates/pipecat/Cargo.toml",
+      "manifest_git_blob": "cbee5fe8bad79f57d4e48bca46203af017de8afe",
+      "source_files": 2,
+      "source_lines": 253,
+      "source_inventory_sha256": "75fe730d4238381a77af9a405755e89ae64d7c68e1cdcccb59d071eeb4019638",
+      "local_dependencies": [
+        "pipecat-agent-workers",
+        "pipecat-assemblyai",
+        "pipecat-audio",
+        "pipecat-aws-bedrock",
+        "pipecat-aws-speech",
+        "pipecat-classifiers",
+        "pipecat-client-server",
+        "pipecat-core",
+        "pipecat-deepgram-flux",
+        "pipecat-elevenlabs",
+        "pipecat-evals",
+        "pipecat-flows",
+        "pipecat-gemini-live",
+        "pipecat-gladia",
+        "pipecat-gradium",
+        "pipecat-grok-realtime",
+        "pipecat-images",
+        "pipecat-livekit",
+        "pipecat-local-audio",
+        "pipecat-mcp",
+        "pipecat-media-transport",
+        "pipecat-moonshine",
+        "pipecat-moq",
+        "pipecat-network-bus",
+        "pipecat-observers",
+        "pipecat-openclaw",
+        "pipecat-pipeline",
+        "pipecat-piper",
+        "pipecat-processors",
+        "pipecat-protocol",
+        "pipecat-realtime",
+        "pipecat-responses",
+        "pipecat-rnnoise",
+        "pipecat-rtvi",
+        "pipecat-services",
+        "pipecat-soniox",
+        "pipecat-speech",
+        "pipecat-speechmatics",
+        "pipecat-streaming-speech",
+        "pipecat-text",
+        "pipecat-transports",
+        "pipecat-turns",
+        "pipecat-vad",
+        "pipecat-webrtc",
+        "pipecat-whisper",
+        "pipecat-worker-proxy",
+        "pipecat-workers"
+      ],
+      "status": "NOT_STARTED",
+      "native_modules": [],
+      "whole_crate_replaced": false
+    }
+  ],
+  "blockers": [
+    {
+      "id": "NATIVE_EFFECT_RUNTIME",
+      "area": "Native I/O and asynchronous payload/task ownership",
+      "status": "OPEN",
+      "closure_criteria": "Compose the verified HIA owners with a pinned native carrier and execute real partial-write, clock, readiness, EOF, cancellation and retirement tests.",
+      "evidence": "docs/runtime_integration.md"
+    },
+    {
+      "id": "FRAME_AND_PIPELINE_PARITY",
+      "area": "Complete frame payloads and pipeline lifecycle",
+      "status": "OPEN",
+      "closure_criteria": "Port all payload/value contracts, fanout/switching/task ownership and lifecycle behavior; compare original integration observations, not only kernel calls.",
+      "evidence": "core/README.md"
+    },
+    {
+      "id": "AUDIO_AND_MODELS",
+      "area": "Remaining DSP, inference and physical audio",
+      "status": "OPEN",
+      "closure_criteria": "Port/qualify sinc resampling, onset, DTMF, smoothing, model inference and device integration; complete independent numerical and real-output acceptance.",
+      "evidence": "audio/README.md"
+    },
+    {
+      "id": "PROTOCOL_AND_PROVIDER_PARITY",
+      "area": "Whole codecs and service/provider state",
+      "status": "OPEN",
+      "closure_criteria": "Close typed decoder/JSON numeric admission and all provider-specific HTTP, WebSocket, streaming, retries and cancellation behavior with explicit local and live qualifications.",
+      "evidence": "docs/protobuf.md"
+    },
+    {
+      "id": "TRANSPORTS_AND_WORKERS",
+      "area": "Networking, realtime transports and worker ownership",
+      "status": "OPEN",
+      "closure_criteria": "Replace native transport, bus, worker, MCP, WebRTC/MoQ/room integrations through their complete behavioral contracts.",
+      "evidence": "../rust/docs/COVERAGE.md"
+    },
+    {
+      "id": "BROWSER_CLI_EVAL_DEPLOYMENT",
+      "area": "End-user entry points and distribution",
+      "status": "OPEN",
+      "closure_criteria": "Implement browser client target, native CLI/scaffolding/evaluation and release/install flows; execute the original supported scenarios.",
+      "evidence": "../rust/README.md"
+    },
+    {
+      "id": "REFERENCE_RETIREMENT",
+      "area": "Whole-project acceptance before Rust retirement",
+      "status": "OPEN",
+      "closure_criteria": "All52 crates and additional project surfaces require replacement evidence and end-to-end acceptance before the existing runnable implementation is retired.",
+      "evidence": "README.md"
+    }
+  ],
+  "hosted_build_and_tests": true,
+  "whole_project_rewritten": false,
+  "reference_retirement_allowed": false
+}

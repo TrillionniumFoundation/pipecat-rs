@@ -604,5 +604,341 @@ class HealthNativeTests(unittest.TestCase):
             health.state = good
 
 
+RUST_WHITESPACE = set(range(9, 14)) | {32, 133, 160, 5760, 8232, 8233, 8239, 8287, 12288} | set(range(8192, 8203))
+U64_MAX = (1 << 64) - 1
+
+
+class NativeTurnStop:
+    def __init__(self, strategies, stt=0, vad=200_000_000):
+        self.module = load_module("core/turn_stop")
+        self.count = len(strategies)
+        values = [self.count, stt, vad, 0] + [value for entry in strategies for value in entry]
+        request = Buffer(words(values, len(values)))
+        self.state = Buffer(self.module.turn_stop_state_bytes(self.count), fill=0xBC)
+        assert self.module.turn_stop_init(request.ptr, request.size, self.state.ptr, self.state.size) == 0
+
+    def step(self, values, text=b""):
+        request = Buffer(words(values, 8))
+        source = Buffer(text.encode() if isinstance(text, str) else text)
+        response = Buffer(self.module.turn_stop_response_bytes(self.count), fill=0xCC)
+        originals = request.bytes(), source.bytes()
+        status = self.module.turn_stop_step(request.ptr, request.size, source.ptr, source.size,
+                                           self.state.ptr, self.state.size, response.ptr, response.size)
+        assert originals == (request.bytes(), source.bytes())
+        for buf in (request, source, self.state, response):
+            buf.assert_canaries()
+        self.last_response = response.bytes()
+        if status:
+            return status, None, []
+        header = struct.unpack_from("<8Q", self.last_response)
+        assert header[0] <= self.count
+        decisions = [struct.unpack_from("<4Q", self.last_response, 64 + index * 32)
+                     for index in range(header[0])]
+        assert self.last_response[64 + 32 * header[0]:] == b"\xCC" * (response.size - 64 - 32 * header[0])
+        return status, header, decisions
+
+    def process(self, name, now, *, speaking=False, text=b"", finalized=False, safety=None):
+        return self.step([4, now, int(speaking), KIND[name], int(finalized), int(safety is not None), safety or 0], text)
+
+
+class ReferenceTurnStop:
+    def __init__(self, strategies, stt=0, vad=200_000_000):
+        self.config = [list(entry) for entry in strategies]
+        self.stt, self.vad = stt, vad
+        self.now, self.active, self.speaking = 0, False, False
+        self.entries = [self.empty() for _ in strategies]
+        kinds = {row[0] for row in strategies}
+        self.flags = int(2 in kinds) | (int(1 in kinds) << 1) | (int(3 in kinds) << 2)
+        self.names = {value: key for key, value in KIND.items()}
+
+    @staticmethod
+    def empty():
+        return dict(has_text=False, finalized=False, interim=False, vad_stopped=False,
+                    model_complete=False, speech=None, stt=None, external=None,
+                    external_emit=True, external_speaking=False, fired=False)
+
+    def ready_at(self, config, state):
+        kind, timeout, wait, deferred = config
+        if state["fired"]:
+            return None
+        if kind == 0:
+            if wait and not state["has_text"]:
+                return None
+            speech = state["speech"]
+            if speech is None:
+                return None
+            if state["finalized"]:
+                return speech
+            return None if state["stt"] is None else max(speech, state["stt"])
+        if kind == 1:
+            if not state["model_complete"] or (wait and not state["has_text"]):
+                return None
+            return self.now if (not wait or (state["finalized"] and state["vad_stopped"])) else state["stt"]
+        if kind == 2:
+            if state["external_speaking"] or (wait and (not state["has_text"] or state["interim"])):
+                return None
+            return state["external"]
+        return None
+
+    def advance(self):
+        if not self.active or self.speaking:
+            return []
+        out = []
+        for index, (config, state) in enumerate(zip(self.config, self.entries)):
+            deadline = self.ready_at(config, state)
+            if deadline is not None and self.now >= deadline:
+                state["fired"] = True
+                kind, _, _, deferred = config
+                reason = 2 if kind == 2 else 1 if kind == 1 and state["vad_stopped"] else 0
+                emit = int(state["external_emit"]) if kind == 2 else 1
+                out.append((index, deferred, emit, reason))
+        return out
+
+    def step(self, values, text=b""):
+        request = list(values) + [0] * (8 - len(values))
+        op, supplied, speaking, frame, finalized, safety_present, safety, _ = request
+        decoded = text if isinstance(text, str) else text.decode("utf-8")
+        out = []
+        if op in (1, 4, 5, 6):
+            self.now = max(self.now, supplied)
+        if op == 1:
+            self.active, self.speaking = True, bool(speaking)
+            self.entries = [self.empty() for _ in self.config]
+        elif op in (2, 3):
+            self.active, self.speaking = False, False
+            self.entries = [self.empty() for _ in self.config]
+            if op == 3:
+                self.now = 0
+        elif op == 8:
+            self.stt, self.vad = supplied, speaking
+        elif op == 9:
+            for entry in self.config:
+                if entry[0] != 3:
+                    entry[2] = 0
+        elif op == 4:
+            self.speaking = bool(speaking)
+            if self.active:
+                name = self.names[frame]
+                for index, (config, state) in enumerate(zip(self.config, self.entries)):
+                    kind, timeout, wait, deferred = config
+                    if name in ("VadUserStartedSpeaking", "VadUserStartedSpeakingDetailed", "UserStartedSpeaking", "ProposedUserStartedSpeaking"):
+                        state.update(finalized=False, vad_stopped=False, model_complete=False,
+                                     speech=None, stt=None, external=None, fired=False)
+                        if kind == 2 and name in ("UserStartedSpeaking", "ProposedUserStartedSpeaking"):
+                            state["external_speaking"] = True
+                            state["external_emit"] = name == "ProposedUserStartedSpeaking"
+                    elif name in ("VadUserStoppedSpeaking", "VadUserStoppedSpeakingDetailed"):
+                        state.update(vad_stopped=True, fired=False, stt=safety if safety_present else None,
+                                     speech=min(U64_MAX, self.now + timeout) if kind == 0 else None)
+                    elif name in ("InterimTranscription", "InterimTranscriptionDetailed"):
+                        state.update(finalized=False, interim=True)
+                    elif name in ("Transcription", "TranscriptionDetailed"):
+                        trimmed = any(ord(c) not in RUST_WHITESPACE for c in decoded)
+                        if not trimmed and kind != 2:
+                            continue
+                        state["has_text"] |= bool(decoded)
+                        state["finalized"] |= bool(finalized)
+                        state.update(interim=False, fired=False)
+                        if kind == 0 and not self.speaking and not state["vad_stopped"]:
+                            state.update(speech=min(U64_MAX, self.now + timeout), stt=self.now)
+                        elif kind == 1 and not self.speaking and not state["vad_stopped"]:
+                            ready = state["model_complete"] and finalized
+                            state["model_complete"] = True
+                            state["stt"] = self.now if ready else min(U64_MAX, self.now + max(0, self.stt - self.vad))
+                        elif kind == 2:
+                            state["external"] = min(U64_MAX, self.now + timeout)
+                    elif name in ("UserStoppedSpeaking", "ProposedUserStoppedSpeaking"):
+                        if kind == 2:
+                            state.update(external_speaking=False, external_emit=name == "ProposedUserStoppedSpeaking",
+                                         fired=False, external=self.now)
+                    elif name == "UserTurnInferenceCompleted" and kind == 3 and not self.speaking:
+                        out.append((index, 0, 1, 3))
+                out.extend(self.advance())
+        elif op == 5:
+            out = self.advance()
+        elif op == 6:
+            if self.active and not self.speaking:
+                for config, state in zip(self.config, self.entries):
+                    if config[0] == 1:
+                        state["model_complete"] = True
+            out = self.advance()
+        out.sort()
+        deadlines = []
+        if self.active and not self.speaking:
+            deadlines = [d for c, s in zip(self.config, self.entries) if (d := self.ready_at(c, s)) is not None]
+        header = (len(out), self.now, int(self.active), int(self.speaking), int(bool(deadlines)),
+                  min(deadlines) if deadlines else 0, self.flags, 0)
+        return 0, header, out
+
+
+class TurnStopNativeTests(unittest.TestCase):
+    def test_speech_floor_and_stt_safety_are_independent(self):
+        t = NativeTurnStop([(0, 100, 1, 0)])
+        t.step([1, 0, 1])
+        t.process("Transcription", 1, speaking=True, text="one", finalized=False)
+        self.assertEqual(t.process("VadUserStoppedSpeaking", 20, safety=500)[1][4:6], (1, 500))
+        self.assertEqual(t.step([5, 120])[2], [])
+        self.assertEqual(t.process("TranscriptionDetailed", 150, text="final", finalized=True)[2], [(0, 0, 1, 0)])
+        self.assertEqual(t.step([5, 500])[2], [])
+        t = NativeTurnStop([(0, 100, 0, 0)])
+        t.step([1, 0, 1])
+        self.assertEqual(t.process("VadUserStoppedSpeaking", 20)[1][4], 0)
+        self.assertEqual(t.step([5, 1000])[2], [])
+        self.assertEqual(t.process("Transcription", 1001, text="done", finalized=True)[2], [(0, 0, 1, 0)])
+
+    def test_external_start_latches_across_vad_silence_and_adoption_preserves_emit(self):
+        for proposed in (False, True):
+            t = NativeTurnStop([(2, 100, 1, 1), (3, 0, 0, 0)])
+            t.step([1, 0, 1])
+            t.process("ProposedUserStartedSpeaking" if proposed else "UserStartedSpeaking", 0, speaking=True)
+            t.process("Transcription", 10, speaking=True, text="accepted", finalized=True)
+            t.process("VadUserStoppedSpeaking", 20, safety=20)
+            self.assertEqual(t.step([5, 110])[2], [])
+            stop = t.process("ProposedUserStoppedSpeaking" if proposed else "UserStoppedSpeaking", 120)
+            self.assertEqual(stop[2], [(0, 1, int(proposed), 2)])
+            self.assertEqual(t.step([5, 200])[2], [])
+            self.assertEqual(t.process("UserTurnInferenceCompleted", 220)[2], [(1, 0, 1, 3)])
+
+    def test_external_empty_final_clears_interim_without_fabricating_text(self):
+        t = NativeTurnStop([(2, 100, 1, 0), (0, 100, 1, 0)])
+        t.step([1])
+        t.process("Transcription", 0, text="text", finalized=True)
+        t.process("InterimTranscriptionDetailed", 20, text="pending")
+        self.assertEqual(t.step([5, 100])[2], [(1, 0, 1, 0)])
+        self.assertEqual(t.process("TranscriptionDetailed", 110, text="", finalized=True)[2], [])
+        self.assertEqual(t.step([5, 209])[2], [])
+        self.assertEqual(t.step([5, 210])[2], [(0, 0, 1, 2)])
+        fresh = NativeTurnStop([(2, 100, 1, 0)])
+        fresh.step([1])
+        fresh.process("Transcription", 0, text="", finalized=True)
+        self.assertEqual(fresh.step([5, 1000])[2], [])
+
+    def test_analyzer_model_gate_and_transcript_only_fallback(self):
+        t = NativeTurnStop([(1, 0, 1, 0)], stt=500, vad=200)
+        t.step([1])
+        first = t.process("Transcription", 10, text="prefix", finalized=False)
+        self.assertEqual(first[1][4:6], (1, 310))
+        self.assertEqual(t.step([5, 309])[2], [])
+        self.assertEqual(t.process("TranscriptionDetailed", 310, text="final", finalized=True)[2], [(0, 0, 1, 0)])
+        t.step([1, 400, 1])
+        t.process("Transcription", 410, speaking=True, text="spoken", finalized=True)
+        self.assertEqual(t.step([6, 420])[2], [])
+        t.process("VadUserStoppedSpeakingDetailed", 430, safety=700)
+        self.assertEqual(t.step([5, 800])[2], [])
+        self.assertEqual(t.step([6, 810])[2], [(0, 0, 1, 1)])
+
+    def test_ordered_independent_consumption_and_deferred_detection(self):
+        t = NativeTurnStop([(0, 100, 1, 1), (0, 200, 1, 1), (3, 0, 0, 0)])
+        t.step([1])
+        t.process("Transcription", 0, text="one", finalized=True)
+        self.assertEqual(t.step([5, 100])[2], [(0, 1, 1, 0)])
+        self.assertEqual(t.step([5, 200])[2], [(1, 1, 1, 0)])
+        self.assertEqual(t.step([5, 300])[2], [])
+        t.process("Transcription", 350, text="two", finalized=True)
+        self.assertEqual(t.step([5, 550])[2], [(0, 1, 1, 0), (1, 1, 1, 0)])
+        self.assertEqual(t.process("UserTurnInferenceCompleted", 560)[2], [(2, 0, 1, 3)])
+        t.step([2])
+        self.assertEqual(t.process("UserTurnInferenceCompleted", 570)[2], [])
+
+
+    def test_monotonic_clock_reset_and_saturated_deadline_presence(self):
+        t = NativeTurnStop([(0, 100, 1, 0)])
+        t.step([1, 100])
+        t.process("Transcription", 50, text="x", finalized=True)
+        self.assertEqual(t.step([7])[1][1:6], (100, 1, 0, 1, 200))
+        self.assertEqual(t.step([5, 199])[2], [])
+        self.assertEqual(t.step([5, 200])[2], [(0, 0, 1, 0)])
+        self.assertEqual(t.step([2])[1][1], 200)
+        self.assertEqual(t.step([3])[1][1], 0)
+        t.step([1, U64_MAX - 10])
+        t.process("Transcription", U64_MAX - 10, text="x", finalized=True)
+        self.assertEqual(t.step([7])[1][4:6], (1, U64_MAX))
+        self.assertEqual(t.step([5, U64_MAX - 1])[2], [])
+        self.assertEqual(t.step([5, U64_MAX])[2], [(0, 0, 1, 0)])
+
+    def test_native_unicode_traits_and_malformed_utf8(self):
+        module = load_module("core/turn_stop")
+        def traits(data):
+            buf = Buffer(data)
+            result = module.ts_text_traits(buf.ptr, buf.size)
+            self.assertEqual(buf.bytes(), data)
+            buf.assert_canaries()
+            return result
+        self.assertEqual(traits(b""), 0)
+        for code in RUST_WHITESPACE:
+            self.assertEqual(traits(chr(code).encode()), 1, code)
+        for code in (0, 28, 29, 30, 31, 0x180E, 0x200B, 0xFEFF, 0x1F63A, 0x10FFFF):
+            self.assertEqual(traits(chr(code).encode()), 3, code)
+        whitespace = "".join(map(chr, sorted(RUST_WHITESPACE)))
+        self.assertEqual(traits(whitespace.encode()), 1)
+        self.assertEqual(traits((whitespace + "文").encode()), 3)
+        for data in (b"\xc0\x80", b"\xed\xa0\x80", b"\xf4\x90\x80\x80", b"\xf5\x80\x80\x80",
+                     b"\xe0\x80\x80", b"\xf0\x80\x80\x80", b"\xc2", b"\xe2\x80", b"\x80", b"x\xff"):
+            self.assertEqual(traits(data), INVALID, data)
+        rng = random.Random(0x55544638)
+        for _ in range(2000):
+            data = bytes(rng.randrange(256) for _ in range(rng.randrange(12)))
+            try:
+                text = data.decode("utf-8")
+            except UnicodeDecodeError:
+                expected = INVALID
+            else:
+                expected = int(bool(text)) | (int(any(ord(c) not in RUST_WHITESPACE for c in text)) << 1)
+            self.assertEqual(traits(data), expected, data)
+
+    def test_sixty_four_policies_and_empty_chain(self):
+        t = NativeTurnStop([(0, index, 1, int(index % 2)) for index in range(64)])
+        t.step([1])
+        initial = t.process("Transcription", 100, text="all", finalized=True)
+        self.assertEqual(initial[2], [(0, 0, 1, 0)])
+        output = t.step([5, 200])
+        self.assertEqual(output[2], [(index, int(index % 2), 1, 0) for index in range(1, 64)])
+        empty = NativeTurnStop([])
+        empty.step([1])
+        self.assertEqual(empty.process("UserTurnInferenceCompleted", 100)[2], [])
+        self.assertEqual(empty.step([7])[1][4:7], (0, 0, 0))
+
+    def test_rejection_does_not_advance_clock_or_mutate_state(self):
+        t = NativeTurnStop([(0, 100, 1, 0)])
+        t.step([1, 50])
+        before = t.state.bytes()
+        for request, text in (([0, 100000], b""), ([10, 100000], b""),
+                              ([4, 100000, 2, KIND["Text"]], b""),
+                              ([4, 100000, 0, 180], b""),
+                              ([4, 100000, 0, KIND["Transcription"], 2], b"x"),
+                              ([4, 100000, 0, KIND["Transcription"], 1], b"\xff")):
+            self.assertEqual(t.step(request, text)[0], 4)
+            self.assertEqual(t.state.bytes(), before)
+            self.assertEqual(t.last_response, b"\xCC" * len(t.last_response))
+        module = t.module
+        for invalid in ((2, 0, 1, 0), (3, 0, 0, 1), (0, 86400000000001, 0, 0), (4, 0, 0, 0)):
+            config = Buffer(words([2, 0, 0, 0, 0, 10, 1, 0, *invalid], 12))
+            state = Buffer(module.turn_stop_state_bytes(2), fill=0xDA)
+            self.assertEqual(module.turn_stop_init(config.ptr, config.size, state.ptr, state.size), 4)
+            self.assertEqual(state.bytes(), b"\xDA" * state.size)
+
+    def test_randomized_ordered_policy_traces(self):
+        names = ("VadUserStartedSpeaking", "VadUserStartedSpeakingDetailed", "UserStartedSpeaking",
+                 "ProposedUserStartedSpeaking", "VadUserStoppedSpeaking", "VadUserStoppedSpeakingDetailed",
+                 "InterimTranscription", "InterimTranscriptionDetailed", "Transcription", "TranscriptionDetailed",
+                 "UserStoppedSpeaking", "ProposedUserStoppedSpeaking", "UserTurnInferenceCompleted", "Text")
+        for seed in (0x570F, 0x7A11, 0xF1A1):
+            rng = random.Random(seed)
+            strategies = [(0, 50, 1, 1), (1, 0, 1, 0), (2, 80, 1, 1), (3, 0, 0, 0), (0, 150, 0, 0)]
+            native, reference = NativeTurnStop(strategies, 170, 40), ReferenceTurnStop(strategies, 170, 40)
+            self.assertEqual(native.step([1]), reference.step([1]))
+            now = 0
+            for tick in range(1500):
+                now += rng.randrange(15)
+                op = rng.choices((1, 2, 3, 4, 5, 6, 7, 8, 9), (2, 1, 1, 60, 20, 8, 3, 2, 1))[0]
+                text = rng.choice(("", " ", "\u2009", "\x1c", "a", "已接受", "🙂"))
+                request = [op, max(0, now - rng.randrange(30)), rng.randrange(2), KIND[rng.choice(names)],
+                           rng.randrange(2), rng.randrange(2), now + rng.randrange(100)]
+                if op == 8:
+                    request[1:3] = [rng.randrange(250), rng.randrange(80)]
+                with self.subTest(seed=seed, tick=tick):
+                    self.assertEqual(native.step(request, text), reference.step(request, text))
+
+
 if __name__ == "__main__":
     unittest.main()

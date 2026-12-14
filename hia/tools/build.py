@@ -152,6 +152,68 @@ def source_modules(source_root, selected):
     return result
 
 
+def module_inputs(source, source_root):
+    """Compose explicit HIA dependencies and bind every source/ABI byte.
+
+    Dependencies contribute HIA function bodies, never host calls. The entry
+    module's ABI selects the borrowed exports of the resulting closed program.
+    """
+    root = Path(source_root).resolve(strict=True)
+    records, bodies, visiting, visited = [], [], set(), set()
+
+    def visit(path):
+        path = Path(path)
+        if path.is_symlink() or path.resolve() != path or not path.is_relative_to(root):
+            raise ValueError("dependency must be an ordinary source under source-root")
+        name = path.relative_to(root).with_suffix("").as_posix()
+        if any(not NAME.fullmatch(part) for part in Path(name).parts):
+            raise ValueError("invalid module dependency name: " + name)
+        if name in visiting:
+            raise ValueError("cyclic HIA source dependency: " + name)
+        if name in visited:
+            return
+        if len(visiting) >= 32 or len(visited) >= 128:
+            raise ValueError("HIA source dependency graph exceeds limit")
+        visiting.add(name)
+        raw = path.read_bytes()
+        contract, abi_raw = abi_contract(path)
+        deps = contract.get("dependencies", [])
+        if (not isinstance(deps, list) or len(deps) > 32
+                or any(not isinstance(dep, str) for dep in deps)
+                or len(set(deps)) != len(deps)):
+            raise ValueError("dependencies must be a unique bounded list")
+        for dep in deps:
+            if (Path(dep).is_absolute() or not dep or
+                    any(not NAME.fullmatch(part) for part in dep.split("/"))):
+                raise ValueError("invalid module dependency: " + dep)
+            candidates = [root / (dep + suffix) for suffix in (".hia", ".hepta")]
+            found = [candidate for candidate in candidates if candidate.is_file()]
+            if len(found) != 1:
+                raise ValueError("dependency must identify exactly one source: " + dep)
+            visit(found[0])
+        rows = raw.decode("utf-8").splitlines()
+        first = next((i for i, row in enumerate(rows) if row.strip()), None)
+        if (first is None or re.fullmatch(
+                r"hia-asm\.v1 hepta\.hia\.program\.v8 [A-Za-z_][A-Za-z_0-9]*",
+                rows[first].strip()) is None):
+            raise ValueError("dependency requires HIA Core v8: " + name)
+        if any(row.strip().startswith("exports(") for row in rows[first + 1:]):
+            raise ValueError("dependency composition uses ABI manifests")
+        records.append(dict(module=name, source_sha256=sha256(raw),
+                            abi_sha256=None if abi_raw is None else sha256(abi_raw)))
+        bodies.append((rows[first], "\n".join(rows[first + 1:])))
+        visiting.remove(name)
+        visited.add(name)
+
+    source = Path(source).absolute()
+    visit(source)
+    combined = (source.read_bytes() if len(records) == 1 else
+                (bodies[-1][0] + "\n" + "\n".join(body for _, body in bodies) + "\n").encode())
+    if len(combined) > 1048576 or len(combined.splitlines()) > 16384:
+        raise ValueError("combined HIA source exceeds assembly budget")
+    return combined, records
+
+
 def build_one(request):
     root, lock = Path(request["hepta"]), Path(request["lock"])
     identity = check_toolchain(root, lock)
@@ -160,15 +222,18 @@ def build_one(request):
     source = Path(request["source"])
     raw = source.read_bytes()
     contract, abi_raw = abi_contract(source)
+    assembled, inputs = module_inputs(source, request["source_root"])
     if (sha256(raw) != request["source_sha256"]
-            or (None if abi_raw is None else sha256(abi_raw)) != request["abi_sha256"]):
+            or (None if abi_raw is None else sha256(abi_raw)) != request["abi_sha256"]
+            or inputs != request["inputs"]
+            or sha256(assembled) != request["assembled_source_sha256"]):
         raise ValueError("source or ABI changed after build planning")
     sys.dont_write_bytecode = True
     sys.pycache_prefix = str(Path(request["output_stem"]).parent / ".unused-pycache")
     sys.path.insert(0, str(root))
     from hepta.hia_agent_assembly import assemble_program
     from hepta.hia_program_native import emit_program_machine, compile_program_machine
-    program = assemble_program(raw)
+    program = assemble_program(assembled)
     document = program.as_dict()
     if document["schema"] != "hepta.hia.program.v8":
         raise ValueError("project modules must use primitive HIA Core v8")
@@ -193,14 +258,16 @@ def build_one(request):
             raise ValueError("artifact readback differs")
         artifacts[kind] = receipt
     if (check_toolchain(root, lock) != identity or source.read_bytes() != raw
-            or abi_contract(source)[1] != abi_raw):
+            or abi_contract(source)[1] != abi_raw
+            or module_inputs(source, request["source_root"]) != (assembled, inputs)):
         raise ValueError("compiler or module input changed during build")
-    write_new(stem.with_suffix(".source.hia"), raw)
+    write_new(stem.with_suffix(".source.hia"), assembled)
     write_new(stem.with_suffix(".core.json"), program.canonical_bytes + b"\n")
     if abi_raw is not None:
         write_new(stem.with_suffix(".abi.json"), abi_raw)
     report = dict(schema="pipecat.hia.module-build.v1", status="NATIVE_EMITTED",
                   module=request["module"], source=str(source), source_sha256=sha256(raw),
+                  inputs=inputs, assembled_source_sha256=sha256(assembled),
                   core_sha256=program.sha256, abi_sha256=request["abi_sha256"], compiler=identity,
                   exports=sorted(machine.exports), borrowed_exports=[list(x) for x in borrowed],
                   signatures={fn["name"]: {"params": [p["type"] for p in fn["params"]],
@@ -257,9 +324,12 @@ def main():
     for name, source in modules:
         raw = source.read_bytes()
         _, abi_raw = abi_contract(source)
+        assembled, inputs = module_inputs(source, args.source_root)
         stem = output / name
         stem.parent.mkdir(parents=True, exist_ok=True)
         request = dict(module=name, source=str(source), source_sha256=sha256(raw),
+                       source_root=str(args.source_root.resolve()), inputs=inputs,
+                       assembled_source_sha256=sha256(assembled),
                        abi_sha256=None if abi_raw is None else sha256(abi_raw), compiler=compiler,
                        hepta=str(args.hepta.resolve()), lock=str(LOCK_PATH),
                        output_stem=str(stem), kind=args.kind, linker=args.linker)

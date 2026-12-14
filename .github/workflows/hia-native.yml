@@ -1,0 +1,45 @@
+name: HIA native contracts
+
+on:
+  push:
+    branches: [main]
+    paths: ['hia/**', 'rust/crates/**', '.github/workflows/hia-native.yml']
+  pull_request:
+    paths: ['hia/**', 'rust/crates/**', '.github/workflows/hia-native.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hia-native-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out application
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out pinned HIA compiler
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: dafd797f12c3175241d5977166a243db51b2cea7
+          path: .hia-toolchain
+          persist-credentials: false
+      - name: Build and execute native contracts
+        env:
+          PIPECAT_HEPTA_ROOT: ${{ github.workspace }}/.hia-toolchain
+        run: python3 -B hia/tools/verify.py --output "$RUNNER_TEMP/pipecat-hia-validation"
+      - name: Preserve source-bound validation evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hia-validation-${{ github.sha }}
+          path: ${{ runner.temp }}/pipecat-hia-validation
+          if-no-files-found: error
+          retention-days: 14

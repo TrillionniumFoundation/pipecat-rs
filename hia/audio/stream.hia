@@ -1,0 +1,408 @@
+hia-asm.v1 hepta.hia.program.v8 pipecat_pcm_stream
+fn pc_pcm_stream_push(state:mutbuf,input:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,input:readbuf,output:mutbuf)
+  valid:bool = call(state) {"function":"pc_stream_validate"}
+  branch valid sizes(state,input,output) invalid_state()
+block sizes(s_state:mutbuf,s_input:readbuf,s_output:mutbuf)
+  at32:usize = const() {"value":32}
+  at40:usize = const() {"value":40}
+  chunk:u64 = call(s_state,at32) {"function":"pc_stream_read"}
+  pending:u64 = call(s_state,at40) {"function":"pc_stream_read"}
+  input_size:usize = buffer.len(s_input)
+  input_length:u64 = int.cast(input_size) {"mode":"wrap"}
+  total:u64 = int.add.wrap(pending,input_length)
+  tail:u64 = int.rem.checked(total,chunk)
+  emitted:u64 = int.sub.wrap(total,tail)
+  output_size:usize = buffer.len(s_output)
+  output_length:u64 = int.cast(output_size) {"mode":"wrap"}
+  fits:bool = compare.le(emitted,output_length)
+  zero:u64 = const() {"value":0}
+  branch fits emit(s_state,s_input,s_output,pending,emitted,tail,zero) insufficient()
+block emit(e_state:mutbuf,e_input:readbuf,e_output:mutbuf,e_pending:u64,e_emitted:u64,e_tail:u64,e_at:u64)
+  more:bool = compare.lt(e_at,e_emitted)
+  tail_begin:u64 = const() {"value":0}
+  branch more emit_source(e_state,e_input,e_output,e_pending,e_emitted,e_tail,e_at) retain(e_state,e_input,e_pending,e_emitted,e_tail,tail_begin)
+block emit_source(f_state:mutbuf,f_input:readbuf,f_output:mutbuf,f_pending:u64,f_emitted:u64,f_tail:u64,f_at:u64)
+  saved:bool = compare.lt(f_at,f_pending)
+  branch saved emit_saved(f_state,f_input,f_output,f_pending,f_emitted,f_tail,f_at) emit_input(f_state,f_input,f_output,f_pending,f_emitted,f_tail,f_at)
+block emit_saved(g_state:mutbuf,g_input:readbuf,g_output:mutbuf,g_pending:u64,g_emitted:u64,g_tail:u64,g_at:u64)
+  header:u64 = const() {"value":48}
+  source64:u64 = int.add.wrap(g_at,header)
+  source:usize = int.cast(source64) {"mode":"wrap"}
+  saved_byte:u8 = buffer.load(g_state,source)
+  jump emit_store(g_state,g_input,g_output,g_pending,g_emitted,g_tail,g_at,saved_byte)
+block emit_input(h_state:mutbuf,h_input:readbuf,h_output:mutbuf,h_pending:u64,h_emitted:u64,h_tail:u64,h_at:u64)
+  input64:u64 = int.sub.wrap(h_at,h_pending)
+  input_at:usize = int.cast(input64) {"mode":"wrap"}
+  input_byte:u8 = buffer.load(h_input,input_at)
+  jump emit_store(h_state,h_input,h_output,h_pending,h_emitted,h_tail,h_at,input_byte)
+block emit_store(i_state:mutbuf,i_input:readbuf,i_output:mutbuf,i_pending:u64,i_emitted:u64,i_tail:u64,i_at:u64,i_byte:u8)
+  target:usize = int.cast(i_at) {"mode":"wrap"}
+  _ = buffer.store(i_output,target,i_byte)
+  one:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(i_at,one)
+  jump emit(i_state,i_input,i_output,i_pending,i_emitted,i_tail,next)
+block retain(r_state:mutbuf,r_input:readbuf,r_pending:u64,r_emitted:u64,r_tail:u64,r_at:u64)
+  more_tail:bool = compare.lt(r_at,r_tail)
+  branch more_tail retain_source(r_state,r_input,r_pending,r_emitted,r_tail,r_at) done(r_state,r_emitted,r_tail)
+block retain_source(t_state:mutbuf,t_input:readbuf,t_pending:u64,t_emitted:u64,t_tail:u64,t_at:u64)
+  stream_at:u64 = int.add.wrap(t_emitted,t_at)
+  from_saved:bool = compare.lt(stream_at,t_pending)
+  branch from_saved retain_saved(t_state,t_input,t_pending,t_emitted,t_tail,t_at,stream_at) retain_input(t_state,t_input,t_pending,t_emitted,t_tail,t_at,stream_at)
+block retain_saved(u_state:mutbuf,u_input:readbuf,u_pending:u64,u_emitted:u64,u_tail:u64,u_at:u64,u_stream_at:u64)
+  header_bytes:u64 = const() {"value":48}
+  saved_at64:u64 = int.add.wrap(u_stream_at,header_bytes)
+  saved_at:usize = int.cast(saved_at64) {"mode":"wrap"}
+  saved_tail_byte:u8 = buffer.load(u_state,saved_at)
+  jump retain_store(u_state,u_input,u_pending,u_emitted,u_tail,u_at,saved_tail_byte)
+block retain_input(v_state:mutbuf,v_input:readbuf,v_pending:u64,v_emitted:u64,v_tail:u64,v_at:u64,v_stream_at:u64)
+  source_index64:u64 = int.sub.wrap(v_stream_at,v_pending)
+  source_index:usize = int.cast(source_index64) {"mode":"wrap"}
+  incoming_tail_byte:u8 = buffer.load(v_input,source_index)
+  jump retain_store(v_state,v_input,v_pending,v_emitted,v_tail,v_at,incoming_tail_byte)
+block retain_store(w_state:mutbuf,w_input:readbuf,w_pending:u64,w_emitted:u64,w_tail:u64,w_at:u64,w_byte:u8)
+  header_count:u64 = const() {"value":48}
+  target64:u64 = int.add.wrap(w_at,header_count)
+  state_target:usize = int.cast(target64) {"mode":"wrap"}
+  _ = buffer.store(w_state,state_target,w_byte)
+  unit:u64 = const() {"value":1}
+  next_tail:u64 = int.add.wrap(w_at,unit)
+  jump retain(w_state,w_input,w_pending,w_emitted,w_tail,next_tail)
+block done(d_state:mutbuf,d_emitted:u64,d_tail:u64)
+  count_at:usize = const() {"value":40}
+  stored:u32 = call(d_state,count_at,d_tail) {"function":"pc_stream_write"}
+  result:u32 = int.cast(d_emitted) {"mode":"wrap"}
+  ret(result)
+block invalid_state()
+  state_error:u32 = const() {"value":2147483655}
+  ret(state_error)
+block insufficient()
+  capacity_error:u32 = const() {"value":2147483650}
+  ret(capacity_error)
+end
+
+fn pc_pcm_stream_flush(state:mutbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,output:mutbuf)
+  valid:bool = call(state) {"function":"pc_stream_validate"}
+  branch valid alignment(state,output) invalid_state()
+block alignment(a_state:mutbuf,a_output:mutbuf)
+  at24:usize = const() {"value":24}
+  at40:usize = const() {"value":40}
+  frame:u64 = call(a_state,at24) {"function":"pc_stream_read"}
+  pending:u64 = call(a_state,at40) {"function":"pc_stream_read"}
+  remainder:u64 = int.rem.checked(pending,frame)
+  zero:u64 = const() {"value":0}
+  aligned:bool = compare.eq(remainder,zero)
+  branch aligned capacity(a_state,a_output,pending) incomplete()
+block capacity(c_state:mutbuf,c_output:mutbuf,c_pending:u64)
+  available_size:usize = buffer.len(c_output)
+  available:u64 = int.cast(available_size) {"mode":"wrap"}
+  fits:bool = compare.le(c_pending,available)
+  begin:u64 = const() {"value":0}
+  branch fits loop(c_state,c_output,c_pending,begin) insufficient()
+block loop(l_state:mutbuf,l_output:mutbuf,l_pending:u64,l_at:u64)
+  more:bool = compare.lt(l_at,l_pending)
+  branch more body(l_state,l_output,l_pending,l_at) done(l_state,l_pending)
+block body(b_state:mutbuf,b_output:mutbuf,b_pending:u64,b_at:u64)
+  header:u64 = const() {"value":48}
+  source64:u64 = int.add.wrap(b_at,header)
+  source:usize = int.cast(source64) {"mode":"wrap"}
+  target:usize = int.cast(b_at) {"mode":"wrap"}
+  byte:u8 = buffer.load(b_state,source)
+  _ = buffer.store(b_output,target,byte)
+  one:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(b_at,one)
+  jump loop(b_state,b_output,b_pending,next)
+block done(d_state:mutbuf,d_pending:u64)
+  count_at:usize = const() {"value":40}
+  none:u64 = const() {"value":0}
+  stored:u32 = call(d_state,count_at,none) {"function":"pc_stream_write"}
+  result:u32 = int.cast(d_pending) {"mode":"wrap"}
+  ret(result)
+block invalid_state()
+  state_error:u32 = const() {"value":2147483655}
+  ret(state_error)
+block incomplete()
+  frame_error:u32 = const() {"value":2147483649}
+  ret(frame_error)
+block insufficient()
+  capacity_error:u32 = const() {"value":2147483650}
+  ret(capacity_error)
+end
+
+fn pc_pcm_stream_finish(state:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(state:mutbuf)
+  valid:bool = call(state) {"function":"pc_stream_validate"}
+  branch valid check(state) invalid_state()
+block check(c_state:mutbuf)
+  count_at:usize = const() {"value":40}
+  pending:u64 = call(c_state,count_at) {"function":"pc_stream_read"}
+  zero:u64 = const() {"value":0}
+  empty:bool = compare.eq(pending,zero)
+  okay:u32 = const() {"value":0}
+  frame_error:u32 = const() {"value":2147483649}
+  result:u32 = select(empty,okay,frame_error)
+  ret(result)
+block invalid_state()
+  state_error:u32 = const() {"value":2147483655}
+  ret(state_error)
+end
+
+fn pc_pcm_stream_pending(state:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(state:mutbuf)
+  valid:bool = call(state) {"function":"pc_stream_validate"}
+  branch valid count(state) invalid_state()
+block count(c_state:mutbuf)
+  count_at:usize = const() {"value":40}
+  pending:u64 = call(c_state,count_at) {"function":"pc_stream_read"}
+  result:u32 = int.cast(pending) {"mode":"wrap"}
+  ret(result)
+block invalid_state()
+  state_error:u32 = const() {"value":2147483655}
+  ret(state_error)
+end
+
+fn pc_pcm_stream_reset(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  valid:bool = call(state) {"function":"pc_stream_validate"}
+  branch valid clear(state) invalid_state()
+block clear(c_state:mutbuf)
+  count_at:usize = const() {"value":40}
+  none:u64 = const() {"value":0}
+  stored:u32 = call(c_state,count_at,none) {"function":"pc_stream_write"}
+  result:u32 = const() {"value":0}
+  ret(result)
+block invalid_state()
+  state_error:u32 = const() {"value":2147483655}
+  ret(state_error)
+end
+
+fn pc_stream_validate(state:mutbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(state:mutbuf)
+  length:usize = buffer.len(state)
+  header:usize = const() {"value":48}
+  complete:bool = compare.ge(length,header)
+  branch complete fields(state,length) invalid()
+block fields(f_state:mutbuf,f_length:usize)
+  at0:usize = const() {"value":0}
+  at8:usize = const() {"value":8}
+  at16:usize = const() {"value":16}
+  at24:usize = const() {"value":24}
+  at32:usize = const() {"value":32}
+  at40:usize = const() {"value":40}
+  magic:u64 = call(f_state,at0) {"function":"pc_stream_read"}
+  rate:u64 = call(f_state,at8) {"function":"pc_stream_read"}
+  channels:u64 = call(f_state,at16) {"function":"pc_stream_read"}
+  frame_bytes:u64 = call(f_state,at24) {"function":"pc_stream_read"}
+  chunk_bytes:u64 = call(f_state,at32) {"function":"pc_stream_read"}
+  pending:u64 = call(f_state,at40) {"function":"pc_stream_read"}
+  expected_magic:u64 = const() {"value":3554269482430056776}
+  max_rate:u64 = const() {"value":4294967295}
+  max_channels:u64 = const() {"value":32767}
+  zero:u64 = const() {"value":0}
+  magic_ok:bool = compare.eq(magic,expected_magic)
+  rate_positive:bool = compare.gt(rate,zero)
+  rate_bounded:bool = compare.le(rate,max_rate)
+  channels_positive:bool = compare.gt(channels,zero)
+  channels_bounded:bool = compare.le(channels,max_channels)
+  rate_ok:bool = bool.and(rate_positive,rate_bounded)
+  channels_ok:bool = bool.and(channels_positive,channels_bounded)
+  format_ok:bool = bool.and(rate_ok,channels_ok)
+  header_ok:bool = bool.and(magic_ok,format_ok)
+  branch header_ok sizes(f_length,channels,frame_bytes,chunk_bytes,pending) invalid()
+block sizes(s_length:usize,s_channels:u64,s_frame:u64,s_chunk:u64,s_pending:u64)
+  header_size:usize = const() {"value":48}
+  capacity_size:usize = int.sub.wrap(s_length,header_size)
+  capacity:u64 = int.cast(capacity_size) {"mode":"wrap"}
+  two:u64 = const() {"value":2}
+  one:u64 = const() {"value":1}
+  none:u64 = const() {"value":0}
+  expected_frame:u64 = int.mul.wrap(s_channels,two)
+  frame_ok:bool = compare.eq(s_frame,expected_frame)
+  chunk_minimum:bool = compare.ge(s_chunk,expected_frame)
+  max_chunk:u64 = int.add.wrap(capacity,one)
+  chunk_bounded:bool = compare.le(s_chunk,max_chunk)
+  remainder:u64 = int.rem.checked(s_chunk,expected_frame)
+  chunk_aligned:bool = compare.eq(remainder,none)
+  tail_short:bool = compare.lt(s_pending,s_chunk)
+  tail_fits:bool = compare.le(s_pending,capacity)
+  chunk_range:bool = bool.and(chunk_minimum,chunk_bounded)
+  chunk_ok:bool = bool.and(chunk_range,chunk_aligned)
+  tail_ok:bool = bool.and(tail_short,tail_fits)
+  structure_ok:bool = bool.and(frame_ok,chunk_ok)
+  valid:bool = bool.and(structure_ok,tail_ok)
+  ret(valid)
+block invalid()
+  bad:bool = const() {"value":false}
+  ret(bad)
+end
+
+fn pc_pcm_stream_init(state:mutbuf,sample_rate:u32,channels:u16,frames_per_chunk:u32) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,sample_rate:u32,channels:u16,frames_per_chunk:u32)
+  zero32:u32 = const() {"value":0}
+  zero16:u16 = const() {"value":0}
+  channels_max:u16 = const() {"value":32767}
+  rate_ok:bool = compare.gt(sample_rate,zero32)
+  channels_positive:bool = compare.gt(channels,zero16)
+  channels_bounded:bool = compare.le(channels,channels_max)
+  frames_ok:bool = compare.gt(frames_per_chunk,zero32)
+  channel_ok:bool = bool.and(channels_positive,channels_bounded)
+  format_ok:bool = bool.and(rate_ok,channel_ok)
+  valid:bool = bool.and(format_ok,frames_ok)
+  branch valid capacity(state,sample_rate,channels,frames_per_chunk) invalid()
+block capacity(c_state:mutbuf,c_rate:u32,c_channels:u16,c_frames:u32)
+  state_length:usize = buffer.len(c_state)
+  header:usize = const() {"value":48}
+  enough:bool = compare.ge(state_length,header)
+  branch enough sizes(c_state,c_rate,c_channels,c_frames,state_length) insufficient()
+block sizes(s_state:mutbuf,s_rate:u32,s_channels:u16,s_frames:u32,s_length:usize)
+  rate:u64 = int.cast(s_rate) {"mode":"wrap"}
+  channels64:u64 = int.cast(s_channels) {"mode":"wrap"}
+  frames:u64 = int.cast(s_frames) {"mode":"wrap"}
+  two:u64 = const() {"value":2}
+  one:u64 = const() {"value":1}
+  header_size:usize = const() {"value":48}
+  payload_size:usize = int.sub.wrap(s_length,header_size)
+  payload:u64 = int.cast(payload_size) {"mode":"wrap"}
+  maximum:u64 = int.add.wrap(payload,one)
+  frame_bytes:u64 = int.mul.wrap(channels64,two)
+  chunk_bytes:u64 = int.mul.wrap(frame_bytes,frames)
+  fits:bool = compare.le(chunk_bytes,maximum)
+  branch fits initialize(s_state,rate,channels64,frame_bytes,chunk_bytes) insufficient()
+block initialize(i_state:mutbuf,i_rate:u64,i_channels:u64,i_frame:u64,i_chunk:u64)
+  at0:usize = const() {"value":0}
+  at8:usize = const() {"value":8}
+  at16:usize = const() {"value":16}
+  at24:usize = const() {"value":24}
+  at32:usize = const() {"value":32}
+  at40:usize = const() {"value":40}
+  magic:u64 = const() {"value":3554269482430056776}
+  zero64:u64 = const() {"value":0}
+  a:u32 = call(i_state,at0,magic) {"function":"pc_stream_write"}
+  b:u32 = call(i_state,at8,i_rate) {"function":"pc_stream_write"}
+  c:u32 = call(i_state,at16,i_channels) {"function":"pc_stream_write"}
+  d:u32 = call(i_state,at24,i_frame) {"function":"pc_stream_write"}
+  e:u32 = call(i_state,at32,i_chunk) {"function":"pc_stream_write"}
+  f:u32 = call(i_state,at40,zero64) {"function":"pc_stream_write"}
+  result:u32 = const() {"value":0}
+  ret(result)
+block invalid()
+  format_error:u32 = const() {"value":2147483652}
+  ret(format_error)
+block insufficient()
+  capacity_error:u32 = const() {"value":2147483650}
+  ret(capacity_error)
+end
+
+
+fn pc_stream_read(state:mutbuf,offset:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(state:mutbuf,offset:usize)
+  add0:usize = const() {"value":0}
+  at0:usize = int.add.wrap(offset,add0)
+  byte0:u8 = buffer.load(state,at0)
+  wide0:u64 = int.cast(byte0) {"mode":"wrap"}
+  add1:usize = const() {"value":1}
+  at1:usize = int.add.wrap(offset,add1)
+  byte1:u8 = buffer.load(state,at1)
+  wide1:u64 = int.cast(byte1) {"mode":"wrap"}
+  shift1:u64 = const() {"value":8}
+  high1:u64 = int.shl.checked(wide1,shift1)
+  value1:u64 = bit.or(wide0,high1)
+  add2:usize = const() {"value":2}
+  at2:usize = int.add.wrap(offset,add2)
+  byte2:u8 = buffer.load(state,at2)
+  wide2:u64 = int.cast(byte2) {"mode":"wrap"}
+  shift2:u64 = const() {"value":16}
+  high2:u64 = int.shl.checked(wide2,shift2)
+  value2:u64 = bit.or(value1,high2)
+  add3:usize = const() {"value":3}
+  at3:usize = int.add.wrap(offset,add3)
+  byte3:u8 = buffer.load(state,at3)
+  wide3:u64 = int.cast(byte3) {"mode":"wrap"}
+  shift3:u64 = const() {"value":24}
+  high3:u64 = int.shl.checked(wide3,shift3)
+  value3:u64 = bit.or(value2,high3)
+  add4:usize = const() {"value":4}
+  at4:usize = int.add.wrap(offset,add4)
+  byte4:u8 = buffer.load(state,at4)
+  wide4:u64 = int.cast(byte4) {"mode":"wrap"}
+  shift4:u64 = const() {"value":32}
+  high4:u64 = int.shl.checked(wide4,shift4)
+  value4:u64 = bit.or(value3,high4)
+  add5:usize = const() {"value":5}
+  at5:usize = int.add.wrap(offset,add5)
+  byte5:u8 = buffer.load(state,at5)
+  wide5:u64 = int.cast(byte5) {"mode":"wrap"}
+  shift5:u64 = const() {"value":40}
+  high5:u64 = int.shl.checked(wide5,shift5)
+  value5:u64 = bit.or(value4,high5)
+  add6:usize = const() {"value":6}
+  at6:usize = int.add.wrap(offset,add6)
+  byte6:u8 = buffer.load(state,at6)
+  wide6:u64 = int.cast(byte6) {"mode":"wrap"}
+  shift6:u64 = const() {"value":48}
+  high6:u64 = int.shl.checked(wide6,shift6)
+  value6:u64 = bit.or(value5,high6)
+  add7:usize = const() {"value":7}
+  at7:usize = int.add.wrap(offset,add7)
+  byte7:u8 = buffer.load(state,at7)
+  wide7:u64 = int.cast(byte7) {"mode":"wrap"}
+  shift7:u64 = const() {"value":56}
+  high7:u64 = int.shl.checked(wide7,shift7)
+  value7:u64 = bit.or(value6,high7)
+  ret(value7)
+end
+
+fn pc_stream_write(state:mutbuf,offset:usize,value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(state:mutbuf,offset:usize,value:u64)
+  add0:usize = const() {"value":0}
+  at0:usize = int.add.wrap(offset,add0)
+  shift0:u64 = const() {"value":0}
+  high0:u64 = int.shr.checked(value,shift0)
+  byte0:u8 = int.cast(high0) {"mode":"wrap"}
+  _ = buffer.store(state,at0,byte0)
+  add1:usize = const() {"value":1}
+  at1:usize = int.add.wrap(offset,add1)
+  shift1:u64 = const() {"value":8}
+  high1:u64 = int.shr.checked(value,shift1)
+  byte1:u8 = int.cast(high1) {"mode":"wrap"}
+  _ = buffer.store(state,at1,byte1)
+  add2:usize = const() {"value":2}
+  at2:usize = int.add.wrap(offset,add2)
+  shift2:u64 = const() {"value":16}
+  high2:u64 = int.shr.checked(value,shift2)
+  byte2:u8 = int.cast(high2) {"mode":"wrap"}
+  _ = buffer.store(state,at2,byte2)
+  add3:usize = const() {"value":3}
+  at3:usize = int.add.wrap(offset,add3)
+  shift3:u64 = const() {"value":24}
+  high3:u64 = int.shr.checked(value,shift3)
+  byte3:u8 = int.cast(high3) {"mode":"wrap"}
+  _ = buffer.store(state,at3,byte3)
+  add4:usize = const() {"value":4}
+  at4:usize = int.add.wrap(offset,add4)
+  shift4:u64 = const() {"value":32}
+  high4:u64 = int.shr.checked(value,shift4)
+  byte4:u8 = int.cast(high4) {"mode":"wrap"}
+  _ = buffer.store(state,at4,byte4)
+  add5:usize = const() {"value":5}
+  at5:usize = int.add.wrap(offset,add5)
+  shift5:u64 = const() {"value":40}
+  high5:u64 = int.shr.checked(value,shift5)
+  byte5:u8 = int.cast(high5) {"mode":"wrap"}
+  _ = buffer.store(state,at5,byte5)
+  add6:usize = const() {"value":6}
+  at6:usize = int.add.wrap(offset,add6)
+  shift6:u64 = const() {"value":48}
+  high6:u64 = int.shr.checked(value,shift6)
+  byte6:u8 = int.cast(high6) {"mode":"wrap"}
+  _ = buffer.store(state,at6,byte6)
+  add7:usize = const() {"value":7}
+  at7:usize = int.add.wrap(offset,add7)
+  shift7:u64 = const() {"value":56}
+  high7:u64 = int.shr.checked(value,shift7)
+  byte7:u8 = int.cast(high7) {"mode":"wrap"}
+  _ = buffer.store(state,at7,byte7)
+  result:u32 = const() {"value":0}
+  ret(result)
+end

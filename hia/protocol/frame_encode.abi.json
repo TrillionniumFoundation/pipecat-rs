@@ -1,0 +1,30 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "borrowed_exports": [
+    {
+      "name": "pc_frame_text_encode",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_frame_audio_encode",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_frame_transcription_encode",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_frame_interruption_encode",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_frame_message_encode",
+      "max_extent": 1048576
+    }
+  ],
+  "dependencies": [
+    "protocol/protobuf",
+    "protocol/utf8",
+    "protocol/json"
+  ]
+}
