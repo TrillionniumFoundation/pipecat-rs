@@ -1,0 +1,106 @@
+# HIA audio primitives
+
+`audio.hia` contains the audio computation itself in verified HIA Core v8. The
+direct Linux x86-64 backend emits the machine instructions, with no C, Rust,
+LLVM, or assembler translation. Python is used to build and test the artifact;
+these functions execute in the emitted native library. The system linker links
+that library. The only native import required by this module is `abort`, for
+the compiler's internal checked-operation traps.
+
+## Implemented behavior
+
+| HIA function | Existing Rust behavior preserved |
+| --- | --- |
+| `pc_encode_ulaw`, `pc_decode_ulaw` | G.711 mu-law, including arithmetic right shift and negative near-zero quantization |
+| `pc_encode_alaw`, `pc_decode_alaw` | G.711 A-law, including its sign-dependent quantization |
+| `pc_pcm_to_ulaw`, `pc_pcm_to_alaw` | PCM16LE bytes to G.711; incomplete PCM samples rejected |
+| `pc_ulaw_to_pcm`, `pc_alaw_to_pcm` | G.711 to explicit little-endian PCM16 bytes |
+| `pc_saturating_add`, `pc_mix_audio` | Saturating signed PCM16 addition, with zero padding of the shorter stream |
+| `pc_interleave_stereo_audio` | Two mono channels interleaved, stopping at the shorter channel |
+| `pc_is_silence` | Inclusive sample range -20 through 20; empty input is an error |
+| `pc_pcm_format_valid`, `pc_pcm_frame_count` | Positive rate, channels 1 through 32767, complete interleaved channel frames |
+
+The source counterpart is `rust/crates/pipecat-audio/src/g711.rs` and the relevant
+functions in `pcm.rs`. This is an independently callable native component. The
+Rust pipeline does not yet route audio through it.
+
+## ABI
+
+Scalar signatures follow their HIA types and the SysV AMD64 scalar ABI:
+
+```c
+uint8_t pc_encode_ulaw(int16_t sample);
+int16_t pc_decode_ulaw(uint8_t code);
+uint8_t pc_encode_alaw(int16_t sample);
+int16_t pc_decode_alaw(uint8_t code);
+int16_t pc_saturating_add(int16_t first, int16_t second);
+bool pc_pcm_format_valid(uint32_t rate, uint16_t channels);
+int64_t pc_pcm_frame_count(uint32_t rate, uint16_t channels, uint64_t bytes);
+```
+
+Each borrowed buffer parameter expands to a pointer and a `uint64_t` byte
+length. Each buffer is limited to 1 MiB. The caller supplies live storage of the
+declared size. Mutable buffers must not overlap any other nonempty input or
+output; two read-only input buffers may overlap. Unaligned data is supported.
+
+```c
+uint64_t pc_pcm_to_ulaw(const void *pcm, uint64_t pcm_bytes,
+                       void *output, uint64_t output_capacity);
+uint64_t pc_ulaw_to_pcm(const void *codes, uint64_t code_bytes,
+                       void *output, uint64_t output_capacity);
+uint64_t pc_mix_audio(const void *a, uint64_t a_bytes,
+                     const void *b, uint64_t b_bytes,
+                     void *output, uint64_t output_capacity);
+uint64_t pc_interleave_stereo_audio(const void *left, uint64_t left_bytes,
+                                   const void *right, uint64_t right_bytes,
+                                   void *output, uint64_t output_capacity);
+uint64_t pc_is_silence(const void *pcm, uint64_t pcm_bytes);
+```
+
+The A-law buffer signatures have the same shape as the mu-law signatures.
+
+Always check the high 32 bits of a borrowed call's result first. They are the
+compiler's ABI status: 0 means the HIA function ran; 1 means an excessive extent;
+2 a null nonempty buffer; 3 pointer-plus-length overflow; and 4 mutable overlap.
+Rejected ABI calls leave all buffers untouched. Numeric checks cannot prove a
+pointer is live; invalid non-null native addresses remain a caller error.
+
+With ABI status 0, the low 32 bits contain either the written byte count or one
+of these errors:
+
+| Value | Meaning |
+| --- | --- |
+| `0x80000001` | Incomplete PCM16 sample |
+| `0x80000002` | Insufficient output capacity |
+| `0x80000003` | Empty input to `pc_is_silence` |
+
+`pc_is_silence` returns 1 for silence and 0 otherwise. Scalar
+`pc_pcm_frame_count` returns the nonnegative frame count, -1 for an incomplete
+channel frame, or -4 for an invalid format. It handles the complete `uint64_t`
+byte-length range; a valid result is at most `INT64_MAX`.
+
+All expected errors are detected before any output writes. Successful calls
+leave capacity beyond their returned length untouched. Empty conversion input
+produces zero bytes, and a zero-length range may use a null pointer.
+
+## Verification
+
+`hia/tests/test_audio_native.py` executes the emitted code, not a HIA interpreter.
+The G.711 tests reuse the committed independent CPython `audioop` fixture corpus:
+all 65,536 signed PCM16 encoder inputs per codec and all 256 decoder codewords,
+through both scalar and whole-buffer APIs. Fixture provenance is documented in
+`rust/crates/pipecat-audio/tests/fixtures/README.md`.
+
+Other checks cover every PCM16 sample at saturation and silence boundaries,
+random unequal-length mixing and stereo interleaving, every channel count,
+`uint64_t` frame-count boundaries, unaligned buffers, output canaries,
+error atomicity, exact 1 MiB limits, nulls, overflow and mutable alias rejection.
+
+## Remaining audio work
+
+This module does not implement floating-point gain/smoothing, WAV containers,
+stream buffering/chunking, sinc resampling, onset detection, or DTMF. Those
+functions remain in the existing Rust implementation. The current direct HIA
+backend has integer and boolean scalars; f32/f64 code cannot be assumed to
+compile through this path. Model-based audio processing and device/network
+integration are separate migration work.

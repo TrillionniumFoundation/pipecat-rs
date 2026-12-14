@@ -1,0 +1,512 @@
+hia-asm.v1 hepta.hia.program.v8 pipecat_audio
+fn pc_encode_ulaw(sample:i16) -> (u8) effects(trap) entry(entry)
+block entry(sample:i16)
+  value:i32 = int.cast(sample) {"mode":"wrap"}
+  two:i32 = const() {"value":2}
+  pcm:i32 = int.shr.checked(value,two)
+  zero:i32 = const() {"value":0}
+  negative:bool = compare.lt(pcm,zero)
+  absolute:i32 = int.sub.wrap(zero,pcm)
+  magnitude:i32 = select(negative,absolute,pcm)
+  maximum:i32 = const() {"value":8159}
+  over:bool = compare.gt(magnitude,maximum)
+  clipped:i32 = select(over,maximum,magnitude)
+  bias:i32 = const() {"value":33}
+  biased:i32 = int.add.wrap(clipped,bias)
+  negative_mask:i32 = const() {"value":127}
+  positive_mask:i32 = const() {"value":255}
+  mask:i32 = select(negative,negative_mask,positive_mask)
+  first_end:i32 = const() {"value":63}
+  jump segment(biased,mask,zero,first_end)
+block segment(s_pcm:i32,s_mask:i32,s_index:i32,s_end:i32)
+  eight:i32 = const() {"value":8}
+  overflow:bool = compare.eq(s_index,eight)
+  branch overflow maximum(s_mask) inspect(s_pcm,s_mask,s_index,s_end)
+block inspect(i_pcm:i32,i_mask:i32,i_index:i32,i_end:i32)
+  fits:bool = compare.le(i_pcm,i_end)
+  branch fits encode(i_pcm,i_mask,i_index) advance(i_pcm,i_mask,i_index,i_end)
+block advance(a_pcm:i32,a_mask:i32,a_index:i32,a_end:i32)
+  one:i32 = const() {"value":1}
+  shifted:i32 = int.shl.checked(a_end,one)
+  next_end:i32 = bit.or(shifted,one)
+  next_index:i32 = int.add.wrap(a_index,one)
+  jump segment(a_pcm,a_mask,next_index,next_end)
+block encode(e_pcm:i32,e_mask:i32,e_index:i32)
+  four:i32 = const() {"value":4}
+  unit:i32 = const() {"value":1}
+  nibble_mask:i32 = const() {"value":15}
+  high:i32 = int.shl.checked(e_index,four)
+  shift:i32 = int.add.wrap(e_index,unit)
+  low_shifted:i32 = int.shr.checked(e_pcm,shift)
+  low:i32 = bit.and(low_shifted,nibble_mask)
+  joined:i32 = bit.or(high,low)
+  code:i32 = bit.xor(joined,e_mask)
+  result:u8 = int.cast(code) {"mode":"wrap"}
+  ret(result)
+block maximum(m_mask:i32)
+  limit:i32 = const() {"value":127}
+  max_code:i32 = bit.xor(limit,m_mask)
+  max_result:u8 = int.cast(max_code) {"mode":"wrap"}
+  ret(max_result)
+end
+
+fn pc_decode_ulaw(code:u8) -> (i16) effects(trap) entry(entry)
+block entry(code:u8)
+  inverted:u8 = bit.not(code)
+  u:i32 = int.cast(inverted) {"mode":"wrap"}
+  fifteen:i32 = const() {"value":15}
+  three:i32 = const() {"value":3}
+  four:i32 = const() {"value":4}
+  bias:i32 = const() {"value":132}
+  exponent_mask:i32 = const() {"value":112}
+  sign_mask:i32 = const() {"value":128}
+  zero:i32 = const() {"value":0}
+  mantissa:i32 = bit.and(u,fifteen)
+  scaled:i32 = int.shl.checked(mantissa,three)
+  biased:i32 = int.add.wrap(scaled,bias)
+  masked:i32 = bit.and(u,exponent_mask)
+  exponent:i32 = int.shr.checked(masked,four)
+  magnitude:i32 = int.shl.checked(biased,exponent)
+  sign:i32 = bit.and(u,sign_mask)
+  negative:bool = compare.ne(sign,zero)
+  negative_value:i32 = int.sub.wrap(bias,magnitude)
+  positive_value:i32 = int.sub.wrap(magnitude,bias)
+  value:i32 = select(negative,negative_value,positive_value)
+  sample:i16 = int.cast(value) {"mode":"wrap"}
+  ret(sample)
+end
+
+fn pc_encode_alaw(sample:i16) -> (u8) effects(trap) entry(entry)
+block entry(sample:i16)
+  value:i32 = int.cast(sample) {"mode":"wrap"}
+  three:i32 = const() {"value":3}
+  pcm:i32 = int.shr.checked(value,three)
+  zero:i32 = const() {"value":0}
+  one:i32 = const() {"value":1}
+  negative:bool = compare.lt(pcm,zero)
+  absolute:i32 = int.sub.wrap(zero,pcm)
+  adjusted:i32 = int.sub.wrap(absolute,one)
+  magnitude:i32 = select(negative,adjusted,pcm)
+  negative_mask:i32 = const() {"value":85}
+  positive_mask:i32 = const() {"value":213}
+  mask:i32 = select(negative,negative_mask,positive_mask)
+  first_end:i32 = const() {"value":31}
+  jump segment(magnitude,mask,zero,first_end)
+block segment(s_pcm:i32,s_mask:i32,s_index:i32,s_end:i32)
+  eight:i32 = const() {"value":8}
+  overflow:bool = compare.eq(s_index,eight)
+  branch overflow maximum(s_mask) inspect(s_pcm,s_mask,s_index,s_end)
+block inspect(i_pcm:i32,i_mask:i32,i_index:i32,i_end:i32)
+  fits:bool = compare.le(i_pcm,i_end)
+  branch fits encode(i_pcm,i_mask,i_index) advance(i_pcm,i_mask,i_index,i_end)
+block advance(a_pcm:i32,a_mask:i32,a_index:i32,a_end:i32)
+  unit:i32 = const() {"value":1}
+  shifted:i32 = int.shl.checked(a_end,unit)
+  next_end:i32 = bit.or(shifted,unit)
+  next_index:i32 = int.add.wrap(a_index,unit)
+  jump segment(a_pcm,a_mask,next_index,next_end)
+block encode(e_pcm:i32,e_mask:i32,e_index:i32)
+  four:i32 = const() {"value":4}
+  unit_shift:i32 = const() {"value":1}
+  two:i32 = const() {"value":2}
+  nibble_mask:i32 = const() {"value":15}
+  high:i32 = int.shl.checked(e_index,four)
+  first_segments:bool = compare.lt(e_index,two)
+  shift:i32 = select(first_segments,unit_shift,e_index)
+  low_shifted:i32 = int.shr.checked(e_pcm,shift)
+  low:i32 = bit.and(low_shifted,nibble_mask)
+  joined:i32 = bit.or(high,low)
+  code:i32 = bit.xor(joined,e_mask)
+  result:u8 = int.cast(code) {"mode":"wrap"}
+  ret(result)
+block maximum(m_mask:i32)
+  limit:i32 = const() {"value":127}
+  max_code:i32 = bit.xor(limit,m_mask)
+  max_result:u8 = int.cast(max_code) {"mode":"wrap"}
+  ret(max_result)
+end
+
+fn pc_decode_alaw(code:u8) -> (i16) effects(trap) entry(entry)
+block entry(code:u8)
+  wide:i32 = int.cast(code) {"mode":"wrap"}
+  mask:i32 = const() {"value":85}
+  a:i32 = bit.xor(wide,mask)
+  exponent_mask:i32 = const() {"value":112}
+  sign_mask:i32 = const() {"value":128}
+  fifteen:i32 = const() {"value":15}
+  four:i32 = const() {"value":4}
+  zero:i32 = const() {"value":0}
+  one:i32 = const() {"value":1}
+  small_bias:i32 = const() {"value":8}
+  large_bias:i32 = const() {"value":264}
+  masked:i32 = bit.and(a,exponent_mask)
+  segment:i32 = int.shr.checked(masked,four)
+  mantissa:i32 = bit.and(a,fifteen)
+  scaled:i32 = int.shl.checked(mantissa,four)
+  first:bool = compare.eq(segment,zero)
+  bias:i32 = select(first,small_bias,large_bias)
+  biased:i32 = int.add.wrap(scaled,bias)
+  later:bool = compare.gt(segment,one)
+  candidate_shift:i32 = int.sub.wrap(segment,one)
+  shift:i32 = select(later,candidate_shift,zero)
+  magnitude:i32 = int.shl.checked(biased,shift)
+  sign:i32 = bit.and(a,sign_mask)
+  positive:bool = compare.ne(sign,zero)
+  negative_value:i32 = int.sub.wrap(zero,magnitude)
+  value:i32 = select(positive,magnitude,negative_value)
+  sample:i16 = int.cast(value) {"mode":"wrap"}
+  ret(sample)
+end
+
+fn pc_audio_read_i16(bytes:readbuf,offset:usize) -> (i16) effects(read,trap) entry(entry)
+block entry(bytes:readbuf,offset:usize)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(offset,one)
+  lo:u8 = buffer.load(bytes,offset)
+  hi:u8 = buffer.load(bytes,next)
+  low:u16 = int.cast(lo) {"mode":"wrap"}
+  high:u16 = int.cast(hi) {"mode":"wrap"}
+  shift:u16 = const() {"value":8}
+  shifted:u16 = int.shl.checked(high,shift)
+  joined:u16 = bit.or(low,shifted)
+  result:i16 = int.cast(joined) {"mode":"wrap"}
+  ret(result)
+end
+
+fn pc_audio_write_i16(bytes:mutbuf,offset:usize,sample:i16) -> (u32) effects(write,trap) entry(entry)
+block entry(bytes:mutbuf,offset:usize,sample:i16)
+  bits:u16 = int.cast(sample) {"mode":"wrap"}
+  low:u8 = int.cast(bits) {"mode":"wrap"}
+  shift:u16 = const() {"value":8}
+  shifted:u16 = int.shr.checked(bits,shift)
+  high:u8 = int.cast(shifted) {"mode":"wrap"}
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(offset,one)
+  _ = buffer.store(bytes,offset,low)
+  _ = buffer.store(bytes,next,high)
+  result:u32 = const() {"value":0}
+  ret(result)
+end
+
+fn pc_saturating_add(first:i16,second:i16) -> (i16) effects(trap) entry(entry)
+block entry(first:i16,second:i16)
+  a:i32 = int.cast(first) {"mode":"wrap"}
+  b:i32 = int.cast(second) {"mode":"wrap"}
+  sum:i32 = int.add.wrap(a,b)
+  minimum:i32 = const() {"value":-32768}
+  maximum:i32 = const() {"value":32767}
+  too_low:bool = compare.lt(sum,minimum)
+  floor:i32 = select(too_low,minimum,sum)
+  too_high:bool = compare.gt(floor,maximum)
+  clipped:i32 = select(too_high,maximum,floor)
+  sample:i16 = int.cast(clipped) {"mode":"wrap"}
+  ret(sample)
+end
+
+fn pc_pcm_format_valid(sample_rate:u32,channels:u16) -> (bool) effects(trap) entry(entry)
+block entry(sample_rate:u32,channels:u16)
+  zero_rate:u32 = const() {"value":0}
+  zero_channels:u16 = const() {"value":0}
+  max_channels:u16 = const() {"value":32767}
+  rate_valid:bool = compare.gt(sample_rate,zero_rate)
+  channels_positive:bool = compare.gt(channels,zero_channels)
+  channels_bounded:bool = compare.le(channels,max_channels)
+  channel_valid:bool = bool.and(channels_positive,channels_bounded)
+  result:bool = bool.and(rate_valid,channel_valid)
+  ret(result)
+end
+
+fn pc_pcm_frame_count(sample_rate:u32,channels:u16,length:u64) -> (i64) effects(trap) entry(entry)
+block entry(sample_rate:u32,channels:u16,length:u64)
+  valid:bool = call(sample_rate,channels) {"function":"pc_pcm_format_valid"}
+  branch valid size(channels,length) invalid()
+block size(s_channels:u16,s_length:u64)
+  wide:u64 = int.cast(s_channels) {"mode":"wrap"}
+  two:u64 = const() {"value":2}
+  frame_bytes:u64 = int.mul.wrap(wide,two)
+  remainder:u64 = int.rem.checked(s_length,frame_bytes)
+  zero:u64 = const() {"value":0}
+  aligned:bool = compare.eq(remainder,zero)
+  branch aligned count(s_length,frame_bytes) incomplete()
+block count(c_length:u64,c_frame_bytes:u64)
+  frames:u64 = int.div.checked(c_length,c_frame_bytes)
+  result:i64 = int.cast(frames) {"mode":"wrap"}
+  ret(result)
+block invalid()
+  format_error:i64 = const() {"value":-4}
+  ret(format_error)
+block incomplete()
+  alignment_error:i64 = const() {"value":-1}
+  ret(alignment_error)
+end
+
+fn pc_mix_audio(first:readbuf,second:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(first:readbuf,second:readbuf,output:mutbuf)
+  alen:usize = buffer.len(first)
+  blen:usize = buffer.len(second)
+  two:usize = const() {"value":2}
+  zero:usize = const() {"value":0}
+  aodd:usize = int.rem.checked(alen,two)
+  bodd:usize = int.rem.checked(blen,two)
+  aok:bool = compare.eq(aodd,zero)
+  bok:bool = compare.eq(bodd,zero)
+  aligned:bool = bool.and(aok,bok)
+  branch aligned capacity(first,second,output,alen,blen) incomplete()
+block capacity(c_first:readbuf,c_second:readbuf,c_output:mutbuf,c_alen:usize,c_blen:usize)
+  a_longer:bool = compare.gt(c_alen,c_blen)
+  needed:usize = select(a_longer,c_alen,c_blen)
+  available:usize = buffer.len(c_output)
+  fits:bool = compare.le(needed,available)
+  begin:usize = const() {"value":0}
+  branch fits loop(c_first,c_second,c_output,c_alen,c_blen,needed,begin) insufficient()
+block loop(l_first:readbuf,l_second:readbuf,l_output:mutbuf,l_alen:usize,l_blen:usize,l_needed:usize,l_at:usize)
+  more:bool = compare.lt(l_at,l_needed)
+  branch more first_sample(l_first,l_second,l_output,l_alen,l_blen,l_needed,l_at) done(l_needed)
+block first_sample(f_first:readbuf,f_second:readbuf,f_output:mutbuf,f_alen:usize,f_blen:usize,f_needed:usize,f_at:usize)
+  has_first:bool = compare.lt(f_at,f_alen)
+  first_zero:i16 = const() {"value":0}
+  branch has_first read_first(f_first,f_second,f_output,f_alen,f_blen,f_needed,f_at) second_sample(f_first,f_second,f_output,f_alen,f_blen,f_needed,f_at,first_zero)
+block read_first(r_first:readbuf,r_second:readbuf,r_output:mutbuf,r_alen:usize,r_blen:usize,r_needed:usize,r_at:usize)
+  a:i16 = call(r_first,r_at) {"function":"pc_audio_read_i16"}
+  jump second_sample(r_first,r_second,r_output,r_alen,r_blen,r_needed,r_at,a)
+block second_sample(s_first:readbuf,s_second:readbuf,s_output:mutbuf,s_alen:usize,s_blen:usize,s_needed:usize,s_at:usize,s_a:i16)
+  has_second:bool = compare.lt(s_at,s_blen)
+  second_zero:i16 = const() {"value":0}
+  branch has_second read_second(s_first,s_second,s_output,s_alen,s_blen,s_needed,s_at,s_a) store(s_first,s_second,s_output,s_alen,s_blen,s_needed,s_at,s_a,second_zero)
+block read_second(q_first:readbuf,q_second:readbuf,q_output:mutbuf,q_alen:usize,q_blen:usize,q_needed:usize,q_at:usize,q_a:i16)
+  b:i16 = call(q_second,q_at) {"function":"pc_audio_read_i16"}
+  jump store(q_first,q_second,q_output,q_alen,q_blen,q_needed,q_at,q_a,b)
+block store(w_first:readbuf,w_second:readbuf,w_output:mutbuf,w_alen:usize,w_blen:usize,w_needed:usize,w_at:usize,w_a:i16,w_b:i16)
+  mixed:i16 = call(w_a,w_b) {"function":"pc_saturating_add"}
+  stored:u32 = call(w_output,w_at,mixed) {"function":"pc_audio_write_i16"}
+  width:usize = const() {"value":2}
+  next:usize = int.add.wrap(w_at,width)
+  jump loop(w_first,w_second,w_output,w_alen,w_blen,w_needed,next)
+block done(d_needed:usize)
+  result:u32 = int.cast(d_needed) {"mode":"wrap"}
+  ret(result)
+block incomplete()
+  error_frame:u32 = const() {"value":2147483649}
+  ret(error_frame)
+block insufficient()
+  error_capacity:u32 = const() {"value":2147483650}
+  ret(error_capacity)
+end
+
+fn pc_interleave_stereo_audio(left:readbuf,right:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(left:readbuf,right:readbuf,output:mutbuf)
+  llen:usize = buffer.len(left)
+  rlen:usize = buffer.len(right)
+  two:usize = const() {"value":2}
+  zero:usize = const() {"value":0}
+  lodd:usize = int.rem.checked(llen,two)
+  rodd:usize = int.rem.checked(rlen,two)
+  lok:bool = compare.eq(lodd,zero)
+  rok:bool = compare.eq(rodd,zero)
+  aligned:bool = bool.and(lok,rok)
+  branch aligned capacity(left,right,output,llen,rlen) incomplete()
+block capacity(c_left:readbuf,c_right:readbuf,c_output:mutbuf,c_llen:usize,c_rlen:usize)
+  l_shorter:bool = compare.lt(c_llen,c_rlen)
+  length:usize = select(l_shorter,c_llen,c_rlen)
+  double:usize = const() {"value":2}
+  needed:usize = int.mul.wrap(length,double)
+  available:usize = buffer.len(c_output)
+  fits:bool = compare.le(needed,available)
+  begin:usize = const() {"value":0}
+  branch fits loop(c_left,c_right,c_output,length,needed,begin) insufficient()
+block loop(l_left:readbuf,l_right:readbuf,l_output:mutbuf,l_length:usize,l_needed:usize,l_at:usize)
+  more:bool = compare.lt(l_at,l_length)
+  branch more body(l_left,l_right,l_output,l_length,l_needed,l_at) done(l_needed)
+block body(b_left:readbuf,b_right:readbuf,b_output:mutbuf,b_length:usize,b_needed:usize,b_at:usize)
+  l_sample:i16 = call(b_left,b_at) {"function":"pc_audio_read_i16"}
+  r_sample:i16 = call(b_right,b_at) {"function":"pc_audio_read_i16"}
+  two_bytes:usize = const() {"value":2}
+  l_offset:usize = int.mul.wrap(b_at,two_bytes)
+  r_offset:usize = int.add.wrap(l_offset,two_bytes)
+  left_stored:u32 = call(b_output,l_offset,l_sample) {"function":"pc_audio_write_i16"}
+  right_stored:u32 = call(b_output,r_offset,r_sample) {"function":"pc_audio_write_i16"}
+  next:usize = int.add.wrap(b_at,two_bytes)
+  jump loop(b_left,b_right,b_output,b_length,b_needed,next)
+block done(d_needed:usize)
+  result:u32 = int.cast(d_needed) {"mode":"wrap"}
+  ret(result)
+block incomplete()
+  error_frame:u32 = const() {"value":2147483649}
+  ret(error_frame)
+block insufficient()
+  error_capacity:u32 = const() {"value":2147483650}
+  ret(error_capacity)
+end
+
+fn pc_is_silence(pcm:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(pcm:readbuf)
+  length:usize = buffer.len(pcm)
+  two:usize = const() {"value":2}
+  zero:usize = const() {"value":0}
+  odd:usize = int.rem.checked(length,two)
+  aligned:bool = compare.eq(odd,zero)
+  branch aligned nonempty(pcm,length) incomplete()
+block nonempty(n_pcm:readbuf,n_length:usize)
+  nil:usize = const() {"value":0}
+  empty:bool = compare.eq(n_length,nil)
+  branch empty no_audio() loop(n_pcm,n_length,nil)
+block loop(l_pcm:readbuf,l_length:usize,l_at:usize)
+  more:bool = compare.lt(l_at,l_length)
+  branch more body(l_pcm,l_length,l_at) silent()
+block body(b_pcm:readbuf,b_length:usize,b_at:usize)
+  sample:i16 = call(b_pcm,b_at) {"function":"pc_audio_read_i16"}
+  minimum:i16 = const() {"value":-20}
+  maximum:i16 = const() {"value":20}
+  low:bool = compare.lt(sample,minimum)
+  high:bool = compare.gt(sample,maximum)
+  audible:bool = bool.or(low,high)
+  two_bytes:usize = const() {"value":2}
+  next:usize = int.add.wrap(b_at,two_bytes)
+  branch audible sound() loop(b_pcm,b_length,next)
+block sound()
+  is_sound:u32 = const() {"value":0}
+  ret(is_sound)
+block silent()
+  is_silent:u32 = const() {"value":1}
+  ret(is_silent)
+block incomplete()
+  error_frame:u32 = const() {"value":2147483649}
+  ret(error_frame)
+block no_audio()
+  error_empty:u32 = const() {"value":2147483651}
+  ret(error_empty)
+end
+
+fn pc_pcm_to_ulaw(pcm:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(pcm:readbuf,output:mutbuf)
+  length:usize = buffer.len(pcm)
+  two:usize = const() {"value":2}
+  zero:usize = const() {"value":0}
+  odd:usize = int.rem.checked(length,two)
+  aligned:bool = compare.eq(odd,zero)
+  branch aligned capacity(pcm,output,length) incomplete()
+block capacity(c_pcm:readbuf,c_output:mutbuf,c_length:usize)
+  divisor:usize = const() {"value":2}
+  samples:usize = int.div.checked(c_length,divisor)
+  available:usize = buffer.len(c_output)
+  fits:bool = compare.le(samples,available)
+  begin:usize = const() {"value":0}
+  branch fits loop(c_pcm,c_output,samples,begin) insufficient()
+block loop(l_pcm:readbuf,l_output:mutbuf,l_samples:usize,l_index:usize)
+  more:bool = compare.lt(l_index,l_samples)
+  branch more body(l_pcm,l_output,l_samples,l_index) done(l_samples)
+block body(b_pcm:readbuf,b_output:mutbuf,b_samples:usize,b_index:usize)
+  width:usize = const() {"value":2}
+  offset:usize = int.mul.wrap(b_index,width)
+  sample:i16 = call(b_pcm,offset) {"function":"pc_audio_read_i16"}
+  code:u8 = call(sample) {"function":"pc_encode_ulaw"}
+  _ = buffer.store(b_output,b_index,code)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(b_index,one)
+  jump loop(b_pcm,b_output,b_samples,next)
+block done(d_samples:usize)
+  result:u32 = int.cast(d_samples) {"mode":"wrap"}
+  ret(result)
+block incomplete()
+  error_frame:u32 = const() {"value":2147483649}
+  ret(error_frame)
+block insufficient()
+  error_capacity:u32 = const() {"value":2147483650}
+  ret(error_capacity)
+end
+
+fn pc_ulaw_to_pcm(encoded:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(encoded:readbuf,output:mutbuf)
+  samples:usize = buffer.len(encoded)
+  two:usize = const() {"value":2}
+  needed:usize = int.mul.wrap(samples,two)
+  available:usize = buffer.len(output)
+  fits:bool = compare.le(needed,available)
+  zero:usize = const() {"value":0}
+  branch fits loop(encoded,output,samples,zero,needed) insufficient()
+block loop(l_encoded:readbuf,l_output:mutbuf,l_samples:usize,l_index:usize,l_needed:usize)
+  more:bool = compare.lt(l_index,l_samples)
+  branch more body(l_encoded,l_output,l_samples,l_index,l_needed) done(l_needed)
+block body(b_encoded:readbuf,b_output:mutbuf,b_samples:usize,b_index:usize,b_needed:usize)
+  code:u8 = buffer.load(b_encoded,b_index)
+  sample:i16 = call(code) {"function":"pc_decode_ulaw"}
+  width:usize = const() {"value":2}
+  offset:usize = int.mul.wrap(b_index,width)
+  stored:u32 = call(b_output,offset,sample) {"function":"pc_audio_write_i16"}
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(b_index,one)
+  jump loop(b_encoded,b_output,b_samples,next,b_needed)
+block done(d_needed:usize)
+  result:u32 = int.cast(d_needed) {"mode":"wrap"}
+  ret(result)
+block insufficient()
+  error_capacity:u32 = const() {"value":2147483650}
+  ret(error_capacity)
+end
+
+fn pc_pcm_to_alaw(pcm:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(pcm:readbuf,output:mutbuf)
+  length:usize = buffer.len(pcm)
+  two:usize = const() {"value":2}
+  zero:usize = const() {"value":0}
+  odd:usize = int.rem.checked(length,two)
+  aligned:bool = compare.eq(odd,zero)
+  branch aligned capacity(pcm,output,length) incomplete()
+block capacity(c_pcm:readbuf,c_output:mutbuf,c_length:usize)
+  divisor:usize = const() {"value":2}
+  samples:usize = int.div.checked(c_length,divisor)
+  available:usize = buffer.len(c_output)
+  fits:bool = compare.le(samples,available)
+  begin:usize = const() {"value":0}
+  branch fits loop(c_pcm,c_output,samples,begin) insufficient()
+block loop(l_pcm:readbuf,l_output:mutbuf,l_samples:usize,l_index:usize)
+  more:bool = compare.lt(l_index,l_samples)
+  branch more body(l_pcm,l_output,l_samples,l_index) done(l_samples)
+block body(b_pcm:readbuf,b_output:mutbuf,b_samples:usize,b_index:usize)
+  width:usize = const() {"value":2}
+  offset:usize = int.mul.wrap(b_index,width)
+  sample:i16 = call(b_pcm,offset) {"function":"pc_audio_read_i16"}
+  code:u8 = call(sample) {"function":"pc_encode_alaw"}
+  _ = buffer.store(b_output,b_index,code)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(b_index,one)
+  jump loop(b_pcm,b_output,b_samples,next)
+block done(d_samples:usize)
+  result:u32 = int.cast(d_samples) {"mode":"wrap"}
+  ret(result)
+block incomplete()
+  error_frame:u32 = const() {"value":2147483649}
+  ret(error_frame)
+block insufficient()
+  error_capacity:u32 = const() {"value":2147483650}
+  ret(error_capacity)
+end
+
+fn pc_alaw_to_pcm(encoded:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(encoded:readbuf,output:mutbuf)
+  samples:usize = buffer.len(encoded)
+  two:usize = const() {"value":2}
+  needed:usize = int.mul.wrap(samples,two)
+  available:usize = buffer.len(output)
+  fits:bool = compare.le(needed,available)
+  zero:usize = const() {"value":0}
+  branch fits loop(encoded,output,samples,zero,needed) insufficient()
+block loop(l_encoded:readbuf,l_output:mutbuf,l_samples:usize,l_index:usize,l_needed:usize)
+  more:bool = compare.lt(l_index,l_samples)
+  branch more body(l_encoded,l_output,l_samples,l_index,l_needed) done(l_needed)
+block body(b_encoded:readbuf,b_output:mutbuf,b_samples:usize,b_index:usize,b_needed:usize)
+  code:u8 = buffer.load(b_encoded,b_index)
+  sample:i16 = call(code) {"function":"pc_decode_alaw"}
+  width:usize = const() {"value":2}
+  offset:usize = int.mul.wrap(b_index,width)
+  stored:u32 = call(b_output,offset,sample) {"function":"pc_audio_write_i16"}
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(b_index,one)
+  jump loop(b_encoded,b_output,b_samples,next,b_needed)
+block done(d_needed:usize)
+  result:u32 = int.cast(d_needed) {"mode":"wrap"}
+  ret(result)
+block insufficient()
+  error_capacity:u32 = const() {"value":2147483650}
+  ret(error_capacity)
+end

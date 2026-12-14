@@ -1,0 +1,46 @@
+# HIA implementation
+
+This tree contains HIA Core v8 source and independent execution tests for the
+migration from the Rust application. The current target is Linux x86-64.
+Algorithms in `.hia` files run as emitted machine code. Python drives the build
+and test references; `ld` links the emitted objects. The build is not self-hosted.
+
+## Reproduce
+
+```sh
+git clone https://github.com/TrillionniumFoundation/Hepta.git /tmp/pipecat-hepta
+git -C /tmp/pipecat-hepta checkout dafd797f12c3175241d5977166a243db51b2cea7
+export PIPECAT_HEPTA_ROOT=/tmp/pipecat-hepta
+python3 -B hia/tools/build.py --hepta "$PIPECAT_HEPTA_ROOT" --module audio/audio --output /tmp/pipecat-hia-audio
+python3 -B -m unittest discover -s hia/tests -p 'test_*_native.py' -v
+```
+
+The output directory must be new. The compiler lock verifies the exact compiler
+source bytes before import. Build receipts record source hashes, compiler
+identity, actual exports, artifact hashes and backend claims. Each module's
+`.abi.json` explicitly opts borrowed-buffer functions into the checked ABI.
+Tests compile sources and execute the emitted libraries.
+
+## Native boundaries
+
+- [`audio/`](audio/README.md): G.711 and integer PCM operations, with exact scope,
+  ABI and independent fixture provenance documented beside the sources.
+- `protocol/`: Base64 and UTF-8 wire primitives. These bounded synchronous
+  functions do not establish HTTP/WebSocket sessions.
+- `core/`: frame and state-machine components as they are ported and verified.
+
+A buffer entry accepts `(pointer, uint64_length)` for each borrowed buffer and
+returns a uint64 whose high 32 bits are the HIA ABI status and low 32 bits are the
+module result. Check ABI status before interpreting that result. The caller must
+supply live allocations of the declared size; numeric guards do not prove pointer
+validity. Mutable ranges must be disjoint. Each range is at most 1 MiB. No Python
+or Rust calls occur inside these native modules.
+
+## Whole-application acceptance
+
+Migration baseline: `11c9927e0595ec9474fb9157ac56166313b8ac8e`, containing 52 Rust
+crates plus a separate browser-client workspace. Passing selected tests
+establishes only those boundaries. Async scheduling, full frame payloads,
+network/service integrations, inference, device playback, browser flows and
+deployment remain work until implemented and executed in HIA. Existing Rust
+code supplies differential references and application use during the migration.

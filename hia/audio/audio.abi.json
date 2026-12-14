@@ -1,0 +1,49 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "borrowed_exports": [
+    {
+      "name": "pc_pcm_to_ulaw",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_ulaw_to_pcm",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_pcm_to_alaw",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_alaw_to_pcm",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_mix_audio",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_interleave_stereo_audio",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_is_silence",
+      "max_extent": 1048576
+    }
+  ],
+  "expected_exports": [
+    "pc_alaw_to_pcm",
+    "pc_decode_alaw",
+    "pc_decode_ulaw",
+    "pc_encode_alaw",
+    "pc_encode_ulaw",
+    "pc_interleave_stereo_audio",
+    "pc_is_silence",
+    "pc_mix_audio",
+    "pc_pcm_format_valid",
+    "pc_pcm_frame_count",
+    "pc_pcm_to_alaw",
+    "pc_pcm_to_ulaw",
+    "pc_saturating_add",
+    "pc_ulaw_to_pcm"
+  ]
+}
