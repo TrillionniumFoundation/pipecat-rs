@@ -42,6 +42,10 @@ Tests compile sources and execute the emitted libraries.
   [Cached streaming process and flush](docs/sinc_cached_stream.md) preserve the
   existing decoder, state, backpressure and reset contracts; measured service
   times leave explicit real-time performance gaps.
+  [Prepared streaming banks](docs/sinc_prepared_stream.md) move native coefficient
+  generation into an explicit immutable-owner initialization step. The measured
+  8-to-48 kHz mono chunk profiles meet their service-time windows; the recorded
+  stereo profiles still require further per-sample optimization.
 - `protocol/`: Base64, UTF-8, protobuf wire traversal, JSON tokenization and
   [default-serde numeric admission](docs/json_value.md), plus all five borrowed
   Frame [encoders](docs/frame_encode.md) and [decoders](docs/frame_decode.md),

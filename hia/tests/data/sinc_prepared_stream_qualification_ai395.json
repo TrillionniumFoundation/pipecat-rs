@@ -1,0 +1,1098 @@
+{
+  "schema": "pipecat.hia.sinc-prepared-qualification.v1",
+  "status": "PASS",
+  "tests": 14,
+  "skips": 0,
+  "elapsed_seconds": 58.135,
+  "counts": {
+    "compared_original_samples": 23349,
+    "direct_hia_exact_operations": 3451,
+    "live_original_operations": 609,
+    "mandatory_original_cases": 124,
+    "mandatory_original_steps": 609,
+    "max_pcm_lsb_error": 0,
+    "sinc_prepared_live_original": true
+  },
+  "native_build": {
+    "abi_sha256": "45ee1ea8126e4851bb1e9c83e05d8db52133fa53ddd9dd51f02b73b206f0ccba",
+    "artifacts": {
+      "shared": {
+        "artifact_bytes": 249640,
+        "artifact_sha256": "a7e165b94711e104eb342c74ec9dbe7fb24a3f340eefe4e1c773ed05eb8534c3",
+        "binary_inventory": {
+          "claims": {
+            "backend_refinement_proven": false,
+            "binary_abi_observed": true,
+            "native_execution_proven": false,
+            "whole_language_memory_safety_proven": false
+          },
+          "dynamic_exports": [
+            "_f64_exponent",
+            "_f64_nan",
+            "_f64_pack",
+            "_f64_shr_jam",
+            "_f64_significand",
+            "_scc_gcd",
+            "pc_f64_add",
+            "pc_f64_compare",
+            "pc_f64_div",
+            "pc_f64_from_i64",
+            "pc_f64_from_u64",
+            "pc_f64_is_finite",
+            "pc_f64_mul",
+            "pc_f64_mul_i16",
+            "pc_f64_sub",
+            "pc_f64_to_i64",
+            "pc_f64_to_u64",
+            "pc_sinc_cached_cache_bytes",
+            "pc_sinc_cached_output_bytes",
+            "pc_sinc_cached_stream_cache_bytes",
+            "pc_sinc_configuration",
+            "pc_sinc_cos",
+            "pc_sinc_cos_reduced",
+            "pc_sinc_keep",
+            "pc_sinc_make_cutoff",
+            "pc_sinc_make_radius",
+            "pc_sinc_nonfinal",
+            "pc_sinc_pcm_round",
+            "pc_sinc_prepared_attach",
+            "pc_sinc_prepared_bank_bytes",
+            "pc_sinc_prepared_bank_init",
+            "pc_sinc_prepared_check_descriptor",
+            "pc_sinc_prepared_flush",
+            "pc_sinc_prepared_init",
+            "pc_sinc_prepared_process",
+            "pc_sinc_prepared_reset",
+            "pc_sinc_sin",
+            "pc_sinc_sin_reduced",
+            "pc_sinc_state_bytes",
+            "pc_sinc_target",
+            "pc_sinc_trig",
+            "pc_sinc_weight"
+          ],
+          "format": "ELF64",
+          "kind": "ET_DYN",
+          "machine": 62,
+          "schema": "hepta.elf-shared-abi.v1",
+          "source_exports_rechecked": true,
+          "unresolved_imports": [
+            "abort",
+            "memcpy"
+          ]
+        },
+        "build_host": {
+          "byteorder": "little",
+          "long_bits": 64,
+          "machine": "x86_64",
+          "pointer_bits": 64,
+          "size_t_bits": 64,
+          "system": "Linux"
+        },
+        "claims": {
+          "assembler_used": false,
+          "backend_refinement_proved": false,
+          "c_codegen_used": false,
+          "direct_machine_code": true,
+          "external_linker_used": true,
+          "fallback_used": false,
+          "foreign_buffer_entrypoints_exposed": true,
+          "llvm_codegen_used": false,
+          "llvm_ir_used": false,
+          "native_execution_qualified": false,
+          "rust_codegen_used": false,
+          "rust_reference_required": false,
+          "self_hosted": false,
+          "source_ast_required": false,
+          "standalone_core_reverified": true,
+          "whole_language_soundness_proved": false
+        },
+        "core_sha256": "8e918a7276fa6ab18f1e37ecb0e26d27bb2a3e7874cce0f775921af0be5e0235",
+        "exports": [
+          "_f64_exponent",
+          "_f64_nan",
+          "_f64_pack",
+          "_f64_shr_jam",
+          "_f64_significand",
+          "_scc_gcd",
+          "pc_f64_add",
+          "pc_f64_compare",
+          "pc_f64_div",
+          "pc_f64_from_i64",
+          "pc_f64_from_u64",
+          "pc_f64_is_finite",
+          "pc_f64_mul",
+          "pc_f64_mul_i16",
+          "pc_f64_sub",
+          "pc_f64_to_i64",
+          "pc_f64_to_u64",
+          "pc_sinc_cached_cache_bytes",
+          "pc_sinc_cached_output_bytes",
+          "pc_sinc_cached_stream_cache_bytes",
+          "pc_sinc_configuration",
+          "pc_sinc_cos",
+          "pc_sinc_cos_reduced",
+          "pc_sinc_keep",
+          "pc_sinc_make_cutoff",
+          "pc_sinc_make_radius",
+          "pc_sinc_nonfinal",
+          "pc_sinc_pcm_round",
+          "pc_sinc_prepared_attach",
+          "pc_sinc_prepared_bank_bytes",
+          "pc_sinc_prepared_bank_init",
+          "pc_sinc_prepared_check_descriptor",
+          "pc_sinc_prepared_flush",
+          "pc_sinc_prepared_init",
+          "pc_sinc_prepared_process",
+          "pc_sinc_prepared_reset",
+          "pc_sinc_sin",
+          "pc_sinc_sin_reduced",
+          "pc_sinc_state_bytes",
+          "pc_sinc_target",
+          "pc_sinc_trig",
+          "pc_sinc_weight"
+        ],
+        "external_abi": "SysV AMD64 scalar C functions plus explicit synchronous borrowed-byte pointer/length entrypoints",
+        "flags": [
+          "-m",
+          "elf_x86_64",
+          "-shared",
+          "-z",
+          "defs",
+          "-z",
+          "noexecstack",
+          "-z",
+          "relro",
+          "-z",
+          "now",
+          "--build-id=none",
+          "--hash-style=both"
+        ],
+        "foreign_buffer_exports": [
+          [
+            "pc_sinc_prepared_attach",
+            1048576
+          ],
+          [
+            "pc_sinc_prepared_bank_init",
+            1048576
+          ],
+          [
+            "pc_sinc_prepared_check_descriptor",
+            1048576
+          ],
+          [
+            "pc_sinc_prepared_flush",
+            1048576
+          ],
+          [
+            "pc_sinc_prepared_init",
+            1048576
+          ],
+          [
+            "pc_sinc_prepared_process",
+            1048576
+          ],
+          [
+            "pc_sinc_prepared_reset",
+            1048576
+          ]
+        ],
+        "function_frames": {
+          "_f64_exponent": 464,
+          "_f64_nan": 176,
+          "_f64_pack": 1824,
+          "_f64_shr_jam": 416,
+          "_f64_significand": 336,
+          "_scc_build": 1440,
+          "_scc_gcd": 160,
+          "_scc_layout": 208,
+          "_scc_one": 2000,
+          "_scc_render": 1712,
+          "_scc_resample_range": 1520,
+          "_scc_sample": 400,
+          "_sccs_accumulate": 1312,
+          "_sccs_emit": 1904,
+          "_sccs_pcm": 208,
+          "_sccs_prepare": 544,
+          "_sccs_process": 1072,
+          "_sps_accumulate": 1312,
+          "_sps_bind": 480,
+          "_sps_build": 1456,
+          "_sps_descriptor": 864,
+          "_sps_emit": 1920,
+          "_sps_pcm": 208,
+          "_sps_plan": 592,
+          "_sps_process": 1072,
+          "_sps_read": 624,
+          "_sps_write_bank": 768,
+          "pc_f64_add": 1648,
+          "pc_f64_compare": 928,
+          "pc_f64_div": 2080,
+          "pc_f64_from_i64": 240,
+          "pc_f64_from_u64": 464,
+          "pc_f64_is_finite": 144,
+          "pc_f64_mul": 1952,
+          "pc_f64_mul_i16": 3952,
+          "pc_f64_sub": 128,
+          "pc_f64_to_i64": 784,
+          "pc_f64_to_u64": 512,
+          "pc_sinc_append_frame": 704,
+          "pc_sinc_buffers_fit": 368,
+          "pc_sinc_cached_cache_bytes": 304,
+          "pc_sinc_cached_output_bytes": 432,
+          "pc_sinc_cached_resample": 304,
+          "pc_sinc_cached_stream_cache_bytes": 112,
+          "pc_sinc_cached_stream_flush": 768,
+          "pc_sinc_cached_stream_process": 832,
+          "pc_sinc_clear_runtime": 192,
+          "pc_sinc_configuration": 336,
+          "pc_sinc_copy_bytes": 384,
+          "pc_sinc_cos": 96,
+          "pc_sinc_cos_reduced": 352,
+          "pc_sinc_discard": 176,
+          "pc_sinc_emit": 2112,
+          "pc_sinc_flush": 528,
+          "pc_sinc_flush_required": 176,
+          "pc_sinc_get_base": 128,
+          "pc_sinc_get_capacity": 128,
+          "pc_sinc_get_center": 128,
+          "pc_sinc_get_channels": 128,
+          "pc_sinc_get_cutoff": 128,
+          "pc_sinc_get_extent": 128,
+          "pc_sinc_get_first": 128,
+          "pc_sinc_get_head": 128,
+          "pc_sinc_get_input_rate": 128,
+          "pc_sinc_get_magic": 128,
+          "pc_sinc_get_next": 128,
+          "pc_sinc_get_output_rate": 128,
+          "pc_sinc_get_pending": 128,
+          "pc_sinc_get_radius": 128,
+          "pc_sinc_get_remainder": 128,
+          "pc_sinc_get_reserved_one": 128,
+          "pc_sinc_get_reserved_two": 128,
+          "pc_sinc_get_total": 128,
+          "pc_sinc_identity_frame": 480,
+          "pc_sinc_init": 720,
+          "pc_sinc_keep": 224,
+          "pc_sinc_make_cutoff": 160,
+          "pc_sinc_make_radius": 144,
+          "pc_sinc_needed": 720,
+          "pc_sinc_nonfinal": 224,
+          "pc_sinc_pcm_round": 368,
+          "pc_sinc_prepared_attach": 304,
+          "pc_sinc_prepared_bank_bytes": 272,
+          "pc_sinc_prepared_bank_init": 672,
+          "pc_sinc_prepared_check_descriptor": 384,
+          "pc_sinc_prepared_flush": 864,
+          "pc_sinc_prepared_init": 784,
+          "pc_sinc_prepared_process": 912,
+          "pc_sinc_prepared_reset": 224,
+          "pc_sinc_process": 1168,
+          "pc_sinc_process_required": 192,
+          "pc_sinc_read": 320,
+          "pc_sinc_reset": 144,
+          "pc_sinc_sample": 544,
+          "pc_sinc_set_base": 144,
+          "pc_sinc_set_center": 144,
+          "pc_sinc_set_first": 144,
+          "pc_sinc_set_head": 144,
+          "pc_sinc_set_next": 144,
+          "pc_sinc_set_pending": 144,
+          "pc_sinc_set_remainder": 144,
+          "pc_sinc_set_total": 144,
+          "pc_sinc_sin": 96,
+          "pc_sinc_sin_reduced": 320,
+          "pc_sinc_snapshot": 1232,
+          "pc_sinc_state_bytes": 288,
+          "pc_sinc_store_pcm": 208,
+          "pc_sinc_target": 240,
+          "pc_sinc_trig": 560,
+          "pc_sinc_validate": 1792,
+          "pc_sinc_weight": 480,
+          "pc_sinc_write": 304
+        },
+        "implementation_sha256": "a6151e88e0565c556ae02b42b11a5447a30cf2f7613fe5e567924ddf34f8f862",
+        "implicit_profitability_optimizer_used": false,
+        "input_sha256": "8e918a7276fa6ab18f1e37ecb0e26d27bb2a3e7874cce0f775921af0be5e0235",
+        "kind": "shared",
+        "machine_plan_sha256": null,
+        "machine_text_bytes": 231406,
+        "machine_text_sha256": "ead451715892b53917c04d19dd789db8b9822aff0b51af62b4b182fd2145400d",
+        "object_sha256": "a91d91ab781778ef03f7c91cd97c6eeac8331b67783d7dcbc1c27b32a150881d",
+        "ok": true,
+        "output": "/home/qq/work/pipecat-hia-ff19bbe34e00/sinc-prepared-native-v1/audio/sinc_prepared_stream.so",
+        "parent_death_guarded_linker": false,
+        "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+        "runtime_assumptions": [
+          "Linux x86-64 LP64 runtime and ordinary C scalar ABI",
+          "calloc/malloc return null or fresh nonaliasing allocations; calloc initializes every byte",
+          "free releases a live allocation; libc memory functions implement their standard byte semantics",
+          "abort terminates execution; traps do not promise cleanup",
+          "linker, loader, libc and host hardware are trusted; native execution has no VM step/heap/call quotas",
+          "foreign caller supplies live, correctly sized allocations for the synchronous call",
+          "mutable foreign ranges are exclusive and read-only ranges are not concurrently mutated",
+          "numeric guards do not prove allocation provenance or pointer liveness"
+        ],
+        "schema": "hepta.hia.program.direct-native.v1",
+        "status": "native_emitted_not_executed",
+        "supported_core_schemas": [
+          "hepta.hia.program.v1",
+          "hepta.hia.program.v2",
+          "hepta.hia.program.v3",
+          "hepta.hia.program.v4",
+          "hepta.hia.program.v5",
+          "hepta.hia.program.v6",
+          "hepta.hia.program.v7",
+          "hepta.hia.program.v8"
+        ],
+        "supported_opcodes": [
+          "bit.and",
+          "bit.not",
+          "bit.or",
+          "bit.xor",
+          "bool.and",
+          "bool.not",
+          "bool.or",
+          "borrow.mut",
+          "borrow.read",
+          "buffer.copy",
+          "buffer.copy_range",
+          "buffer.fill",
+          "buffer.fill_range",
+          "buffer.len",
+          "buffer.load",
+          "buffer.move_within",
+          "buffer.new",
+          "buffer.store",
+          "buffer.swap",
+          "buffer.try_new",
+          "call",
+          "chain.empty",
+          "chain.head_mut",
+          "chain.head_read",
+          "chain.is_empty",
+          "chain.pop",
+          "chain.try_push",
+          "compare.eq",
+          "compare.ge",
+          "compare.gt",
+          "compare.le",
+          "compare.lt",
+          "compare.ne",
+          "const",
+          "int.add.checked",
+          "int.add.wrap",
+          "int.cast",
+          "int.div.checked",
+          "int.mul.checked",
+          "int.mul.wrap",
+          "int.neg.checked",
+          "int.rem.checked",
+          "int.shl.checked",
+          "int.shr.checked",
+          "int.sub.checked",
+          "int.sub.wrap",
+          "loan.end",
+          "owner.drop",
+          "owner.move",
+          "select"
+        ],
+        "target": "x86_64-unknown-linux-gnu",
+        "toolchain": {
+          "default_target": "elf_x86_64 (explicit emulation)",
+          "mode": "gnu-ld",
+          "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+          "role": "link_generated_object_only",
+          "sha256": "54faa28157794020d1eca7766cfc2264953cb7015d99859434c9366e8c1df543",
+          "version": "GNU ld (GNU Binutils for Ubuntu) 2.46"
+        }
+      }
+    },
+    "assembled_source_sha256": "21c66e687f1c64254fa1b41c642760ce5fc15d615860d8f7ece5d2fb05784801",
+    "borrowed_exports": [
+      [
+        "pc_sinc_prepared_bank_init",
+        1048576
+      ],
+      [
+        "pc_sinc_prepared_init",
+        1048576
+      ],
+      [
+        "pc_sinc_prepared_attach",
+        1048576
+      ],
+      [
+        "pc_sinc_prepared_check_descriptor",
+        1048576
+      ],
+      [
+        "pc_sinc_prepared_reset",
+        1048576
+      ],
+      [
+        "pc_sinc_prepared_process",
+        1048576
+      ],
+      [
+        "pc_sinc_prepared_flush",
+        1048576
+      ]
+    ],
+    "commands": [
+      {
+        "argv": [
+          "/usr/bin/x86_64-linux-gnu-ld.bfd",
+          "--version"
+        ],
+        "returncode": 0,
+        "status": "completed",
+        "stderr_complete": true,
+        "stderr_hex": "",
+        "stderr_total_bytes": 0,
+        "stdout_complete": true,
+        "stdout_hex": "474e55206c642028474e552042696e7574696c7320666f72205562756e74752920322e34360a436f70797269676874202843292032303236204672656520536f66747761726520466f756e646174696f6e2c20496e632e0a546869732070726f6772616d206973206672656520736f6674776172653b20796f75206d61792072656469737472696275746520697420756e64657220746865207465726d73206f660a74686520474e552047656e6572616c205075626c6963204c6963656e73652076657273696f6e2033206f722028617420796f7572206f7074696f6e292061206c617465722076657273696f6e2e0a546869732070726f6772616d20686173206162736f6c7574656c79206e6f2077617272616e74792e0a",
+        "stdout_total_bytes": 281
+      },
+      {
+        "argv": [
+          "/usr/bin/x86_64-linux-gnu-ld.bfd",
+          "-m",
+          "elf_x86_64",
+          "-shared",
+          "-z",
+          "defs",
+          "-z",
+          "noexecstack",
+          "-z",
+          "relro",
+          "-z",
+          "now",
+          "--build-id=none",
+          "--hash-style=both",
+          "/home/qq/work/pipecat-hia-ff19bbe34e00/sinc-prepared-native-v1/audio/.hia-direct-2lxi2w4x/program.o",
+          "-lc",
+          "-o",
+          "/home/qq/work/pipecat-hia-ff19bbe34e00/sinc-prepared-native-v1/audio/.hia-direct-2lxi2w4x/program.so"
+        ],
+        "returncode": 0,
+        "status": "completed",
+        "stderr_complete": true,
+        "stderr_hex": "",
+        "stderr_total_bytes": 0,
+        "stdout_complete": true,
+        "stdout_hex": "",
+        "stdout_total_bytes": 0
+      }
+    ],
+    "compiler": {
+      "commit": "dafd797f12c3175241d5977166a243db51b2cea7",
+      "complete_upstream_checkout": false,
+      "lock_sha256": "72bc68fcbf79e81e962c3660eb73bf617f232547ad9b70f3bc8db38d567c05e5",
+      "source_byte_count": 6148698,
+      "source_file_count": 274,
+      "source_inventory_sha256": "6e773ecf4986279155fc93b66cc6ae7b76935648f4b64b6b98f0a9e9d3540e96",
+      "source_profile": "pinned-direct-compiler-package-and-named-resources",
+      "target": "x86_64-unknown-linux-gnu",
+      "tree": "37ab1fd742e3c487c79fc9bca0ef92bc1bb7fcf4"
+    },
+    "core_sha256": "8e918a7276fa6ab18f1e37ecb0e26d27bb2a3e7874cce0f775921af0be5e0235",
+    "exports": [
+      "_f64_exponent",
+      "_f64_nan",
+      "_f64_pack",
+      "_f64_shr_jam",
+      "_f64_significand",
+      "_scc_gcd",
+      "pc_f64_add",
+      "pc_f64_compare",
+      "pc_f64_div",
+      "pc_f64_from_i64",
+      "pc_f64_from_u64",
+      "pc_f64_is_finite",
+      "pc_f64_mul",
+      "pc_f64_mul_i16",
+      "pc_f64_sub",
+      "pc_f64_to_i64",
+      "pc_f64_to_u64",
+      "pc_sinc_cached_cache_bytes",
+      "pc_sinc_cached_output_bytes",
+      "pc_sinc_cached_stream_cache_bytes",
+      "pc_sinc_configuration",
+      "pc_sinc_cos",
+      "pc_sinc_cos_reduced",
+      "pc_sinc_keep",
+      "pc_sinc_make_cutoff",
+      "pc_sinc_make_radius",
+      "pc_sinc_nonfinal",
+      "pc_sinc_pcm_round",
+      "pc_sinc_prepared_attach",
+      "pc_sinc_prepared_bank_bytes",
+      "pc_sinc_prepared_bank_init",
+      "pc_sinc_prepared_check_descriptor",
+      "pc_sinc_prepared_flush",
+      "pc_sinc_prepared_init",
+      "pc_sinc_prepared_process",
+      "pc_sinc_prepared_reset",
+      "pc_sinc_sin",
+      "pc_sinc_sin_reduced",
+      "pc_sinc_state_bytes",
+      "pc_sinc_target",
+      "pc_sinc_trig",
+      "pc_sinc_weight"
+    ],
+    "functions": 112,
+    "hosted_build_driver": true,
+    "inputs": [
+      {
+        "abi_sha256": "50b2c705b56c7ad1ea7aec4b5b1cbfa68b6895993f85ccef6595f621dcce8146",
+        "module": "numeric/float64_ops",
+        "source_sha256": "e54a34314c240ddc3eb0bd95a0064bbe57d550c752d802d2706e2affaa78fde6"
+      },
+      {
+        "abi_sha256": "8d20fe70d92fc0e95b8293004acd11e8a57003f480c8af72703eac71ab85866d",
+        "module": "audio/sinc_math",
+        "source_sha256": "f29e457c1fdb2d5d23b2fd6ae29d84be058cc4fd931a6b0e5269f78442fd9050"
+      },
+      {
+        "abi_sha256": "58485a955302feecad384796ba5ff577d5dac2d8542e5986fd86c63f06ad9128",
+        "module": "audio/sinc",
+        "source_sha256": "5a037fcab1b71737e5b9e5dc288bf319b31d0fdf50f35f1ae104bd73aecf22ff"
+      },
+      {
+        "abi_sha256": "8d20fe70d92fc0e95b8293004acd11e8a57003f480c8af72703eac71ab85866d",
+        "module": "numeric/float64_pcm16",
+        "source_sha256": "c641a70b2838c2029f530d28eb23bdbd3a5352645dbce553c3459292551c5acc"
+      },
+      {
+        "abi_sha256": "f9c6c6526d464bfbff53080207b9b423df66d25fd04a29220b9b91cf52532cb5",
+        "module": "audio/sinc_cached",
+        "source_sha256": "33cf56f10f6f7aead3df5eb82e23dc180fc26261c800ed0615a1138138ab7bc0"
+      },
+      {
+        "abi_sha256": "6517f8a3dc52ab1435c1844a30d1cc17ecb68614d473bf36953c464006d478e4",
+        "module": "audio/sinc_cached_stream",
+        "source_sha256": "500ae295c3e08f9edd25d8e5a1ab5ed9c0ccf93368987e5a3bd564d9d52845ad"
+      },
+      {
+        "abi_sha256": "45ee1ea8126e4851bb1e9c83e05d8db52133fa53ddd9dd51f02b73b206f0ccba",
+        "module": "audio/sinc_prepared_stream",
+        "source_sha256": "fa4183c9b9b26076b6a6f352fc0a4e95ceb498cdd26192f8e1eb857ffdda85dc"
+      }
+    ],
+    "module": "audio/sinc_prepared_stream",
+    "module_executed": false,
+    "operations": 2472,
+    "production_routes_replaced": false,
+    "schema": "pipecat.hia.module-build.v1",
+    "self_hosted": false,
+    "signatures": {
+      "_f64_exponent": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "i64"
+        ]
+      },
+      "_f64_nan": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "_f64_pack": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64",
+          "i64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "_f64_shr_jam": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "_f64_significand": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "_scc_gcd": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_f64_add": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_f64_compare": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_f64_div": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_f64_from_i64": {
+        "borrowed": false,
+        "params": [
+          "i64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_f64_from_u64": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_f64_is_finite": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_f64_mul": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_f64_mul_i16": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "i16"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_f64_sub": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_f64_to_i64": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "i64"
+        ]
+      },
+      "pc_f64_to_u64": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_cached_cache_bytes": {
+        "borrowed": false,
+        "params": [
+          "u32",
+          "u32"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_sinc_cached_output_bytes": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u32",
+          "u32",
+          "u16"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_sinc_cached_stream_cache_bytes": {
+        "borrowed": false,
+        "params": [
+          "u32",
+          "u32"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_sinc_configuration": {
+        "borrowed": false,
+        "params": [
+          "u32",
+          "u32",
+          "u16"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_sinc_cos": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_cos_reduced": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_keep": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_make_cutoff": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_make_radius": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_nonfinal": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64",
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_pcm_round": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "i16"
+        ]
+      },
+      "pc_sinc_prepared_attach": {
+        "borrowed": true,
+        "params": [
+          "mutbuf",
+          "readbuf"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_sinc_prepared_bank_bytes": {
+        "borrowed": false,
+        "params": [
+          "u32",
+          "u32",
+          "u16"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_sinc_prepared_bank_init": {
+        "borrowed": true,
+        "params": [
+          "mutbuf",
+          "u32",
+          "u32",
+          "u16"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_sinc_prepared_check_descriptor": {
+        "borrowed": true,
+        "params": [
+          "readbuf",
+          "u32",
+          "u32",
+          "u16"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_sinc_prepared_flush": {
+        "borrowed": true,
+        "params": [
+          "mutbuf",
+          "mutbuf",
+          "mutbuf",
+          "readbuf"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_sinc_prepared_init": {
+        "borrowed": true,
+        "params": [
+          "mutbuf",
+          "mutbuf",
+          "u32",
+          "u32",
+          "u16"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_sinc_prepared_process": {
+        "borrowed": true,
+        "params": [
+          "mutbuf",
+          "readbuf",
+          "mutbuf",
+          "mutbuf",
+          "readbuf"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_sinc_prepared_reset": {
+        "borrowed": true,
+        "params": [
+          "mutbuf",
+          "readbuf"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_sinc_sin": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_sin_reduced": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_state_bytes": {
+        "borrowed": false,
+        "params": [
+          "u32",
+          "u32",
+          "u16"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_sinc_target": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64",
+          "u64",
+          "u32"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_trig": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u32"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_weight": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      }
+    },
+    "source": "/home/qq/work/pipecat-hia-ff19bbe34e00/pipecat-rs/hia/audio/sinc_prepared_stream.hia",
+    "source_sha256": "fa4183c9b9b26076b6a6f352fc0a4e95ceb498cdd26192f8e1eb857ffdda85dc",
+    "status": "NATIVE_EMITTED"
+  },
+  "original_rust": {
+    "adapter_role": "AudioError type shell, observation accessors and C transport only; process/flush clone for adapter output-capacity atomicity",
+    "adapter_sha256": "eb783d0a2875ccfa37e2b1f4886d9b6ee5ffc69454dd7b9ca654b13d06206d78",
+    "artifact_sha256": "e0af1ec2fd28b49bd5891e46e2acdfe60134a0f0801bfd817bf2f975fec7a48a",
+    "builder_sha256": "03d55ce14aa97359f43317ccc8fde8c97c788faa1a45ebc4a7ba9335ef09c5a3",
+    "command": [
+      "/home/qq/.rustup/toolchains/1.98.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "--edition=2021",
+      "--crate-name",
+      "pipecat_sinc_original",
+      "--crate-type=cdylib",
+      "-C",
+      "opt-level=2",
+      "-C",
+      "panic=abort",
+      "-C",
+      "target-cpu=x86-64",
+      "/home/qq/work/pipecat-hia-ff19bbe34e00/sinc-prepared-original-v1/sinc_oracle.rs",
+      "-o",
+      "/home/qq/work/pipecat-hia-ff19bbe34e00/sinc-prepared-original-v1/libsinc_oracle.so"
+    ],
+    "extracted_sources": {
+      "pcm": "b81d4f8db76bc480f3624945884050dfd76928f9c609fd64d4c1dade4c58780a",
+      "resample": "4bae9b74d1d9eea3b7f8b01c9a2eaa5e7b743a726633804ba1a2088787fea047",
+      "stream": "cd10ce6dbd14b3e6d88f39803e3db022af1a3aa6d5f06889b96183bb1254b0b4"
+    },
+    "original_sources": {
+      "rust/crates/pipecat-audio/src/lib.rs": "c5dd8494275301b4738d7770bca2c9b838437db6eb4f91a6b2f895ea128efdcb",
+      "rust/crates/pipecat-audio/src/pcm.rs": "678548923751c8e84063e2f92f9c62dc836ab0c1fa54ba5611464c115c6dd93e",
+      "rust/crates/pipecat-audio/src/resample.rs": "d4f3eb38ee4496d403bd0adbc7017a7e260a5df35f3741f8d7b9e941f1f09ec1",
+      "rust/crates/pipecat-audio/src/stream.rs": "8bd186584a50cc322bdf3d8003f211fd5cc81d0faca532003f1c5b2ea99f20fd"
+    },
+    "production_dependency": false,
+    "rust_release": "1.98.0",
+    "rustc_sha256": "3690cc576ede140504698405d5d8fa3826aaadbe71699c6c4ed0a565d6f493e2",
+    "rustc_verbose_version": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+    "schema": "pipecat.hia.sinc-original-oracle.v1",
+    "source_transform": "Complete original PCM, stream and resample modules; module doc comments changed to ordinary comments"
+  },
+  "gate_log": "{\"compared_original_samples\": 23349, \"direct_hia_exact_operations\": 3451, \"live_original_operations\": 609, \"mandatory_original_cases\": 124, \"mandatory_original_steps\": 609, \"max_pcm_lsb_error\": 0, \"sinc_prepared_live_original\": true}\n\ntest_01_all_original_stream_lifecycle_scenarios_and_fresh_rust (test_sinc_prepared_stream_native.SincPreparedStreamNativeTests.test_01_all_original_stream_lifecycle_scenarios_and_fresh_rust) ... ok\ntest_02_byte_fragmentation_immutable_banks_and_large_period_fallback (test_sinc_prepared_stream_native.SincPreparedStreamNativeTests.test_02_byte_fragmentation_immutable_banks_and_large_period_fallback) ... ok\ntest_03_backpressure_flush_recovery_and_zero_output_calls (test_sinc_prepared_stream_native.SincPreparedStreamNativeTests.test_03_backpressure_flush_recovery_and_zero_output_calls) ... ok\ntest_04_corrupt_state_and_extent_refusal_is_atomic (test_sinc_prepared_stream_native.SincPreparedStreamNativeTests.test_04_corrupt_state_and_extent_refusal_is_atomic) ... ok\ntest_05_all_owner_alias_null_wrap_and_extent_guards (test_sinc_prepared_stream_native.SincPreparedStreamNativeTests.test_05_all_owner_alias_null_wrap_and_extent_guards) ... ok\ntest_06_unaligned_state_input_output_work_and_cache (test_sinc_prepared_stream_native.SincPreparedStreamNativeTests.test_06_unaligned_state_input_output_work_and_cache) ... ok\ntest_07_large_counters_retirement_and_repeated_streams (test_sinc_prepared_stream_native.SincPreparedStreamNativeTests.test_07_large_counters_retirement_and_repeated_streams) ... ok\ntest_08_direct_native_source_receipt (test_sinc_prepared_stream_native.SincPreparedStreamNativeTests.test_08_direct_native_source_receipt) ... ok\ntest_09_native_descriptor_and_coefficient_origin (test_sinc_prepared_stream_native.SincPreparedStreamNativeTests.test_09_native_descriptor_and_coefficient_origin) ... ok\ntest_10_initialization_capacity_configuration_and_atomicity (test_sinc_prepared_stream_native.SincPreparedStreamNativeTests.test_10_initialization_capacity_configuration_and_atomicity) ... ok\ntest_11_malformed_descriptor_and_configuration_mismatch_are_atomic (test_sinc_prepared_stream_native.SincPreparedStreamNativeTests.test_11_malformed_descriptor_and_configuration_mismatch_are_atomic) ... ok\ntest_12_shared_bank_independent_streams_and_interchangeable_execution (test_sinc_prepared_stream_native.SincPreparedStreamNativeTests.test_12_shared_bank_independent_streams_and_interchangeable_execution) ... ok\ntest_13_readonly_input_can_overlap_immutable_bank (test_sinc_prepared_stream_native.SincPreparedStreamNativeTests.test_13_readonly_input_can_overlap_immutable_bank) ... ok\ntest_14_owner_guards_for_preparation_attachment_and_reset (test_sinc_prepared_stream_native.SincPreparedStreamNativeTests.test_14_owner_guards_for_preparation_attachment_and_reset) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 58.135s\n\nOK\n\n",
+  "source_readback": [
+    {
+      "path": "hia/audio/sinc_prepared_stream.hia",
+      "sha256": "fa4183c9b9b26076b6a6f352fc0a4e95ceb498cdd26192f8e1eb857ffdda85dc",
+      "bytes": 47589
+    },
+    {
+      "path": "hia/audio/sinc_prepared_stream.abi.json",
+      "sha256": "45ee1ea8126e4851bb1e9c83e05d8db52133fa53ddd9dd51f02b73b206f0ccba",
+      "bytes": 705
+    },
+    {
+      "path": "hia/tests/test_sinc_prepared_stream_native.py",
+      "sha256": "f005e29afc028308dd3f5656a96843e8ec388578bd86fb24783a88c4f71e4cbd",
+      "bytes": 30146
+    },
+    {
+      "path": "hia/tests/benchmark_sinc_prepared_stream.py",
+      "sha256": "221a58c6161610c269dccc279779c2f2d154b1eb35c45753c3a59486c50eeea9",
+      "bytes": 11572
+    },
+    {
+      "path": "hia/tests/data/sinc_prepared_stream_benchmark_ai395.json",
+      "sha256": "ca385a50aef437c549ef71c3a4a996125950cd54f515b9c893d8068b6ecda5b9",
+      "bytes": 49452
+    },
+    {
+      "path": "hia/docs/sinc_prepared_stream.md",
+      "sha256": "1ece0204b688ab80329d5bf464dda0e992d84e84eee016affd1d256fbdce2fe4",
+      "bytes": 18808
+    }
+  ],
+  "whole_project_rewritten": false
+}

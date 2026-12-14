@@ -148,3 +148,14 @@ HIA compiler to emit complete stdin/stdout Linux ELF programs. All 74 process
 cases pass, including the complete codebooks, bounded input/output failures and
 real fragmented pipes. The programs collect complete input before conversion;
 queued asynchronous I/O and device/provider integration remain separate work.
+
+## Reusable prepared streaming banks
+
+The [prepared streaming API](../docs/sinc_prepared_stream.md) computes a native
+phase bank once and reuses it as an immutable read-only owner. Fourteen tests
+preserve original Rust PCM and complete direct-HIA state/work behavior. All 60
+measured calls per 8-to-48 kHz mono 5/10/20 ms configuration stayed below chunk
+duration. The recorded stereo 44.1-to-48 kHz and 48-to-8 kHz 10 ms medians remain
+16.655 ms and 15.024 ms. Bank initialization is timed separately; these are
+finite host observations, with numerical provenance and ownership requirements
+specified in the API contract.

@@ -1,0 +1,714 @@
+hia-asm.v1 hepta.hia.program.v8 pipecat_sinc_prepared_stream
+fn _sps_build(cache:mutbuf,cutoff:u64,radius:u64,divisor:u64,phases:u64,outfloat:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(cache:mutbuf,cutoff:u64,radius:u64,divisor:u64,phases:u64,outfloat:u64)
+  v1:u64 = const() {"value":2}
+  v2:u64 = int.mul.wrap(radius,v1)
+  v3:u64 = const() {"value":2}
+  v4:u64 = int.add.wrap(v2,v3)
+  v5:u64 = const() {"value":8}
+  v6:u64 = int.mul.wrap(v4,v5)
+  v7:u64 = call(radius) {"function":"pc_f64_from_u64"}
+  v8:u64 = const() {"value":0}
+  jump phase(cache,cutoff,radius,divisor,phases,outfloat,v6,v7,v8)
+block phase(phase__cache:mutbuf,phase__cutoff:u64,phase__radius:u64,phase__divisor:u64,phase__phases:u64,phase__outfloat:u64,phase__rowbytes:u64,phase__radfloat:u64,phase__phase:u64)
+  v9:bool = compare.lt(phase__phase,phase__phases)
+  branch v9 prepare(phase__cache,phase__cutoff,phase__radius,phase__divisor,phase__phases,phase__outfloat,phase__rowbytes,phase__radfloat,phase__phase) done()
+block prepare(prepare__cache:mutbuf,prepare__cutoff:u64,prepare__radius:u64,prepare__divisor:u64,prepare__phases:u64,prepare__outfloat:u64,prepare__rowbytes:u64,prepare__radfloat:u64,prepare__phase:u64)
+  v10:u64 = int.mul.wrap(prepare__phase,prepare__divisor)
+  v11:u64 = call(v10) {"function":"pc_f64_from_u64"}
+  v12:u64 = call(v11,prepare__outfloat) {"function":"pc_f64_div"}
+  prepared_row_raw:u64 = int.mul.wrap(prepare__phase,prepare__rowbytes)
+  prepared_header:u64 = const() {"value":96}
+  v13:u64 = int.add.wrap(prepared_row_raw,prepared_header)
+  v14:i64 = const() {"value":0}
+  v15:i64 = int.cast(prepare__radius) {"mode":"wrap"}
+  v16:i64 = int.sub.wrap(v14,v15)
+  v17:u64 = const() {"value":0}
+  jump offset(prepare__cache,prepare__cutoff,prepare__radius,prepare__divisor,prepare__phases,prepare__outfloat,prepare__rowbytes,prepare__radfloat,prepare__phase,v12,v13,v16,v17)
+block offset(offset__cache:mutbuf,offset__cutoff:u64,offset__radius:u64,offset__divisor:u64,offset__phases:u64,offset__outfloat:u64,offset__rowbytes:u64,offset__radfloat:u64,offset__phase:u64,offset__fraction:u64,offset__row:u64,offset__offset:i64,offset__sum:u64)
+  v18:i64 = int.cast(offset__radius) {"mode":"wrap"}
+  v19:bool = compare.le(offset__offset,v18)
+  branch v19 distance(offset__cache,offset__cutoff,offset__radius,offset__divisor,offset__phases,offset__outfloat,offset__rowbytes,offset__radfloat,offset__phase,offset__fraction,offset__row,offset__offset,offset__sum) finish(offset__cache,offset__cutoff,offset__radius,offset__divisor,offset__phases,offset__outfloat,offset__rowbytes,offset__radfloat,offset__phase,offset__row,offset__sum)
+block distance(distance__cache:mutbuf,distance__cutoff:u64,distance__radius:u64,distance__divisor:u64,distance__phases:u64,distance__outfloat:u64,distance__rowbytes:u64,distance__radfloat:u64,distance__phase:u64,distance__fraction:u64,distance__row:u64,distance__offset:i64,distance__sum:u64)
+  v20:u64 = call(distance__offset) {"function":"pc_f64_from_i64"}
+  v21:u64 = call(v20,distance__fraction) {"function":"pc_f64_sub"}
+  v22:u64 = const() {"value":9223372036854775807}
+  v23:u64 = bit.and(v21,v22)
+  v24:bool = compare.lt(v23,distance__radfloat)
+  branch v24 weight(distance__cache,distance__cutoff,distance__radius,distance__divisor,distance__phases,distance__outfloat,distance__rowbytes,distance__radfloat,distance__phase,distance__fraction,distance__row,distance__offset,distance__sum,v21) skip(distance__cache,distance__cutoff,distance__radius,distance__divisor,distance__phases,distance__outfloat,distance__rowbytes,distance__radfloat,distance__phase,distance__fraction,distance__row,distance__offset,distance__sum)
+block weight(weight__cache:mutbuf,weight__cutoff:u64,weight__radius:u64,weight__divisor:u64,weight__phases:u64,weight__outfloat:u64,weight__rowbytes:u64,weight__radfloat:u64,weight__phase:u64,weight__fraction:u64,weight__row:u64,weight__offset:i64,weight__sum:u64,weight__distance:u64)
+  v25:u64 = call(weight__cutoff,weight__radius,weight__distance) {"function":"pc_sinc_weight"}
+  v26:u64 = call(weight__sum,v25) {"function":"pc_f64_add"}
+  jump store(weight__cache,weight__cutoff,weight__radius,weight__divisor,weight__phases,weight__outfloat,weight__rowbytes,weight__radfloat,weight__phase,weight__fraction,weight__row,weight__offset,v26,v25)
+block skip(skip__cache:mutbuf,skip__cutoff:u64,skip__radius:u64,skip__divisor:u64,skip__phases:u64,skip__outfloat:u64,skip__rowbytes:u64,skip__radfloat:u64,skip__phase:u64,skip__fraction:u64,skip__row:u64,skip__offset:i64,skip__sum:u64)
+  v27:u64 = const() {"value":9221120237041090561}
+  jump store(skip__cache,skip__cutoff,skip__radius,skip__divisor,skip__phases,skip__outfloat,skip__rowbytes,skip__radfloat,skip__phase,skip__fraction,skip__row,skip__offset,skip__sum,v27)
+block store(store__cache:mutbuf,store__cutoff:u64,store__radius:u64,store__divisor:u64,store__phases:u64,store__outfloat:u64,store__rowbytes:u64,store__radfloat:u64,store__phase:u64,store__fraction:u64,store__row:u64,store__offset:i64,store__sum:u64,store__weight:u64)
+  v28:i64 = int.cast(store__radius) {"mode":"wrap"}
+  v29:i64 = int.add.wrap(store__offset,v28)
+  v30:u64 = int.cast(v29) {"mode":"wrap"}
+  v31:u64 = const() {"value":8}
+  v32:u64 = int.mul.wrap(v30,v31)
+  v33:u64 = int.add.wrap(store__row,v32)
+  v34:u32 = call(store__cache,v33,store__weight) {"function":"pc_sinc_write"}
+  v35:i64 = const() {"value":1}
+  v36:i64 = int.add.wrap(store__offset,v35)
+  jump offset(store__cache,store__cutoff,store__radius,store__divisor,store__phases,store__outfloat,store__rowbytes,store__radfloat,store__phase,store__fraction,store__row,v36,store__sum)
+block finish(finish__cache:mutbuf,finish__cutoff:u64,finish__radius:u64,finish__divisor:u64,finish__phases:u64,finish__outfloat:u64,finish__rowbytes:u64,finish__radfloat:u64,finish__phase:u64,finish__row:u64,finish__sum:u64)
+  v37:u64 = const() {"value":8}
+  v38:u64 = int.sub.wrap(finish__rowbytes,v37)
+  v39:u64 = int.add.wrap(finish__row,v38)
+  v40:u32 = call(finish__cache,v39,finish__sum) {"function":"pc_sinc_write"}
+  v41:u64 = const() {"value":1}
+  v42:u64 = int.add.wrap(finish__phase,v41)
+  jump phase(finish__cache,finish__cutoff,finish__radius,finish__divisor,finish__phases,finish__outfloat,finish__rowbytes,finish__radfloat,v42)
+block done()
+  v43:u32 = const() {"value":0}
+  ret(v43)
+end
+fn _sps_pcm(state:mutbuf,at:u64) -> (i16) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,at:u64)
+  v1:usize = int.cast(at) {"mode":"wrap"}
+  v2:u8 = buffer.load(state,v1)
+  v3:u16 = int.cast(v2) {"mode":"wrap"}
+  v4:u64 = const() {"value":1}
+  v5:u64 = int.add.wrap(at,v4)
+  v6:usize = int.cast(v5) {"mode":"wrap"}
+  v7:u8 = buffer.load(state,v6)
+  v8:u16 = int.cast(v7) {"mode":"wrap"}
+  v9:u16 = const() {"value":8}
+  v10:u16 = int.shl.checked(v8,v9)
+  v11:u16 = bit.or(v3,v10)
+  v12:i16 = int.cast(v11) {"mode":"wrap"}
+  ret(v12)
+end
+fn _sps_accumulate(state:mutbuf,cache:readbuf,center:u64,total:u64,capacity:u64,width:u64,radius:u64,row:u64,channel:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,cache:readbuf,center:u64,total:u64,capacity:u64,width:u64,radius:u64,row:u64,channel:u64)
+  v1:u64 = const() {"value":2}
+  v2:u64 = int.mul.wrap(channel,v1)
+  v3:u64 = const() {"value":144}
+  v4:u64 = int.add.wrap(v3,v2)
+  v5:u64 = const() {"value":2}
+  v6:u64 = int.mul.wrap(width,v5)
+  v7:u64 = int.add.wrap(v4,v6)
+  v8:i64 = int.cast(radius) {"mode":"wrap"}
+  v9:i64 = const() {"value":0}
+  v10:i64 = int.sub.wrap(v9,v8)
+  v11:i64 = int.cast(center) {"mode":"wrap"}
+  v12:u64 = const() {"value":1}
+  v13:u64 = int.sub.wrap(total,v12)
+  v14:u64 = const() {"value":0}
+  jump loop(state,cache,v11,v13,capacity,width,v8,row,v4,v7,v10,v14)
+block loop(loop__state:mutbuf,loop__cache:readbuf,loop__center:i64,loop__last:u64,loop__capacity:u64,loop__width:u64,loop__limit:i64,loop__row:u64,loop__first:u64,loop__ring:u64,loop__offset:i64,loop__accum:u64)
+  v15:bool = compare.le(loop__offset,loop__limit)
+  branch v15 weight(loop__state,loop__cache,loop__center,loop__last,loop__capacity,loop__width,loop__limit,loop__row,loop__first,loop__ring,loop__offset,loop__accum) done(loop__accum)
+block weight(weight__state:mutbuf,weight__cache:readbuf,weight__center:i64,weight__last:u64,weight__capacity:u64,weight__width:u64,weight__limit:i64,weight__row:u64,weight__first:u64,weight__ring:u64,weight__offset:i64,weight__accum:u64)
+  v16:i64 = int.add.wrap(weight__offset,weight__limit)
+  v17:u64 = int.cast(v16) {"mode":"wrap"}
+  v18:u64 = const() {"value":8}
+  v19:u64 = int.mul.wrap(v17,v18)
+  v20:u64 = int.add.wrap(weight__row,v19)
+  v21:u64 = call(weight__cache,v20) {"function":"_sps_read"}
+  v22:u64 = const() {"value":9221120237041090561}
+  v23:bool = compare.eq(v21,v22)
+  branch v23 next(weight__state,weight__cache,weight__center,weight__last,weight__capacity,weight__width,weight__limit,weight__row,weight__first,weight__ring,weight__offset,weight__accum) index(weight__state,weight__cache,weight__center,weight__last,weight__capacity,weight__width,weight__limit,weight__row,weight__first,weight__ring,weight__offset,weight__accum,v21)
+block index(index__state:mutbuf,index__cache:readbuf,index__center:i64,index__last:u64,index__capacity:u64,index__width:u64,index__limit:i64,index__row:u64,index__first:u64,index__ring:u64,index__offset:i64,index__accum:u64,index__weight:u64)
+  v24:i64 = int.add.wrap(index__center,index__offset)
+  v25:i64 = const() {"value":0}
+  v26:bool = compare.lt(v24,v25)
+  v27:u64 = int.cast(v24) {"mode":"wrap"}
+  branch v26 term(index__state,index__cache,index__center,index__last,index__capacity,index__width,index__limit,index__row,index__first,index__ring,index__offset,index__accum,index__weight,index__first) ring(index__state,index__cache,index__center,index__last,index__capacity,index__width,index__limit,index__row,index__first,index__ring,index__offset,index__accum,index__weight,v27)
+block ring(ring__state:mutbuf,ring__cache:readbuf,ring__center:i64,ring__last:u64,ring__capacity:u64,ring__width:u64,ring__limit:i64,ring__row:u64,ring__first:u64,ring__ring:u64,ring__offset:i64,ring__accum:u64,ring__weight:u64,ring__index:u64)
+  v28:bool = compare.lt(ring__index,ring__last)
+  v29:u64 = select(v28,ring__index,ring__last)
+  v30:u64 = int.rem.checked(v29,ring__capacity)
+  v31:u64 = int.mul.wrap(v30,ring__width)
+  v32:u64 = int.add.wrap(ring__ring,v31)
+  jump term(ring__state,ring__cache,ring__center,ring__last,ring__capacity,ring__width,ring__limit,ring__row,ring__first,ring__ring,ring__offset,ring__accum,ring__weight,v32)
+block term(term__state:mutbuf,term__cache:readbuf,term__center:i64,term__last:u64,term__capacity:u64,term__width:u64,term__limit:i64,term__row:u64,term__first:u64,term__ring:u64,term__offset:i64,term__accum:u64,term__weight:u64,term__at:u64)
+  v33:i16 = call(term__state,term__at) {"function":"_sps_pcm"}
+  v34:u64 = call(term__weight,v33) {"function":"pc_f64_mul_i16"}
+  v35:u64 = call(term__accum,v34) {"function":"pc_f64_add"}
+  jump next(term__state,term__cache,term__center,term__last,term__capacity,term__width,term__limit,term__row,term__first,term__ring,term__offset,v35)
+block next(next__state:mutbuf,next__cache:readbuf,next__center:i64,next__last:u64,next__capacity:u64,next__width:u64,next__limit:i64,next__row:u64,next__first:u64,next__ring:u64,next__offset:i64,next__accum:u64)
+  v36:i64 = const() {"value":1}
+  v37:i64 = int.add.wrap(next__offset,v36)
+  jump loop(next__state,next__cache,next__center,next__last,next__capacity,next__width,next__limit,next__row,next__first,next__ring,v37,next__accum)
+block done(done__accum:u64)
+  ret(done__accum)
+end
+fn _sps_emit(state:mutbuf,cache:readbuf,output:mutbuf,work:mutbuf,target:u64,cursor:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,cache:readbuf,output:mutbuf,work:mutbuf,target:u64,cursor:u64)
+  v1:u64 = call(state) {"function":"pc_sinc_get_next"}
+  v2:bool = compare.lt(v1,target)
+  branch v2 setup(state,cache,output,work,target,cursor,v1) done(cursor)
+block setup(setup__state:mutbuf,setup__cache:readbuf,setup__output:mutbuf,setup__work:mutbuf,setup__target:u64,setup__cursor:u64,setup__next:u64)
+  v3:u64 = call(setup__state) {"function":"pc_sinc_get_input_rate"}
+  v4:u64 = call(setup__state) {"function":"pc_sinc_get_output_rate"}
+  v5:u64 = call(setup__state) {"function":"pc_sinc_get_channels"}
+  v6:u64 = call(setup__state) {"function":"pc_sinc_get_radius"}
+  v7:u64 = call(setup__state) {"function":"pc_sinc_get_total"}
+  v8:u64 = call(setup__state) {"function":"pc_sinc_get_capacity"}
+  v9:u64 = call(setup__state) {"function":"pc_sinc_get_center"}
+  v10:u64 = call(setup__state) {"function":"pc_sinc_get_remainder"}
+  v11:u64 = call(v3,v4) {"function":"_scc_gcd"}
+  v12:u64 = const() {"value":2}
+  v13:u64 = int.mul.wrap(v5,v12)
+  v14:u64 = const() {"value":2}
+  v15:u64 = int.mul.wrap(v6,v14)
+  v16:u64 = const() {"value":2}
+  v17:u64 = int.add.wrap(v15,v16)
+  v18:u64 = const() {"value":8}
+  v19:u64 = int.mul.wrap(v17,v18)
+  v20:u64 = const() {"value":1}
+  v21:u64 = int.add.wrap(v15,v20)
+  v22:u64 = const() {"value":8}
+  v23:u64 = int.mul.wrap(v21,v22)
+  jump frame(setup__state,setup__cache,setup__output,setup__work,setup__target,setup__cursor,v3,v4,v5,v6,v7,v8,v9,v10,setup__next,v11,v13,v19,v23)
+block frame(frame__state:mutbuf,frame__cache:readbuf,frame__output:mutbuf,frame__work:mutbuf,frame__target:u64,frame__cursor:u64,frame__input_rate:u64,frame__output_rate:u64,frame__channels:u64,frame__radius:u64,frame__total:u64,frame__capacity:u64,frame__center:u64,frame__remainder:u64,frame__next:u64,frame__divisor:u64,frame__width:u64,frame__rowbytes:u64,frame__sumoffset:u64)
+  v24:bool = compare.lt(frame__next,frame__target)
+  branch v24 prepare(frame__state,frame__cache,frame__output,frame__work,frame__target,frame__cursor,frame__input_rate,frame__output_rate,frame__channels,frame__radius,frame__total,frame__capacity,frame__center,frame__remainder,frame__next,frame__divisor,frame__width,frame__rowbytes,frame__sumoffset) done(frame__cursor)
+block prepare(prepare__state:mutbuf,prepare__cache:readbuf,prepare__output:mutbuf,prepare__work:mutbuf,prepare__target:u64,prepare__cursor:u64,prepare__input_rate:u64,prepare__output_rate:u64,prepare__channels:u64,prepare__radius:u64,prepare__total:u64,prepare__capacity:u64,prepare__center:u64,prepare__remainder:u64,prepare__next:u64,prepare__divisor:u64,prepare__width:u64,prepare__rowbytes:u64,prepare__sumoffset:u64)
+  v25:u64 = int.div.checked(prepare__remainder,prepare__divisor)
+  prepared_row_raw:u64 = int.mul.wrap(v25,prepare__rowbytes)
+  prepared_header:u64 = const() {"value":96}
+  v26:u64 = int.add.wrap(prepared_row_raw,prepared_header)
+  v27:u64 = int.add.wrap(v26,prepare__sumoffset)
+  v28:u64 = call(prepare__cache,v27) {"function":"_sps_read"}
+  v29:u64 = const() {"value":0}
+  jump channel(prepare__state,prepare__cache,prepare__output,prepare__work,prepare__target,prepare__cursor,prepare__input_rate,prepare__output_rate,prepare__channels,prepare__radius,prepare__total,prepare__capacity,prepare__center,prepare__remainder,prepare__next,prepare__divisor,prepare__width,prepare__rowbytes,prepare__sumoffset,v26,v28,v29)
+block channel(channel__state:mutbuf,channel__cache:readbuf,channel__output:mutbuf,channel__work:mutbuf,channel__target:u64,channel__cursor:u64,channel__input_rate:u64,channel__output_rate:u64,channel__channels:u64,channel__radius:u64,channel__total:u64,channel__capacity:u64,channel__center:u64,channel__remainder:u64,channel__next:u64,channel__divisor:u64,channel__width:u64,channel__rowbytes:u64,channel__sumoffset:u64,channel__row:u64,channel__sum:u64,channel__channel:u64)
+  v30:bool = compare.lt(channel__channel,channel__channels)
+  branch v30 sample(channel__state,channel__cache,channel__output,channel__work,channel__target,channel__cursor,channel__input_rate,channel__output_rate,channel__channels,channel__radius,channel__total,channel__capacity,channel__center,channel__remainder,channel__next,channel__divisor,channel__width,channel__rowbytes,channel__sumoffset,channel__row,channel__sum,channel__channel) advance(channel__state,channel__cache,channel__output,channel__work,channel__target,channel__cursor,channel__input_rate,channel__output_rate,channel__channels,channel__radius,channel__total,channel__capacity,channel__center,channel__remainder,channel__next,channel__divisor,channel__width,channel__rowbytes,channel__sumoffset)
+block sample(sample__state:mutbuf,sample__cache:readbuf,sample__output:mutbuf,sample__work:mutbuf,sample__target:u64,sample__cursor:u64,sample__input_rate:u64,sample__output_rate:u64,sample__channels:u64,sample__radius:u64,sample__total:u64,sample__capacity:u64,sample__center:u64,sample__remainder:u64,sample__next:u64,sample__divisor:u64,sample__width:u64,sample__rowbytes:u64,sample__sumoffset:u64,sample__row:u64,sample__sum:u64,sample__channel:u64)
+  v31:u64 = call(sample__state,sample__cache,sample__center,sample__total,sample__capacity,sample__width,sample__radius,sample__row,sample__channel) {"function":"_sps_accumulate"}
+  v32:u64 = const() {"value":8}
+  v33:u64 = int.mul.wrap(sample__channel,v32)
+  v34:u32 = call(sample__work,v33,v31) {"function":"pc_sinc_write"}
+  v35:u64 = call(v31,sample__sum) {"function":"pc_f64_div"}
+  v36:i16 = call(v35) {"function":"pc_sinc_pcm_round"}
+  v37:u64 = const() {"value":2}
+  v38:u64 = int.mul.wrap(sample__channel,v37)
+  v39:u64 = int.add.wrap(sample__cursor,v38)
+  v40:u32 = call(sample__output,v39,v36) {"function":"pc_sinc_store_pcm"}
+  v41:u64 = const() {"value":1}
+  v42:u64 = int.add.wrap(sample__channel,v41)
+  jump channel(sample__state,sample__cache,sample__output,sample__work,sample__target,sample__cursor,sample__input_rate,sample__output_rate,sample__channels,sample__radius,sample__total,sample__capacity,sample__center,sample__remainder,sample__next,sample__divisor,sample__width,sample__rowbytes,sample__sumoffset,sample__row,sample__sum,v42)
+block advance(advance__state:mutbuf,advance__cache:readbuf,advance__output:mutbuf,advance__work:mutbuf,advance__target:u64,advance__cursor:u64,advance__input_rate:u64,advance__output_rate:u64,advance__channels:u64,advance__radius:u64,advance__total:u64,advance__capacity:u64,advance__center:u64,advance__remainder:u64,advance__next:u64,advance__divisor:u64,advance__width:u64,advance__rowbytes:u64,advance__sumoffset:u64)
+  v43:u64 = int.add.wrap(advance__remainder,advance__input_rate)
+  v44:u64 = int.div.checked(v43,advance__output_rate)
+  v45:u64 = int.rem.checked(v43,advance__output_rate)
+  v46:u64 = int.add.wrap(advance__center,v44)
+  v47:u64 = const() {"value":1}
+  v48:u64 = int.add.wrap(advance__next,v47)
+  v49:u64 = int.add.wrap(advance__cursor,advance__width)
+  v50:u32 = call(advance__state,v45) {"function":"pc_sinc_set_remainder"}
+  v51:u32 = call(advance__state,v46) {"function":"pc_sinc_set_center"}
+  v52:u32 = call(advance__state,v48) {"function":"pc_sinc_set_next"}
+  jump frame(advance__state,advance__cache,advance__output,advance__work,advance__target,v49,advance__input_rate,advance__output_rate,advance__channels,advance__radius,advance__total,advance__capacity,v46,v45,v48,advance__divisor,advance__width,advance__rowbytes,advance__sumoffset)
+block done(done__cursor:u64)
+  ret(done__cursor)
+end
+fn _sps_process(state:mutbuf,cache:readbuf,input:readbuf,output:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,cache:readbuf,input:readbuf,output:mutbuf,work:mutbuf)
+  entry__zero:u64 = const() {"value":0}
+  jump loop(state,cache,input,output,work,entry__zero,entry__zero)
+block loop(loop__state:mutbuf,loop__cache:readbuf,loop__input:readbuf,loop__output:mutbuf,loop__work:mutbuf,loop__index:u64,loop__cursor:u64)
+  loop__length:usize = buffer.len(loop__input)
+  loop__incoming:u64 = int.cast(loop__length) {"mode":"wrap"}
+  loop__more:bool = compare.lt(loop__index,loop__incoming)
+  branch loop__more byte(loop__state,loop__cache,loop__input,loop__output,loop__work,loop__index,loop__cursor) done(loop__cursor)
+block byte(byte__state:mutbuf,byte__cache:readbuf,byte__input:readbuf,byte__output:mutbuf,byte__work:mutbuf,byte__index:u64,byte__cursor:u64)
+  byte__channels:u64 = call(byte__state) {"function":"pc_sinc_get_channels"}
+  byte__pending:u64 = call(byte__state) {"function":"pc_sinc_get_pending"}
+  byte__two:u64 = const() {"value":2}
+  byte__frame:u64 = int.mul.wrap(byte__channels,byte__two)
+  byte__header:u64 = const() {"value":144}
+  byte__start:u64 = int.add.wrap(byte__header,byte__frame)
+  byte__target:u64 = int.add.wrap(byte__start,byte__pending)
+  byte__source_at:usize = int.cast(byte__index) {"mode":"wrap"}
+  byte__target_at:usize = int.cast(byte__target) {"mode":"wrap"}
+  byte__value:u8 = buffer.load(byte__input,byte__source_at)
+  _ = buffer.store(byte__state,byte__target_at,byte__value)
+  byte__one:u64 = const() {"value":1}
+  byte__new_pending:u64 = int.add.wrap(byte__pending,byte__one)
+  byte__next:u64 = int.add.wrap(byte__index,byte__one)
+  ignored_result_7:u32 = call(byte__state,byte__new_pending) {"function":"pc_sinc_set_pending"}
+  byte__complete:bool = compare.eq(byte__new_pending,byte__frame)
+  branch byte__complete frame(byte__state,byte__cache,byte__input,byte__output,byte__work,byte__next,byte__cursor) loop(byte__state,byte__cache,byte__input,byte__output,byte__work,byte__next,byte__cursor)
+block frame(frame__state:mutbuf,frame__cache:readbuf,frame__input:readbuf,frame__output:mutbuf,frame__work:mutbuf,frame__index:u64,frame__cursor:u64)
+  frame__input_rate:u64 = call(frame__state) {"function":"pc_sinc_get_input_rate"}
+  frame__output_rate:u64 = call(frame__state) {"function":"pc_sinc_get_output_rate"}
+  frame__identity:bool = compare.eq(frame__input_rate,frame__output_rate)
+  branch frame__identity identity(frame__state,frame__cache,frame__input,frame__output,frame__work,frame__index,frame__cursor) streaming(frame__state,frame__cache,frame__input,frame__output,frame__work,frame__index,frame__cursor,frame__input_rate,frame__output_rate)
+block identity(identity__state:mutbuf,identity__cache:readbuf,identity__input:readbuf,identity__output:mutbuf,identity__work:mutbuf,identity__index:u64,identity__cursor:u64)
+  identity__written:u64 = call(identity__state,identity__output,identity__cursor) {"function":"pc_sinc_identity_frame"}
+  jump loop(identity__state,identity__cache,identity__input,identity__output,identity__work,identity__index,identity__written)
+block streaming(streaming__state:mutbuf,streaming__cache:readbuf,streaming__input:readbuf,streaming__output:mutbuf,streaming__work:mutbuf,streaming__index:u64,streaming__cursor:u64,streaming__input_rate:u64,streaming__output_rate:u64)
+  ignored_result_8:u32 = call(streaming__state) {"function":"pc_sinc_append_frame"}
+  streaming__total:u64 = call(streaming__state) {"function":"pc_sinc_get_total"}
+  streaming__radius:u64 = call(streaming__state) {"function":"pc_sinc_get_radius"}
+  streaming__target:u64 = call(streaming__total,streaming__input_rate,streaming__output_rate,streaming__radius) {"function":"pc_sinc_nonfinal"}
+  streaming__written:u64 = call(streaming__state,streaming__cache,streaming__output,streaming__work,streaming__target,streaming__cursor) {"function":"_sps_emit"}
+  ignored_result_9:u32 = call(streaming__state) {"function":"pc_sinc_discard"}
+  jump loop(streaming__state,streaming__cache,streaming__input,streaming__output,streaming__work,streaming__index,streaming__written)
+block done(done__cursor:u64)
+  done__result:u32 = int.cast(done__cursor) {"mode":"wrap"}
+  ret(done__result)
+end
+fn _sps_read(bank:readbuf,at:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(bank:readbuf,at:u64)
+  v1:u64 = const() {"value":0}
+  v2:u64 = const() {"value":0}
+  v3:u64 = int.add.wrap(at,v2)
+  v4:usize = int.cast(v3) {"mode":"wrap"}
+  v5:u8 = buffer.load(bank,v4)
+  v6:u64 = int.cast(v5) {"mode":"wrap"}
+  v7:u64 = const() {"value":0}
+  v8:u64 = int.shl.checked(v6,v7)
+  v9:u64 = bit.or(v1,v8)
+  v10:u64 = const() {"value":1}
+  v11:u64 = int.add.wrap(at,v10)
+  v12:usize = int.cast(v11) {"mode":"wrap"}
+  v13:u8 = buffer.load(bank,v12)
+  v14:u64 = int.cast(v13) {"mode":"wrap"}
+  v15:u64 = const() {"value":8}
+  v16:u64 = int.shl.checked(v14,v15)
+  v17:u64 = bit.or(v9,v16)
+  v18:u64 = const() {"value":2}
+  v19:u64 = int.add.wrap(at,v18)
+  v20:usize = int.cast(v19) {"mode":"wrap"}
+  v21:u8 = buffer.load(bank,v20)
+  v22:u64 = int.cast(v21) {"mode":"wrap"}
+  v23:u64 = const() {"value":16}
+  v24:u64 = int.shl.checked(v22,v23)
+  v25:u64 = bit.or(v17,v24)
+  v26:u64 = const() {"value":3}
+  v27:u64 = int.add.wrap(at,v26)
+  v28:usize = int.cast(v27) {"mode":"wrap"}
+  v29:u8 = buffer.load(bank,v28)
+  v30:u64 = int.cast(v29) {"mode":"wrap"}
+  v31:u64 = const() {"value":24}
+  v32:u64 = int.shl.checked(v30,v31)
+  v33:u64 = bit.or(v25,v32)
+  v34:u64 = const() {"value":4}
+  v35:u64 = int.add.wrap(at,v34)
+  v36:usize = int.cast(v35) {"mode":"wrap"}
+  v37:u8 = buffer.load(bank,v36)
+  v38:u64 = int.cast(v37) {"mode":"wrap"}
+  v39:u64 = const() {"value":32}
+  v40:u64 = int.shl.checked(v38,v39)
+  v41:u64 = bit.or(v33,v40)
+  v42:u64 = const() {"value":5}
+  v43:u64 = int.add.wrap(at,v42)
+  v44:usize = int.cast(v43) {"mode":"wrap"}
+  v45:u8 = buffer.load(bank,v44)
+  v46:u64 = int.cast(v45) {"mode":"wrap"}
+  v47:u64 = const() {"value":40}
+  v48:u64 = int.shl.checked(v46,v47)
+  v49:u64 = bit.or(v41,v48)
+  v50:u64 = const() {"value":6}
+  v51:u64 = int.add.wrap(at,v50)
+  v52:usize = int.cast(v51) {"mode":"wrap"}
+  v53:u8 = buffer.load(bank,v52)
+  v54:u64 = int.cast(v53) {"mode":"wrap"}
+  v55:u64 = const() {"value":48}
+  v56:u64 = int.shl.checked(v54,v55)
+  v57:u64 = bit.or(v49,v56)
+  v58:u64 = const() {"value":7}
+  v59:u64 = int.add.wrap(at,v58)
+  v60:usize = int.cast(v59) {"mode":"wrap"}
+  v61:u8 = buffer.load(bank,v60)
+  v62:u64 = int.cast(v61) {"mode":"wrap"}
+  v63:u64 = const() {"value":56}
+  v64:u64 = int.shl.checked(v62,v63)
+  v65:u64 = bit.or(v57,v64)
+  ret(v65)
+end
+fn _sps_plan(input:u32,output:u32,channels:u16) -> (u32,u64,u64,u64,u64,u64,u64,u64) effects(read,write,trap) entry(entry)
+block entry(input:u32,output:u32,channels:u16)
+  v1:u32 = call(input,output,channels) {"function":"pc_sinc_configuration"}
+  v2:u32 = const() {"value":0}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 layout(input,output,channels) error(v1)
+block layout(layout__input:u32,layout__output:u32,layout__channels:u16)
+  v4:u64,v5:u64,v6:u64,v7:u64,v8:u64 = call(layout__input,layout__output) {"function":"_scc_layout"}
+  v9:bool = compare.eq(layout__input,layout__output)
+  branch v9 identity(v4,v5,v6,v7) choose(v4,v5,v6,v7,v8)
+block choose(choose__cutoff:u64,choose__radius:u64,choose__divisor:u64,choose__phases:u64,choose__bytes:u64)
+  v10:u64 = const() {"value":1048480}
+  v11:bool = compare.le(choose__bytes,v10)
+  branch v11 cached(choose__cutoff,choose__radius,choose__divisor,choose__phases,choose__bytes) fallback(choose__cutoff,choose__radius,choose__divisor,choose__phases)
+block cached(cached__cutoff:u64,cached__radius:u64,cached__divisor:u64,cached__phases:u64,cached__bytes:u64)
+  v12:u32 = const() {"value":0}
+  v13:u64 = const() {"value":96}
+  v14:u64 = int.add.wrap(cached__bytes,v13)
+  v15:u64 = const() {"value":1}
+  ret(v12,cached__cutoff,cached__radius,cached__divisor,cached__phases,cached__bytes,v14,v15)
+block identity(identity__cutoff:u64,identity__radius:u64,identity__divisor:u64,identity__phases:u64)
+  v16:u32 = const() {"value":0}
+  v17:u64 = const() {"value":0}
+  v18:u64 = const() {"value":96}
+  v19:u64 = const() {"value":0}
+  ret(v16,identity__cutoff,identity__radius,identity__divisor,identity__phases,v17,v18,v19)
+block fallback(fallback__cutoff:u64,fallback__radius:u64,fallback__divisor:u64,fallback__phases:u64)
+  v20:u32 = const() {"value":0}
+  v21:u64 = const() {"value":0}
+  v22:u64 = const() {"value":96}
+  v23:u64 = const() {"value":2}
+  ret(v20,fallback__cutoff,fallback__radius,fallback__divisor,fallback__phases,v21,v22,v23)
+block error(error__status:u32)
+  v24:u64 = const() {"value":0}
+  v25:u64 = const() {"value":0}
+  v26:u64 = const() {"value":0}
+  v27:u64 = const() {"value":0}
+  v28:u64 = const() {"value":0}
+  v29:u64 = const() {"value":0}
+  v30:u64 = const() {"value":0}
+  ret(error__status,v24,v25,v26,v27,v28,v29,v30)
+end
+fn pc_sinc_prepared_bank_bytes(input:u32,output:u32,channels:u16) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:u32,output:u32,channels:u16)
+  v1:u32,v2:u64,v3:u64,v4:u64,v5:u64,v6:u64,v7:u64,v8:u64 = call(input,output,channels) {"function":"_sps_plan"}
+  v9:u32 = const() {"value":0}
+  v10:bool = compare.eq(v1,v9)
+  v11:u32 = int.cast(v7) {"mode":"wrap"}
+  v12:u32 = select(v10,v11,v1)
+  ret(v12)
+end
+fn _sps_descriptor(bank:readbuf) -> (u32,u32,u32,u16,u64) effects(read,write,trap) entry(entry)
+block entry(bank:readbuf)
+  v1:usize = buffer.len(bank)
+  v2:usize = const() {"value":96}
+  v3:bool = compare.ge(v1,v2)
+  branch v3 parse(bank) bad()
+block parse(parse__bank:readbuf)
+  v4:u64 = const() {"value":0}
+  v5:u64 = call(parse__bank,v4) {"function":"_sps_read"}
+  v6:u64 = const() {"value":8}
+  v7:u64 = call(parse__bank,v6) {"function":"_sps_read"}
+  v8:u64 = const() {"value":16}
+  v9:u64 = call(parse__bank,v8) {"function":"_sps_read"}
+  v10:u64 = const() {"value":24}
+  v11:u64 = call(parse__bank,v10) {"function":"_sps_read"}
+  v12:u64 = const() {"value":32}
+  v13:u64 = call(parse__bank,v12) {"function":"_sps_read"}
+  v14:u64 = const() {"value":40}
+  v15:u64 = call(parse__bank,v14) {"function":"_sps_read"}
+  v16:u64 = const() {"value":48}
+  v17:u64 = call(parse__bank,v16) {"function":"_sps_read"}
+  v18:u64 = const() {"value":56}
+  v19:u64 = call(parse__bank,v18) {"function":"_sps_read"}
+  v20:u64 = const() {"value":64}
+  v21:u64 = call(parse__bank,v20) {"function":"_sps_read"}
+  v22:u64 = const() {"value":72}
+  v23:u64 = call(parse__bank,v22) {"function":"_sps_read"}
+  v24:u64 = const() {"value":80}
+  v25:u64 = call(parse__bank,v24) {"function":"_sps_read"}
+  v26:u64 = const() {"value":88}
+  v27:u64 = call(parse__bank,v26) {"function":"_sps_read"}
+  v28:u32 = int.cast(v9) {"mode":"wrap"}
+  v29:u32 = int.cast(v11) {"mode":"wrap"}
+  v30:u16 = int.cast(v13) {"mode":"wrap"}
+  v31:u32,v32:u64,v33:u64,v34:u64,v35:u64,v36:u64,v37:u64,v38:u64 = call(v28,v29,v30) {"function":"_sps_plan"}
+  v39:u64 = const() {"value":3552018777834210128}
+  v40:bool = compare.eq(v5,v39)
+  v41:u64 = const() {"value":1}
+  v42:bool = compare.eq(v7,v41)
+  v43:u64 = const() {"value":4294967295}
+  v44:bool = compare.le(v9,v43)
+  v45:u64 = const() {"value":4294967295}
+  v46:bool = compare.le(v11,v45)
+  v47:u64 = const() {"value":65535}
+  v48:bool = compare.le(v13,v47)
+  v49:u32 = const() {"value":0}
+  v50:bool = compare.eq(v31,v49)
+  v51:bool = compare.eq(v15,v32)
+  v52:bool = compare.eq(v17,v33)
+  v53:bool = compare.eq(v19,v34)
+  v54:bool = compare.eq(v21,v35)
+  v55:bool = compare.eq(v23,v36)
+  v56:bool = compare.eq(v25,v37)
+  v57:bool = compare.eq(v27,v38)
+  v58:usize = buffer.len(parse__bank)
+  v59:u64 = int.cast(v58) {"mode":"wrap"}
+  v60:bool = compare.ge(v59,v37)
+  v61:bool = bool.and(v40,v42)
+  v62:bool = bool.and(v61,v44)
+  v63:bool = bool.and(v62,v46)
+  v64:bool = bool.and(v63,v48)
+  v65:bool = bool.and(v64,v50)
+  v66:bool = bool.and(v65,v51)
+  v67:bool = bool.and(v66,v52)
+  v68:bool = bool.and(v67,v53)
+  v69:bool = bool.and(v68,v54)
+  v70:bool = bool.and(v69,v55)
+  v71:bool = bool.and(v70,v56)
+  v72:bool = bool.and(v71,v57)
+  v73:bool = bool.and(v72,v60)
+  branch v73 good(v28,v29,v30,v38) bad()
+block good(good__input:u32,good__output:u32,good__channels:u16,good__mode:u64)
+  v74:u32 = const() {"value":0}
+  ret(v74,good__input,good__output,good__channels,good__mode)
+block bad()
+  v75:u32 = const() {"value":2147483656}
+  v76:u32 = const() {"value":0}
+  v77:u32 = const() {"value":0}
+  v78:u16 = const() {"value":0}
+  v79:u64 = const() {"value":0}
+  ret(v75,v76,v77,v78,v79)
+end
+fn _sps_write_bank(bank:mutbuf,input:u32,output:u32,channels:u16,cutoff:u64,radius:u64,divisor:u64,phases:u64,bytes:u64,total:u64,mode:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(bank:mutbuf,input:u32,output:u32,channels:u16,cutoff:u64,radius:u64,divisor:u64,phases:u64,bytes:u64,total:u64,mode:u64)
+  v1:u64 = const() {"value":1}
+  v2:bool = compare.eq(mode,v1)
+  branch v2 build(bank,input,output,channels,cutoff,radius,divisor,phases,bytes,total,mode) header(bank,input,output,channels,cutoff,radius,divisor,phases,bytes,total,mode)
+block build(build__bank:mutbuf,build__input:u32,build__output:u32,build__channels:u16,build__cutoff:u64,build__radius:u64,build__divisor:u64,build__phases:u64,build__bytes:u64,build__total:u64,build__mode:u64)
+  v3:u64 = int.cast(build__output) {"mode":"wrap"}
+  v4:u64 = call(v3) {"function":"pc_f64_from_u64"}
+  v5:u32 = call(build__bank,build__cutoff,build__radius,build__divisor,build__phases,v4) {"function":"_sps_build"}
+  jump header(build__bank,build__input,build__output,build__channels,build__cutoff,build__radius,build__divisor,build__phases,build__bytes,build__total,build__mode)
+block header(header__bank:mutbuf,header__input:u32,header__output:u32,header__channels:u16,header__cutoff:u64,header__radius:u64,header__divisor:u64,header__phases:u64,header__bytes:u64,header__total:u64,header__mode:u64)
+  v6:u64 = const() {"value":3552018777834210128}
+  v7:u64 = const() {"value":1}
+  v8:u64 = int.cast(header__input) {"mode":"wrap"}
+  v9:u64 = int.cast(header__output) {"mode":"wrap"}
+  v10:u64 = int.cast(header__channels) {"mode":"wrap"}
+  v11:u64 = const() {"value":0}
+  v12:u32 = call(header__bank,v11,v6) {"function":"pc_sinc_write"}
+  v13:u64 = const() {"value":8}
+  v14:u32 = call(header__bank,v13,v7) {"function":"pc_sinc_write"}
+  v15:u64 = const() {"value":16}
+  v16:u32 = call(header__bank,v15,v8) {"function":"pc_sinc_write"}
+  v17:u64 = const() {"value":24}
+  v18:u32 = call(header__bank,v17,v9) {"function":"pc_sinc_write"}
+  v19:u64 = const() {"value":32}
+  v20:u32 = call(header__bank,v19,v10) {"function":"pc_sinc_write"}
+  v21:u64 = const() {"value":40}
+  v22:u32 = call(header__bank,v21,header__cutoff) {"function":"pc_sinc_write"}
+  v23:u64 = const() {"value":48}
+  v24:u32 = call(header__bank,v23,header__radius) {"function":"pc_sinc_write"}
+  v25:u64 = const() {"value":56}
+  v26:u32 = call(header__bank,v25,header__divisor) {"function":"pc_sinc_write"}
+  v27:u64 = const() {"value":64}
+  v28:u32 = call(header__bank,v27,header__phases) {"function":"pc_sinc_write"}
+  v29:u64 = const() {"value":72}
+  v30:u32 = call(header__bank,v29,header__bytes) {"function":"pc_sinc_write"}
+  v31:u64 = const() {"value":80}
+  v32:u32 = call(header__bank,v31,header__total) {"function":"pc_sinc_write"}
+  v33:u64 = const() {"value":88}
+  v34:u32 = call(header__bank,v33,header__mode) {"function":"pc_sinc_write"}
+  v35:u32 = const() {"value":0}
+  ret(v35)
+end
+fn pc_sinc_prepared_bank_init(bank:mutbuf,input:u32,output:u32,channels:u16) -> (u32) effects(read,write,trap) entry(entry)
+block entry(bank:mutbuf,input:u32,output:u32,channels:u16)
+  v1:u32,v2:u64,v3:u64,v4:u64,v5:u64,v6:u64,v7:u64,v8:u64 = call(input,output,channels) {"function":"_sps_plan"}
+  v9:u32 = const() {"value":0}
+  v10:bool = compare.eq(v1,v9)
+  branch v10 capacity(bank,input,output,channels,v2,v3,v4,v5,v6,v7,v8) error(v1)
+block capacity(capacity__bank:mutbuf,capacity__input:u32,capacity__output:u32,capacity__channels:u16,capacity__cutoff:u64,capacity__radius:u64,capacity__divisor:u64,capacity__phases:u64,capacity__bytes:u64,capacity__total:u64,capacity__mode:u64)
+  v11:usize = buffer.len(capacity__bank)
+  v12:u64 = int.cast(v11) {"mode":"wrap"}
+  v13:bool = compare.ge(v12,capacity__total)
+  branch v13 initialize(capacity__bank,capacity__input,capacity__output,capacity__channels,capacity__cutoff,capacity__radius,capacity__divisor,capacity__phases,capacity__bytes,capacity__total,capacity__mode) small()
+block initialize(initialize__bank:mutbuf,initialize__input:u32,initialize__output:u32,initialize__channels:u16,initialize__cutoff:u64,initialize__radius:u64,initialize__divisor:u64,initialize__phases:u64,initialize__bytes:u64,initialize__total:u64,initialize__mode:u64)
+  v14:u32 = call(initialize__bank,initialize__input,initialize__output,initialize__channels,initialize__cutoff,initialize__radius,initialize__divisor,initialize__phases,initialize__bytes,initialize__total,initialize__mode) {"function":"_sps_write_bank"}
+  v15:u32 = const() {"value":0}
+  ret(v15)
+block error(error__status:u32)
+  ret(error__status)
+block small()
+  v16:u32 = const() {"value":2147483650}
+  ret(v16)
+end
+fn pc_sinc_prepared_init(state:mutbuf,bank:mutbuf,input:u32,output:u32,channels:u16) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,bank:mutbuf,input:u32,output:u32,channels:u16)
+  v1:u32,v2:u64,v3:u64,v4:u64,v5:u64,v6:u64,v7:u64,v8:u64 = call(input,output,channels) {"function":"_sps_plan"}
+  v9:u32 = const() {"value":0}
+  v10:bool = compare.eq(v1,v9)
+  branch v10 capacity(state,bank,input,output,channels,v2,v3,v4,v5,v6,v7,v8) error(v1)
+block capacity(capacity__state:mutbuf,capacity__bank:mutbuf,capacity__input:u32,capacity__output:u32,capacity__channels:u16,capacity__cutoff:u64,capacity__radius:u64,capacity__divisor:u64,capacity__phases:u64,capacity__bytes:u64,capacity__total:u64,capacity__mode:u64)
+  v11:usize = buffer.len(capacity__bank)
+  v12:u64 = int.cast(v11) {"mode":"wrap"}
+  v13:bool = compare.ge(v12,capacity__total)
+  v14:u32 = call(capacity__input,capacity__output,capacity__channels) {"function":"pc_sinc_state_bytes"}
+  v15:usize = buffer.len(capacity__state)
+  v16:u64 = int.cast(v15) {"mode":"wrap"}
+  v17:u64 = int.cast(v14) {"mode":"wrap"}
+  v18:bool = compare.ge(v16,v17)
+  v19:bool = bool.and(v13,v18)
+  branch v19 initialize(capacity__state,capacity__bank,capacity__input,capacity__output,capacity__channels,capacity__cutoff,capacity__radius,capacity__divisor,capacity__phases,capacity__bytes,capacity__total,capacity__mode) small()
+block initialize(initialize__state:mutbuf,initialize__bank:mutbuf,initialize__input:u32,initialize__output:u32,initialize__channels:u16,initialize__cutoff:u64,initialize__radius:u64,initialize__divisor:u64,initialize__phases:u64,initialize__bytes:u64,initialize__total:u64,initialize__mode:u64)
+  v20:u32 = call(initialize__bank,initialize__input,initialize__output,initialize__channels,initialize__cutoff,initialize__radius,initialize__divisor,initialize__phases,initialize__bytes,initialize__total,initialize__mode) {"function":"_sps_write_bank"}
+  v21:u32 = call(initialize__state,initialize__input,initialize__output,initialize__channels) {"function":"pc_sinc_init"}
+  ret(v21)
+block error(error__status:u32)
+  ret(error__status)
+block small()
+  v22:u32 = const() {"value":2147483650}
+  ret(v22)
+end
+fn _sps_bind(state:mutbuf,bank:readbuf) -> (u32,u64) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,bank:readbuf)
+  v1:bool = call(state) {"function":"pc_sinc_validate"}
+  branch v1 descriptor(state,bank) state_error()
+block descriptor(descriptor__state:mutbuf,descriptor__bank:readbuf)
+  v2:u32,v3:u32,v4:u32,v5:u16,v6:u64 = call(descriptor__bank) {"function":"_sps_descriptor"}
+  v7:u32 = const() {"value":0}
+  v8:bool = compare.eq(v2,v7)
+  branch v8 match(descriptor__state,v3,v4,v5,v6) error(v2)
+block match(match__state:mutbuf,match__input:u32,match__output:u32,match__channels:u16,match__mode:u64)
+  v9:u64 = call(match__state) {"function":"pc_sinc_get_input_rate"}
+  v10:u64 = int.cast(match__input) {"mode":"wrap"}
+  v11:bool = compare.eq(v9,v10)
+  v12:u64 = call(match__state) {"function":"pc_sinc_get_output_rate"}
+  v13:u64 = int.cast(match__output) {"mode":"wrap"}
+  v14:bool = compare.eq(v12,v13)
+  v15:u64 = call(match__state) {"function":"pc_sinc_get_channels"}
+  v16:u64 = int.cast(match__channels) {"mode":"wrap"}
+  v17:bool = compare.eq(v15,v16)
+  v18:bool = bool.and(v11,v14)
+  v19:bool = bool.and(v18,v17)
+  branch v19 good(match__mode) config_error()
+block good(good__mode:u64)
+  v20:u32 = const() {"value":0}
+  ret(v20,good__mode)
+block error(error__status:u32)
+  v21:u64 = const() {"value":0}
+  ret(error__status,v21)
+block state_error()
+  v22:u32 = const() {"value":2147483655}
+  v23:u64 = const() {"value":0}
+  ret(v22,v23)
+block config_error()
+  v24:u32 = const() {"value":2147483657}
+  v25:u64 = const() {"value":0}
+  ret(v24,v25)
+end
+fn pc_sinc_prepared_check_descriptor(bank:readbuf,input:u32,output:u32,channels:u16) -> (u32) effects(read,write,trap) entry(entry)
+block entry(bank:readbuf,input:u32,output:u32,channels:u16)
+  v1:u32 = call(input,output,channels) {"function":"pc_sinc_configuration"}
+  v2:u32 = const() {"value":0}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 descriptor(bank,input,output,channels) error(v1)
+block descriptor(descriptor__bank:readbuf,descriptor__input:u32,descriptor__output:u32,descriptor__channels:u16)
+  v4:u32,v5:u32,v6:u32,v7:u16,v8:u64 = call(descriptor__bank) {"function":"_sps_descriptor"}
+  v9:bool = compare.eq(v5,descriptor__input)
+  v10:bool = compare.eq(v6,descriptor__output)
+  v11:bool = bool.and(v9,v10)
+  v12:bool = compare.eq(v7,descriptor__channels)
+  v13:bool = bool.and(v11,v12)
+  v14:u32 = const() {"value":0}
+  v15:u32 = const() {"value":2147483657}
+  v16:u32 = select(v13,v14,v15)
+  v17:u32 = const() {"value":0}
+  v18:bool = compare.eq(v4,v17)
+  v19:u32 = select(v18,v16,v4)
+  ret(v19)
+block error(error__status:u32)
+  ret(error__status)
+end
+fn pc_sinc_prepared_attach(state:mutbuf,bank:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,bank:readbuf)
+  v1:u32,v2:u32,v3:u32,v4:u16,v5:u64 = call(bank) {"function":"_sps_descriptor"}
+  v6:u32 = const() {"value":0}
+  v7:bool = compare.eq(v1,v6)
+  branch v7 initialize(state,v2,v3,v4) error(v1)
+block initialize(initialize__state:mutbuf,initialize__input:u32,initialize__output:u32,initialize__channels:u16)
+  v8:u32 = call(initialize__state,initialize__input,initialize__output,initialize__channels) {"function":"pc_sinc_init"}
+  ret(v8)
+block error(error__status:u32)
+  ret(error__status)
+end
+fn pc_sinc_prepared_reset(state:mutbuf,bank:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,bank:readbuf)
+  v1:u32,v2:u64 = call(state,bank) {"function":"_sps_bind"}
+  v3:u32 = const() {"value":0}
+  v4:bool = compare.eq(v1,v3)
+  branch v4 reset(state) error(v1)
+block reset(reset__state:mutbuf)
+  v5:u32 = call(reset__state) {"function":"pc_sinc_reset"}
+  ret(v5)
+block error(error__status:u32)
+  ret(error__status)
+end
+fn pc_sinc_prepared_process(state:mutbuf,input:readbuf,output:mutbuf,work:mutbuf,bank:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,input:readbuf,output:mutbuf,work:mutbuf,bank:readbuf)
+  v1:u32,v2:u64 = call(state,bank) {"function":"_sps_bind"}
+  v3:u32 = const() {"value":0}
+  v4:bool = compare.eq(v1,v3)
+  branch v4 required(state,input,output,work,bank,v2) error(v1)
+block required(required__state:mutbuf,required__input:readbuf,required__output:mutbuf,required__work:mutbuf,required__bank:readbuf,required__mode:u64)
+  v5:usize = buffer.len(required__input)
+  v6:u64 = int.cast(v5) {"mode":"wrap"}
+  v7:u32 = const() {"value":0}
+  v8:u32 = call(required__state,v6,v7) {"function":"pc_sinc_needed"}
+  v9:u32 = const() {"value":2147483648}
+  v10:bool = compare.lt(v8,v9)
+  branch v10 capacity(required__state,required__input,required__output,required__work,required__bank,required__mode,v8) error(v8)
+block capacity(capacity__state:mutbuf,capacity__input:readbuf,capacity__output:mutbuf,capacity__work:mutbuf,capacity__bank:readbuf,capacity__mode:u64,capacity__required:u32)
+  v11:bool = call(capacity__state,capacity__output,capacity__work,capacity__required) {"function":"pc_sinc_buffers_fit"}
+  branch v11 choose(capacity__state,capacity__input,capacity__output,capacity__work,capacity__bank,capacity__mode,capacity__required) small()
+block choose(choose__state:mutbuf,choose__input:readbuf,choose__output:mutbuf,choose__work:mutbuf,choose__bank:readbuf,choose__mode:u64,choose__required:u32)
+  v12:u64 = const() {"value":1}
+  v13:bool = compare.eq(choose__mode,v12)
+  v14:u32 = const() {"value":0}
+  v15:bool = compare.ne(choose__required,v14)
+  v16:bool = bool.and(v13,v15)
+  branch v16 cached(choose__state,choose__input,choose__output,choose__work,choose__bank) direct(choose__state,choose__input,choose__output,choose__work,choose__bank)
+block cached(cached__state:mutbuf,cached__input:readbuf,cached__output:mutbuf,cached__work:mutbuf,cached__bank:readbuf)
+  v17:u32 = call(cached__state,cached__bank,cached__input,cached__output,cached__work) {"function":"_sps_process"}
+  ret(v17)
+block direct(direct__state:mutbuf,direct__input:readbuf,direct__output:mutbuf,direct__work:mutbuf,direct__bank:readbuf)
+  v18:u32 = call(direct__state,direct__input,direct__output,direct__work) {"function":"pc_sinc_process"}
+  ret(v18)
+block error(error__status:u32)
+  ret(error__status)
+block small()
+  v19:u32 = const() {"value":2147483650}
+  ret(v19)
+end
+fn pc_sinc_prepared_flush(state:mutbuf,output:mutbuf,work:mutbuf,bank:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,output:mutbuf,work:mutbuf,bank:readbuf)
+  v1:u32,v2:u64 = call(state,bank) {"function":"_sps_bind"}
+  v3:u32 = const() {"value":0}
+  v4:bool = compare.eq(v1,v3)
+  branch v4 required(state,output,work,bank,v2) error(v1)
+block required(required__state:mutbuf,required__output:mutbuf,required__work:mutbuf,required__bank:readbuf,required__mode:u64)
+  v5:u64 = const() {"value":0}
+  v6:u32 = const() {"value":1}
+  v7:u32 = call(required__state,v5,v6) {"function":"pc_sinc_needed"}
+  v8:u32 = const() {"value":2147483648}
+  v9:bool = compare.lt(v7,v8)
+  branch v9 capacity(required__state,required__output,required__work,required__bank,required__mode,v7) error(v7)
+block capacity(capacity__state:mutbuf,capacity__output:mutbuf,capacity__work:mutbuf,capacity__bank:readbuf,capacity__mode:u64,capacity__required:u32)
+  v10:bool = call(capacity__state,capacity__output,capacity__work,capacity__required) {"function":"pc_sinc_buffers_fit"}
+  branch v10 choose(capacity__state,capacity__output,capacity__work,capacity__bank,capacity__mode,capacity__required) small()
+block choose(choose__state:mutbuf,choose__output:mutbuf,choose__work:mutbuf,choose__bank:readbuf,choose__mode:u64,choose__required:u32)
+  v11:u64 = const() {"value":1}
+  v12:bool = compare.eq(choose__mode,v11)
+  v13:u32 = const() {"value":0}
+  v14:bool = compare.ne(choose__required,v13)
+  v15:bool = bool.and(v12,v14)
+  branch v15 cached(choose__state,choose__output,choose__work,choose__bank) direct(choose__state,choose__output,choose__work,choose__bank)
+block cached(cached__state:mutbuf,cached__output:mutbuf,cached__work:mutbuf,cached__bank:readbuf)
+  v16:u64 = call(cached__state) {"function":"pc_sinc_get_total"}
+  v17:u64 = call(cached__state) {"function":"pc_sinc_get_input_rate"}
+  v18:u64 = call(cached__state) {"function":"pc_sinc_get_output_rate"}
+  v19:u32 = const() {"value":1}
+  v20:u64 = call(v16,v17,v18,v19) {"function":"pc_sinc_target"}
+  v21:u64 = const() {"value":0}
+  v22:u64 = call(cached__state,cached__bank,cached__output,cached__work,v20,v21) {"function":"_sps_emit"}
+  v23:u32 = call(cached__state) {"function":"pc_sinc_clear_runtime"}
+  v24:u32 = int.cast(v22) {"mode":"wrap"}
+  ret(v24)
+block direct(direct__state:mutbuf,direct__output:mutbuf,direct__work:mutbuf,direct__bank:readbuf)
+  v25:u32 = call(direct__state,direct__output,direct__work) {"function":"pc_sinc_flush"}
+  ret(v25)
+block error(error__status:u32)
+  ret(error__status)
+block small()
+  v26:u32 = const() {"value":2147483650}
+  ret(v26)
+end
