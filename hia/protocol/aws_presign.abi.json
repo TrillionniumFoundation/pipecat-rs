@@ -1,0 +1,31 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/aws_sigv4"
+  ],
+  "expected_exports": [
+    "_auth_alnum",
+    "_auth_graphic",
+    "_auth_hex",
+    "_auth_region_byte",
+    "_auth_unreserved",
+    "pc_sha256_scratch_bytes",
+    "pc_hmac_sha256_scratch_bytes",
+    "pc_aws_sigv4_scratch_bytes",
+    "pc_aws_sigv4_report_bytes",
+    "pc_aws_presign_scratch_bytes",
+    "pc_aws_presign_report_bytes",
+    "pc_aws_presign_size",
+    "pc_aws_presign"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_aws_presign_size",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_aws_presign",
+      "max_extent": 1048576
+    }
+  ]
+}

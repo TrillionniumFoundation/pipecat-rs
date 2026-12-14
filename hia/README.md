@@ -58,6 +58,8 @@ Tests compile sources and execute the emitted libraries.
   component encoding and bounded sorted query formatting; native
   [POST SigV4 construction](docs/aws_sigv4.md) produces canonical requests,
   derived signatures and sorted header values from explicit borrowed fields.
+  Native [WebSocket presign construction](docs/aws_presign.md) handles sorted
+  query merging, original overwrite behavior, signing and final URL construction.
 - [`core/`](core/README.md): all 179 frame classifications, synchronous queue,
   interruption epochs, health state and ordered turn-stop policy components,
   plus [composition membership](docs/pipeline_lifecycle.md) and the
