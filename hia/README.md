@@ -29,8 +29,9 @@ Tests compile sources and execute the emitted libraries.
   [default-serde numeric admission](docs/json_value.md), plus all five borrowed
   Frame [encoders](docs/frame_encode.md) and [decoders](docs/frame_decode.md),
   [JSON strings](docs/json_string.md), [JSON field/integer access](docs/json_access.md),
-  [RTVI audio encoding](docs/rtvi_audio.md)
-  and single/batched [RTVI audio decoding](docs/rtvi_receive.md).
+  [RTVI audio encoding](docs/rtvi_audio.md),
+  single/batched [RTVI audio decoding](docs/rtvi_receive.md), and
+  [RTVI version negotiation](docs/rtvi_version.md).
 - [`core/`](core/README.md): all 179 frame classifications, synchronous queue,
   interruption epochs, health state and ordered turn-stop policy components.
 - [`turns/`](turns/README.md): default turn-controller deadlines and lifecycle,

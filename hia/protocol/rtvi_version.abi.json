@@ -1,0 +1,16 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/utf8"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_rtvi_version_measure",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_rtvi_version_negotiate",
+      "max_extent": 1048576
+    }
+  ]
+}
