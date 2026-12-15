@@ -185,6 +185,11 @@ Tests compile sources and execute the emitted libraries.
   complete original grouping, Rust trimming and raw timestamp bits, with
   4,625 exact native comparisons and three explicit profile exclusions from
   independently built original Rust observations. It performs no allocation.
+  [TTS frame conversion and shared identities](docs/tts_alignment_frames.md)
+  preserve complete original mapper behavior, including discarded-frame ID/name
+  consumption, anchor retirement and wrapping counters. Nine tests match 764
+  direct original traces and the separate aggregate event corpus. Runtime callers
+  serialize one shared identity owner; independent owners are not globally unique.
   Actual audio playout remains a separate observation.
 
 These native boundaries do not yet establish HTTP/WebSocket sessions or an

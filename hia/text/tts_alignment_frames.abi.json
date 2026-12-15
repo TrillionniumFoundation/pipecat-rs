@@ -1,0 +1,30 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/utf8",
+    "numeric/float64_ops",
+    "text/tts_frame_identity"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_tts_alignment_frames_new",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_tts_alignment_frames_validate",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_tts_alignment_frames_convert",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_tts_alignment_frames_retire",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_tts_alignment_frames_clear",
+      "max_extent": 1048576
+    }
+  ]
+}

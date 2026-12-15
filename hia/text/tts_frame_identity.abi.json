@@ -1,0 +1,18 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [],
+  "borrowed_exports": [
+    {
+      "name": "pc_tts_frame_identity_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_tts_frame_identity_validate",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_tts_frame_identity_issue_context",
+      "max_extent": 1048576
+    }
+  ]
+}

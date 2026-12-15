@@ -1,0 +1,246 @@
+hia-asm.v1 hepta.hia.program.v8 pipecat_tts_frame_identity
+fn _pc_tfi_getr(v0:readbuf,v1:u64) -> (u64) effects(read,write,trap) entry(b0)
+block b0(v0:readbuf,v1:u64)
+  v2:u64 = const() {"value":0}
+  jump b1(v0,v1,v2,v2)
+block b1(v3:readbuf,v4:u64,v5:u64,v6:u64)
+  v7:u64 = const() {"value":8}
+  v8:bool = compare.lt(v6,v7)
+  branch v8 b2(v3,v4,v5,v6) b3(v3,v5)
+block b2(v9:readbuf,v10:u64,v11:u64,v12:u64)
+  v17:u64 = int.add.wrap(v10,v12)
+  v18:usize = int.cast(v17) {"mode":"wrap"}
+  v19:u8 = buffer.load(v9,v18)
+  v20:u64 = int.cast(v19) {"mode":"wrap"}
+  v21:u64 = const() {"value":8}
+  v22:u64 = int.mul.wrap(v12,v21)
+  v23:u64 = int.shl.checked(v20,v22)
+  v24:u64 = bit.or(v11,v23)
+  v25:u64 = const() {"value":1}
+  v26:u64 = int.add.wrap(v12,v25)
+  jump b1(v9,v10,v24,v26)
+block b3(v13:readbuf,v15:u64)
+  ret(v15)
+end
+fn _pc_tfi_getm(v0:mutbuf,v1:u64) -> (u64) effects(read,write,trap) entry(b0)
+block b0(v0:mutbuf,v1:u64)
+  v2:u64 = const() {"value":0}
+  jump b1(v0,v1,v2,v2)
+block b1(v3:mutbuf,v4:u64,v5:u64,v6:u64)
+  v7:u64 = const() {"value":8}
+  v8:bool = compare.lt(v6,v7)
+  branch v8 b2(v3,v4,v5,v6) b3(v3,v5)
+block b2(v9:mutbuf,v10:u64,v11:u64,v12:u64)
+  v17:u64 = int.add.wrap(v10,v12)
+  v18:usize = int.cast(v17) {"mode":"wrap"}
+  v19:u8 = buffer.load(v9,v18)
+  v20:u64 = int.cast(v19) {"mode":"wrap"}
+  v21:u64 = const() {"value":8}
+  v22:u64 = int.mul.wrap(v12,v21)
+  v23:u64 = int.shl.checked(v20,v22)
+  v24:u64 = bit.or(v11,v23)
+  v25:u64 = const() {"value":1}
+  v26:u64 = int.add.wrap(v12,v25)
+  jump b1(v9,v10,v24,v26)
+block b3(v13:mutbuf,v15:u64)
+  ret(v15)
+end
+fn _pc_tfi_put(v0:mutbuf,v1:u64,v2:u64) -> (u64) effects(read,write,trap) entry(b0)
+block b0(v0:mutbuf,v1:u64,v2:u64)
+  v3:u64 = const() {"value":0}
+  jump b1(v0,v1,v2,v3)
+block b1(v4:mutbuf,v5:u64,v6:u64,v7:u64)
+  v8:u64 = const() {"value":8}
+  v9:bool = compare.lt(v7,v8)
+  branch v9 b2(v4,v5,v6,v7) b3(v4)
+block b2(v10:mutbuf,v11:u64,v12:u64,v13:u64)
+  v18:u64 = int.add.wrap(v11,v13)
+  v19:u64 = const() {"value":8}
+  v20:u64 = int.mul.wrap(v13,v19)
+  v21:u64 = int.shr.checked(v12,v20)
+  v22:u64 = const() {"value":255}
+  v23:u64 = bit.and(v21,v22)
+  v24:usize = int.cast(v18) {"mode":"wrap"}
+  v25:u8 = int.cast(v23) {"mode":"wrap"}
+  _ = buffer.store(v10,v24,v25)
+  v26:u64 = const() {"value":1}
+  v27:u64 = int.add.wrap(v13,v26)
+  jump b1(v10,v11,v12,v27)
+block b3(v14:mutbuf)
+  v28:u64 = const() {"value":0}
+  ret(v28)
+end
+fn _pc_tfi_valid(v0:readbuf) -> (u64) effects(read,write,trap) entry(b0)
+block b0(v0:readbuf)
+  v1:usize = buffer.len(v0)
+  v2:u64 = int.cast(v1) {"mode":"wrap"}
+  v3:u64 = const() {"value":80}
+  v4:bool = compare.lt(v2,v3)
+  branch v4 b1(v0) b2(v0)
+block b1(v5:readbuf)
+  v7:u64 = const() {"value":2147490050}
+  ret(v7)
+block b2(v6:readbuf)
+  v8:u64 = const() {"value":0}
+  v9:u64 = call(v6,v8) {"function":"_pc_tfi_getr"}
+  v10:u64 = const() {"value":827278409}
+  v11:bool = compare.ne(v9,v10)
+  branch v11 b4(v6,v11) b3(v6)
+block b3(v12:readbuf)
+  v16:u64 = const() {"value":8}
+  v17:u64 = call(v12,v16) {"function":"_pc_tfi_getr"}
+  v18:u64 = const() {"value":1}
+  v19:bool = compare.ne(v17,v18)
+  jump b4(v12,v19)
+block b4(v14:readbuf,v15:bool)
+  branch v15 b6(v14,v15) b5(v14)
+block b5(v20:readbuf)
+  v24:u64 = const() {"value":16}
+  v25:u64 = call(v20,v24) {"function":"_pc_tfi_getr"}
+  v26:u64 = const() {"value":80}
+  v27:bool = compare.ne(v25,v26)
+  jump b6(v20,v27)
+block b6(v22:readbuf,v23:bool)
+  branch v23 b8(v22,v23) b7(v22)
+block b7(v28:readbuf)
+  v32:u64 = const() {"value":72}
+  v33:u64 = call(v28,v32) {"function":"_pc_tfi_getr"}
+  v34:u64 = const() {"value":0}
+  v35:bool = compare.ne(v33,v34)
+  jump b8(v28,v35)
+block b8(v30:readbuf,v31:bool)
+  v36:u64 = const() {"value":2147490050}
+  v37:u64 = const() {"value":0}
+  v38:u64 = select(v31,v36,v37)
+  ret(v38)
+end
+fn _pc_tfi_initialize(v0:mutbuf) -> (u64) effects(read,write,trap) entry(b0)
+block b0(v0:mutbuf)
+  v1:usize = buffer.len(v0)
+  v2:u64 = int.cast(v1) {"mode":"wrap"}
+  v3:u64 = const() {"value":80}
+  v4:bool = compare.lt(v2,v3)
+  branch v4 b1(v0) b2(v0)
+block b1(v5:mutbuf)
+  v7:u64 = const() {"value":2147490051}
+  ret(v7)
+block b2(v6:mutbuf)
+  v8:u64 = const() {"value":0}
+  v9:u64 = call(v6,v8) {"function":"_pc_tfi_getm"}
+  v10:u64 = const() {"value":827278409}
+  v11:bool = compare.eq(v9,v10)
+  branch v11 b3(v6) b4(v6,v11)
+block b3(v12:mutbuf)
+  v16:u64 = const() {"value":8}
+  v17:u64 = call(v12,v16) {"function":"_pc_tfi_getm"}
+  v18:u64 = const() {"value":1}
+  v19:bool = compare.eq(v17,v18)
+  jump b4(v12,v19)
+block b4(v14:mutbuf,v15:bool)
+  branch v15 b5(v14) b6(v14,v15)
+block b5(v20:mutbuf)
+  v24:u64 = const() {"value":16}
+  v25:u64 = call(v20,v24) {"function":"_pc_tfi_getm"}
+  v26:u64 = const() {"value":80}
+  v27:bool = compare.eq(v25,v26)
+  jump b6(v20,v27)
+block b6(v22:mutbuf,v23:bool)
+  branch v23 b7(v22) b8(v22)
+block b7(v28:mutbuf)
+  v30:u64 = const() {"value":2147490050}
+  ret(v30)
+block b8(v29:mutbuf)
+  v31:u64 = const() {"value":0}
+  v32:u64 = const() {"value":80}
+  v33:usize = int.cast(v31) {"mode":"wrap"}
+  v34:usize = int.cast(v32) {"mode":"wrap"}
+  v35:u8 = int.cast(v31) {"mode":"wrap"}
+  _ = buffer.fill_range(v29,v33,v34,v35)
+  v36:u64 = const() {"value":827278409}
+  v37:u64 = call(v29,v31,v36) {"function":"_pc_tfi_put"}
+  v38:u64 = const() {"value":8}
+  v39:u64 = const() {"value":1}
+  v40:u64 = call(v29,v38,v39) {"function":"_pc_tfi_put"}
+  v41:u64 = const() {"value":16}
+  v42:u64 = call(v29,v41,v32) {"function":"_pc_tfi_put"}
+  v43:u64 = const() {"value":32}
+  v44:u64 = call(v29,v43,v39) {"function":"_pc_tfi_put"}
+  ret(v31)
+end
+fn _pc_tfi_issue_context(v0:mutbuf,v1:mutbuf) -> (u64) effects(read,write,trap) entry(b0)
+block b0(v0:mutbuf,v1:mutbuf)
+  v2:u64 = const() {"value":24}
+  v3:u64 = call(v0,v2) {"function":"_pc_tfi_getm"}
+  v4:u64 = const() {"value":18446744073709551615}
+  v5:bool = compare.eq(v3,v4)
+  branch v5 b1(v0,v1) b2(v0,v1,v3)
+block b1(v6:mutbuf,v7:mutbuf)
+  v12:u64 = const() {"value":2147490069}
+  ret(v12)
+block b2(v9:mutbuf,v10:mutbuf,v11:u64)
+  v13:usize = buffer.len(v10)
+  v14:u64 = int.cast(v13) {"mode":"wrap"}
+  v15:u64 = const() {"value":8}
+  v16:bool = compare.lt(v14,v15)
+  branch v16 b3(v9,v10) b4(v9,v10,v11)
+block b3(v17:mutbuf,v18:mutbuf)
+  v23:u64 = const() {"value":2147490051}
+  ret(v23)
+block b4(v20:mutbuf,v21:mutbuf,v22:u64)
+  v24:u64 = const() {"value":0}
+  v25:u64 = call(v21,v24,v22) {"function":"_pc_tfi_put"}
+  v26:u64 = const() {"value":24}
+  v27:u64 = const() {"value":1}
+  v28:u64 = int.add.wrap(v22,v27)
+  v29:u64 = call(v20,v26,v28) {"function":"_pc_tfi_put"}
+  ret(v24)
+end
+fn _pc_tfi_next_name(v0:mutbuf,v1:u64) -> (u64) effects(read,write,trap) entry(b0)
+block b0(v0:mutbuf,v1:u64)
+  v2:u64 = const() {"value":40}
+  v3:u64 = const() {"value":8}
+  v4:u64 = int.mul.wrap(v1,v3)
+  v5:u64 = int.add.wrap(v2,v4)
+  v6:u64 = call(v0,v5) {"function":"_pc_tfi_getm"}
+  v7:u64 = const() {"value":1}
+  v8:u64 = int.add.wrap(v6,v7)
+  v9:u64 = call(v0,v5,v8) {"function":"_pc_tfi_put"}
+  ret(v6)
+end
+fn _pc_tfi_next_frame(v0:mutbuf) -> (u64) effects(read,write,trap) entry(b0)
+block b0(v0:mutbuf)
+  v1:u64 = const() {"value":32}
+  v2:u64 = call(v0,v1) {"function":"_pc_tfi_getm"}
+  v3:u64 = const() {"value":1}
+  v4:u64 = int.add.wrap(v2,v3)
+  v5:u64 = call(v0,v1,v4) {"function":"_pc_tfi_put"}
+  ret(v2)
+end
+fn pc_tts_frame_identity_init(v0:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(v0:mutbuf)
+  v1:u64 = call(v0) {"function":"_pc_tfi_initialize"}
+  v2:u32 = int.cast(v1) {"mode":"wrap"}
+  ret(v2)
+end
+fn pc_tts_frame_identity_validate(v0:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(v0:readbuf)
+  v1:u64 = call(v0) {"function":"_pc_tfi_valid"}
+  v2:u32 = int.cast(v1) {"mode":"wrap"}
+  ret(v2)
+end
+fn pc_tts_frame_identity_issue_context(v0:mutbuf,v1:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(v0:mutbuf,v1:mutbuf)
+  v2:readbuf = borrow.read(v0)
+  v3:u64 = call(v2) {"function":"_pc_tfi_valid"}
+  _ = loan.end(v2)
+  v4:u64 = const() {"value":0}
+  v5:bool = compare.eq(v3,v4)
+  branch v5 issue(v0,v1) return(v3)
+block issue(v6:mutbuf,v7:mutbuf)
+  v8:u64 = call(v6,v7) {"function":"_pc_tfi_issue_context"}
+  v9:u32 = int.cast(v8) {"mode":"wrap"}
+  ret(v9)
+block return(v10:u64)
+  v11:u32 = int.cast(v10) {"mode":"wrap"}
+  ret(v11)
+end
