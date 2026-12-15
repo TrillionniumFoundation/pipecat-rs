@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -22,6 +23,21 @@ HERE = Path(__file__).resolve().parent
 HIA_ROOT = HERE.parent
 LOCK_PATH = HIA_ROOT / "toolchain.lock.json"
 NAME = re.compile(r"[A-Za-z_][A-Za-z_0-9]{0,127}\Z")
+CLOSED_CORE_PROFILE = "bedrock_prepare_v1"
+CLOSED_CORE_ENTRY = "services/bedrock_prepare"
+CLOSED_CORE_PLAN = CLOSED_CORE_ENTRY + ".inputs.json"
+CLOSED_CORE_UNITS = ("services/bedrock_admission", "services/bedrock_body", "protocol/value_json")
+CLOSED_CORE_AUTHORS = (
+    "services/generate_bedrock_prepare.py", "services/bedrock_prepare_constants.py",
+    "services/generate_bedrock_admission.py", "services/generate_completion_request_json.py",
+    "services/generate_context_value.py", "services/generate_completion_request_value.py",
+    "protocol/generate_json_normalize.py", "protocol/generate_json_number_format.py",
+)
+CLOSED_CORE_IMPORT_ORDER = (
+    "generate_json_number_format", "generate_json_normalize", "generate_completion_request_json",
+    "generate_bedrock_admission", "generate_context_value", "generate_completion_request_value",
+    "bedrock_prepare_constants", "generate_bedrock_prepare",
+)
 
 
 def sha256(raw):
@@ -152,7 +168,7 @@ def source_modules(source_root, selected):
     return result
 
 
-def module_inputs(source, source_root):
+def _assembly_inputs(source, source_root):
     """Compose explicit HIA dependencies and bind every source/ABI byte.
 
     Dependencies contribute HIA function bodies, never host calls. The entry
@@ -177,6 +193,8 @@ def module_inputs(source, source_root):
         visiting.add(name)
         raw = path.read_bytes()
         contract, abi_raw = abi_contract(path)
+        if "core_composition" in contract:
+            raise ValueError("checked Core composition cannot be an assembly dependency: " + name)
         deps = contract.get("dependencies", [])
         if (not isinstance(deps, list) or len(deps) > 32
                 or any(not isinstance(dep, str) for dep in deps)
@@ -214,6 +232,126 @@ def module_inputs(source, source_root):
     return combined, records
 
 
+def _composition_file(root, relative):
+    path = root / relative
+    if (path.is_symlink() or path.resolve() != path or not path.is_relative_to(root)
+            or not stat.S_ISREG(path.lstat().st_mode)):
+        raise ValueError("composition input must be an ordinary local file: " + relative)
+    return path.read_bytes()
+
+
+def _composition_inputs(source, root, contract):
+    """Bind one explicit recipe without importing a compiler or running authors.
+
+    The returned bytes are canonical composition material, not assembly text.
+    Every actual source/ABI/author byte and the complete plan are bound. The
+    worker separately regenerates and checks the recipe through the pinned
+    parser, whole-Core verifier, and public checked-patch API.
+    """
+    if (contract.get("core_composition") != CLOSED_CORE_PROFILE
+            or source != root / (CLOSED_CORE_ENTRY + ".hia")
+            or contract.get("dependencies", []) != []):
+        raise ValueError("unknown or misplaced checked Core composition profile")
+    raw = _composition_file(root, CLOSED_CORE_PLAN)
+    if len(raw) > 1048576:
+        raise ValueError("composition plan exceeds 1 MiB")
+    plan = load_json(raw)
+    if (not isinstance(plan, dict) or json_bytes(plan) != raw
+            or plan.get("schema") != "pipecat.hia.checked-core-composition.v1"
+            or plan.get("profile") != CLOSED_CORE_PROFILE
+            or plan.get("base_unit") != CLOSED_CORE_UNITS[0]
+            or plan.get("exports") != ["pc_bedrock_prepare_size", "pc_bedrock_prepare_write"]):
+        raise ValueError("invalid canonical checked Core composition plan")
+    units = plan.get("source_units")
+    if (not isinstance(units, list) or len(units) != len(CLOSED_CORE_UNITS)
+            or any(not isinstance(unit, dict) for unit in units)
+            or [unit.get("module") for unit in units] != list(CLOSED_CORE_UNITS)):
+        raise ValueError("composition requires its three original closed units")
+    expected = {}
+    for name, unit in zip(CLOSED_CORE_UNITS, units, strict=True):
+        _, records = _assembly_inputs(root / (name + ".hia"), root)
+        if unit.get("inputs") != records:
+            raise ValueError("composition source unit identity changed: " + name)
+        for record in records:
+            previous = expected.setdefault(record["module"], record)
+            if previous != record:
+                raise ValueError("composition source changed between units")
+    entry_raw = _composition_file(root, CLOSED_CORE_ENTRY + ".hia")
+    entry_abi = _composition_file(root, CLOSED_CORE_ENTRY + ".abi.json")
+    expected[CLOSED_CORE_ENTRY] = dict(module=CLOSED_CORE_ENTRY,
+                                       source_sha256=sha256(entry_raw), abi_sha256=sha256(entry_abi))
+    for name in expected:
+        alternative = root / (name + ".hepta")
+        if alternative.exists() or alternative.is_symlink():
+            raise ValueError("composition module has an ambiguous source suffix: " + name)
+    source_inputs = list(expected.values())
+    for name in CLOSED_CORE_AUTHORS:
+        for directory in ("services", "protocol"):
+            other = root / directory / Path(name).name
+            if other != root / name and (other.exists() or other.is_symlink()):
+                raise ValueError("ambiguous composition author module: " + name)
+    authors = [dict(path=name, sha256=sha256(_composition_file(root, name)))
+               for name in CLOSED_CORE_AUTHORS]
+    if (plan.get("source_inputs") != source_inputs or plan.get("generator_inputs") != authors
+            or plan.get("source_sha256") != sha256(entry_raw)):
+        raise ValueError("composition manifest does not match all current source and author bytes")
+    records = source_inputs + [dict(path=item["path"], sha256=item["sha256"], kind="composition-author")
+                               for item in authors]
+    records.append(dict(path=CLOSED_CORE_PLAN, sha256=sha256(raw), kind="composition-plan"))
+    return raw, records
+
+
+def module_inputs(source, source_root):
+    """Return exact assembly or explicitly identified checked-composition input.
+
+    This path is filesystem-only, including when used by the prebuilt loader
+    without a compiler checkout. Ordinary modules retain their assembly limits.
+    A failed ordinary build never opts into checked Core composition implicitly.
+    """
+    root = Path(source_root).resolve(strict=True)
+    source = Path(source).absolute()
+    contract, _ = abi_contract(source)
+    if "core_composition" in contract:
+        return _composition_inputs(source, root, contract)
+    if source.with_suffix("") == root / CLOSED_CORE_ENTRY:
+        raise ValueError("the checked Core entry requires its explicit composition profile")
+    return _assembly_inputs(source, root)
+
+
+def _load_composition_author(source_root, inputs):
+    """Execute only the eight bound author files, in their dependency order.
+
+    Ordinary import search cannot select another helper with the same name.
+    Compiling the verified bytes also avoids trusting unrelated cached bytecode.
+    This function is used by the isolated build worker, never the native loader.
+    """
+    paths = {Path(relative).stem: relative for relative in CLOSED_CORE_AUTHORS}
+    expected = {row["path"]: row["sha256"] for row in inputs
+                if row.get("kind") == "composition-author"}
+    if set(paths) != set(CLOSED_CORE_IMPORT_ORDER) or set(expected) != set(CLOSED_CORE_AUTHORS):
+        raise ValueError("incomplete fixed composition author inventory")
+    loaded = {}
+    for name in CLOSED_CORE_IMPORT_ORDER:
+        if name in sys.modules:
+            raise ValueError("composition author was imported before its source binding: " + name)
+        relative = paths[name]
+        path = source_root / relative
+        raw = _composition_file(source_root, relative)
+        if sha256(raw) != expected[relative]:
+            raise ValueError("composition author changed before execution: " + relative)
+        spec = importlib.util.spec_from_file_location(name, path)
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        exec(compile(raw, str(path), "exec"), module.__dict__)
+        loaded[name] = module
+        for previous, owner in loaded.items():
+            if (sys.modules.get(previous) is not owner
+                    or owner.__spec__.origin != str(source_root / paths[previous])
+                    or owner.__file__ != str(source_root / paths[previous])):
+                raise ValueError("composition author module identity changed: " + previous)
+    return loaded["generate_bedrock_prepare"]
+
+
 def build_one(request):
     root, lock = Path(request["hepta"]), Path(request["lock"])
     identity = check_toolchain(root, lock)
@@ -233,7 +371,20 @@ def build_one(request):
     sys.path.insert(0, str(root))
     from hepta.hia_agent_assembly import assemble_program
     from hepta.hia_program_native import emit_program_machine, compile_program_machine
-    program = assemble_program(assembled)
+    composition = None
+    if "core_composition" in contract:
+        source_root = Path(request["source_root"])
+        composer = _load_composition_author(source_root, inputs)
+        program, composition = composer.compose_core(source_root=source_root)
+        if (composition.get("material_sha256") != sha256(assembled)
+                or composition.get("source_inputs") != inputs
+                or composition.get("final_core_sha256") != program.sha256
+                or composition.get("every_patch_whole_core_verified") is not True
+                or composition.get("final_whole_core_verified") is not True
+                or composition.get("compiler_limits_unchanged") is not True):
+            raise ValueError("checked Core composition receipt does not match the verified program")
+    else:
+        program = assemble_program(assembled)
     document = program.as_dict()
     if document["schema"] != "hepta.hia.program.v8":
         raise ValueError("project modules must use primitive HIA Core v8")
@@ -261,7 +412,11 @@ def build_one(request):
             or abi_contract(source)[1] != abi_raw
             or module_inputs(source, request["source_root"]) != (assembled, inputs)):
         raise ValueError("compiler or module input changed during build")
-    write_new(stem.with_suffix(".source.hia"), assembled)
+    if composition is None:
+        write_new(stem.with_suffix(".source.hia"), assembled)
+    else:
+        write_new(stem.with_suffix(".composition.inputs.json"), assembled)
+        write_new(stem.with_suffix(".entry.hia"), raw)
     write_new(stem.with_suffix(".core.json"), program.canonical_bytes + b"\n")
     if abi_raw is not None:
         write_new(stem.with_suffix(".abi.json"), abi_raw)
@@ -277,6 +432,11 @@ def build_one(request):
                   operations=sum(len(b["ops"]) for fn in document["functions"] for b in fn["blocks"]),
                   artifacts=artifacts, commands=commands, hosted_build_driver=True,
                   self_hosted=False, module_executed=False, production_routes_replaced=False)
+    if composition is not None:
+        report.update(build_profile=CLOSED_CORE_PROFILE,
+                      input_encoding="pipecat.hia.checked-core-composition.v1",
+                      input_artifact=stem.with_suffix(".composition.inputs.json").name,
+                      composition=composition)
     write_new(stem.with_suffix(".build.json"), json_bytes(report))
     return report
 

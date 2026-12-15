@@ -1,0 +1,4194 @@
+{
+  "base_unit": "services/bedrock_admission",
+  "classifier_tables": {
+    "_cval_name": [
+      "arguments",
+      "assistant",
+      "auto",
+      "bedrock_reasoning",
+      "bedrock_redacted",
+      "content",
+      "data",
+      "description",
+      "detail",
+      "developer",
+      "file",
+      "filename",
+      "format",
+      "function",
+      "gemini_text",
+      "gemini_tool_metadata",
+      "id",
+      "image_url",
+      "image_url_detailed",
+      "incomplete",
+      "inline_data",
+      "input_audio",
+      "messages",
+      "mime_type",
+      "name",
+      "none",
+      "parameters",
+      "refusal",
+      "required",
+      "role",
+      "signature",
+      "system",
+      "text",
+      "thinking",
+      "thought",
+      "tool",
+      "tool_call_id",
+      "tool_calls",
+      "tool_choice",
+      "tools",
+      "type",
+      "url",
+      "user"
+    ],
+    "_rq_name": [
+      "base",
+      "complete_marker",
+      "context",
+      "extra",
+      "filter_incomplete_user_turns",
+      "frequency_penalty",
+      "incomplete_long_marker",
+      "incomplete_long_prompt",
+      "incomplete_long_timeout",
+      "incomplete_short_marker",
+      "incomplete_short_prompt",
+      "incomplete_short_timeout",
+      "instructions",
+      "max_tokens",
+      "model",
+      "not_given",
+      "null",
+      "presence_penalty",
+      "seed",
+      "settings",
+      "state",
+      "system_instruction",
+      "temperature",
+      "top_k",
+      "top_p",
+      "user_turn_completion_config",
+      "value"
+    ]
+  },
+  "complete_unique_function_count": 244,
+  "exports": [
+    "pc_bedrock_prepare_size",
+    "pc_bedrock_prepare_write"
+  ],
+  "function_inventory": [
+    {
+      "calls": [],
+      "effective_sha256": "087452e7a6a54da500a6fccd298e88a8723593544722918bbfb20d033a105b24",
+      "name": "pc_utf8_validate_range",
+      "original_sha256": "16914e2b78201d06f37daa21a932453a7a86d3ab2c2d379c1d8f4d99df5d8489",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body",
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "a3299410ff23a2148489f9f4dcf854a300f6614c1b5368adaf7fc9813f619147",
+      "name": "_vf_load",
+      "original_sha256": "a3299410ff23a2148489f9f4dcf854a300f6614c1b5368adaf7fc9813f619147",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body",
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "pc_utf8_validate_range"
+      ],
+      "effective_sha256": "3a88a667e03f7dc1786bd9e826b4e379138168469f8b79264e6f516e24c2123e",
+      "name": "_vf_span",
+      "original_sha256": "6a72f83212bbef3400d219e3565a94bb2a4681ec8cc936cc088a580a1d08841d",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body",
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "2b140c22b933444c45c970ae8bb8e16a774cc87cb80ec0dc4832855edeecdc78",
+      "name": "_vf_compare",
+      "original_sha256": "2b140c22b933444c45c970ae8bb8e16a774cc87cb80ec0dc4832855edeecdc78",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body",
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "_vf_load",
+        "_vf_span"
+      ],
+      "effective_sha256": "207528997cbc921f7a8d75d69eb90e79878825556c3914e33e5273740a4402ea",
+      "name": "_vf_payload",
+      "original_sha256": "f7cf5775b0643800675e0ee0b1254b0dc8d33b73163f71945b39e736c8d16f3e",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body",
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "_vf_load",
+        "_vf_payload",
+        "_vf_span"
+      ],
+      "effective_sha256": "e0eba2b21a2b01de94f963dc10f7c4884aedb664567373fa133b4f2bf661f3c2",
+      "name": "_vf_rows",
+      "original_sha256": "2aee13f4ababa721d89d68147f3a70b662ec7587ac1b97ff1745e4a49fbf625c",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body",
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "_vf_compare",
+        "_vf_load"
+      ],
+      "effective_sha256": "6758d89da1ef63bc92ee0c57fd7ea71de353cd0c0848e86b7d785961f9b4cc7b",
+      "name": "_vf_container",
+      "original_sha256": "e05593dc65ecd21729f7b44529347c8f68e2954c01502db83d1bbfa05fda18b8",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body",
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "_vf_container",
+        "_vf_load",
+        "_vf_rows"
+      ],
+      "effective_sha256": "da7648d798c9c563102b0d701b899f0b11710c87586ed9b301fd21011354a805",
+      "name": "pc_value_forest_validate",
+      "original_sha256": "8bcb7bf4c98263354bb28386d29cab970b256dd79fba53278edda9393528372f",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body",
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "pc_utf8_validate_range"
+      ],
+      "effective_sha256": "04fb7a5bb79450dd178f069d09f652f4c2841d3f352a40dc33a2a643c9e69211",
+      "name": "_ctx_string",
+      "original_sha256": "04fb7a5bb79450dd178f069d09f652f4c2841d3f352a40dc33a2a643c9e69211",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_ctx_string"
+      ],
+      "effective_sha256": "d5722bebe9d56de4129eb5ba230856d2e29f1f42fda884aa4036adf886ad2bed",
+      "name": "_ctx_optional",
+      "original_sha256": "044eea179edb1ffd6a3b4808d930c2da6fe36818bb96d4222045c48e5c506c2c",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_ctx_optional",
+        "_vf_load"
+      ],
+      "effective_sha256": "89d00dac542ab4f027e04db01eefa8c16243036b12fb0d5b3f0f46ee92c1ea8e",
+      "name": "_ctx_header",
+      "original_sha256": "f0270b870b44f8737bedb90ce1e671497e188a9613964cb16019931abf3569ee",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_ctx_optional",
+        "_vf_load"
+      ],
+      "effective_sha256": "026df2d0fcd0434a511d5c5f3b7c0540f53ed4261d3a03e80aef835d00daf1c5",
+      "name": "_ctx_messages_admit",
+      "original_sha256": "6c26d7be155d25379219e5a9a6eb57623977f526264d450fc15f7470d6ea09bb",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_ctx_optional",
+        "_ctx_string",
+        "_vf_load"
+      ],
+      "effective_sha256": "472ab3269c2370425b1b791fa38bb1e8f6095a65050fba4f3fd6724f183ef463",
+      "name": "_ctx_parts_admit",
+      "original_sha256": "ec5706dda4f525a3851d51dc3a8b0731706cbc820a5a0ef018d74d6b97ee7f62",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_ctx_string",
+        "_vf_load"
+      ],
+      "effective_sha256": "10a65b58d6fa193d57d93d33211d02af4a5bf90c304314f49dc733c7e7a113c9",
+      "name": "_ctx_calls_admit",
+      "original_sha256": "cd2a64b40ecbd224cd2dfc6815a852a91e8d7a68ffed9e523e7adde8e67ee227",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_ctx_string",
+        "_vf_load"
+      ],
+      "effective_sha256": "88b89fcf49d860eb67bacf78ca31c7ab8e03586b3e4fa301d1cab95111a12474",
+      "name": "_ctx_tools_admit",
+      "original_sha256": "005f5331f3d8eb74a2936f521434904037d09f4bd3d4b842be66724469732598",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_vf_load"
+      ],
+      "effective_sha256": "33fdc8ef83ee3e590fbbd6d5cf1b7087b8ed9a834de80dcc383341a8dfe227c8",
+      "name": "_ctx_arguments",
+      "original_sha256": "37439d72812c66279d764741a1794b55e7fcc3eac7104e07a4b1f1f10c420ea1",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_ctx_arguments",
+        "_vf_compare",
+        "_vf_load"
+      ],
+      "effective_sha256": "8a5dc72f99e3f22830746894abc71239d08cfe300f9e3d5b4b03b7566835cd1f",
+      "name": "_ctx_part",
+      "original_sha256": "1a0fea0c1323bdb237182c93f6dee0f4b6710eb027b42c1abf201e74dde5ec9c",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_vf_compare",
+        "_vf_load"
+      ],
+      "effective_sha256": "3aa95328145f90c0996ec79b091bfa7af107645be4b4491eb99aaa7895f164ff",
+      "name": "_ctx_call_unique",
+      "original_sha256": "8752ae3627e4f70ecd5cdd0ac4109c33678c0e855efce3df85cbf8668d9d9fbf",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_vf_compare",
+        "_vf_load"
+      ],
+      "effective_sha256": "b2799ce84b74ec98c4f2bdc921d387547e4ad3016e67045ac504d85bd055a9e6",
+      "name": "_ctx_tool_unique",
+      "original_sha256": "eef8ec3a6a0686bef0bff5c0444e85e38e8aed370d26a11454dce124f092e629",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_ctx_call_unique",
+        "_ctx_part",
+        "_ctx_tool_unique",
+        "_vf_load"
+      ],
+      "effective_sha256": "1919d63b425549e4a8594e653593cce2ba0c5811ed0655ea49e5c7ee1dd49c94",
+      "name": "_ctx_policy",
+      "original_sha256": "44682c737a649e9cf3296aeead76a9f705ccbeb8655f74a433ce563735617e2e",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_ctx_calls_admit",
+        "_ctx_header",
+        "_ctx_messages_admit",
+        "_ctx_parts_admit",
+        "_ctx_policy",
+        "_ctx_tools_admit",
+        "pc_value_forest_validate"
+      ],
+      "effective_sha256": "9ab231a710e3b35388a1ca1beaadc4c6b974001fd7981e6d210ff60897febe19",
+      "name": "pc_context_validate",
+      "original_sha256": "9ab231a710e3b35388a1ca1beaadc4c6b974001fd7981e6d210ff60897febe19",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "f9595423913f06e191b0debae8372798b5fe108a688f44e42b3e37646eeb1c41",
+      "name": "_cval_load",
+      "original_sha256": "f3a73ecfec11e374edb0637eae3f20104de184b5d3754cba4a7712a2aebd97e5",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "9f4caaf2b7f07317d6f5d8f093a624fbe845cfaf71081af16a31e9c6846c1769",
+      "name": "_cval_store",
+      "original_sha256": "9f4caaf2b7f07317d6f5d8f093a624fbe845cfaf71081af16a31e9c6846c1769",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_load",
+        "_cval_store"
+      ],
+      "effective_sha256": "0da78f28f8f3fd71fc6f1a0039f199f8ff9673e51b0c52d3ed92b8fa78a6249d",
+      "name": "_cval_put",
+      "original_sha256": "0da78f28f8f3fd71fc6f1a0039f199f8ff9673e51b0c52d3ed92b8fa78a6249d",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_vf_load"
+      ],
+      "effective_sha256": "7e18395a8e3f22d98c4d36966bb9a11fdbefeeba1ff05d0898f06618b71e698f",
+      "name": "_cval_name",
+      "original_sha256": "c8a783d3c422cd67000089bfd5a13ee879f6fbbd579597d2e64906897e203b4b",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_prepare"
+      ]
+    },
+    {
+      "calls": [
+        "_vf_load"
+      ],
+      "effective_sha256": "040204286d0a663434564d35bd33286e65bc723465a02853099f4a0ca0bd5afb",
+      "name": "_cval_kind",
+      "original_sha256": "040204286d0a663434564d35bd33286e65bc723465a02853099f4a0ca0bd5afb",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_kind",
+        "_cval_name",
+        "_vf_load"
+      ],
+      "effective_sha256": "756da1ef0d4d0f248a1348d962aa491df3623bcbd090942a8414e754eedaa0e2",
+      "name": "_cval_field",
+      "original_sha256": "ab5c5e7663ff295ef64e12428dc55e36762119d19a0456b1a67275c830dfc2a3",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_kind",
+        "_vf_load"
+      ],
+      "effective_sha256": "c26286e3bb3650a2581e0847bff164a025e0c7378f003d9b8cf221b71a7692fe",
+      "name": "_cval_struct",
+      "original_sha256": "c26286e3bb3650a2581e0847bff164a025e0c7378f003d9b8cf221b71a7692fe",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_kind",
+        "_cval_put",
+        "_vf_load"
+      ],
+      "effective_sha256": "79ee14a96b0957629b4ee941877768e01d1ddec8076af084f703d3ae68158304",
+      "name": "_cval_string",
+      "original_sha256": "f6fda7ad611d26594403a394e6b8ab738e2146f7bbd85b212af3bc2b4e6c7a3d",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_kind",
+        "_vf_load"
+      ],
+      "effective_sha256": "c463e26dd17f440323cfb3c705be5aba3dd97af4698bb1381f8aa74b1b2012ac",
+      "name": "_cval_bool",
+      "original_sha256": "c463e26dd17f440323cfb3c705be5aba3dd97af4698bb1381f8aa74b1b2012ac",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_kind",
+        "_cval_name",
+        "_vf_load"
+      ],
+      "effective_sha256": "052b9669e2b2edff82e5a743e0ba86c82fd27f1ac013d0e5c5d173afe0826e05",
+      "name": "_cval_external",
+      "original_sha256": "8694dd5a89b81176710050e68a91aec98a5649ff75a69a4873bcd9b3ad101942",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_external",
+        "_cval_kind"
+      ],
+      "effective_sha256": "db850c6dd610e9f23eb3a4ef08f0ca1a86816a71cb919e06922838c385e5845a",
+      "name": "_cval_role",
+      "original_sha256": "7df6cbb540861d502c4a74e5a69a5225c4a0a92bdcf6dc7e68654c720ef3d10e",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_external",
+        "_cval_kind",
+        "_cval_put",
+        "_cval_string"
+      ],
+      "effective_sha256": "acf61dc00640be8b793987fc7d14d5d04e8702bcea7f4f84f29f21f5a32f323b",
+      "name": "_cval_choice",
+      "original_sha256": "66010edfe46211f8b48c23c7f6689543d6438c1cfe2a632ad6a7dbb5157493e4",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_kind",
+        "_cval_load",
+        "_cval_put",
+        "_cval_store",
+        "_vf_load"
+      ],
+      "effective_sha256": "f14f97960ff4a6c53902ede2d554c1f24393270d84b1d21194963caa152b421a",
+      "name": "_cval_redacted",
+      "original_sha256": "ebc25ff40392f9cd70b831e8f321dffe78a3a946af414097ddb24e2b6e21762c",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_bool",
+        "_cval_field",
+        "_cval_kind",
+        "_cval_load",
+        "_cval_name",
+        "_cval_put",
+        "_cval_redacted",
+        "_cval_store",
+        "_cval_string",
+        "_cval_struct",
+        "_vf_load"
+      ],
+      "effective_sha256": "5f32b7fbaefb4b8273f800e31be47903b12a0be8e4f3be74da1792b056c68b55",
+      "name": "_cval_part",
+      "original_sha256": "2755faf960bab930c1f890f32369e209c839e46468820de62973aaa86574e136",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_field",
+        "_cval_load",
+        "_cval_put",
+        "_cval_store",
+        "_cval_string",
+        "_cval_struct"
+      ],
+      "effective_sha256": "098ac989007faafa0cd1128e03b73805fc44daad63a10f71f40b327ee197e106",
+      "name": "_cval_call",
+      "original_sha256": "d76261adf9aaf8fe046de67f7232b0e59f2a3a68fa913d521b5b28274061db02",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_field",
+        "_cval_load",
+        "_cval_put",
+        "_cval_store",
+        "_cval_string",
+        "_cval_struct"
+      ],
+      "effective_sha256": "cf2a12b7f0b92ff02ee0675ae7351249c9822a6e40c2e737494d46cf1473035c",
+      "name": "_cval_tool",
+      "original_sha256": "fa2ce8f38bd399ee888f8fdc0d146681ba24b0f08a658734c9525d3b5f3ced40",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_call",
+        "_cval_field",
+        "_cval_kind",
+        "_cval_load",
+        "_cval_part",
+        "_cval_put",
+        "_cval_role",
+        "_cval_store",
+        "_cval_string",
+        "_cval_struct",
+        "_vf_load"
+      ],
+      "effective_sha256": "b01bc7b3ca2b5083c8a2ffdb85db2b0b528cb73b821a16845c958ac4be9c0f91",
+      "name": "_cval_message",
+      "original_sha256": "8054a4bff52ccf19c14bc180968e3781b4ba3ce8f8b66fcde78b61cf781f65f0",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_choice",
+        "_cval_field",
+        "_cval_kind",
+        "_cval_load",
+        "_cval_message",
+        "_cval_put",
+        "_cval_struct",
+        "_cval_tool",
+        "_vf_load"
+      ],
+      "effective_sha256": "aea9b101905f46f2828a46eb07d7c60635b2890b806b05c7e1559e8cd0ae54cc",
+      "name": "_cval_walk",
+      "original_sha256": "55b17ac7ea3966821c6a5b0bcf6fed181e0af4d741f3397070212231b5530240",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_load",
+        "_cval_store",
+        "_cval_walk",
+        "pc_value_forest_validate"
+      ],
+      "effective_sha256": "f0cb7c26298d24d11ec5fe381ac0f1c2949f85f29f29411a30bceaab0793012d",
+      "name": "_cval_drive",
+      "original_sha256": "5ba6f36b9d9855c526d1da2fb0ab9c1cb7f6fb48d03b7d028f2b074dc2211575",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_drive"
+      ],
+      "effective_sha256": "b1ec4eb9e7416b9a675791dd57b07c917b33ee1ecc1c3c5010c64bb139224b02",
+      "name": "pc_context_value_extract",
+      "original_sha256": "b1ec4eb9e7416b9a675791dd57b07c917b33ee1ecc1c3c5010c64bb139224b02",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_drive"
+      ],
+      "effective_sha256": "8add26e85be11e4b48be82682099a623cb12370968ef8b60bbedc6f589f38063",
+      "name": "pc_context_value_size",
+      "original_sha256": "3880ed8602ee0799a57f969085306109849d434a46bf9c2818f9a11ae7090c79",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "41abeafaecc0d37f82eaae034f51bd14658d66d6bdaee89629a74ef0f67062e2",
+      "name": "_f64_shr_jam",
+      "original_sha256": "3584ac6c9f39bdcba06054130308d0ec40ad339bb06ac9823f03da608e36ff4c",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_f64_shr_jam"
+      ],
+      "effective_sha256": "0238888295a03ec5931bf184bec45c0a5056de9618e76c21f65197a59821543e",
+      "name": "_f64_pack",
+      "original_sha256": "3ee98b4c574a30616c43c226e573df89f7597a9d0700fadcb11c4193d0f591a1",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_f64_pack",
+        "_f64_shr_jam"
+      ],
+      "effective_sha256": "93cd91db8010838ad8614bf29efc7f866ee11d9f88eb3506cf79a466b7d1039e",
+      "name": "pc_f64_from_u64",
+      "original_sha256": "91a0cbb71fdeb58b1384125b50f41916df549096033a52e4621ee4d81abd082e",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "pc_f64_from_u64"
+      ],
+      "effective_sha256": "fb98f2e659c2d608f9618c1dc965c993c5c718fa8eb4b1137bc68a78e42a6742",
+      "name": "pc_f64_from_i64",
+      "original_sha256": "fb98f2e659c2d608f9618c1dc965c993c5c718fa8eb4b1137bc68a78e42a6742",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_vf_load"
+      ],
+      "effective_sha256": "c2629d368034019da7582b8db25b057e0e52b675ebb2ac9d75b8f6e3b5a82797",
+      "name": "_rq_name",
+      "original_sha256": "48dfe832e50c9b30b8054befd7ffecda8a8d276fcf93e08b2569c3d2cda4b2b0",
+      "source_origins": [
+        "services/bedrock_admission",
+        "services/bedrock_prepare"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_kind",
+        "_rq_name",
+        "_vf_load"
+      ],
+      "effective_sha256": "45e5088d1454c3ad250020bf93524db61f8ddd79133199e996e7775bb0d44133",
+      "name": "_rq_field",
+      "original_sha256": "bd3047c9008ade630171659e3a1ee46f01f28ebf901b6f4758ebf730515b47ac",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_kind",
+        "_cval_store",
+        "_vf_load"
+      ],
+      "effective_sha256": "f5010a5a70efc9f272c04f2ee1070ae6089485eaddb26d8f9e1b3173ea6cbd2c",
+      "name": "_rq_string",
+      "original_sha256": "9519b7d478ded7e54ffefa25eddcf16bae4021e903e91b86cc638faba86da859",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_kind",
+        "_cval_store",
+        "_vf_load",
+        "pc_f64_from_i64",
+        "pc_f64_from_u64"
+      ],
+      "effective_sha256": "676c80e5890ac0711dc66aaed435804c2d8a4a4891e40f4f138fe38ac4b20e42",
+      "name": "_rq_number",
+      "original_sha256": "df608ad479bab1f10e91d466e7d648f696e08dbbe620804a89d90f3e70620f98",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_struct",
+        "_rq_field",
+        "_rq_number",
+        "_rq_string"
+      ],
+      "effective_sha256": "8b30f1843e4f3d433dc672602f877000502e1fadfb87fbfcc1c24b61899ccbcf",
+      "name": "_rq_turn_config",
+      "original_sha256": "c1ea3c61ce4f76833f939a2f36688d46325c548c72accaba7e4b05d74d3d0d5f",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_bool",
+        "_cval_kind",
+        "_cval_store",
+        "_cval_struct",
+        "_rq_field",
+        "_rq_name",
+        "_rq_number",
+        "_rq_string",
+        "_rq_turn_config",
+        "_vf_load"
+      ],
+      "effective_sha256": "4fedf37af5bc082959573d99fbedb6151f12506dc09f08c057ddc827f67cb333",
+      "name": "_rq_setting",
+      "original_sha256": "2e1a39d2f096b62abc48923e4995fc1b763e46a7cdad1ad025859ba9fe309e5d",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_kind",
+        "_cval_store",
+        "_cval_struct",
+        "_rq_field",
+        "_rq_setting"
+      ],
+      "effective_sha256": "758b600e611dde46803120b4164e3859b65a81c2d48e6069b6138151ab1ea725",
+      "name": "_rq_service_settings",
+      "original_sha256": "fd8dcb4a2a47557cd1ea760819f593f2ca39071f199146bb58e3595c21059c96",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_load",
+        "_cval_store",
+        "_cval_struct",
+        "_rq_field",
+        "_rq_service_settings",
+        "_rq_setting"
+      ],
+      "effective_sha256": "7a323b9a55d1ab4099091ffcf0f30de87b86dae2a8aea1b3a8c204a505665005",
+      "name": "_rq_llm_settings",
+      "original_sha256": "310feab550e17c575d2ad329d4d99f8444466a966a7c59416907d927359502df",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_kind",
+        "_cval_load",
+        "_cval_store",
+        "_cval_struct",
+        "_rq_field",
+        "_rq_llm_settings",
+        "_rq_number",
+        "_rq_string",
+        "pc_context_value_size"
+      ],
+      "effective_sha256": "73c5a64f3d3014fbbb0792b5334ebfdc46a46eeddc16515a84c0208355b572c6",
+      "name": "_rq_request",
+      "original_sha256": "496d591c1c56df159d334d2b7c48c4de4e58da2925dea12391e7682880f388fd",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_store",
+        "_rq_request",
+        "pc_value_forest_validate"
+      ],
+      "effective_sha256": "adac43102352ffc6e7363114e5928b7986473538842f699314dc2b0aca37a5e1",
+      "name": "pc_completion_request_value_extract",
+      "original_sha256": "3c07f9fdca66fdd9360442f52186fed3d83a69e076ed0a9a3067f462c3b3504c",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "2120f66bb63ebbd74f987c4b8310cdc6fb5b3d5bd1bb130c8f8aebeec2fca456",
+      "name": "_bs_store",
+      "original_sha256": "2120f66bb63ebbd74f987c4b8310cdc6fb5b3d5bd1bb130c8f8aebeec2fca456",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "4351b6cba016222373e60bebaa907e1376b9ca5df7609d2c0eb22508adfa9bdc",
+      "name": "_bs_output_flags",
+      "original_sha256": "4c4168bbf09e9566f82c127f6faa87c95ac8ff78829c2a7083a3062798a1e0d3",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "0d9a0447b5abb43c53865b2b5d8c606ac8c347a1c5c04fa02b59eba0d5a15930",
+      "name": "_bs_eq_stop_sequences",
+      "original_sha256": "184f4b2b801b625693f3df326c12861182859d89716dada92cbb8d33a52170a2",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "e64136a8459703cc8ec5c3853194d994ae2e8f739b1c38ac446ac1f617884e28",
+      "name": "_bs_eq_latency",
+      "original_sha256": "e64136a8459703cc8ec5c3853194d994ae2e8f739b1c38ac446ac1f617884e28",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "8ed50454cde68b41bf35ab66eef57ac4885e5743f7be31e0162357d419e66ac2",
+      "name": "_bs_eq_effort",
+      "original_sha256": "15e31c4d08c512292d4c3bcd55fe074734446e747ff38b9581ac6fec483313fc",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "2c3c9130e4ad3fd0a942cda062c8339559d01b06d8fcbde391cf5a473ea0ac7e",
+      "name": "_bs_eq_enable_prompt_caching",
+      "original_sha256": "815ab8bf46a5de7d9f26af3f112d21ce396c613bc00ba53d1fa1afb1fc76db3e",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "851c76601261da010e4d86e4ee219c5ec5cfd9c18f06081ff5adc8c421870c30",
+      "name": "_bs_eq_additional_model_request_fields",
+      "original_sha256": "9e6e9f54e03ab70486d38c65ee1a595fac24df4975f735d61b142bb7bd09708c",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "c1fceeea3435d3521525732eb8db3f8de2ef2858946c8bcd3a5ba3bd9695ccad",
+      "name": "_bs_eq_standard",
+      "original_sha256": "ea3157fc2d04af5283ea20c2d12c316d0c105574426d9f949cc3d32ac8208328",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "2e96f87e4b21eccb87b8faa1de9faa046bc839552f397d54b8ab0eb901c58af3",
+      "name": "_bs_eq_optimized",
+      "original_sha256": "e409f275515e0347e772a44ae4badf7c01707788831cac02d6b1920279901b09",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "9ceeeee77584cfcc590901dc1ff166288c19c1e44fc241e91768307406b85605",
+      "name": "_bs_eq_low",
+      "original_sha256": "9ceeeee77584cfcc590901dc1ff166288c19c1e44fc241e91768307406b85605",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "72bd718bbeb078d5f7f64ad7f64281daeecb09d10722c6e0ad85e36808332ff4",
+      "name": "_bs_eq_medium",
+      "original_sha256": "fe1ab6eb2b4b7b3e9f813ded0128b1c3e1e87ee2eb0edce74b80502ea2602a51",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "c29a2355b85e871508cb858ce3ce63b815bb6a449388a9c781de9095b5bfe495",
+      "name": "_bs_eq_high",
+      "original_sha256": "673f9b89632205a0e6836174f819bb5cfaabee2ac9db5667ea9a23875275181a",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "417a256b913c20364b920b47600b4201010dbda617a682a63a796ec4e734ade6",
+      "name": "_bs_eq_xhigh",
+      "original_sha256": "38eb4e59d930a0d514ae1bf824ee7b567813c11daa222b8fd4e06ad353363390",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "9a3c94e4edecb7a123e9b04a00c13c44303dbada369f5d3812790155390fb659",
+      "name": "_bs_eq_max",
+      "original_sha256": "9a3c94e4edecb7a123e9b04a00c13c44303dbada369f5d3812790155390fb659",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "d85fb1b47c6de0de996850eef57adfce3506b8c9ac10f810dcd9859df6a96213",
+      "name": "_bs_eq_claude",
+      "original_sha256": "d85fb1b47c6de0de996850eef57adfce3506b8c9ac10f810dcd9859df6a96213",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "f664a2e24bd07cd1d38aaab1368a691394f8a7eb2ecb7feb3ee9abc9fc3a62d2",
+      "name": "_bs_eq_claude_2",
+      "original_sha256": "f664a2e24bd07cd1d38aaab1368a691394f8a7eb2ecb7feb3ee9abc9fc3a62d2",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "124e20337fe5fae0dba9b00b1045bbb0425561ab8ca45f6b1bc7a60743aae804",
+      "name": "_bs_eq_claude_instant",
+      "original_sha256": "a53f1c2fa32a08123a14112b10914df443be09fd1efebdff7bda4fb4afa3b68a",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "36345ebac10a90e543520807a745ad733a6f436b118188dae78d35c9c64b718c",
+      "name": "_bs_eq_claude_3",
+      "original_sha256": "36345ebac10a90e543520807a745ad733a6f436b118188dae78d35c9c64b718c",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "b21542cbe407dc53a203b720fc46f3ba26cf155cba96ab7a6c7828e8304a0ad1",
+      "name": "_bs_eq_claude_opus_4_0",
+      "original_sha256": "ff678079ef6a612170c235ab0c0fa01dd24cb825f3a7f75953a5f177926577e0",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "b0d20f3d5fc6d63819cec0f214d82733bb3ea443c57b440d5d23d6508ccfa89d",
+      "name": "_bs_eq_claude_opus_4_1",
+      "original_sha256": "48351d62306577fe1050cbb471eea9091e69bb48c2dc3906b337d691a1f8abed",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "9aef7c30c88819d3c15e36fc75ee4a41fe490feb2f305921e7c730116d3b1ab0",
+      "name": "_bs_eq_claude_sonnet_4_0",
+      "original_sha256": "b539ed0f229402487de32e798efe25a57f675c91070bc4fe70756b4e0678b92c",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "fd26dc1f0b81a5925915a54e4471fb650dcd91b31aa546d34a86a02f713cb739",
+      "name": "_bs_eq_claude_sonnet_4_5",
+      "original_sha256": "d87794199ecc3969330a78319eba73293de1859fba2de31f485ad73af20767ee",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "c249ca9b771ad705cc7546eaedcdbbc18826ff8fc924b47bcbe4aeebf49ba296",
+      "name": "_bs_eq_claude_haiku_4_5",
+      "original_sha256": "0e8058fc4ed79635f07e0e07ac19346d50d504f6a9909dc228960a868bc51a0d",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_bs_eq_claude"
+      ],
+      "effective_sha256": "3a7d65c205a5526d504b945745762a7da8f132224128fde107504763a64d7fb1",
+      "name": "_bs_contains_claude",
+      "original_sha256": "ed122b317069653e58379b3caeb5ae3b7911bae548215a6fa1d6e256eda3bbbd",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_bs_eq_claude_2"
+      ],
+      "effective_sha256": "bb93dd4f4bc9790d591138c3eba245c08e1daf349decf157f9e8a13a7691c696",
+      "name": "_bs_contains_claude_2",
+      "original_sha256": "830148f3475095d5fba19df9dfc9f94824cfbe537a67414bd7b6ab0777714d92",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_bs_eq_claude_instant"
+      ],
+      "effective_sha256": "c79877661ed0a95320608eb20ba905f0ceccdc203696619ba9ca311dcebc03fe",
+      "name": "_bs_contains_claude_instant",
+      "original_sha256": "4447cb80017b7d239e8ffadb5d3a962a1441e5686eb7e50851afd607114e1f42",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_bs_eq_claude_3"
+      ],
+      "effective_sha256": "251fb540e6a4d0bde029cd4df1e4af553e95e260e1d1c4ebc1bb78c5cd8379bf",
+      "name": "_bs_contains_claude_3",
+      "original_sha256": "9dada2a7f2559e9c9d7b71527e908ba5cd8042480e25e0f1a45ac05b37fae0d6",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_bs_eq_claude_opus_4_0"
+      ],
+      "effective_sha256": "662034d5dc1446202df2ef152cb8cc800e58c0068ccc6307703355459870e38c",
+      "name": "_bs_contains_claude_opus_4_0",
+      "original_sha256": "f83e21f214f41717026bce3f9be6116d87f6eccdf62ff0b4d657780e77df3bf5",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_bs_eq_claude_opus_4_1"
+      ],
+      "effective_sha256": "d74a51ecbf1fe081d9e5f30a8055fd0a0d7117ce7ca436cf7676d126471cc946",
+      "name": "_bs_contains_claude_opus_4_1",
+      "original_sha256": "fb710065edc9650ff8271c6d8c67a003b194d5454435c78e4b70551dbee81f00",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_bs_eq_claude_sonnet_4_0"
+      ],
+      "effective_sha256": "4dabec9a2083b4ec6afb377fc0e799d172ef06153061b85962795be29c683f7d",
+      "name": "_bs_contains_claude_sonnet_4_0",
+      "original_sha256": "205cbce254d021a9389aa76a86c8411661cc4daf65d053b063aa8e47f15be69d",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_bs_eq_claude_sonnet_4_5"
+      ],
+      "effective_sha256": "e517318f2a4555296d3130712b35d21efd7d5b906640eb575be0aecb0ea7ca8f",
+      "name": "_bs_contains_claude_sonnet_4_5",
+      "original_sha256": "a7147dedb2025ede0f6d2a0e65b1864df309e529c1fb19a3e15696a4692cdfdd",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_bs_eq_claude_haiku_4_5"
+      ],
+      "effective_sha256": "adad537b2d7cde422ff8265cc57de29827576ac84076ec52cbeccae60d75d6f6",
+      "name": "_bs_contains_claude_haiku_4_5",
+      "original_sha256": "c3d807d7140a71f652d80b12e1df4020eb85a4c742158d24373200089ffefde2",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_bs_contains_claude",
+        "_bs_contains_claude_2",
+        "_bs_contains_claude_3",
+        "_bs_contains_claude_haiku_4_5",
+        "_bs_contains_claude_instant",
+        "_bs_contains_claude_opus_4_0",
+        "_bs_contains_claude_opus_4_1",
+        "_bs_contains_claude_sonnet_4_0",
+        "_bs_contains_claude_sonnet_4_5"
+      ],
+      "effective_sha256": "ac4db3462c6908bba3b3167359f44fe728d9a6510cfb7c2f8a1a750245819bb0",
+      "name": "_bs_trailing",
+      "original_sha256": "ac4db3462c6908bba3b3167359f44fe728d9a6510cfb7c2f8a1a750245819bb0",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "20788d393d83cb5a68af1825b2d4410b6feeb68c43eeea73cb9026b200c0fcbc",
+      "name": "_bs_model",
+      "original_sha256": "e2d1137d7c2160eed4606eda95db62a921bf97f98b47ae0cf167ca10999820bf",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_vf_load"
+      ],
+      "effective_sha256": "77d28310954dfe27ddafddd92075a9926e92c08f2c4b138ba46444e384c95b76",
+      "name": "_bs_extra_root",
+      "original_sha256": "77d28310954dfe27ddafddd92075a9926e92c08f2c4b138ba46444e384c95b76",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_bs_extra_root",
+        "_vf_load",
+        "_vf_span",
+        "pc_value_forest_validate"
+      ],
+      "effective_sha256": "0a685d4fd3aeae2e38f227b1f76a5839364cd0f871167b75aea530d4b1dbbf53",
+      "name": "_bs_shape",
+      "original_sha256": "9bb0e2cd53969b0d9201c28ea644017476ed626d9ed3e3b3d5e165776edde13a",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_vf_load"
+      ],
+      "effective_sha256": "b7315b513b30ead1d2de6858cbbac781ecc69b0ec8c64beeea6d6944d1dc90c3",
+      "name": "_bs_stop",
+      "original_sha256": "d7d97017f624398f516ffa368909289a7f5e67bc080229bc23cb388856aff746",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_bs_eq_additional_model_request_fields",
+        "_bs_eq_effort",
+        "_bs_eq_enable_prompt_caching",
+        "_bs_eq_high",
+        "_bs_eq_latency",
+        "_bs_eq_low",
+        "_bs_eq_max",
+        "_bs_eq_medium",
+        "_bs_eq_optimized",
+        "_bs_eq_standard",
+        "_bs_eq_stop_sequences",
+        "_bs_eq_xhigh",
+        "_bs_stop",
+        "_vf_load"
+      ],
+      "effective_sha256": "85c1e3580b1aad7e1e2eb59a16525997e37300c96e2d15ed837e285d33b201cf",
+      "name": "_bs_extra_admit",
+      "original_sha256": "3bad211f751b2a5e338ab0509bf9edc5d10f2918af5281e090f8af53ee0a47ca",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_vf_load"
+      ],
+      "effective_sha256": "3b84981372fabcc53c87ae41bdbba43ad6618b33ce3c4b9ca7cd3988100047da",
+      "name": "_bs_first",
+      "original_sha256": "3b84981372fabcc53c87ae41bdbba43ad6618b33ce3c4b9ca7cd3988100047da",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_vf_load"
+      ],
+      "effective_sha256": "e2240807e7cc76f5ebff6325d7e1c26b0e0e99e2b9dbfd59b96d738eeaf5f30b",
+      "name": "_bs_next",
+      "original_sha256": "1db3b59e5b195786bd008e236b17647caf8d4da84548a92098658768e73f4e99",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_bs_extra_admit",
+        "_bs_first",
+        "_bs_next",
+        "_vf_compare",
+        "_vf_load"
+      ],
+      "effective_sha256": "7c98a2ce2fcf9fe78c24d3d602b0ba11265e85f50e234070a189af92e176763a",
+      "name": "_bs_extras_admit",
+      "original_sha256": "efd8f795e16ab5c0ee1fced35cb5f7ae1d4dcad3533e8c6547ec1777a306ebf2",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_bs_extras_admit",
+        "_bs_model",
+        "_bs_shape",
+        "_vf_load"
+      ],
+      "effective_sha256": "0d96b8ad6b809f0d55396b2630263c2eb27838954d2a37bc97aae69485ead5e8",
+      "name": "_bs_admit",
+      "original_sha256": "977f130696581ee4ba6cbf6abe467fe67740bb3a49673ddf4b40ac366e5e7b5a",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_bs_eq_stop_sequences",
+        "_bs_first",
+        "_bs_next",
+        "_vf_load"
+      ],
+      "effective_sha256": "a5e9762dad2256b0c125cf6bdf6bc4fa08022c0b56684dda1a50db9bbbaac1ce",
+      "name": "_bs_find_stop_sequences",
+      "original_sha256": "03604d7d2087030b9432354a9ac20eddc21d81fe873088fd76070f54c4db65b2",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_bs_eq_latency",
+        "_bs_first",
+        "_bs_next",
+        "_vf_load"
+      ],
+      "effective_sha256": "07203a3fd94f9cb995f97be8d6f9bbb9e0e1aa24beed31b4540a27a506068c0a",
+      "name": "_bs_find_latency",
+      "original_sha256": "e1d31073781a4c25cf42528f8481da2de56a521503eeab7fcf269093a2ef6c89",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_bs_eq_effort",
+        "_bs_first",
+        "_bs_next",
+        "_vf_load"
+      ],
+      "effective_sha256": "1df0be908d40735de5c104eed32d910af15a68038070d795cda8fe6a4536976e",
+      "name": "_bs_find_effort",
+      "original_sha256": "b89cd694f8adb576425c172510332371d39f187db4327c55a32f0d9c068a7133",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_bs_eq_enable_prompt_caching",
+        "_bs_first",
+        "_bs_next",
+        "_vf_load"
+      ],
+      "effective_sha256": "fc7bcfe4136e75dd07a021bb72215fe1d6ee23b82351cf9cfe1470b7083073c5",
+      "name": "_bs_find_enable_prompt_caching",
+      "original_sha256": "1056f5eb5fd453c1484a786fd7f2139d21620162c02cbf7f1fa5c80afec13bc5",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_bs_eq_additional_model_request_fields",
+        "_bs_first",
+        "_bs_next",
+        "_vf_load"
+      ],
+      "effective_sha256": "bbb7fde90e392e0eac67105c380e752fa2e3df70c9c71300edb6fa5bdb6f0aaa",
+      "name": "_bs_find_additional_model_request_fields",
+      "original_sha256": "8437ccd0c43abfe63bfb5f1e31e66f18286e4c8bd819adfae0eb8a925497254d",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_bs_eq_high",
+        "_bs_eq_low",
+        "_bs_eq_max",
+        "_bs_eq_medium",
+        "_bs_eq_optimized",
+        "_bs_eq_standard",
+        "_bs_eq_xhigh",
+        "_bs_find_additional_model_request_fields",
+        "_bs_find_effort",
+        "_bs_find_enable_prompt_caching",
+        "_bs_find_latency",
+        "_bs_find_stop_sequences",
+        "_bs_output_flags",
+        "_bs_store",
+        "_bs_trailing",
+        "_vf_load"
+      ],
+      "effective_sha256": "d121caa5d9b902ac02f2e946df7e9e75a17623f4eb8ba321e48b16f858849cfe",
+      "name": "_bs_publish",
+      "original_sha256": "51f8c66aecfc466990268bd49dd0f86a4554c1db9ce08d53c3af2e4ecf8c20b0",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_bs_admit",
+        "_bs_publish"
+      ],
+      "effective_sha256": "02762a1317f05b7c9cbe5706d579a230ed347180f02484ecefe02d539e6cc0c7",
+      "name": "pc_bedrock_settings_resolve",
+      "original_sha256": "02762a1317f05b7c9cbe5706d579a230ed347180f02484ecefe02d539e6cc0c7",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_store",
+        "_vf_load",
+        "pc_bedrock_settings_resolve",
+        "pc_completion_request_value_extract",
+        "pc_context_validate",
+        "pc_context_value_extract"
+      ],
+      "effective_sha256": "5a2c9b264352390163861e37063d444dbb1e4065d60f9660755d586aac5feaa4",
+      "name": "_ba_drive",
+      "original_sha256": "5a2c9b264352390163861e37063d444dbb1e4065d60f9660755d586aac5feaa4",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_ba_drive"
+      ],
+      "effective_sha256": "464411d32cfbdac93e830dcbf96bc8af05aa2dc9f194064280427d70703a6d76",
+      "name": "pc_bedrock_admission_extract",
+      "original_sha256": "464411d32cfbdac93e830dcbf96bc8af05aa2dc9f194064280427d70703a6d76",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "_ba_drive"
+      ],
+      "effective_sha256": "0cb298e0144014b61cf4c5830b111407fe19c7d75f84b7866bb1dd4f19032ef5",
+      "name": "pc_bedrock_admission_size",
+      "original_sha256": "0cb298e0144014b61cf4c5830b111407fe19c7d75f84b7866bb1dd4f19032ef5",
+      "source_origins": [
+        "services/bedrock_admission"
+      ]
+    },
+    {
+      "calls": [
+        "pc_utf8_validate_range"
+      ],
+      "effective_sha256": "5afe2a4faa1bd1657d1ec9f5cfb15f91d705fd57d0160fa211377795fd1db34d",
+      "name": "pc_utf8_validate",
+      "original_sha256": "5afe2a4faa1bd1657d1ec9f5cfb15f91d705fd57d0160fa211377795fd1db34d",
+      "source_origins": [
+        "services/bedrock_body",
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "aff34db028c3c8d760764ba3f58cba4fb3a40f63f65954d273beddfc8342ddfb",
+      "name": "_f64_nan",
+      "original_sha256": "44c978110f8603e21fcae3b9885470f6c9328f0ce2c6992fc696670631fb2286",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "d2b97088dd794d6822a0d5065e957cf3af38672eb6680fff78f6e54d19daa25b",
+      "name": "pc_f64_is_finite",
+      "original_sha256": "d73426f2f4fcb20178af0c2fdacab8a4b6f5dc8b01089f75cd0eceecca44812a",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "a0aaa9c9062c98a484edd4423d71c303b2f5cc43c14b7cc6883f4b1ec308b3d2",
+      "name": "_f64_significand",
+      "original_sha256": "a0aaa9c9062c98a484edd4423d71c303b2f5cc43c14b7cc6883f4b1ec308b3d2",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "e1ccec69d5ef624cd3d9513d43e2cb89cf387cf4b12f49f1bba664a4876ec055",
+      "name": "_f64_exponent",
+      "original_sha256": "e1ccec69d5ef624cd3d9513d43e2cb89cf387cf4b12f49f1bba664a4876ec055",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_f64_exponent",
+        "_f64_nan",
+        "_f64_pack",
+        "_f64_shr_jam",
+        "_f64_significand"
+      ],
+      "effective_sha256": "123e635b983535db8f7bffa3c3d37c8f6a0d9d0621ab15f53d4a2e1e411f9846",
+      "name": "pc_f64_add",
+      "original_sha256": "2ca946bdecc8aaaa93b4557bce1e6fa442a59bcb73177eb5f04bf213a2dfbe52",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "pc_f64_add"
+      ],
+      "effective_sha256": "bcbb8f15170db8e585847e78a72c488c8a62ad46c09bd92aa291edb39292db9e",
+      "name": "pc_f64_sub",
+      "original_sha256": "bcbb8f15170db8e585847e78a72c488c8a62ad46c09bd92aa291edb39292db9e",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_f64_exponent",
+        "_f64_nan",
+        "_f64_pack",
+        "_f64_significand"
+      ],
+      "effective_sha256": "f1e1988b544add8f2d32d02a7a46587cb6ed2433e6560aeea527785c03aa5ed8",
+      "name": "pc_f64_mul",
+      "original_sha256": "53ae75327364ded60beb2a726137a2f44bd6695b161dbd272e391d30576b484b",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_f64_exponent",
+        "_f64_nan",
+        "_f64_pack",
+        "_f64_significand"
+      ],
+      "effective_sha256": "79b8cb9999265f8239772a5d36ca606c61f861fd1c26250ec94941416d188ad2",
+      "name": "pc_f64_div",
+      "original_sha256": "676586d8b7f14f976ba8c3e716821740f8eb0042607b68a32ba203ff34bf9af8",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_f64_nan"
+      ],
+      "effective_sha256": "3928ce16eba01f8e6eaa6e1aac45ba373e32d7bd38dcc0c6f2828fa8135c3ea2",
+      "name": "pc_f64_to_u64",
+      "original_sha256": "3928ce16eba01f8e6eaa6e1aac45ba373e32d7bd38dcc0c6f2828fa8135c3ea2",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_f64_nan"
+      ],
+      "effective_sha256": "a3e275855e1a2568e7f1e40882557831ae1f8926e97ce496ceb79cfc47952262",
+      "name": "pc_f64_to_i64",
+      "original_sha256": "a3e275855e1a2568e7f1e40882557831ae1f8926e97ce496ceb79cfc47952262",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_f64_nan"
+      ],
+      "effective_sha256": "57a33a38cccda8216f9cb8955880146c746b336776baa1189240991cc22ebe43",
+      "name": "pc_f64_compare",
+      "original_sha256": "725a941ab09cec1d69c11b786bbaeab8624bab875828c002a09425eba740d0cf",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "0e49dd224723b1d18331516d0fc059786c5da9a477c6b3f57464adf807d15215",
+      "name": "_pc_json_byte",
+      "original_sha256": "0e49dd224723b1d18331516d0fc059786c5da9a477c6b3f57464adf807d15215",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_json_byte"
+      ],
+      "effective_sha256": "15a646b3235f49846d224bcb51907bd5fb7d186c636f88c3e422b3605d0be24e",
+      "name": "_pc_json_ws",
+      "original_sha256": "15a646b3235f49846d224bcb51907bd5fb7d186c636f88c3e422b3605d0be24e",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "7e8b0cd040fb2ae876df32e36664c7ac3d66e80b934214ee78dc518f3acd5262",
+      "name": "_pc_json_hex",
+      "original_sha256": "7e8b0cd040fb2ae876df32e36664c7ac3d66e80b934214ee78dc518f3acd5262",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_json_byte",
+        "_pc_json_hex"
+      ],
+      "effective_sha256": "d3b328ed919d4138704a38cdf158684e2140e29fc94e67e67c48afbb5ea354a4",
+      "name": "_pc_json_hex4",
+      "original_sha256": "bafce5d35abaaf0faa0ee6ecc972a719d4e7271f75df8a1cc02a6322b014fb5a",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_json_byte",
+        "_pc_json_hex4"
+      ],
+      "effective_sha256": "79ffc013913ca8a4db3c7dc1e71fae45f6ad47893d3612cfb55ac4aaa29a4d8b",
+      "name": "_pc_json_string",
+      "original_sha256": "79ffc013913ca8a4db3c7dc1e71fae45f6ad47893d3612cfb55ac4aaa29a4d8b",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_json_byte"
+      ],
+      "effective_sha256": "adb882b7e63cae0adad0c340a49a741ecf57bc568c8efa9f3bf2d4939cccc65b",
+      "name": "_pc_json_number",
+      "original_sha256": "adb882b7e63cae0adad0c340a49a741ecf57bc568c8efa9f3bf2d4939cccc65b",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_json_byte"
+      ],
+      "effective_sha256": "807bb274091c5b2294dc528f6c602aec155147fe1debc43590d997392ab8f05a",
+      "name": "_pc_json_literal",
+      "original_sha256": "807bb274091c5b2294dc528f6c602aec155147fe1debc43590d997392ab8f05a",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_json_array",
+        "_pc_json_byte",
+        "_pc_json_literal",
+        "_pc_json_number",
+        "_pc_json_object",
+        "_pc_json_string"
+      ],
+      "effective_sha256": "2b8ddeb1ca5bea7e3cbfaa0fa45adecf44946273ed3e7f71ce51f4e66fff28aa",
+      "name": "_pc_json_value",
+      "original_sha256": "2b8ddeb1ca5bea7e3cbfaa0fa45adecf44946273ed3e7f71ce51f4e66fff28aa",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_json_byte",
+        "_pc_json_value",
+        "_pc_json_ws"
+      ],
+      "effective_sha256": "96af4acde56bc7720128507da1675bf4326bde52e59d24925fdb850d59e6b638",
+      "name": "_pc_json_array",
+      "original_sha256": "36e477d3ebadefae8e906f394ee5895ebf6f55cf9cbca2a2d89b87b6797f514c",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_json_byte",
+        "_pc_json_string",
+        "_pc_json_value",
+        "_pc_json_ws"
+      ],
+      "effective_sha256": "2c98ed378370c7bc6145710e894220dc70257b49fb558a3dc52f98447947bfae",
+      "name": "_pc_json_object",
+      "original_sha256": "ed4392eae618c1b8e6c5e964ea129d4b4f96b1ceb3daac172013e40eb716b1f3",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_json_utf8",
+        "_pc_json_value",
+        "_pc_json_ws"
+      ],
+      "effective_sha256": "9f29052393584f3abcbaa5b6972fa88791bf1c14a0633e2af5d138b94609d137",
+      "name": "_pc_json_top",
+      "original_sha256": "ddaa68cad68b60379738cbcd166e6f7dfe0eba93a033103a40c5d1db962f5134",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_json_top"
+      ],
+      "effective_sha256": "41370a656c11e85fc28e4c726ffd06f760587094506dcbb79955df49569ce2b3",
+      "name": "pc_json_validate",
+      "original_sha256": "41370a656c11e85fc28e4c726ffd06f760587094506dcbb79955df49569ce2b3",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "64c6713d80b4009eb3ad9fce01a207cc80e940c781dde41a35638cbb823f1cc6",
+      "name": "_pc_json_store64",
+      "original_sha256": "64c6713d80b4009eb3ad9fce01a207cc80e940c781dde41a35638cbb823f1cc6",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_json_store64"
+      ],
+      "effective_sha256": "0035fd63a5f24a1360ddc7a2a5a0fb3783b9aeb2c606bc61fdc57b24f19f202e",
+      "name": "_pc_json_descriptor",
+      "original_sha256": "0035fd63a5f24a1360ddc7a2a5a0fb3783b9aeb2c606bc61fdc57b24f19f202e",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_json_byte",
+        "_pc_json_descriptor",
+        "_pc_json_emit",
+        "_pc_json_number",
+        "_pc_json_string",
+        "_pc_json_ws"
+      ],
+      "effective_sha256": "951ff25d59afdebedc7b227f8e5f2e717dc544ed25c903814f3fd757539068cf",
+      "name": "_pc_json_emit",
+      "original_sha256": "4775e58092089eaee0db08aaa5f2341a0cc7d66802115591a9a4ac467ebc3b85",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_json_emit",
+        "_pc_json_top",
+        "_pc_json_ws"
+      ],
+      "effective_sha256": "f57848ac2c093f746b6b4e180567197ae0f2de6428eebbb8c7f35e6d9a116b58",
+      "name": "pc_json_scan",
+      "original_sha256": "85aa85172b850cc978bf9cc05a624c6622ddef3e5d9a27d69641eb4c6b822e5d",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "51e393e8181e1490213882eb0362853022fe8d41f14e11fe376705f6b7de159e",
+      "name": "_pc_json_utf8",
+      "original_sha256": "32015ee8335756410ed9f1b7de3933184998ab494d2969ff3734dcc595d68bde",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "8250128bdaf8d9714879565085353ccf763e21c6455cd8e692e7c6dcd1011c48",
+      "name": "pc_json_value_parts_finite",
+      "original_sha256": "8250128bdaf8d9714879565085353ccf763e21c6455cd8e692e7c6dcd1011c48",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_json_byte",
+        "pc_json_value_parts_finite"
+      ],
+      "effective_sha256": "d14c4ca7d1b66aa4a5a53b6fde5e3a7a32dd44cf709f1e7f71080038666c1c56",
+      "name": "_pc_json_value_number",
+      "original_sha256": "260266fb57d00e83ce602ab126621f2183c1e978d38d75b7237c443568a7c3af",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_json_byte",
+        "_pc_json_number",
+        "_pc_json_string",
+        "_pc_json_value",
+        "_pc_json_value_number",
+        "_pc_json_ws",
+        "pc_utf8_validate_range"
+      ],
+      "effective_sha256": "6bb966442408e4bc4a4bf4aff77d94b8346fba6d8bc1232faf6b547bd261be10",
+      "name": "pc_json_value_validate_range",
+      "original_sha256": "6bb966442408e4bc4a4bf4aff77d94b8346fba6d8bc1232faf6b547bd261be10",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "pc_json_value_validate_range"
+      ],
+      "effective_sha256": "c795275d5aa33e7d009bf61b137427585e107ae792ecfdcd3ed3d0e209ed3594",
+      "name": "pc_json_value_validate",
+      "original_sha256": "c795275d5aa33e7d009bf61b137427585e107ae792ecfdcd3ed3d0e209ed3594",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "fb386467e63ae5a051d11ac22cfeb129a01c06c9189789c8c99fa33f70fb9681",
+      "name": "_pc_jn_pow10",
+      "original_sha256": "fb386467e63ae5a051d11ac22cfeb129a01c06c9189789c8c99fa33f70fb9681",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_jn_pow10",
+        "pc_f64_div",
+        "pc_f64_from_u64",
+        "pc_f64_mul"
+      ],
+      "effective_sha256": "968e50989b2b135bca85f64d88d127ce469153ac544b0a858b6a21330e1b3974",
+      "name": "_pc_jn_float",
+      "original_sha256": "968e50989b2b135bca85f64d88d127ce469153ac544b0a858b6a21330e1b3974",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_jn_float",
+        "_pc_json_byte",
+        "_pc_json_number",
+        "_pc_json_store64",
+        "_pc_json_ws",
+        "pc_f64_from_i64",
+        "pc_f64_from_u64",
+        "pc_f64_is_finite",
+        "pc_json_value_validate_range"
+      ],
+      "effective_sha256": "6e1a7251dce10a744b857466cb3b42d9256b55fbb380952566f8f712b99b6aca",
+      "name": "pc_json_number_parse_range",
+      "original_sha256": "79bfe85a5555610421c5ae49c56f959dc2aabb401a36a426d0df1f37c29e7cb2",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "pc_json_number_parse_range"
+      ],
+      "effective_sha256": "bf1909e20a25c997a96d8d2b3a614ffd0d17e0c5c0dcba7236e9c3a5876f26dd",
+      "name": "pc_json_number_parse",
+      "original_sha256": "bf1909e20a25c997a96d8d2b3a614ffd0d17e0c5c0dcba7236e9c3a5876f26dd",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "dced288a57bf809e3549a96a5b236ff95e503f6d658eaa3e1df09a1221c95119",
+      "name": "_pc_js_short_escape",
+      "original_sha256": "dced288a57bf809e3549a96a5b236ff95e503f6d658eaa3e1df09a1221c95119",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "ca9e70f3fdfb80723324c53f1af369b84f3fd69762849f87fb3e0f93d339c68a",
+      "name": "_pc_js_hex_digit",
+      "original_sha256": "ca9e70f3fdfb80723324c53f1af369b84f3fd69762849f87fb3e0f93d339c68a",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "c2f289917cca13338e75a8c96f5ab3f7d6cf30a2fbaca14d67e0ed9ee143e0b9",
+      "name": "_pc_js_utf8_width",
+      "original_sha256": "c2f289917cca13338e75a8c96f5ab3f7d6cf30a2fbaca14d67e0ed9ee143e0b9",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "e79d6cc2bdca1d6b721004d9e91681f5ba471dbdae14f97b86e7d8e5fd8f16eb",
+      "name": "_pc_js_unescape",
+      "original_sha256": "e79d6cc2bdca1d6b721004d9e91681f5ba471dbdae14f97b86e7d8e5fd8f16eb",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_js_unescape",
+        "_pc_json_byte",
+        "_pc_json_hex4"
+      ],
+      "effective_sha256": "c5a47002190a2602496bf02966a6c63618995801d1d9bbefddc1a06e09a1bceb",
+      "name": "_pc_js_escaped_scalar",
+      "original_sha256": "c5a47002190a2602496bf02966a6c63618995801d1d9bbefddc1a06e09a1bceb",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "92a8fc5d860c93a6043d91e3b53efb4c1d1ac040681b79570cc0890b46cc977e",
+      "name": "_pc_js_write_utf8",
+      "original_sha256": "8b1fcb5e55486573cedf0c3e6a8b8150702805a987b1338e6d3541492f0e0f48",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_js_short_escape",
+        "_pc_json_byte",
+        "pc_utf8_validate"
+      ],
+      "effective_sha256": "07c23958acd1277dc26e104104028274cedc4971a918431e5f6b8a29452d2920",
+      "name": "pc_json_string_quote_len",
+      "original_sha256": "07c23958acd1277dc26e104104028274cedc4971a918431e5f6b8a29452d2920",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_js_hex_digit",
+        "_pc_js_short_escape",
+        "_pc_json_byte",
+        "pc_json_string_quote_len"
+      ],
+      "effective_sha256": "c6a5302086fb350785d8556239c0d4c4d5d13b2808fa58011bd266a93fb58d46",
+      "name": "pc_json_string_quote",
+      "original_sha256": "f72b765e0c01f959a96d1a9d1278c9c0cbf5fb271353decc7c14bab79cc12d0a",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_js_escaped_scalar",
+        "_pc_js_utf8_width",
+        "_pc_json_byte",
+        "_pc_json_string",
+        "pc_utf8_validate_range"
+      ],
+      "effective_sha256": "074d7bc2c22d64d78176f0e1cc6396ad153f0945dccecbfc4c189183f9854809",
+      "name": "pc_json_string_unquote_range_len",
+      "original_sha256": "5d153505d7233f082d9f39b36c8b4b91e07d3c976cc0e68ddd2fdfcf3ff65f08",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "pc_json_string_unquote_range_len"
+      ],
+      "effective_sha256": "6334c9901c2ff488aa92aeceffcc8a98908225ad0bca705c46bd4373845a7ecc",
+      "name": "pc_json_string_unquote_len",
+      "original_sha256": "6334c9901c2ff488aa92aeceffcc8a98908225ad0bca705c46bd4373845a7ecc",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_js_escaped_scalar",
+        "_pc_js_write_utf8",
+        "_pc_json_byte",
+        "pc_json_string_unquote_range_len"
+      ],
+      "effective_sha256": "1569f5bf637678bb098595aa100f88869b4ddd5eb9a6d4b88d62439613344b86",
+      "name": "pc_json_string_unquote_range",
+      "original_sha256": "b830a89786284f5a20dc2c8fda79bcac04b0f0be104134ebf40182721151ebba",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "pc_json_string_unquote_range"
+      ],
+      "effective_sha256": "5a9eff7e55eea375780f90f29627dfef77d758c20791642cb43394326587d02f",
+      "name": "pc_json_string_unquote",
+      "original_sha256": "5a9eff7e55eea375780f90f29627dfef77d758c20791642cb43394326587d02f",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "3aaca17cabaffa4328fa96522c8e0f3b14a8886eb9dd321f69586c61005efe68",
+      "name": "_jf_load_r",
+      "original_sha256": "95f17df5baea382dea674ca8aed53d31b037821e347594dfc4d9ccdd2034d97b",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "b2fde5cb2bb429fec1db094a9633a2c11dec39942b328b24aca1f28cb19d6e2d",
+      "name": "_jf_load_m",
+      "original_sha256": "a0cb8239066a18ccb1056b9480929efbbbb9c8f99e427b53932b1c0f2dd22d5e",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "c494dbf6670046db75db2d600ec559ad90bd317da831d28e374d8dbf2ddfec6a",
+      "name": "_jf_store",
+      "original_sha256": "c494dbf6670046db75db2d600ec559ad90bd317da831d28e374d8dbf2ddfec6a",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_js_escaped_scalar",
+        "_pc_js_write_utf8",
+        "_pc_json_byte"
+      ],
+      "effective_sha256": "90479a5982bfe3cb593007b5b935a6af3fe6c90190074d99baeb609d8376f755",
+      "name": "_jf_unquote_at",
+      "original_sha256": "a4939ea27e835b2e5be8c0aecf4c310637cfe778c5e571096f95707394d5a48f",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_jf_load_m",
+        "_jf_load_r",
+        "_jf_store",
+        "_jf_unquote_at",
+        "pc_json_number_parse_range"
+      ],
+      "effective_sha256": "093397faa231a75a8d614cf3727a544fe7a6864ea4d56336bdb62b7fbb701eb2",
+      "name": "_jf_materialize",
+      "original_sha256": "644c4dd55fef279c3e9303442c646c3a534df42e49783d4ee3736123f0c3ec12",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_jf_load_r"
+      ],
+      "effective_sha256": "1627ab8ae0009e7ea677edde2b26f0b8c24f1636df70e6b217dbea87c1f2fb76",
+      "name": "_jf_keycmp",
+      "original_sha256": "d62ca9df763334c02bd1a3a8b2a1acafb97e1a3fb9d17c797b1770cb20172c4d",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_jf_keycmp",
+        "_jf_load_m",
+        "_jf_store"
+      ],
+      "effective_sha256": "ff47266f4cbc4a97ef685b339af74472a5f9cf3fd056cda8546fd4723ea38e7a",
+      "name": "_jf_sort",
+      "original_sha256": "0e031b68f718cda7182722ac37e965c0acefb5c10a438acd032d20b3ec026a85",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_jf_keycmp",
+        "_jf_load_m",
+        "_jf_load_r",
+        "_jf_store"
+      ],
+      "effective_sha256": "b26e86e00ccd0ee21463a0c499bdc3c289fe62724230a3e70ae91b139c081734",
+      "name": "_jf_object_links",
+      "original_sha256": "239d94daf558e928dd36dc06e3602addbeedc703bb395c07b3a5513f7db4a1ce",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_jf_load_r"
+      ],
+      "effective_sha256": "0cc8fb9689c25530b864e5f9647593a97fc629d6a905979bb3305a9995bf6cca",
+      "name": "_jf_after",
+      "original_sha256": "0cc8fb9689c25530b864e5f9647593a97fc629d6a905979bb3305a9995bf6cca",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_jf_after",
+        "_jf_load_r"
+      ],
+      "effective_sha256": "3506d662558674d7f98af0260cbdcbfb936dc29540915aa795836953bae974d1",
+      "name": "_jf_measure",
+      "original_sha256": "dc0daffe15e60421d15a39b3689731a403c9af168b14106061f4530c949aec05",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_jf_load_m",
+        "_jf_load_r",
+        "_jf_store"
+      ],
+      "effective_sha256": "978bebbfc258f9690ae24b15e0d1ef78fda1d9292e26562c8c62baed0428c988",
+      "name": "_jf_emit",
+      "original_sha256": "e14a42f78846d8ae122c8e217785fbd5b5737b7333fd9bfcf685e84696ef3ed3",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_jf_emit",
+        "_jf_materialize",
+        "_jf_measure",
+        "_jf_object_links",
+        "_jf_sort",
+        "_jf_store",
+        "pc_json_scan",
+        "pc_json_value_validate"
+      ],
+      "effective_sha256": "c2a63caeb272f4779d7b2aa5f72e6480093743110bb5eccaf0386c885d5371c2",
+      "name": "_jf_drive",
+      "original_sha256": "ca4603a1471ccfb5b819495fac4de9ac2643cdaf155753a63e824eacbe5beb91",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_jf_drive"
+      ],
+      "effective_sha256": "c3644149075329f0455d6a7c50be0cb118a788a0574bbba9522512450d72e7d5",
+      "name": "pc_json_forest_parse",
+      "original_sha256": "c3644149075329f0455d6a7c50be0cb118a788a0574bbba9522512450d72e7d5",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_jf_drive"
+      ],
+      "effective_sha256": "ff59a637acb34caad930842a4f6bfb87641825d488f7e917abd0c65691d92aba",
+      "name": "pc_json_forest_size",
+      "original_sha256": "9f8baab3c481708ca0d9cfe298088679536b26974ed2f5b17fceb033a7e9f7f5",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "a0f1b257040e239ad8716a6f9fd9126e236acde0d3767a9a479415b246bd3175",
+      "name": "pc_b64_digit",
+      "original_sha256": "a0f1b257040e239ad8716a6f9fd9126e236acde0d3767a9a479415b246bd3175",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "b4ec8879567a8bdf6f158e32be40a24a8704082311f231ef2ccb201691cff7af",
+      "name": "pc_b64_char",
+      "original_sha256": "b4ec8879567a8bdf6f158e32be40a24a8704082311f231ef2ccb201691cff7af",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "pc_b64_digit"
+      ],
+      "effective_sha256": "410ddfd696c474d62a4d31a31513d31907fb7a236276d695ac34488e39a9a7b7",
+      "name": "pc_base64_decoded_range_len",
+      "original_sha256": "410ddfd696c474d62a4d31a31513d31907fb7a236276d695ac34488e39a9a7b7",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "pc_b64_digit"
+      ],
+      "effective_sha256": "0e4415fcade4fb19e9fc2a1fafe93a57c9d3bc1d5231fa3948e87c856659dbae",
+      "name": "_pc_base64_decode_admitted",
+      "original_sha256": "3a4e454f0572c2a972af7c24e76d45999de2259191a60f8ef4b63632c31e8dff",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "pc_b64_char"
+      ],
+      "effective_sha256": "8b1f8b27b6f8b84b5fb98a51738905f1f8631cfc9ec15640cd2ca57fd9fee81e",
+      "name": "pc_base64_encode_at",
+      "original_sha256": "0cf593485b0f87d62ee3b049784d0b50dca32f4b29b24e355d0164a5ed3feb62",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "pc_base64_encode_at"
+      ],
+      "effective_sha256": "1081096a576196efa58d6764d1df98ced8adce6dbe2670f26925e6dcc32b26ee",
+      "name": "pc_base64_encode",
+      "original_sha256": "1081096a576196efa58d6764d1df98ced8adce6dbe2670f26925e6dcc32b26ee",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "pc_base64_decoded_range_len"
+      ],
+      "effective_sha256": "01540c3cba3d55b758b989c3303c9595feb931725490066aacf26b557edcd929",
+      "name": "pc_base64_decoded_len",
+      "original_sha256": "01540c3cba3d55b758b989c3303c9595feb931725490066aacf26b557edcd929",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_pc_base64_decode_admitted",
+        "pc_base64_decoded_range_len"
+      ],
+      "effective_sha256": "5dc40a3ef8ec75481b3f67b85dc74acd5873f229e6cedfdb447366c607c235da",
+      "name": "pc_base64_decode_range_at",
+      "original_sha256": "5dc40a3ef8ec75481b3f67b85dc74acd5873f229e6cedfdb447366c607c235da",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "pc_base64_decode_range_at"
+      ],
+      "effective_sha256": "b1a2a36b13e9b24f709145bc9e3fe5de888435a3ac8430e077fabd283397deaa",
+      "name": "pc_base64_decode_range",
+      "original_sha256": "b1a2a36b13e9b24f709145bc9e3fe5de888435a3ac8430e077fabd283397deaa",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "pc_base64_decode_range_at"
+      ],
+      "effective_sha256": "3ae0a85b0764fedf07bbebcd19ea30eb111cc2c1625b5dc9cabb9c41ef65f5d4",
+      "name": "pc_base64_decode",
+      "original_sha256": "3ae0a85b0764fedf07bbebcd19ea30eb111cc2c1625b5dc9cabb9c41ef65f5d4",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "e7839c91806c34bc7b841dad89103bc8f112a8de45ba092b208a8639b6870782",
+      "name": "_s3_skip",
+      "original_sha256": "e7839c91806c34bc7b841dad89103bc8f112a8de45ba092b208a8639b6870782",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_s3_skip"
+      ],
+      "effective_sha256": "58fd66f87714d32c1765ed4aa3bc3c71631b22e4b7183f50910645f3abd9cf3d",
+      "name": "_s3_ipv4",
+      "original_sha256": "2372a5c00b26271038562de697f6eebe1281a32dbf78d7f148fb949d28868030",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_s3_ipv4",
+        "_s3_skip"
+      ],
+      "effective_sha256": "18947145ecfac884dfee60a1b71fa0d1fdc9828ecf67b055dca20f13890a2eae",
+      "name": "_s3_ipv6",
+      "original_sha256": "f85ba1e20722054f5efc6cee7947888c5cddf5acd836ec563ab43e3968c402b7",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_s3_ipv6",
+        "_s3_skip"
+      ],
+      "effective_sha256": "2713fa5c67e467f6f461bdc12143d87d1427c2d729919c3f984125c9d395b0ea",
+      "name": "_s3_authority",
+      "original_sha256": "0b65630f126faefe1bbf1893578051e37f637cd50448069a9896e6cfedec4065",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_s3_authority",
+        "pc_utf8_validate_range"
+      ],
+      "effective_sha256": "47dcd40497bd3bf2df7b6786cbaffe55f117b2a849f700d74597ab35b861216c",
+      "name": "pc_bedrock_s3_uri_validate",
+      "original_sha256": "9198e625a4fec770aa92765e4ee5c9a197ebf2eff1563de6bf56e98cacdbcb9d",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_jf_load_m",
+        "_jf_store"
+      ],
+      "effective_sha256": "eed7b3bc3bb03311b11d0dbe5d037aaa4b038d99d39f8d79d31bc0421f4d138e",
+      "name": "_bb_new",
+      "original_sha256": "eed7b3bc3bb03311b11d0dbe5d037aaa4b038d99d39f8d79d31bc0421f4d138e",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_jf_load_m",
+        "_jf_store"
+      ],
+      "effective_sha256": "2d2aa419a83bb34a6ff2e27df919448666c050e42ecfada2e31b744152361511",
+      "name": "_bb_end",
+      "original_sha256": "2d2aa419a83bb34a6ff2e27df919448666c050e42ecfada2e31b744152361511",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_jf_load_m",
+        "_jf_store"
+      ],
+      "effective_sha256": "844ed8cc393e622d4d4d05c4d6521dcbc86354e51bc886a977541b04ccc00d17",
+      "name": "_bb_pool",
+      "original_sha256": "844ed8cc393e622d4d4d05c4d6521dcbc86354e51bc886a977541b04ccc00d17",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "8631a0beae57247716281ae3da9d8e7cea07c25a4eb738e75a9ca536955a68a5",
+      "name": "_bb_prefix",
+      "original_sha256": "8631a0beae57247716281ae3da9d8e7cea07c25a4eb738e75a9ca536955a68a5",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_bb_pool",
+        "_bb_prefix",
+        "_jf_load_m",
+        "_jf_store"
+      ],
+      "effective_sha256": "9e756d7ef744f44f738651c7836fdb9680bbc92ae8728446b9c96b434d8feaa8",
+      "name": "_bb_init",
+      "original_sha256": "9e756d7ef744f44f738651c7836fdb9680bbc92ae8728446b9c96b434d8feaa8",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_jf_load_m",
+        "_jf_load_r",
+        "_jf_store"
+      ],
+      "effective_sha256": "3504504e4d8280acde1c17813649ba77f99dd11b873f5a0e37ef44e5719f32a2",
+      "name": "_bb_import",
+      "original_sha256": "3504504e4d8280acde1c17813649ba77f99dd11b873f5a0e37ef44e5719f32a2",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_bb_end",
+        "_bb_new"
+      ],
+      "effective_sha256": "89daae65cfdf32e4fba14d17b3235cd2c7ad1a2f375de35740a549c71c0fd754",
+      "name": "_bb_text",
+      "original_sha256": "89daae65cfdf32e4fba14d17b3235cd2c7ad1a2f375de35740a549c71c0fd754",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_bb_end",
+        "_bb_new"
+      ],
+      "effective_sha256": "1d7a9390e2ad47e6e2a8eb32c185ede29eb51ab44f2673cf93597d2f777977b2",
+      "name": "_bb_cache",
+      "original_sha256": "1d7a9390e2ad47e6e2a8eb32c185ede29eb51ab44f2673cf93597d2f777977b2",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_ctx_string",
+        "_jf_load_r",
+        "pc_context_validate"
+      ],
+      "effective_sha256": "f7d7a1d086f8a8cd221420b7005435fa2ac3671038a080ed95b38a8b27e63914",
+      "name": "_bb_admit",
+      "original_sha256": "f7d7a1d086f8a8cd221420b7005435fa2ac3671038a080ed95b38a8b27e63914",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_jf_load_r"
+      ],
+      "effective_sha256": "156ea55c49df56215b5a98b44163d917769b6b781879fcb017219936fd52f890",
+      "name": "_bb_format",
+      "original_sha256": "156ea55c49df56215b5a98b44163d917769b6b781879fcb017219936fd52f890",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_jf_load_m",
+        "_jf_store"
+      ],
+      "effective_sha256": "d037e950ef0ed5c9163ef54b06cf667a409e9722aca565ecb7293f49c542df8f",
+      "name": "_bb_char",
+      "original_sha256": "d037e950ef0ed5c9163ef54b06cf667a409e9722aca565ecb7293f49c542df8f",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_bb_char",
+        "_jf_load_m"
+      ],
+      "effective_sha256": "31556932bc80f698b197961028be6ffa857124ae2b56bef91a8754c13ef94c48",
+      "name": "_bb_docname",
+      "original_sha256": "31556932bc80f698b197961028be6ffa857124ae2b56bef91a8754c13ef94c48",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_bb_format",
+        "_jf_load_m",
+        "_jf_load_r",
+        "_jf_store",
+        "pc_base64_decoded_range_len",
+        "pc_bedrock_s3_uri_validate"
+      ],
+      "effective_sha256": "fe0733a9ecabe36ef38c74e3855047d3b9e818ace5929b736b218450c7576901",
+      "name": "_bb_media_info",
+      "original_sha256": "fe0733a9ecabe36ef38c74e3855047d3b9e818ace5929b736b218450c7576901",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_jf_load_m",
+        "_jf_store",
+        "pc_base64_encode_at"
+      ],
+      "effective_sha256": "125448e252a4bba09dea2093bd21874c6c55ef9f22dbee0cc2de658d87aeb1a9",
+      "name": "_bb_redacted",
+      "original_sha256": "125448e252a4bba09dea2093bd21874c6c55ef9f22dbee0cc2de658d87aeb1a9",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_bb_docname",
+        "_bb_end",
+        "_bb_media_info",
+        "_bb_new",
+        "_bb_redacted",
+        "_bb_text",
+        "_jf_load_m",
+        "_jf_load_r"
+      ],
+      "effective_sha256": "c759674fbc9beb02115374606162b5cc4e50ec45f3c8a78919381fdb91d2872a",
+      "name": "_bb_part",
+      "original_sha256": "c759674fbc9beb02115374606162b5cc4e50ec45f3c8a78919381fdb91d2872a",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_bb_end",
+        "_bb_import",
+        "_bb_new",
+        "_bb_pool",
+        "_bb_text",
+        "_jf_load_m",
+        "_jf_load_r",
+        "_jf_store",
+        "pc_json_forest_parse",
+        "pc_json_forest_size"
+      ],
+      "effective_sha256": "b93d5fa65542bb437fe2bd7ef045c0dc8c64a27db70107cb74e5a4a39234e71f",
+      "name": "_bb_tool_inner",
+      "original_sha256": "b93d5fa65542bb437fe2bd7ef045c0dc8c64a27db70107cb74e5a4a39234e71f",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_bb_part",
+        "_jf_load_m",
+        "_jf_load_r",
+        "_jf_store"
+      ],
+      "effective_sha256": "694f54c0fe6a38d91c9196afd42564b4d4607f7b06ae435f8d49fa5882b83b5d",
+      "name": "_bb_plan",
+      "original_sha256": "694f54c0fe6a38d91c9196afd42564b4d4607f7b06ae435f8d49fa5882b83b5d",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_bb_end",
+        "_bb_import",
+        "_bb_new",
+        "_bb_part",
+        "_bb_plan",
+        "_bb_text",
+        "_bb_tool_inner",
+        "_jf_load_m",
+        "_jf_load_r",
+        "_jf_store"
+      ],
+      "effective_sha256": "0876d6a36b48b164f7de7df68d86676d1677f7951e80b889c9ae83a9e84136cc",
+      "name": "_bb_content",
+      "original_sha256": "0876d6a36b48b164f7de7df68d86676d1677f7951e80b889c9ae83a9e84136cc",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_bb_content",
+        "_bb_end",
+        "_bb_new",
+        "_bb_text",
+        "_jf_load_m",
+        "_jf_load_r"
+      ],
+      "effective_sha256": "f576abff8bda0f8e0e52386a26e83962feb0031d5f15a5d02d088e25854caf53",
+      "name": "_bb_messages",
+      "original_sha256": "f576abff8bda0f8e0e52386a26e83962feb0031d5f15a5d02d088e25854caf53",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_bb_char",
+        "_bb_pool",
+        "_jf_load_m",
+        "_jf_load_r",
+        "_jf_store"
+      ],
+      "effective_sha256": "dd45846964b387174dce06c06eebfa46badb04137091ef8670b0b7b3653c5179",
+      "name": "_bb_system",
+      "original_sha256": "dd45846964b387174dce06c06eebfa46badb04137091ef8670b0b7b3653c5179",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_bb_cache",
+        "_bb_end",
+        "_bb_import",
+        "_bb_new",
+        "_jf_load_m",
+        "_jf_load_r",
+        "_jf_store",
+        "_vf_compare"
+      ],
+      "effective_sha256": "f6e54322d108c43ddcf3558ad650daeee7df631bf07a51f8f7dbd659b241148c",
+      "name": "_bb_tools",
+      "original_sha256": "f6e54322d108c43ddcf3558ad650daeee7df631bf07a51f8f7dbd659b241148c",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_bb_cache",
+        "_bb_end",
+        "_bb_import",
+        "_bb_init",
+        "_bb_messages",
+        "_bb_new",
+        "_bb_system",
+        "_bb_text",
+        "_bb_tools",
+        "_jf_load_m",
+        "_jf_load_r"
+      ],
+      "effective_sha256": "714f8121a4b1a04af4875a5017f2bb4957623177f455c44c6592c6eae1209e1c",
+      "name": "_bb_body",
+      "original_sha256": "714f8121a4b1a04af4875a5017f2bb4957623177f455c44c6592c6eae1209e1c",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_bb_admit",
+        "_bb_body",
+        "_jf_load_m",
+        "_jf_load_r",
+        "_jf_store"
+      ],
+      "effective_sha256": "c83bc75fbf4f062d62161c35ec8481b84ea001a3f131220b6c840eff8c3b97cd",
+      "name": "_bb_run",
+      "original_sha256": "c83bc75fbf4f062d62161c35ec8481b84ea001a3f131220b6c840eff8c3b97cd",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_bb_run"
+      ],
+      "effective_sha256": "b1ad5266db131c1b7fae9605732324b6885d0dc443a03caf4a164fbd0da877d5",
+      "name": "pc_bedrock_body_write",
+      "original_sha256": "b1ad5266db131c1b7fae9605732324b6885d0dc443a03caf4a164fbd0da877d5",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [
+        "_bb_run"
+      ],
+      "effective_sha256": "723d0341c0ae82a680749c15a263f843a8473cc0ab78c67dd27ea61ad8db3433",
+      "name": "pc_bedrock_body_size",
+      "original_sha256": "723d0341c0ae82a680749c15a263f843a8473cc0ab78c67dd27ea61ad8db3433",
+      "source_origins": [
+        "services/bedrock_body"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "28d2357983de2420e6fda7e783752c197ca061780b4c8d733e352ae73f8532dd",
+      "name": "_jnf_minor",
+      "original_sha256": "28d2357983de2420e6fda7e783752c197ca061780b4c8d733e352ae73f8532dd",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "48cffa2f6914cbca37db6e08299cf2600aa2623e0ac7a10058c5a1fc0eb4b2e0",
+      "name": "_jnf_major_hi",
+      "original_sha256": "48cffa2f6914cbca37db6e08299cf2600aa2623e0ac7a10058c5a1fc0eb4b2e0",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "14d5ed17f8248c99c9592756c967784a873b5978a37314426bb5721bc8d0bd99",
+      "name": "_jnf_major_lo",
+      "original_sha256": "14d5ed17f8248c99c9592756c967784a873b5978a37314426bb5721bc8d0bd99",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "75ac941c3b4da4c790f9a915649bebc04ba8fd7cde4be5dc58d8d9ec92079f94",
+      "name": "_jnf_fixups",
+      "original_sha256": "75ac941c3b4da4c790f9a915649bebc04ba8fd7cde4be5dc58d8d9ec92079f94",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "fb23ad76034a4f59125458b1462542d2123d7f137125df939fcabcf88379adbf",
+      "name": "_jnf_mulhi",
+      "original_sha256": "dfff95a937b9a04a22fedffbe721dbea5a6b16e721b840678469de46b771b3b8",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "_jnf_mulhi"
+      ],
+      "effective_sha256": "53c129f36cc1b1a67922e58f2623c81c73964fb734e8ac6e77623c3d0e1f0be3",
+      "name": "_jnf_muladdhi",
+      "original_sha256": "53c129f36cc1b1a67922e58f2623c81c73964fb734e8ac6e77623c3d0e1f0be3",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "_jnf_fixups",
+        "_jnf_major_hi",
+        "_jnf_major_lo",
+        "_jnf_minor",
+        "_jnf_mulhi"
+      ],
+      "effective_sha256": "9bf1cb2f233f9ac389e078bf189b7f5094b4f3ecac8d906d78bc52d10a0445bd",
+      "name": "_jnf_pow10",
+      "original_sha256": "0288d5b5a0bca36567777c452eaf7d4f384ca8e9938a34017bbce5815af84f6f",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "910cc43067fa89a70d14d15299bd8c2b063b20033ee8557b2aa1a612b1f00fa9",
+      "name": "_jnf_floor_pow2",
+      "original_sha256": "74bc13a68eb7c291353322710a61b61da404182c9d2ed9d9c18ef05ece00a542",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "ff9666a5088bc30ff429e6b9a9b4666e6eb252db83faae5d77d1b27f32571928",
+      "name": "_jnf_store64",
+      "original_sha256": "7b8319464b85f281034bf6108286852e5edd22648a780260ce1bda43be9141e2",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "a07e7a60cfffaad8d3d8496f7a73919e82ef2c8da7c275fa232e8b1c9004db86",
+      "name": "_jnf_get64",
+      "original_sha256": "c8418874d481002397e3d3c142095e53d28df58b8237cf69734a2a229fab7329",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "_jnf_floor_pow2",
+        "_jnf_muladdhi",
+        "_jnf_mulhi",
+        "_jnf_pow10",
+        "_jnf_store64"
+      ],
+      "effective_sha256": "5890f1fef55a31af02be853eb2c25402e5313a2776d1dec2f65891696016c4c6",
+      "name": "_jnf_decimal",
+      "original_sha256": "f03e3a883e6de2be33ad4bf8fcf889972f39fa4cd363f97c495f15874989926b",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "3d10f6981fd8124aa1de1578e03755120895bb04c72810c516865ceb42347a18",
+      "name": "_jnf_put",
+      "original_sha256": "3d10f6981fd8124aa1de1578e03755120895bb04c72810c516865ceb42347a18",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "6fb9546e017be09d86029231e722f61f52fd0153084be62e4eeceac9294e588d",
+      "name": "_jnf_reverse",
+      "original_sha256": "9c51c23d779f268429b04ac74f21d7a3aadbcd20d8a4a4f3f8cafdea38c32287",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "_jnf_put"
+      ],
+      "effective_sha256": "b3cfc87805bf79439cbd5aa1290c05239d19a715a690156d98c39d4e2c9f8faf",
+      "name": "_jnf_digits",
+      "original_sha256": "24f9b25d5039bd13d8bf0fb66e51181c2aca6fe335f9dbe8c627a69e760c060a",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "_jnf_put"
+      ],
+      "effective_sha256": "16733737a13aa4095f4887b92a8fa2f3188aa4fe9d91d417453f8e980780f0c5",
+      "name": "_jnf_zeroes",
+      "original_sha256": "16733737a13aa4095f4887b92a8fa2f3188aa4fe9d91d417453f8e980780f0c5",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "_jnf_digits",
+        "_jnf_reverse"
+      ],
+      "effective_sha256": "b3c3f2ed2923cc5e55607368b09991a64c494035c3835901cf133bbb81981690",
+      "name": "_jnf_unsigned",
+      "original_sha256": "b3c3f2ed2923cc5e55607368b09991a64c494035c3835901cf133bbb81981690",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "_jnf_decimal",
+        "_jnf_digits",
+        "_jnf_get64",
+        "_jnf_put",
+        "_jnf_reverse",
+        "_jnf_unsigned",
+        "_jnf_zeroes"
+      ],
+      "effective_sha256": "3db23912579179384b48435277505bbb0cd69510fc3a56400cd33b77542dbf3f",
+      "name": "_jnf_float",
+      "original_sha256": "ca2546f0884652213b7958984b501ac5d024d8e3cea47d780183d65c65c89a4a",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "_jnf_put",
+        "_jnf_unsigned"
+      ],
+      "effective_sha256": "eb777c2be8bfc46cde2974b23414f643b5b67c6540f76074ebc74e702aee0ccd",
+      "name": "_jnf_integer",
+      "original_sha256": "c8ae3f533323f773930c34c22fcf9ed37f7c5a88cfc86a09c5ee342f73889a92",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "_jnf_float",
+        "_jnf_integer"
+      ],
+      "effective_sha256": "4a1be973a268749b16fb59f4761f50400244d0857c5d2de251a28b275771c9d1",
+      "name": "pc_json_number_format",
+      "original_sha256": "d812ce6d32613ced64acef8603b690e0cd5247385ed6b7b7650c01d130082505",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "_jnf_float",
+        "_jnf_integer"
+      ],
+      "effective_sha256": "1f08a145099763740b3b9449d1469e19a52646e03d4679810007c110114c6b53",
+      "name": "pc_json_number_format_size",
+      "original_sha256": "c15dfe6d4bca745de590950124a1092cbb6f54d4c3a857a67e201668e7c5e400",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "_jnf_float"
+      ],
+      "effective_sha256": "3295f00e4844b681a2ee75588950001d132cc0c74f704384c28fae36c09d7426",
+      "name": "pc_json_f64_format",
+      "original_sha256": "3295f00e4844b681a2ee75588950001d132cc0c74f704384c28fae36c09d7426",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "_jnf_float"
+      ],
+      "effective_sha256": "4d3cc21fb60e90d226086835adf9b7a4e1b1ebe6c4b47b96d7ab3182e43e6112",
+      "name": "pc_json_f64_format_size",
+      "original_sha256": "4d3cc21fb60e90d226086835adf9b7a4e1b1ebe6c4b47b96d7ab3182e43e6112",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "4dcb6b546736358215f1420ccc226057b8c3418d928531afe13455a99e11be22",
+      "name": "_vj_qsize",
+      "original_sha256": "5059fb84ba9c3ddcc5c6aca418b2a949e34072d99bd6cb5cd06a18369775bb37",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "0ef65f706ea46faa31324f87dea8f69f5800191d864fc038c9d24d7db18d9c96",
+      "name": "_vj_quote",
+      "original_sha256": "5b8a5b1ed0933d005424563845ce2bc4c797907daf845084ddecb064ea66da06",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "_jnf_float",
+        "_jnf_integer"
+      ],
+      "effective_sha256": "a9f00b24361e0d06703287eeec944869af9223788f1e0c720292a5fd969fb418",
+      "name": "_vj_number",
+      "original_sha256": "a9f00b24361e0d06703287eeec944869af9223788f1e0c720292a5fd969fb418",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [],
+      "effective_sha256": "75197a0fcd7f9a9c448382891fb197fc64ea602c70536abac8ecc2d2b741357f",
+      "name": "_vj_digits",
+      "original_sha256": "86d57dc9b7d170a5247786c92a570da6f1a940af03adb4adf2d908bf082b0ce3",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "_vf_load",
+        "_vj_number",
+        "_vj_qsize"
+      ],
+      "effective_sha256": "04be2a47ffd336b084f3e3d4b5c094b331458d86cf0f171cf196f5522183887c",
+      "name": "_vj_size",
+      "original_sha256": "655dcfcf9f1e973b06a1069bcbd9220234775ea921095c7f9b78d5c661d3d3c4",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "_vf_load",
+        "_vj_digits",
+        "_vj_number",
+        "_vj_quote"
+      ],
+      "effective_sha256": "5f8a727b6db88ba1ac60ce75124e3d18b232d787f33ba00206ea3074d83780d0",
+      "name": "_vj_emit",
+      "original_sha256": "eb99deceb1fe0be7ee6ed3b9c5830cab9f208e87644f2e97b3576c75e0a492b5",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "_vj_size",
+        "pc_value_forest_validate"
+      ],
+      "effective_sha256": "89b029a39e433aa32ce92d4ea835f94c081f3cddd77d22149d8150edf40a3bb5",
+      "name": "pc_value_json_size",
+      "original_sha256": "89b029a39e433aa32ce92d4ea835f94c081f3cddd77d22149d8150edf40a3bb5",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "_vj_emit",
+        "_vj_size",
+        "pc_value_forest_validate"
+      ],
+      "effective_sha256": "748ce838ef01e9019c49fdd739092f852f13786fc7a2bcb5370d5126bf43e849",
+      "name": "pc_value_json_write",
+      "original_sha256": "748ce838ef01e9019c49fdd739092f852f13786fc7a2bcb5370d5126bf43e849",
+      "source_origins": [
+        "protocol/value_json"
+      ]
+    },
+    {
+      "calls": [
+        "_cval_store",
+        "_vf_load",
+        "pc_bedrock_admission_extract",
+        "pc_bedrock_admission_size",
+        "pc_bedrock_body_size",
+        "pc_bedrock_body_write",
+        "pc_value_json_size",
+        "pc_value_json_write"
+      ],
+      "effective_sha256": "2bfe64d8e12d62c71d0e3f6e00cfb40e5809396a270087bc4d1966759dd56cf3",
+      "name": "_bp_run",
+      "original_sha256": null,
+      "source_origins": [
+        "services/bedrock_prepare"
+      ]
+    },
+    {
+      "calls": [
+        "_bp_run"
+      ],
+      "effective_sha256": "030cd3ca191c7316a7ac25b31fccd26e99b9f6d6d461f11cec0db151a22f644f",
+      "name": "pc_bedrock_prepare_write",
+      "original_sha256": null,
+      "source_origins": [
+        "services/bedrock_prepare"
+      ]
+    },
+    {
+      "calls": [
+        "_bp_run"
+      ],
+      "effective_sha256": "2b837f0476865739932d91198535768f4512d43987ce61df605c3eb1b9d62d08",
+      "name": "pc_bedrock_prepare_size",
+      "original_sha256": null,
+      "source_origins": [
+        "services/bedrock_prepare"
+      ]
+    }
+  ],
+  "generator_inputs": [
+    {
+      "path": "services/generate_bedrock_prepare.py",
+      "sha256": "adfd8f83dceab6f2dc0dd821655f3bd5ea70b4e93bb70780c441ac449a9ea02b"
+    },
+    {
+      "path": "services/bedrock_prepare_constants.py",
+      "sha256": "61b583d543a5e93e128a24a58641b1d1c8bf0c6406f048bec8e1b2e0f4c9644d"
+    },
+    {
+      "path": "services/generate_bedrock_admission.py",
+      "sha256": "61c1b111a8e4e3f1a2f0513aac005cd314de7bfb3c71a5f9df2e3ff2c1c0f09f"
+    },
+    {
+      "path": "services/generate_completion_request_json.py",
+      "sha256": "4cb3bb4130d855090c960ce097efae01f7b8a94ecfc648b7a815f46a1d81407e"
+    },
+    {
+      "path": "services/generate_context_value.py",
+      "sha256": "8c8987af5de5d3129e8e209adc1d9fad120dd2232be800cda6f2366d9904e2cd"
+    },
+    {
+      "path": "services/generate_completion_request_value.py",
+      "sha256": "04204922327a7b3748c97b0cd87b8ed9ff00dc0dbe8dcfe85ba45dd6c1c9feec"
+    },
+    {
+      "path": "protocol/generate_json_normalize.py",
+      "sha256": "7de068287ed5aacd91b5a70f28a12440b03bfb63eefa961c50f7a873eaa48cb7"
+    },
+    {
+      "path": "protocol/generate_json_number_format.py",
+      "sha256": "101865b571313084adf638b49a6061bc6cc1cddf4e0b7dbd9f1699c1a1fe0a45"
+    }
+  ],
+  "integer_constant_transform": "same-type-value-same-block-dominated-operands-v1",
+  "profile": "bedrock_prepare_v1",
+  "replacements": [
+    {
+      "name": "_cval_name",
+      "original_sha256": "c8a783d3c422cd67000089bfd5a13ee879f6fbbd579597d2e64906897e203b4b",
+      "replacement_sha256": "7e18395a8e3f22d98c4d36966bb9a11fdbefeeba1ff05d0898f06618b71e698f"
+    },
+    {
+      "name": "_rq_name",
+      "original_sha256": "48dfe832e50c9b30b8054befd7ffecda8a8d276fcf93e08b2569c3d2cda4b2b0",
+      "replacement_sha256": "c2629d368034019da7582b8db25b057e0e52b675ebb2ac9d75b8f6e3b5a82797"
+    }
+  ],
+  "schema": "pipecat.hia.checked-core-composition.v1",
+  "selected_call_groups": [
+    [
+      "_cval_store"
+    ],
+    [
+      "_vf_load"
+    ],
+    [
+      "_bs_eq_additional_model_request_fields"
+    ],
+    [
+      "_bs_eq_effort"
+    ],
+    [
+      "_bs_eq_enable_prompt_caching"
+    ],
+    [
+      "_bs_eq_high"
+    ],
+    [
+      "_bs_eq_latency"
+    ],
+    [
+      "_bs_eq_low"
+    ],
+    [
+      "_bs_eq_max"
+    ],
+    [
+      "_bs_eq_medium"
+    ],
+    [
+      "_bs_eq_optimized"
+    ],
+    [
+      "_bs_eq_standard"
+    ],
+    [
+      "_bs_eq_stop_sequences"
+    ],
+    [
+      "_bs_eq_xhigh"
+    ],
+    [
+      "_bs_stop"
+    ],
+    [
+      "_bs_extra_admit"
+    ],
+    [
+      "_bs_first"
+    ],
+    [
+      "_bs_next"
+    ],
+    [
+      "_vf_compare"
+    ],
+    [
+      "_bs_extras_admit"
+    ],
+    [
+      "_bs_model"
+    ],
+    [
+      "_bs_extra_root"
+    ],
+    [
+      "pc_utf8_validate_range"
+    ],
+    [
+      "_vf_span"
+    ],
+    [
+      "_vf_container"
+    ],
+    [
+      "_vf_payload"
+    ],
+    [
+      "_vf_rows"
+    ],
+    [
+      "pc_value_forest_validate"
+    ],
+    [
+      "_bs_shape"
+    ],
+    [
+      "_bs_admit"
+    ],
+    [
+      "_bs_find_additional_model_request_fields"
+    ],
+    [
+      "_bs_find_effort"
+    ],
+    [
+      "_bs_find_enable_prompt_caching"
+    ],
+    [
+      "_bs_find_latency"
+    ],
+    [
+      "_bs_find_stop_sequences"
+    ],
+    [
+      "_bs_output_flags"
+    ],
+    [
+      "_bs_store"
+    ],
+    [
+      "_bs_eq_claude"
+    ],
+    [
+      "_bs_contains_claude"
+    ],
+    [
+      "_bs_eq_claude_2"
+    ],
+    [
+      "_bs_contains_claude_2"
+    ],
+    [
+      "_bs_eq_claude_3"
+    ],
+    [
+      "_bs_contains_claude_3"
+    ],
+    [
+      "_bs_eq_claude_haiku_4_5"
+    ],
+    [
+      "_bs_contains_claude_haiku_4_5"
+    ],
+    [
+      "_bs_eq_claude_instant"
+    ],
+    [
+      "_bs_contains_claude_instant"
+    ],
+    [
+      "_bs_eq_claude_opus_4_0"
+    ],
+    [
+      "_bs_contains_claude_opus_4_0"
+    ],
+    [
+      "_bs_eq_claude_opus_4_1"
+    ],
+    [
+      "_bs_contains_claude_opus_4_1"
+    ],
+    [
+      "_bs_eq_claude_sonnet_4_0"
+    ],
+    [
+      "_bs_contains_claude_sonnet_4_0"
+    ],
+    [
+      "_bs_eq_claude_sonnet_4_5"
+    ],
+    [
+      "_bs_contains_claude_sonnet_4_5"
+    ],
+    [
+      "_bs_trailing"
+    ],
+    [
+      "_bs_publish"
+    ],
+    [
+      "pc_bedrock_settings_resolve"
+    ],
+    [
+      "_cval_kind"
+    ],
+    [
+      "_cval_load"
+    ],
+    [
+      "_cval_struct"
+    ],
+    [
+      "_rq_name"
+    ],
+    [
+      "_rq_field"
+    ],
+    [
+      "_cval_bool"
+    ],
+    [
+      "_f64_shr_jam"
+    ],
+    [
+      "_f64_pack"
+    ],
+    [
+      "pc_f64_from_u64"
+    ],
+    [
+      "pc_f64_from_i64"
+    ],
+    [
+      "_rq_number"
+    ],
+    [
+      "_rq_string"
+    ],
+    [
+      "_rq_turn_config"
+    ],
+    [
+      "_rq_setting"
+    ],
+    [
+      "_rq_service_settings"
+    ],
+    [
+      "_rq_llm_settings"
+    ],
+    [
+      "_cval_name"
+    ],
+    [
+      "_cval_external"
+    ],
+    [
+      "_cval_put"
+    ],
+    [
+      "_cval_string"
+    ],
+    [
+      "_cval_choice"
+    ],
+    [
+      "_cval_field"
+    ],
+    [
+      "_cval_call"
+    ],
+    [
+      "_cval_redacted"
+    ],
+    [
+      "_cval_part"
+    ],
+    [
+      "_cval_role"
+    ],
+    [
+      "_cval_message"
+    ],
+    [
+      "_cval_tool"
+    ],
+    [
+      "_cval_walk"
+    ],
+    [
+      "_cval_drive"
+    ],
+    [
+      "pc_context_value_size"
+    ],
+    [
+      "_rq_request"
+    ],
+    [
+      "pc_completion_request_value_extract"
+    ],
+    [
+      "_ctx_string"
+    ],
+    [
+      "_ctx_calls_admit"
+    ],
+    [
+      "_ctx_optional"
+    ],
+    [
+      "_ctx_header"
+    ],
+    [
+      "_ctx_messages_admit"
+    ],
+    [
+      "_ctx_parts_admit"
+    ],
+    [
+      "_ctx_call_unique"
+    ],
+    [
+      "_ctx_arguments"
+    ],
+    [
+      "_ctx_part"
+    ],
+    [
+      "_ctx_tool_unique"
+    ],
+    [
+      "_ctx_policy"
+    ],
+    [
+      "_ctx_tools_admit"
+    ],
+    [
+      "pc_context_validate"
+    ],
+    [
+      "pc_context_value_extract"
+    ],
+    [
+      "_ba_drive"
+    ],
+    [
+      "pc_bedrock_admission_extract"
+    ],
+    [
+      "pc_bedrock_admission_size"
+    ],
+    [
+      "_jf_load_r"
+    ],
+    [
+      "_bb_admit"
+    ],
+    [
+      "_jf_load_m"
+    ],
+    [
+      "_jf_store"
+    ],
+    [
+      "_bb_end"
+    ],
+    [
+      "_bb_new"
+    ],
+    [
+      "_bb_cache"
+    ],
+    [
+      "_bb_import"
+    ],
+    [
+      "_bb_pool"
+    ],
+    [
+      "_bb_prefix"
+    ],
+    [
+      "_bb_init"
+    ],
+    [
+      "_bb_char"
+    ],
+    [
+      "_bb_docname"
+    ],
+    [
+      "_bb_format"
+    ],
+    [
+      "pc_b64_digit"
+    ],
+    [
+      "pc_base64_decoded_range_len"
+    ],
+    [
+      "_s3_skip"
+    ],
+    [
+      "_s3_ipv4"
+    ],
+    [
+      "_s3_ipv6"
+    ],
+    [
+      "_s3_authority"
+    ],
+    [
+      "pc_bedrock_s3_uri_validate"
+    ],
+    [
+      "_bb_media_info"
+    ],
+    [
+      "pc_b64_char"
+    ],
+    [
+      "pc_base64_encode_at"
+    ],
+    [
+      "_bb_redacted"
+    ],
+    [
+      "_bb_text"
+    ],
+    [
+      "_bb_part"
+    ],
+    [
+      "_bb_plan"
+    ],
+    [
+      "_jf_emit"
+    ],
+    [
+      "_pc_js_unescape"
+    ],
+    [
+      "_pc_json_byte"
+    ],
+    [
+      "_pc_json_hex"
+    ],
+    [
+      "_pc_json_hex4"
+    ],
+    [
+      "_pc_js_escaped_scalar"
+    ],
+    [
+      "_pc_js_write_utf8"
+    ],
+    [
+      "_jf_unquote_at"
+    ],
+    [
+      "_pc_jn_pow10"
+    ],
+    [
+      "_f64_exponent"
+    ],
+    [
+      "_f64_nan"
+    ],
+    [
+      "_f64_significand"
+    ],
+    [
+      "pc_f64_div"
+    ],
+    [
+      "pc_f64_mul"
+    ],
+    [
+      "_pc_jn_float"
+    ],
+    [
+      "_pc_json_number"
+    ],
+    [
+      "_pc_json_store64"
+    ],
+    [
+      "_pc_json_ws"
+    ],
+    [
+      "pc_f64_is_finite"
+    ],
+    [
+      "_pc_json_string"
+    ],
+    [
+      "_pc_json_literal"
+    ],
+    [
+      "_pc_json_array",
+      "_pc_json_object",
+      "_pc_json_value"
+    ],
+    [
+      "pc_json_value_parts_finite"
+    ],
+    [
+      "_pc_json_value_number"
+    ],
+    [
+      "pc_json_value_validate_range"
+    ],
+    [
+      "pc_json_number_parse_range"
+    ],
+    [
+      "_jf_materialize"
+    ],
+    [
+      "_jf_after"
+    ],
+    [
+      "_jf_measure"
+    ],
+    [
+      "_jf_keycmp"
+    ],
+    [
+      "_jf_object_links"
+    ],
+    [
+      "_jf_sort"
+    ],
+    [
+      "_pc_json_descriptor"
+    ],
+    [
+      "_pc_json_emit"
+    ],
+    [
+      "_pc_json_utf8"
+    ],
+    [
+      "_pc_json_top"
+    ],
+    [
+      "pc_json_scan"
+    ],
+    [
+      "pc_json_value_validate"
+    ],
+    [
+      "_jf_drive"
+    ],
+    [
+      "pc_json_forest_parse"
+    ],
+    [
+      "pc_json_forest_size"
+    ],
+    [
+      "_bb_tool_inner"
+    ],
+    [
+      "_bb_content"
+    ],
+    [
+      "_bb_messages"
+    ],
+    [
+      "_bb_system"
+    ],
+    [
+      "_bb_tools"
+    ],
+    [
+      "_bb_body"
+    ],
+    [
+      "_bb_run"
+    ],
+    [
+      "pc_bedrock_body_size"
+    ],
+    [
+      "pc_bedrock_body_write"
+    ],
+    [
+      "_jnf_floor_pow2"
+    ],
+    [
+      "_jnf_mulhi"
+    ],
+    [
+      "_jnf_muladdhi"
+    ],
+    [
+      "_jnf_fixups"
+    ],
+    [
+      "_jnf_major_hi"
+    ],
+    [
+      "_jnf_major_lo"
+    ],
+    [
+      "_jnf_minor"
+    ],
+    [
+      "_jnf_pow10"
+    ],
+    [
+      "_jnf_store64"
+    ],
+    [
+      "_jnf_decimal"
+    ],
+    [
+      "_jnf_put"
+    ],
+    [
+      "_jnf_digits"
+    ],
+    [
+      "_jnf_get64"
+    ],
+    [
+      "_jnf_reverse"
+    ],
+    [
+      "_jnf_unsigned"
+    ],
+    [
+      "_jnf_zeroes"
+    ],
+    [
+      "_jnf_float"
+    ],
+    [
+      "_jnf_integer"
+    ],
+    [
+      "_vj_number"
+    ],
+    [
+      "_vj_qsize"
+    ],
+    [
+      "_vj_size"
+    ],
+    [
+      "pc_value_json_size"
+    ],
+    [
+      "_vj_digits"
+    ],
+    [
+      "_vj_quote"
+    ],
+    [
+      "_vj_emit"
+    ],
+    [
+      "pc_value_json_write"
+    ],
+    [
+      "_bp_run"
+    ],
+    [
+      "pc_bedrock_prepare_size"
+    ],
+    [
+      "pc_bedrock_prepare_write"
+    ]
+  ],
+  "selected_function_count": 217,
+  "selected_functions": [
+    "_cval_store",
+    "_vf_load",
+    "_bs_eq_additional_model_request_fields",
+    "_bs_eq_effort",
+    "_bs_eq_enable_prompt_caching",
+    "_bs_eq_high",
+    "_bs_eq_latency",
+    "_bs_eq_low",
+    "_bs_eq_max",
+    "_bs_eq_medium",
+    "_bs_eq_optimized",
+    "_bs_eq_standard",
+    "_bs_eq_stop_sequences",
+    "_bs_eq_xhigh",
+    "_bs_stop",
+    "_bs_extra_admit",
+    "_bs_first",
+    "_bs_next",
+    "_vf_compare",
+    "_bs_extras_admit",
+    "_bs_model",
+    "_bs_extra_root",
+    "pc_utf8_validate_range",
+    "_vf_span",
+    "_vf_container",
+    "_vf_payload",
+    "_vf_rows",
+    "pc_value_forest_validate",
+    "_bs_shape",
+    "_bs_admit",
+    "_bs_find_additional_model_request_fields",
+    "_bs_find_effort",
+    "_bs_find_enable_prompt_caching",
+    "_bs_find_latency",
+    "_bs_find_stop_sequences",
+    "_bs_output_flags",
+    "_bs_store",
+    "_bs_eq_claude",
+    "_bs_contains_claude",
+    "_bs_eq_claude_2",
+    "_bs_contains_claude_2",
+    "_bs_eq_claude_3",
+    "_bs_contains_claude_3",
+    "_bs_eq_claude_haiku_4_5",
+    "_bs_contains_claude_haiku_4_5",
+    "_bs_eq_claude_instant",
+    "_bs_contains_claude_instant",
+    "_bs_eq_claude_opus_4_0",
+    "_bs_contains_claude_opus_4_0",
+    "_bs_eq_claude_opus_4_1",
+    "_bs_contains_claude_opus_4_1",
+    "_bs_eq_claude_sonnet_4_0",
+    "_bs_contains_claude_sonnet_4_0",
+    "_bs_eq_claude_sonnet_4_5",
+    "_bs_contains_claude_sonnet_4_5",
+    "_bs_trailing",
+    "_bs_publish",
+    "pc_bedrock_settings_resolve",
+    "_cval_kind",
+    "_cval_load",
+    "_cval_struct",
+    "_rq_name",
+    "_rq_field",
+    "_cval_bool",
+    "_f64_shr_jam",
+    "_f64_pack",
+    "pc_f64_from_u64",
+    "pc_f64_from_i64",
+    "_rq_number",
+    "_rq_string",
+    "_rq_turn_config",
+    "_rq_setting",
+    "_rq_service_settings",
+    "_rq_llm_settings",
+    "_cval_name",
+    "_cval_external",
+    "_cval_put",
+    "_cval_string",
+    "_cval_choice",
+    "_cval_field",
+    "_cval_call",
+    "_cval_redacted",
+    "_cval_part",
+    "_cval_role",
+    "_cval_message",
+    "_cval_tool",
+    "_cval_walk",
+    "_cval_drive",
+    "pc_context_value_size",
+    "_rq_request",
+    "pc_completion_request_value_extract",
+    "_ctx_string",
+    "_ctx_calls_admit",
+    "_ctx_optional",
+    "_ctx_header",
+    "_ctx_messages_admit",
+    "_ctx_parts_admit",
+    "_ctx_call_unique",
+    "_ctx_arguments",
+    "_ctx_part",
+    "_ctx_tool_unique",
+    "_ctx_policy",
+    "_ctx_tools_admit",
+    "pc_context_validate",
+    "pc_context_value_extract",
+    "_ba_drive",
+    "pc_bedrock_admission_extract",
+    "pc_bedrock_admission_size",
+    "_jf_load_r",
+    "_bb_admit",
+    "_jf_load_m",
+    "_jf_store",
+    "_bb_end",
+    "_bb_new",
+    "_bb_cache",
+    "_bb_import",
+    "_bb_pool",
+    "_bb_prefix",
+    "_bb_init",
+    "_bb_char",
+    "_bb_docname",
+    "_bb_format",
+    "pc_b64_digit",
+    "pc_base64_decoded_range_len",
+    "_s3_skip",
+    "_s3_ipv4",
+    "_s3_ipv6",
+    "_s3_authority",
+    "pc_bedrock_s3_uri_validate",
+    "_bb_media_info",
+    "pc_b64_char",
+    "pc_base64_encode_at",
+    "_bb_redacted",
+    "_bb_text",
+    "_bb_part",
+    "_bb_plan",
+    "_jf_emit",
+    "_pc_js_unescape",
+    "_pc_json_byte",
+    "_pc_json_hex",
+    "_pc_json_hex4",
+    "_pc_js_escaped_scalar",
+    "_pc_js_write_utf8",
+    "_jf_unquote_at",
+    "_pc_jn_pow10",
+    "_f64_exponent",
+    "_f64_nan",
+    "_f64_significand",
+    "pc_f64_div",
+    "pc_f64_mul",
+    "_pc_jn_float",
+    "_pc_json_number",
+    "_pc_json_store64",
+    "_pc_json_ws",
+    "pc_f64_is_finite",
+    "_pc_json_string",
+    "_pc_json_literal",
+    "_pc_json_array",
+    "_pc_json_object",
+    "_pc_json_value",
+    "pc_json_value_parts_finite",
+    "_pc_json_value_number",
+    "pc_json_value_validate_range",
+    "pc_json_number_parse_range",
+    "_jf_materialize",
+    "_jf_after",
+    "_jf_measure",
+    "_jf_keycmp",
+    "_jf_object_links",
+    "_jf_sort",
+    "_pc_json_descriptor",
+    "_pc_json_emit",
+    "_pc_json_utf8",
+    "_pc_json_top",
+    "pc_json_scan",
+    "pc_json_value_validate",
+    "_jf_drive",
+    "pc_json_forest_parse",
+    "pc_json_forest_size",
+    "_bb_tool_inner",
+    "_bb_content",
+    "_bb_messages",
+    "_bb_system",
+    "_bb_tools",
+    "_bb_body",
+    "_bb_run",
+    "pc_bedrock_body_size",
+    "pc_bedrock_body_write",
+    "_jnf_floor_pow2",
+    "_jnf_mulhi",
+    "_jnf_muladdhi",
+    "_jnf_fixups",
+    "_jnf_major_hi",
+    "_jnf_major_lo",
+    "_jnf_minor",
+    "_jnf_pow10",
+    "_jnf_store64",
+    "_jnf_decimal",
+    "_jnf_put",
+    "_jnf_digits",
+    "_jnf_get64",
+    "_jnf_reverse",
+    "_jnf_unsigned",
+    "_jnf_zeroes",
+    "_jnf_float",
+    "_jnf_integer",
+    "_vj_number",
+    "_vj_qsize",
+    "_vj_size",
+    "pc_value_json_size",
+    "_vj_digits",
+    "_vj_quote",
+    "_vj_emit",
+    "pc_value_json_write",
+    "_bp_run",
+    "pc_bedrock_prepare_size",
+    "pc_bedrock_prepare_write"
+  ],
+  "source_inputs": [
+    {
+      "abi_sha256": "0ca53f40ed3f54b8a467e96e14b1302665cb9f11f49fdb6ecca0f4efc2992f80",
+      "module": "services/bedrock_admission",
+      "source_sha256": "29accd5db80597f332d92e1b38c5b99c627c372b07b0da0e0d7543d18ce8160d"
+    },
+    {
+      "abi_sha256": "58c98663db3d55a105e5aad5c8f3785365efedd9529d2ef8f8b8ca5f6e501227",
+      "module": "protocol/utf8",
+      "source_sha256": "70886b8181a298112e7d31ab0f5c976a5892225702f1247ecab81bce0f9564ec"
+    },
+    {
+      "abi_sha256": "12550581cce2a13917a59c1d9d6e17723a74fd0822840098982885c0e0d75276",
+      "module": "protocol/value_forest",
+      "source_sha256": "077b6c1b5358d0410b7fdc7b15d07579c40807d2ba51384afb0aaa2a53d4a65b"
+    },
+    {
+      "abi_sha256": "4064e4ed9277f57524f4102af78dd5d60f855989327bf9e71da36979655f751f",
+      "module": "services/context",
+      "source_sha256": "3de82b3e7861da9bd76ea8cb70583cf07b97b6e1499742e94ab117db4a2caf09"
+    },
+    {
+      "abi_sha256": "50b2c705b56c7ad1ea7aec4b5b1cbfa68b6895993f85ccef6595f621dcce8146",
+      "module": "numeric/float64_ops",
+      "source_sha256": "e54a34314c240ddc3eb0bd95a0064bbe57d550c752d802d2706e2affaa78fde6"
+    },
+    {
+      "abi_sha256": "953d760eb66660df15e674b2aa0d89468b3e532bffe24926bf6b107de8af7dd0",
+      "module": "protocol/json",
+      "source_sha256": "69d15cd51b3830f452ba63b6a24757e2ab1762e245735e3ec781dd71b4a7394a"
+    },
+    {
+      "abi_sha256": "5f1ae10371a29a988ac5229e6fd461035bedc24547f4ec019783ed3c034519e6",
+      "module": "protocol/json_value",
+      "source_sha256": "9ae543fa1c8f91f59444fba4714e7f192fdbf1417acbfc5d98293b0732e9e66e"
+    },
+    {
+      "abi_sha256": "ed04ad5df99e406e42e4fc90ac5abf8a7699702dbf6662c40e37742f4f1e9855",
+      "module": "protocol/json_number",
+      "source_sha256": "9ecedd8cd1015c4bde7ffa6e0612bce2b066d1cecd3128df6f2bf56c87a2e4b7"
+    },
+    {
+      "abi_sha256": "29bae96215c13ce4d44801b4c000497ca69eb6619864dd1e32b350f877791dd9",
+      "module": "protocol/json_string",
+      "source_sha256": "ecb80da28b6f6e83da52544640a5d9c3a827219f345e6e843a2e30c8e4df5340"
+    },
+    {
+      "abi_sha256": "75646341440748a8ff08376226d7e1b9a2a39741f67f54869dcd80626d0480e6",
+      "module": "protocol/json_forest",
+      "source_sha256": "5ffc60c064e6c3f900730dcec2601969b948e6d7c1ee4178aeb4e4f09761f9c8"
+    },
+    {
+      "abi_sha256": "df61c6420ed628080894a40fd6028ae3ebed1ebc8583e83a1682f9fd8db10941",
+      "module": "protocol/base64",
+      "source_sha256": "2b49478f68437ede12565417e7fe01772443f38b51aaf19ab45bba683fc1ca13"
+    },
+    {
+      "abi_sha256": "e1f27af17c2d7dc36c7de2d38f0aee442028426c2eff7abbc5a414aca123a94c",
+      "module": "services/bedrock_s3_uri",
+      "source_sha256": "ecb15529fcae4a8164c9c7b3d0a34770168bf48d38aac11fbe896fe53f9eb83c"
+    },
+    {
+      "abi_sha256": "7f3a62c4f13b15be3482731477b50768796488b22fe15dafc4a0f5fb5af4959b",
+      "module": "services/bedrock_body",
+      "source_sha256": "f230e821dfd06f3578f51a1fd5bbaa0bc6fdffb2f0d8893d208118c99c8cf397"
+    },
+    {
+      "abi_sha256": "53ef11f174db0cd4378afb522305668413d4b19414f703422182ea88b66de088",
+      "module": "protocol/json_number_format",
+      "source_sha256": "2fd7152192b3e4d5b308466a04c5c52cf5517ad73005162958817270441e1f04"
+    },
+    {
+      "abi_sha256": "78ab8ae27dacfa3c6545e7a45e74f8f868e4d5d89e33e094753a640ec36bf0fc",
+      "module": "protocol/value_json",
+      "source_sha256": "48d1fb5131684ed9159d869972c01b0ac7c66e06d308e6ae3647bf08cf06810a"
+    },
+    {
+      "abi_sha256": "b6aa197b7e87348f436fe809e4a399ab7cfc3b8b0f353b7ac4ce16b8acc54fbf",
+      "module": "services/bedrock_prepare",
+      "source_sha256": "fa97c62c0c588269a8f883470f3461f6f0b3fa7e5c8bd9aebb6f7caa52120971"
+    }
+  ],
+  "source_sha256": "fa97c62c0c588269a8f883470f3461f6f0b3fa7e5c8bd9aebb6f7caa52120971",
+  "source_units": [
+    {
+      "constant_audit_sha256": "adad7d51888621856c78eb2a2e9d1196e30f4c2d8e5fd8951dba42c3d175d11b",
+      "inputs": [
+        {
+          "abi_sha256": "0ca53f40ed3f54b8a467e96e14b1302665cb9f11f49fdb6ecca0f4efc2992f80",
+          "module": "services/bedrock_admission",
+          "source_sha256": "29accd5db80597f332d92e1b38c5b99c627c372b07b0da0e0d7543d18ce8160d"
+        }
+      ],
+      "module": "services/bedrock_admission",
+      "removed_constants": 1374,
+      "source_bytes": 629934,
+      "source_lines": 16117,
+      "source_sha256": "29accd5db80597f332d92e1b38c5b99c627c372b07b0da0e0d7543d18ce8160d",
+      "transformed_bytes": 583026,
+      "transformed_lines": 14743,
+      "transformed_sha256": "0b58cc03bbb22fbc6c667f40bb6c5c2aef87bc46e8fe0c48f8f561480df16c64"
+    },
+    {
+      "constant_audit_sha256": "b9e384d7b47dddc8e48113983288e572decfd6266052c1d464103206e8f96712",
+      "inputs": [
+        {
+          "abi_sha256": "58c98663db3d55a105e5aad5c8f3785365efedd9529d2ef8f8b8ca5f6e501227",
+          "module": "protocol/utf8",
+          "source_sha256": "70886b8181a298112e7d31ab0f5c976a5892225702f1247ecab81bce0f9564ec"
+        },
+        {
+          "abi_sha256": "12550581cce2a13917a59c1d9d6e17723a74fd0822840098982885c0e0d75276",
+          "module": "protocol/value_forest",
+          "source_sha256": "077b6c1b5358d0410b7fdc7b15d07579c40807d2ba51384afb0aaa2a53d4a65b"
+        },
+        {
+          "abi_sha256": "4064e4ed9277f57524f4102af78dd5d60f855989327bf9e71da36979655f751f",
+          "module": "services/context",
+          "source_sha256": "3de82b3e7861da9bd76ea8cb70583cf07b97b6e1499742e94ab117db4a2caf09"
+        },
+        {
+          "abi_sha256": "50b2c705b56c7ad1ea7aec4b5b1cbfa68b6895993f85ccef6595f621dcce8146",
+          "module": "numeric/float64_ops",
+          "source_sha256": "e54a34314c240ddc3eb0bd95a0064bbe57d550c752d802d2706e2affaa78fde6"
+        },
+        {
+          "abi_sha256": "953d760eb66660df15e674b2aa0d89468b3e532bffe24926bf6b107de8af7dd0",
+          "module": "protocol/json",
+          "source_sha256": "69d15cd51b3830f452ba63b6a24757e2ab1762e245735e3ec781dd71b4a7394a"
+        },
+        {
+          "abi_sha256": "5f1ae10371a29a988ac5229e6fd461035bedc24547f4ec019783ed3c034519e6",
+          "module": "protocol/json_value",
+          "source_sha256": "9ae543fa1c8f91f59444fba4714e7f192fdbf1417acbfc5d98293b0732e9e66e"
+        },
+        {
+          "abi_sha256": "ed04ad5df99e406e42e4fc90ac5abf8a7699702dbf6662c40e37742f4f1e9855",
+          "module": "protocol/json_number",
+          "source_sha256": "9ecedd8cd1015c4bde7ffa6e0612bce2b066d1cecd3128df6f2bf56c87a2e4b7"
+        },
+        {
+          "abi_sha256": "29bae96215c13ce4d44801b4c000497ca69eb6619864dd1e32b350f877791dd9",
+          "module": "protocol/json_string",
+          "source_sha256": "ecb80da28b6f6e83da52544640a5d9c3a827219f345e6e843a2e30c8e4df5340"
+        },
+        {
+          "abi_sha256": "75646341440748a8ff08376226d7e1b9a2a39741f67f54869dcd80626d0480e6",
+          "module": "protocol/json_forest",
+          "source_sha256": "5ffc60c064e6c3f900730dcec2601969b948e6d7c1ee4178aeb4e4f09761f9c8"
+        },
+        {
+          "abi_sha256": "df61c6420ed628080894a40fd6028ae3ebed1ebc8583e83a1682f9fd8db10941",
+          "module": "protocol/base64",
+          "source_sha256": "2b49478f68437ede12565417e7fe01772443f38b51aaf19ab45bba683fc1ca13"
+        },
+        {
+          "abi_sha256": "e1f27af17c2d7dc36c7de2d38f0aee442028426c2eff7abbc5a414aca123a94c",
+          "module": "services/bedrock_s3_uri",
+          "source_sha256": "ecb15529fcae4a8164c9c7b3d0a34770168bf48d38aac11fbe896fe53f9eb83c"
+        },
+        {
+          "abi_sha256": "7f3a62c4f13b15be3482731477b50768796488b22fe15dafc4a0f5fb5af4959b",
+          "module": "services/bedrock_body",
+          "source_sha256": "f230e821dfd06f3578f51a1fd5bbaa0bc6fdffb2f0d8893d208118c99c8cf397"
+        }
+      ],
+      "module": "services/bedrock_body",
+      "removed_constants": 609,
+      "source_bytes": 607665,
+      "source_lines": 14649,
+      "source_sha256": "0efff623f6f348836f6ce87922ff6c7d8967a4ab4fe9cc5edbe082b2e4aa1e05",
+      "transformed_bytes": 587012,
+      "transformed_lines": 14040,
+      "transformed_sha256": "f118cf2a4bf567ae8b6c9d87a43daee1bb5f4641612d39ff7c8166959585b0d3"
+    },
+    {
+      "constant_audit_sha256": "f8749c4f2030a1b310e9e6719eb5853f84e04f1a0560ffb44899be9466a4c033",
+      "inputs": [
+        {
+          "abi_sha256": "58c98663db3d55a105e5aad5c8f3785365efedd9529d2ef8f8b8ca5f6e501227",
+          "module": "protocol/utf8",
+          "source_sha256": "70886b8181a298112e7d31ab0f5c976a5892225702f1247ecab81bce0f9564ec"
+        },
+        {
+          "abi_sha256": "12550581cce2a13917a59c1d9d6e17723a74fd0822840098982885c0e0d75276",
+          "module": "protocol/value_forest",
+          "source_sha256": "077b6c1b5358d0410b7fdc7b15d07579c40807d2ba51384afb0aaa2a53d4a65b"
+        },
+        {
+          "abi_sha256": "53ef11f174db0cd4378afb522305668413d4b19414f703422182ea88b66de088",
+          "module": "protocol/json_number_format",
+          "source_sha256": "2fd7152192b3e4d5b308466a04c5c52cf5517ad73005162958817270441e1f04"
+        },
+        {
+          "abi_sha256": "78ab8ae27dacfa3c6545e7a45e74f8f868e4d5d89e33e094753a640ec36bf0fc",
+          "module": "protocol/value_json",
+          "source_sha256": "48d1fb5131684ed9159d869972c01b0ac7c66e06d308e6ae3647bf08cf06810a"
+        }
+      ],
+      "module": "protocol/value_json",
+      "removed_constants": 166,
+      "source_bytes": 110528,
+      "source_lines": 3081,
+      "source_sha256": "8b2af9119fb8bb9406a8c5ab3e2ec92c53af85bf0df968f06315d8cdd7899fed",
+      "transformed_bytes": 104908,
+      "transformed_lines": 2915,
+      "transformed_sha256": "ae1fb0a64a27ff7eaa8b867f9e5890ced66e17c45aebcba08bbf5138ff4480ca"
+    }
+  ]
+}

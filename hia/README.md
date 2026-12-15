@@ -123,6 +123,12 @@ Tests compile sources and execute the emitted libraries.
   [Bedrock request admission](docs/bedrock_admission.md) now owns schema, Context
   policy and settings resolution together, and distinguishes their error stages
   before publishing the typed inputs consumed by body construction.
+  [Single-call Bedrock preparation](docs/bedrock_prepare.md) now owns the entire
+  Value-domain Request-to-JSON/model transaction, including schema, Context,
+  settings and provider semantics. Its exact original comparisons, all nested
+  allocation failures and atomic output controls are executed. The explicit
+  hosted composition profile uses the original bounded parser and public
+  whole-Core patch gates, then emits direct native code.
 - [`core/`](core/README.md): all 179 frame classifications, synchronous queue,
   interruption epochs, health state and ordered turn-stop policy components,
   plus [composition membership](docs/pipeline_lifecycle.md) and the
