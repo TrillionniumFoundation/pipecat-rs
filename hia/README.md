@@ -163,7 +163,10 @@ Tests compile sources and execute the emitted libraries.
   utilities with complete Unicode scalar classification/folding controls.
   [Owned text-segment alignment](docs/segment_map.md) adds original diff/matching,
   transformed attribution, provider-word cursors and complete snapshots within
-  explicit limits. Actual audio playout remains a separate observation.
+  explicit limits. [Word completion tracking](docs/word_completion.md) adds the
+  complete bounded generation, reporting, source-span and reset lifecycle, with
+  independent original Rust builds agreeing on all 808 traces and 9,014 snapshots.
+  Actual audio playout remains a separate observation.
 
 These native boundaries do not yet establish HTTP/WebSocket sessions or an
 asynchronous application runtime. Each module documents its exact ownership,
@@ -233,12 +236,14 @@ that one execution deadline; `--test-jobs` selects 1 through 16 workers. Every
 expected module must return a successful, nonempty report with zero skips or
 expected failures. Completed-module counts and logs remain available if a
 later worker fails or the stage times out. This does not reduce the cases or
-raise the existing budget. CI cancels superseded runs of the same branch so
-the latest source can qualify without waiting for obsolete execution stages.
+raise the existing budget. CI permits a running qualification to finish while
+subsequent pushes wait; every result belongs to its recorded source identity.
 A private Linux child-subreaper supervises each stage, including descendants
 that create new sessions. Deadline, cancellation and early-leader-exit paths
 reap owned children; unexpected background children prevent a successful gate.
 A complete run must still demonstrate that the suite fits its deadline.
+The frozen [94-module, 938-test integration run](docs/native_validation_9aa08c9.md)
+passed in 607.134 seconds with unchanged sources and complete process cleanup.
 
 [`migration.json`](migration.json) inventories all 52 baseline crates and records
 remaining whole-application gates. It deliberately separates completed native

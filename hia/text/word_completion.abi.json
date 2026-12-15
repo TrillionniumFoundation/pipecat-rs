@@ -1,0 +1,40 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "text/segment_map"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_word_completion_new",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_word_completion_from_map",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_word_completion_snapshot",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_word_completion_belongs",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_word_completion_add",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_word_completion_complete",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_word_completion_reset",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_word_completion_clear",
+      "max_extent": 1048576
+    }
+  ]
+}
