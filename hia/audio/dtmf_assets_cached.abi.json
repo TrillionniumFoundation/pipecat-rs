@@ -1,7 +1,7 @@
 {
   "schema": "pipecat.hia.abi.v1",
   "dependencies": [
-    "audio/dtmf_assets",
+    "audio/dtmf_assets_core",
     "audio/sinc_cached"
   ],
   "borrowed_exports": [

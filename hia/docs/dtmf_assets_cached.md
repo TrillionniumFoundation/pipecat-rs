@@ -23,6 +23,21 @@ Work must have at least 96 bytes for SHA-256. The integrity helper temporarily u
 
 Cache is optional scratch. A fitting complete bank is rebuilt in HIA; short capacity or a period requiring over 1 MiB selects native direct fallback. Zero cache length is valid. Cache, output and work cannot overlap one another or the pack.
 
+The shared resource admission and metadata functions now live in
+`audio/dtmf_assets_core`; their function bodies are unchanged. This module
+depends on that core and `audio/sinc_cached`, without pulling in the default
+loader's private allocation path. Its original public export set and signatures
+are unchanged, and its closed program contains 121 functions / 8175 operations.
+
+The default stateful resource loader now also uses an optional privately owned
+phase bank, as described in [dtmf_assets.md](dtmf_assets.md). Existing comparisons
+named `direct` in this module's tests and benchmark select that default API;
+they no longer guarantee an uncached rendering path. The historical timing
+observations below remain bound to their recorded earlier artifacts. Independent
+old-versus-new default behavior is retained separately through preserved direct
+machine-code controls, including complete state and work bytes. Explicit short
+or zero cache in this API still selects its original native uncached path.
+
 ## Mutation and errors
 
 Key/pack length, selected WAV structure, rates, output capacity and work capacity are checked before lasting mutation. The whole-pack hash check restores work even on integrity failure. The range resampler then performs its own bounds/capacity preflight.

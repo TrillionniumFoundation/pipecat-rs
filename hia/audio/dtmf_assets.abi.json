@@ -1,9 +1,8 @@
 {
   "schema": "pipecat.hia.abi.v1",
   "dependencies": [
-    "audio/wav",
-    "audio/sinc",
-    "crypto/sha256"
+    "audio/dtmf_assets_core",
+    "audio/sinc_cached_kernel"
   ],
   "borrowed_exports": [
     {

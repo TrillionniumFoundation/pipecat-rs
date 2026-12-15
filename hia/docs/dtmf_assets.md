@@ -109,6 +109,75 @@ The identity path preserves all work bytes. The resampling path may change
 work bytes 0–7; bytes from 8 onward retain their previous values. Every rejected
 call preserves every mutable argument.
 
+## Optional native phase bank
+
+The default loader now creates one private phase bank for a nonidentity load
+when the complete bank fits the existing 1 MiB profile. It calculates and
+fills the bank in HIA machine code, then uses that bank throughout the original
+4000-frame feed and final flush. No weights or PCM are supplied by the host.
+
+This changes only the two emit calls in a copy of the original resource loop.
+The input-frame writes, ring append, target calculation, history retirement,
+flush and runtime clearing retain their original order. The shared cached
+emitter visits the same ordered taps, uses exact PCM16 multiplication, writes
+the same final accumulator into work bytes 0–7, and advances the same phase
+fields. Complete state bytes, including first-frame/pending data, ring contents,
+unused allocation tails and final work bytes, remain part of the regression
+contract.
+
+The optional allocation happens after the original key, pack, WAV, rate,
+capacity and integrity admission. Identity loads allocate no bank. A bank
+larger than 1 MiB, a failed `buffer.try_new`, or an unavailable prepared bank
+uses the retained direct native resource loop. Allocation failure introduces
+no new Core error and does not discard a valid rendering request. Every
+allocated bank is exclusively borrowed while used, then its loan ends, its
+entire extent is zeroed, and its owner is dropped before returning. The bank
+does not survive the call and callers provide no additional arguments.
+
+For 8000→512000 Hz, the bank has 64 phase rows and occupies 36864 bytes.
+The 8001 Hz case exceeds the bank profile and still uses direct native
+resampling. The mandatory original matrix includes both cases and continues
+to render all 256000 output frames at the upper rate bound.
+
+`audio/sinc_cached_kernel` contains the original four private cached-stream
+helpers, moved without changing their function bytes. The existing
+`sinc_cached_stream` entry points continue to call these helpers; the prepared
+stream interface and its bank layout are unchanged. The 12 shared resource
+admission, selection and metadata functions likewise moved unchanged into
+`audio/dtmf_assets_core`. The explicitly caller-supplied-cache loader depends
+on that core rather than the default loader's private allocation path.
+
+This gives the default and explicit-cache resource closures 127 and 121
+functions respectively, with no missing or changed public signatures. The
+pinned hosted assembler accepts up to 256 functions; the separate cold
+selfhost profile accepts 128. The initial 131-function default version did
+compile with the hosted driver. The smaller dependency closure avoids adding
+a function-limit blocker for selfhosting, but does not establish cold selfhost
+compilation: the default closure still has 8398 operations, above that separate
+profile's 8192-instruction ceiling. The explicit-cache closure has 8175
+operations. Compiler limits and build gates are unchanged.
+
+The original direct source is retained byte-for-byte in
+`audio/dtmf_assets.direct.hia.in`; the cached-stream partition retains its
+original source in `audio/sinc_cached_stream.unsplit.hia.in`. The two generators
+pin those templates, emit the current modules and ABI manifests, and support
+`--check`. Template files are authoring inputs, not additional compiled modules.
+
+The standalone `tests/qualify_dtmf_assets_auto.py` runs every original resource
+case through a preserved direct machine-code library and the current library.
+It requires exact status, complete state, complete work and complete output
+allocations, checks canaries and source immutability, and separately compares
+PCM with the retained real Rust outputs. It records old/new wall and process
+CPU time around native calls only, plus source-bound artifact receipts. Its
+retained native state/output controls are checked during the original 34-case
+regression, so ordinary CI does not repeat the slow old native render.
+
+The additional owner regression intercepts allocation only during one native
+load. It exercises real allocation failure at 125, 4000 and 16000 Hz, identity
+and oversized-bank fallback, and admission refusals before allocation. It
+checks exact native controls, zero live owners, and every byte at each free.
+The interception shim performs no production audio, parsing or state logic.
+
 ## ABI
 
 Scalar exports use the ordinary integer ABI:
@@ -217,6 +286,67 @@ The implementation qualification passed **6/6 tests with zero skips** in
 and retained original controls, with **0 LSB maximum observed difference**.
 All 34 retained resource/rate cases passed, as did the complete integrity,
 parser, capacity and owner-buffer refusal tests.
+
+## Default phase-bank qualification
+
+The source-bound old/new native qualification completed all **34 resource/rate
+cases and 469215 PCM samples**. Return values, complete state allocations,
+complete work allocations and complete output allocations were byte-identical
+for every pair, including unused tails. The independent retained original Rust
+PCM also matched with **0 LSB maximum observed error**.
+
+| Completed native calls | Preserved direct loader | Default phase-bank loader |
+| --- | ---: | ---: |
+| All 34 pairs, summed wall seconds | 1030.464033 | 39.754298 |
+| All 34 pairs, summed process CPU seconds | 940.704009 | 37.432950 |
+| Complete 512000 Hz case, wall seconds | 541.439834 | 9.655565 |
+| Complete 512000 Hz case, process CPU seconds | 509.147893 | 9.565762 |
+
+The upper-bound case still renders all **256000 output samples**. Its measured
+wall-time ratio was about **56.1×**; the complete paired matrix summed to about
+**25.9×**. These are observations for these native calls, including admission,
+bank creation and bank cleanup. Caller allocations and Python comparison are
+outside timing. They are not end-to-end audio latency guarantees or a cold
+selfhost compilation result.
+
+The execution service lost the initial process during its final unfinished
+direct render. Its 33 completed observations were retained unchanged. The
+recovery recorder revalidated both full native receipts, the original recorder
+source and the exact partial-report bytes before rerunning the remaining whole
+case. The interrupted call contributes no successful observation or timing.
+The final control embeds the recovery receipt; validation reconstructs and
+checks the original partial bytes as well as every observation digest.
+
+The complete source/artifact identities, timings and native state/work/output
+controls are retained in
+[dtmf_assets_auto_original_native.json](../tests/data/dtmf_assets_auto_original_native.json).
+Its SHA-256 is
+`0ecb57c38a8b122927b2a4b3e31a015791f858558f17482589947f52b9dfd422`.
+The original 34-case regression compares its actual native buffers against
+these controls, in addition to the unchanged Rust PCM controls. Mutation tests
+reject changed output, state and work hashes, incomplete runs, altered source
+identity and altered recovery provenance.
+
+All affected regression groups passed after the native rebuild, with no skipped
+tests and no removed cases:
+
+| Regression group | Passed tests | Wall seconds |
+| --- | ---: | ---: |
+| Default resource loader, including 34 complete Rust/native controls | 6 | 80.407 |
+| Optional allocation, template partition and evidence mutations | 3 | 34.613 |
+| Explicit caller-supplied cache resource loader | 6 | 312.497 |
+| Cached streaming owner | 8 | 311.545 |
+| Prepared streaming owner | 14 | 228.005 |
+
+The owner probe made 17 observed native calls: three bank allocations and
+their three forced allocation failures, identity and oversized-bank loads,
+and nine admission refusals. Successful banks each had one allocation and one
+release; every observation ended with zero live owners and zero dirty frees.
+A deliberately dirty-free positive control verified the observer itself.
+The three failed allocations still matched the preserved native full-state
+controls. All nine admission refusals made zero allocation requests and kept
+every external buffer unchanged. The existing 1200-second global execution
+budget and original resource matrix remain unchanged.
 
 Finite differential controls do not constitute a formal proof across every
 possible rate or every libm implementation. Functional completion of this

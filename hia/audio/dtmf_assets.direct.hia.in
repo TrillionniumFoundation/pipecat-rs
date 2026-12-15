@@ -1,0 +1,558 @@
+hia-asm.v1 hepta.hia.program.v8 pipecat_dtmf_assets
+fn _dtmf_assets_wav_parse(bytes:readbuf,asset_base_entry:usize,length:usize) -> (u32,usize,usize,u32,u16) effects(read,trap) entry(entry)
+block entry(bytes:readbuf,asset_base_entry:usize,length:usize)
+  twelve:usize = const() {"value":12}
+  enough:bool = compare.ge(length,twelve)
+  branch enough magic(bytes,length,asset_base_entry) invalid(asset_base_entry)
+block magic(m_bytes:readbuf,m_length:usize,asset_base_magic:usize)
+  at0:usize = const() {"value":0}
+  at4:usize = const() {"value":4}
+  at8:usize = const() {"value":8}
+  asset_read_at_1:usize = int.add.wrap(at0,asset_base_magic)
+  header_riff:u32 = call(m_bytes,asset_read_at_1) {"function":"pc_wav_read_u32"}
+  asset_read_at_2:usize = int.add.wrap(at4,asset_base_magic)
+  declared_size:u32 = call(m_bytes,asset_read_at_2) {"function":"pc_wav_read_u32"}
+  asset_read_at_3:usize = int.add.wrap(at8,asset_base_magic)
+  header_wave:u32 = call(m_bytes,asset_read_at_3) {"function":"pc_wav_read_u32"}
+  riff:u32 = const() {"value":1179011410}
+  wave:u32 = const() {"value":1163280727}
+  riff_ok:bool = compare.eq(header_riff,riff)
+  wave_ok:bool = compare.eq(header_wave,wave)
+  tag_ok:bool = bool.and(riff_ok,wave_ok)
+  wide_size:usize = int.cast(declared_size) {"mode":"wrap"}
+  end:usize = int.add.wrap(wide_size,at8)
+  first:usize = const() {"value":12}
+  minimum:bool = compare.ge(end,first)
+  maximum:bool = compare.le(end,m_length)
+  sizes_ok:bool = bool.and(minimum,maximum)
+  valid:bool = bool.and(tag_ok,sizes_ok)
+  absent:bool = const() {"value":false}
+  nil:usize = const() {"value":0}
+  no_rate:u32 = const() {"value":0}
+  no_channels:u16 = const() {"value":0}
+  branch valid loop(m_bytes,end,first,absent,absent,no_rate,no_channels,nil,nil,asset_base_magic) invalid(asset_base_magic)
+block loop(l_bytes:readbuf,l_end:usize,l_at:usize,l_fmt:bool,l_data:bool,l_rate:u32,l_channels:u16,l_offset:usize,l_size:usize,asset_base_loop:usize)
+  more:bool = compare.lt(l_at,l_end)
+  branch more chunk_header(l_bytes,l_end,l_at,l_fmt,l_data,l_rate,l_channels,l_offset,l_size,asset_base_loop) finish(l_fmt,l_data,l_rate,l_channels,l_offset,l_size,asset_base_loop)
+block chunk_header(h_bytes:readbuf,h_end:usize,h_at:usize,h_fmt:bool,h_data:bool,h_rate:u32,h_channels:u16,h_offset:usize,h_size:usize,asset_base_chunk_header:usize)
+  header_size:usize = const() {"value":8}
+  remaining:usize = int.sub.wrap(h_end,h_at)
+  enough_header:bool = compare.ge(remaining,header_size)
+  branch enough_header chunk_bounds(h_bytes,h_end,h_at,h_fmt,h_data,h_rate,h_channels,h_offset,h_size,asset_base_chunk_header) invalid(asset_base_chunk_header)
+block chunk_bounds(b_bytes:readbuf,b_end:usize,b_at:usize,b_fmt:bool,b_data:bool,b_rate:u32,b_channels:u16,b_offset:usize,b_size:usize,asset_base_chunk_bounds:usize)
+  four:usize = const() {"value":4}
+  eight:usize = const() {"value":8}
+  two:usize = const() {"value":2}
+  length_at:usize = int.add.wrap(b_at,four)
+  asset_read_at_4:usize = int.add.wrap(b_at,asset_base_chunk_bounds)
+  id:u32 = call(b_bytes,asset_read_at_4) {"function":"pc_wav_read_u32"}
+  asset_read_at_5:usize = int.add.wrap(length_at,asset_base_chunk_bounds)
+  chunk_size32:u32 = call(b_bytes,asset_read_at_5) {"function":"pc_wav_read_u32"}
+  chunk_size:usize = int.cast(chunk_size32) {"mode":"wrap"}
+  start:usize = int.add.wrap(b_at,eight)
+  unpadded_next:usize = int.add.wrap(start,chunk_size)
+  padding:usize = int.rem.checked(chunk_size,two)
+  next:usize = int.add.wrap(unpadded_next,padding)
+  fits_chunk:bool = compare.le(next,b_end)
+  branch fits_chunk dispatch(b_bytes,b_end,next,b_fmt,b_data,b_rate,b_channels,b_offset,b_size,id,start,chunk_size,asset_base_chunk_bounds) invalid(asset_base_chunk_bounds)
+block dispatch(d_bytes:readbuf,d_end:usize,d_next:usize,d_fmt:bool,d_data:bool,d_rate:u32,d_channels:u16,d_offset:usize,d_size:usize,d_id:u32,d_start:usize,d_length:usize,asset_base_dispatch:usize)
+  fmt_id:u32 = const() {"value":544501094}
+  is_format:bool = compare.eq(d_id,fmt_id)
+  branch is_format format_bounds(d_bytes,d_end,d_next,d_fmt,d_data,d_offset,d_size,d_start,d_length,asset_base_dispatch) dispatch_data(d_bytes,d_end,d_next,d_fmt,d_data,d_rate,d_channels,d_offset,d_size,d_id,d_start,d_length,asset_base_dispatch)
+block format_bounds(f_bytes:readbuf,f_end:usize,f_next:usize,f_fmt:bool,f_data:bool,f_offset:usize,f_size:usize,f_start:usize,f_length:usize,asset_base_format_bounds:usize)
+  sixteen:usize = const() {"value":16}
+  enough_format:bool = compare.ge(f_length,sixteen)
+  fresh:bool = bool.not(f_fmt)
+  valid_format_chunk:bool = bool.and(enough_format,fresh)
+  branch valid_format_chunk format_fields(f_bytes,f_end,f_next,f_data,f_offset,f_size,f_start,asset_base_format_bounds) invalid(asset_base_format_bounds)
+block format_fields(g_bytes:readbuf,g_end:usize,g_next:usize,g_data:bool,g_offset:usize,g_size:usize,g_start:usize,asset_base_format_fields:usize)
+  off2:usize = const() {"value":2}
+  off4:usize = const() {"value":4}
+  off8:usize = const() {"value":8}
+  off12:usize = const() {"value":12}
+  off14:usize = const() {"value":14}
+  pos_channels:usize = int.add.wrap(g_start,off2)
+  pos_rate:usize = int.add.wrap(g_start,off4)
+  pos_byte_rate:usize = int.add.wrap(g_start,off8)
+  pos_alignment:usize = int.add.wrap(g_start,off12)
+  pos_bits:usize = int.add.wrap(g_start,off14)
+  asset_read_at_6:usize = int.add.wrap(g_start,asset_base_format_fields)
+  format:u16 = call(g_bytes,asset_read_at_6) {"function":"pc_wav_read_u16"}
+  asset_read_at_7:usize = int.add.wrap(pos_channels,asset_base_format_fields)
+  channels:u16 = call(g_bytes,asset_read_at_7) {"function":"pc_wav_read_u16"}
+  asset_read_at_8:usize = int.add.wrap(pos_rate,asset_base_format_fields)
+  rate:u32 = call(g_bytes,asset_read_at_8) {"function":"pc_wav_read_u32"}
+  asset_read_at_9:usize = int.add.wrap(pos_byte_rate,asset_base_format_fields)
+  byte_rate:u32 = call(g_bytes,asset_read_at_9) {"function":"pc_wav_read_u32"}
+  asset_read_at_10:usize = int.add.wrap(pos_alignment,asset_base_format_fields)
+  alignment:u16 = call(g_bytes,asset_read_at_10) {"function":"pc_wav_read_u16"}
+  asset_read_at_11:usize = int.add.wrap(pos_bits,asset_base_format_fields)
+  bits:u16 = call(g_bytes,asset_read_at_11) {"function":"pc_wav_read_u16"}
+  pcm_code:u16 = const() {"value":1}
+  bits16:u16 = const() {"value":16}
+  pcm_ok:bool = compare.eq(format,pcm_code)
+  width_ok:bool = compare.eq(bits,bits16)
+  kind_ok:bool = bool.and(pcm_ok,width_ok)
+  branch kind_ok format_valid(g_bytes,g_end,g_next,g_data,g_offset,g_size,rate,channels,byte_rate,alignment,asset_base_format_fields) invalid(asset_base_format_fields)
+block format_valid(v_bytes:readbuf,v_end:usize,v_next:usize,v_data:bool,v_offset:usize,v_size:usize,v_rate:u32,v_channels:u16,v_byte_rate:u32,v_alignment:u16,asset_base_format_valid:usize)
+  zero32:u32 = const() {"value":0}
+  zero16:u16 = const() {"value":0}
+  max_channels:u16 = const() {"value":32767}
+  rate_positive:bool = compare.gt(v_rate,zero32)
+  channels_positive:bool = compare.gt(v_channels,zero16)
+  channels_bounded:bool = compare.le(v_channels,max_channels)
+  channels_ok:bool = bool.and(channels_positive,channels_bounded)
+  configuration:bool = bool.and(rate_positive,channels_ok)
+  branch configuration format_rate(v_bytes,v_end,v_next,v_data,v_offset,v_size,v_rate,v_channels,v_byte_rate,v_alignment,asset_base_format_valid) invalid_format(asset_base_format_valid)
+block format_rate(r_bytes:readbuf,r_end:usize,r_next:usize,r_data:bool,r_offset:usize,r_size:usize,r_rate:u32,r_channels:u16,r_byte_rate:u32,r_alignment:u16,asset_base_format_rate:usize)
+  wide_rate:u64 = int.cast(r_rate) {"mode":"wrap"}
+  wide_channels:u64 = int.cast(r_channels) {"mode":"wrap"}
+  two64:u64 = const() {"value":2}
+  frame_bytes:u64 = int.mul.wrap(wide_channels,two64)
+  expected_byte_rate:u64 = int.mul.wrap(wide_rate,frame_bytes)
+  max_rate:u64 = const() {"value":4294967295}
+  rate_fits:bool = compare.le(expected_byte_rate,max_rate)
+  branch rate_fits format_consistent(r_bytes,r_end,r_next,r_data,r_offset,r_size,r_rate,r_channels,r_byte_rate,r_alignment,frame_bytes,expected_byte_rate,asset_base_format_rate) size_overflow(asset_base_format_rate)
+block format_consistent(k_bytes:readbuf,k_end:usize,k_next:usize,k_data:bool,k_offset:usize,k_size:usize,k_rate:u32,k_channels:u16,k_byte_rate:u32,k_alignment:u16,k_frame_bytes:u64,k_expected_byte_rate:u64,asset_base_format_consistent:usize)
+  supplied_alignment:u64 = int.cast(k_alignment) {"mode":"wrap"}
+  supplied_byte_rate:u64 = int.cast(k_byte_rate) {"mode":"wrap"}
+  matching_alignment:bool = compare.eq(supplied_alignment,k_frame_bytes)
+  matching_byte_rate:bool = compare.eq(supplied_byte_rate,k_expected_byte_rate)
+  consistent:bool = bool.and(matching_alignment,matching_byte_rate)
+  found_format:bool = const() {"value":true}
+  branch consistent loop(k_bytes,k_end,k_next,found_format,k_data,k_rate,k_channels,k_offset,k_size,asset_base_format_consistent) invalid(asset_base_format_consistent)
+block dispatch_data(t_bytes:readbuf,t_end:usize,t_next:usize,t_fmt:bool,t_data:bool,t_rate:u32,t_channels:u16,t_offset:usize,t_size:usize,t_id:u32,t_start:usize,t_length:usize,asset_base_dispatch_data:usize)
+  data_id:u32 = const() {"value":1635017060}
+  is_data:bool = compare.eq(t_id,data_id)
+  branch is_data data_fresh(t_bytes,t_end,t_next,t_fmt,t_data,t_rate,t_channels,t_start,t_length,asset_base_dispatch_data) loop(t_bytes,t_end,t_next,t_fmt,t_data,t_rate,t_channels,t_offset,t_size,asset_base_dispatch_data)
+block data_fresh(a_bytes:readbuf,a_end:usize,a_next:usize,a_fmt:bool,a_data:bool,a_rate:u32,a_channels:u16,a_start:usize,a_length:usize,asset_base_data_fresh:usize)
+  found_data:bool = const() {"value":true}
+  branch a_data invalid(asset_base_data_fresh) loop(a_bytes,a_end,a_next,a_fmt,found_data,a_rate,a_channels,a_start,a_length,asset_base_data_fresh)
+block finish(e_fmt:bool,e_data:bool,e_rate:u32,e_channels:u16,e_offset:usize,e_size:usize,asset_base_finish:usize)
+  complete:bool = bool.and(e_fmt,e_data)
+  branch complete alignment(e_rate,e_channels,e_offset,e_size,asset_base_finish) invalid(asset_base_finish)
+block alignment(n_rate:u32,n_channels:u16,n_offset:usize,n_size:usize,asset_base_alignment:usize)
+  wide_channels_size:usize = int.cast(n_channels) {"mode":"wrap"}
+  two_size:usize = const() {"value":2}
+  channel_bytes:usize = int.mul.wrap(wide_channels_size,two_size)
+  partial_frame:usize = int.rem.checked(n_size,channel_bytes)
+  zero_size:usize = const() {"value":0}
+  frame_aligned:bool = compare.eq(partial_frame,zero_size)
+  branch frame_aligned success(n_rate,n_channels,n_offset,n_size,asset_base_alignment) incomplete(asset_base_alignment)
+block success(z_rate:u32,z_channels:u16,z_offset:usize,z_size:usize,asset_base_success:usize)
+  ok:u32 = const() {"value":0}
+  asset_pcm_offset:usize = int.add.wrap(z_offset,asset_base_success)
+  ret(ok,asset_pcm_offset,z_size,z_rate,z_channels)
+block invalid(asset_base_invalid:usize)
+  error_container:u32 = const() {"value":2147483654}
+  invalid_zero_size:usize = const() {"value":0}
+  invalid_zero_rate:u32 = const() {"value":0}
+  invalid_zero_channels:u16 = const() {"value":0}
+  ret(error_container,invalid_zero_size,invalid_zero_size,invalid_zero_rate,invalid_zero_channels)
+block invalid_format(asset_base_invalid_format:usize)
+  error_format:u32 = const() {"value":2147483652}
+  format_zero_size:usize = const() {"value":0}
+  format_zero_rate:u32 = const() {"value":0}
+  format_zero_channels:u16 = const() {"value":0}
+  ret(error_format,format_zero_size,format_zero_size,format_zero_rate,format_zero_channels)
+block size_overflow(asset_base_size_overflow:usize)
+  error_size:u32 = const() {"value":2147483653}
+  overflow_zero_size:usize = const() {"value":0}
+  overflow_zero_rate:u32 = const() {"value":0}
+  overflow_zero_channels:u16 = const() {"value":0}
+  ret(error_size,overflow_zero_size,overflow_zero_size,overflow_zero_rate,overflow_zero_channels)
+block incomplete(asset_base_incomplete:usize)
+  error_frame:u32 = const() {"value":2147483649}
+  frame_zero_size:usize = const() {"value":0}
+  frame_zero_rate:u32 = const() {"value":0}
+  frame_zero_channels:u16 = const() {"value":0}
+  ret(error_frame,frame_zero_size,frame_zero_size,frame_zero_rate,frame_zero_channels)
+end
+fn pc_dtmf_asset_pack_bytes() -> (u32) effects(read,write,trap) entry(entry)
+block entry()
+  v1:u32 = const() {"value":96936}
+  ret(v1)
+end
+fn pc_dtmf_asset_work_bytes() -> (u32) effects(read,write,trap) entry(entry)
+block entry()
+  v1:u32 = const() {"value":96}
+  ret(v1)
+end
+fn pc_dtmf_asset_wav_bytes() -> (u32) effects(read,write,trap) entry(entry)
+block entry()
+  v1:u32 = const() {"value":8078}
+  ret(v1)
+end
+fn pc_dtmf_asset_state_bytes(rate:u32) -> (u32) effects(read,write,trap) entry(entry)
+block entry(rate:u32)
+  v1:u32 = const() {"value":8000}
+  v2:u16 = const() {"value":1}
+  v3:u32 = call(v1,rate,v2) {"function":"pc_sinc_state_bytes"}
+  ret(v3)
+end
+fn pc_dtmf_asset_output_bytes(rate:u32) -> (u32) effects(read,write,trap) entry(entry)
+block entry(rate:u32)
+  v1:u32 = const() {"value":8000}
+  v2:u16 = const() {"value":1}
+  v3:u32 = call(v1,rate,v2) {"function":"pc_sinc_configuration"}
+  v4:u32 = const() {"value":0}
+  v5:bool = compare.eq(v3,v4)
+  branch v5 good(rate) error(v3)
+block good(good__rate:u32)
+  v6:u64 = const() {"value":4000}
+  v7:u64 = const() {"value":8000}
+  v8:u64 = int.cast(good__rate) {"mode":"wrap"}
+  v9:u32 = const() {"value":1}
+  v10:u64 = call(v6,v7,v8,v9) {"function":"pc_sinc_target"}
+  v11:u64 = const() {"value":2}
+  v12:u64 = int.mul.wrap(v10,v11)
+  v13:u32 = int.cast(v12) {"mode":"wrap"}
+  ret(v13)
+block error(error__status:u32)
+  ret(error__status)
+end
+fn _dtmf_assets_parse(pack:readbuf,key:u32) -> (u32,usize,usize) effects(read,write,trap) entry(entry)
+block entry(pack:readbuf,key:u32)
+  v1:u32 = const() {"value":12}
+  v2:bool = compare.lt(key,v1)
+  branch v2 pack(pack,key) key()
+block pack(pack__pack:readbuf,pack__key:u32)
+  v3:usize = buffer.len(pack__pack)
+  v4:usize = const() {"value":96936}
+  v5:bool = compare.eq(v3,v4)
+  branch v5 parse(pack__pack,pack__key) invalid_pack()
+block parse(parse__pack:readbuf,parse__key:u32)
+  v6:usize = int.cast(parse__key) {"mode":"wrap"}
+  v7:usize = const() {"value":8078}
+  v8:usize = int.mul.wrap(v6,v7)
+  v9:usize = const() {"value":8078}
+  v10:u32,v11:usize,v12:usize,v13:u32,v14:u16 = call(parse__pack,v8,v9) {"function":"_dtmf_assets_wav_parse"}
+  v15:u32 = const() {"value":0}
+  v16:bool = compare.eq(v10,v15)
+  v17:usize = const() {"value":8000}
+  v18:bool = compare.eq(v12,v17)
+  v19:u32 = const() {"value":8000}
+  v20:bool = compare.eq(v13,v19)
+  v21:u16 = const() {"value":1}
+  v22:bool = compare.eq(v14,v21)
+  v23:bool = bool.and(v20,v22)
+  v24:bool = bool.and(v18,v23)
+  v25:bool = bool.and(v16,v24)
+  branch v25 good(v8,v11) format()
+block good(good__base:usize,good__offset:usize)
+  v26:u32 = const() {"value":0}
+  ret(v26,good__base,good__offset)
+block key()
+  v27:u32 = const() {"value":2147483649}
+  v28:usize = const() {"value":0}
+  v29:usize = const() {"value":0}
+  ret(v27,v28,v29)
+block invalid_pack()
+  v30:u32 = const() {"value":2147483652}
+  v31:usize = const() {"value":0}
+  v32:usize = const() {"value":0}
+  ret(v30,v31,v32)
+block format()
+  v33:u32 = const() {"value":2147483654}
+  v34:usize = const() {"value":0}
+  v35:usize = const() {"value":0}
+  ret(v33,v34,v35)
+end
+fn _dtmf_assets_hash(pack:readbuf,work:mutbuf) -> (bool) effects(read,write,trap) entry(entry)
+block entry(pack:readbuf,work:mutbuf)
+  v1:u64 = const() {"value":0}
+  v2:u64 = call(work,v1) {"function":"pc_sinc_read"}
+  v3:u64 = const() {"value":8}
+  v4:u64 = call(work,v3) {"function":"pc_sinc_read"}
+  v5:u64 = const() {"value":16}
+  v6:u64 = call(work,v5) {"function":"pc_sinc_read"}
+  v7:u64 = const() {"value":24}
+  v8:u64 = call(work,v7) {"function":"pc_sinc_read"}
+  v9:u64 = const() {"value":32}
+  v10:u64 = call(work,v9) {"function":"pc_sinc_read"}
+  v11:u64 = const() {"value":40}
+  v12:u64 = call(work,v11) {"function":"pc_sinc_read"}
+  v13:u64 = const() {"value":48}
+  v14:u64 = call(work,v13) {"function":"pc_sinc_read"}
+  v15:u64 = const() {"value":56}
+  v16:u64 = call(work,v15) {"function":"pc_sinc_read"}
+  v17:u64 = const() {"value":64}
+  v18:u64 = call(work,v17) {"function":"pc_sinc_read"}
+  v19:u64 = const() {"value":72}
+  v20:u64 = call(work,v19) {"function":"pc_sinc_read"}
+  v21:u64 = const() {"value":80}
+  v22:u64 = call(work,v21) {"function":"pc_sinc_read"}
+  v23:u64 = const() {"value":88}
+  v24:u64 = call(work,v23) {"function":"pc_sinc_read"}
+  _ = call(work) {"function":"_sha256_init"}
+  v25:u64 = const() {"value":0}
+  _ = call(pack,work,v25) {"function":"_sha256_finish"}
+  v26:bool = const() {"value":true}
+  v27:u64 = const() {"value":0}
+  v28:u64 = call(work,v27) {"function":"pc_sinc_read"}
+  v29:u64 = const() {"value":4039723549998190490}
+  v30:bool = compare.eq(v28,v29)
+  v31:bool = bool.and(v26,v30)
+  v32:u64 = const() {"value":8}
+  v33:u64 = call(work,v32) {"function":"pc_sinc_read"}
+  v34:u64 = const() {"value":2217275943777985581}
+  v35:bool = compare.eq(v33,v34)
+  v36:bool = bool.and(v31,v35)
+  v37:u64 = const() {"value":16}
+  v38:u64 = call(work,v37) {"function":"pc_sinc_read"}
+  v39:u64 = const() {"value":471433888672419846}
+  v40:bool = compare.eq(v38,v39)
+  v41:bool = bool.and(v36,v40)
+  v42:u64 = const() {"value":24}
+  v43:u64 = call(work,v42) {"function":"pc_sinc_read"}
+  v44:u64 = const() {"value":15118802786242196337}
+  v45:bool = compare.eq(v43,v44)
+  v46:bool = bool.and(v41,v45)
+  v47:u64 = const() {"value":0}
+  v48:u32 = call(work,v47,v2) {"function":"pc_sinc_write"}
+  v49:u64 = const() {"value":8}
+  v50:u32 = call(work,v49,v4) {"function":"pc_sinc_write"}
+  v51:u64 = const() {"value":16}
+  v52:u32 = call(work,v51,v6) {"function":"pc_sinc_write"}
+  v53:u64 = const() {"value":24}
+  v54:u32 = call(work,v53,v8) {"function":"pc_sinc_write"}
+  v55:u64 = const() {"value":32}
+  v56:u32 = call(work,v55,v10) {"function":"pc_sinc_write"}
+  v57:u64 = const() {"value":40}
+  v58:u32 = call(work,v57,v12) {"function":"pc_sinc_write"}
+  v59:u64 = const() {"value":48}
+  v60:u32 = call(work,v59,v14) {"function":"pc_sinc_write"}
+  v61:u64 = const() {"value":56}
+  v62:u32 = call(work,v61,v16) {"function":"pc_sinc_write"}
+  v63:u64 = const() {"value":64}
+  v64:u32 = call(work,v63,v18) {"function":"pc_sinc_write"}
+  v65:u64 = const() {"value":72}
+  v66:u32 = call(work,v65,v20) {"function":"pc_sinc_write"}
+  v67:u64 = const() {"value":80}
+  v68:u32 = call(work,v67,v22) {"function":"pc_sinc_write"}
+  v69:u64 = const() {"value":88}
+  v70:u32 = call(work,v69,v24) {"function":"pc_sinc_write"}
+  ret(v46)
+end
+fn pc_dtmf_asset_verify(pack:readbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(pack:readbuf,work:mutbuf)
+  v1:usize = buffer.len(pack)
+  v2:usize = const() {"value":96936}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 capacity(pack,work) invalid()
+block capacity(capacity__pack:readbuf,capacity__work:mutbuf)
+  v4:usize = buffer.len(capacity__work)
+  v5:usize = const() {"value":96}
+  v6:bool = compare.ge(v4,v5)
+  branch v6 hash(capacity__pack,capacity__work) small()
+block hash(hash__pack:readbuf,hash__work:mutbuf)
+  v7:bool = call(hash__pack,hash__work) {"function":"_dtmf_assets_hash"}
+  v8:u32 = const() {"value":0}
+  v9:u32 = const() {"value":2147483652}
+  v10:u32 = select(v7,v8,v9)
+  ret(v10)
+block small()
+  v11:u32 = const() {"value":2147483650}
+  ret(v11)
+block invalid()
+  v12:u32 = const() {"value":2147483652}
+  ret(v12)
+end
+fn _dtmf_assets_plan(pack:readbuf,key:u32,rate:u32) -> (u32,usize,usize,u32,u32) effects(read,write,trap) entry(entry)
+block entry(pack:readbuf,key:u32,rate:u32)
+  v1:u32,v2:usize,v3:usize = call(pack,key) {"function":"_dtmf_assets_parse"}
+  v4:u32 = const() {"value":0}
+  v5:bool = compare.eq(v1,v4)
+  branch v5 rate(rate,v2,v3) error(v1)
+block rate(rate__rate:u32,rate__base:usize,rate__pcm:usize)
+  v6:u32 = call(rate__rate) {"function":"pc_dtmf_asset_state_bytes"}
+  v7:u32 = const() {"value":2147483648}
+  v8:bool = compare.lt(v6,v7)
+  branch v8 good(rate__rate,rate__base,rate__pcm,v6) error(v6)
+block good(good__rate:u32,good__base:usize,good__pcm:usize,good__size:u32)
+  v9:u32 = call(good__rate) {"function":"pc_dtmf_asset_output_bytes"}
+  v10:u32 = const() {"value":0}
+  ret(v10,good__base,good__pcm,v9,good__size)
+block error(error__status:u32)
+  v11:usize = const() {"value":0}
+  v12:usize = const() {"value":0}
+  v13:u32 = const() {"value":0}
+  v14:u32 = const() {"value":0}
+  ret(error__status,v11,v12,v13,v14)
+end
+fn pc_dtmf_asset_info(pack:readbuf,key:u32,rate:u32,info:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(pack:readbuf,key:u32,rate:u32,info:mutbuf,work:mutbuf)
+  v1:u32,v2:usize,v3:usize,v4:u32,v5:u32 = call(pack,key,rate) {"function":"_dtmf_assets_plan"}
+  v6:u32 = const() {"value":0}
+  v7:bool = compare.eq(v1,v6)
+  branch v7 capacity(pack,info,work,v2,v3,v4,v5) error(v1)
+block capacity(capacity__pack:readbuf,capacity__info:mutbuf,capacity__work:mutbuf,capacity__base:usize,capacity__pcm:usize,capacity__out:u32,capacity__size:u32)
+  v8:usize = buffer.len(capacity__info)
+  v9:usize = const() {"value":64}
+  v10:bool = compare.ge(v8,v9)
+  v11:usize = buffer.len(capacity__work)
+  v12:usize = const() {"value":96}
+  v13:bool = compare.ge(v11,v12)
+  v14:bool = bool.and(v10,v13)
+  branch v14 hash(capacity__pack,capacity__info,capacity__work,capacity__base,capacity__pcm,capacity__out,capacity__size) small()
+block hash(hash__pack:readbuf,hash__info:mutbuf,hash__work:mutbuf,hash__base:usize,hash__pcm:usize,hash__out:u32,hash__size:u32)
+  v15:bool = call(hash__pack,hash__work) {"function":"_dtmf_assets_hash"}
+  branch v15 write(hash__info,hash__base,hash__pcm,hash__out,hash__size) invalid_pack()
+block write(write__info:mutbuf,write__base:usize,write__pcm:usize,write__out:u32,write__size:u32)
+  v16:u64 = int.cast(write__base) {"mode":"wrap"}
+  v17:u64 = const() {"value":8078}
+  v18:u64 = int.cast(write__pcm) {"mode":"wrap"}
+  v19:u64 = const() {"value":8000}
+  v20:u64 = const() {"value":8000}
+  v21:u64 = const() {"value":1}
+  v22:u64 = int.cast(write__out) {"mode":"wrap"}
+  v23:u64 = int.cast(write__size) {"mode":"wrap"}
+  v24:u64 = const() {"value":0}
+  v25:u32 = call(write__info,v24,v16) {"function":"pc_sinc_write"}
+  v26:u64 = const() {"value":8}
+  v27:u32 = call(write__info,v26,v17) {"function":"pc_sinc_write"}
+  v28:u64 = const() {"value":16}
+  v29:u32 = call(write__info,v28,v18) {"function":"pc_sinc_write"}
+  v30:u64 = const() {"value":24}
+  v31:u32 = call(write__info,v30,v19) {"function":"pc_sinc_write"}
+  v32:u64 = const() {"value":32}
+  v33:u32 = call(write__info,v32,v20) {"function":"pc_sinc_write"}
+  v34:u64 = const() {"value":40}
+  v35:u32 = call(write__info,v34,v21) {"function":"pc_sinc_write"}
+  v36:u64 = const() {"value":48}
+  v37:u32 = call(write__info,v36,v22) {"function":"pc_sinc_write"}
+  v38:u64 = const() {"value":56}
+  v39:u32 = call(write__info,v38,v23) {"function":"pc_sinc_write"}
+  v40:u32 = const() {"value":0}
+  ret(v40)
+block error(error__status:u32)
+  ret(error__status)
+block small()
+  v41:u32 = const() {"value":2147483650}
+  ret(v41)
+block invalid_pack()
+  v42:u32 = const() {"value":2147483652}
+  ret(v42)
+end
+fn pc_dtmf_asset_wav(pack:readbuf,key:u32,out:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(pack:readbuf,key:u32,out:mutbuf,work:mutbuf)
+  v1:u32,v2:usize,v3:usize = call(pack,key) {"function":"_dtmf_assets_parse"}
+  v4:u32 = const() {"value":0}
+  v5:bool = compare.eq(v1,v4)
+  branch v5 capacity(pack,out,work,v2) error(v1)
+block capacity(capacity__pack:readbuf,capacity__out:mutbuf,capacity__work:mutbuf,capacity__base:usize)
+  v6:usize = buffer.len(capacity__out)
+  v7:usize = const() {"value":8078}
+  v8:bool = compare.ge(v6,v7)
+  v9:usize = buffer.len(capacity__work)
+  v10:usize = const() {"value":96}
+  v11:bool = compare.ge(v9,v10)
+  v12:bool = bool.and(v8,v11)
+  branch v12 hash(capacity__pack,capacity__out,capacity__work,capacity__base) small()
+block hash(hash__pack:readbuf,hash__out:mutbuf,hash__work:mutbuf,hash__base:usize)
+  v13:bool = call(hash__pack,hash__work) {"function":"_dtmf_assets_hash"}
+  branch v13 copy(hash__pack,hash__out,hash__base) invalid_pack()
+block copy(copy__pack:readbuf,copy__out:mutbuf,copy__base:usize)
+  v14:usize = const() {"value":0}
+  v15:usize = const() {"value":8078}
+  _ = buffer.copy_range(copy__out,copy__pack,v14,copy__base,v15)
+  v16:u32 = const() {"value":8078}
+  ret(v16)
+block error(error__status:u32)
+  ret(error__status)
+block small()
+  v17:u32 = const() {"value":2147483650}
+  ret(v17)
+block invalid_pack()
+  v18:u32 = const() {"value":2147483652}
+  ret(v18)
+end
+fn _dtmf_assets_resample(pack:readbuf,pcm:usize,rate:u32,state:mutbuf,out:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(pack:readbuf,pcm:usize,rate:u32,state:mutbuf,out:mutbuf,work:mutbuf)
+  v1:u64 = call(state) {"function":"pc_sinc_get_radius"}
+  v2:u64 = int.cast(rate) {"mode":"wrap"}
+  v3:u64 = const() {"value":0}
+  v4:u64 = const() {"value":0}
+  jump loop(pack,pcm,v2,state,out,work,v1,v3,v4)
+block loop(loop__pack:readbuf,loop__pcm:usize,loop__rate:u64,loop__state:mutbuf,loop__out:mutbuf,loop__work:mutbuf,loop__radius:u64,loop__index:u64,loop__cursor:u64)
+  v5:u64 = const() {"value":4000}
+  v6:bool = compare.lt(loop__index,v5)
+  branch v6 frame(loop__pack,loop__pcm,loop__rate,loop__state,loop__out,loop__work,loop__radius,loop__index,loop__cursor) flush(loop__rate,loop__state,loop__out,loop__work,loop__cursor)
+block frame(frame__pack:readbuf,frame__pcm:usize,frame__rate:u64,frame__state:mutbuf,frame__out:mutbuf,frame__work:mutbuf,frame__radius:u64,frame__index:u64,frame__cursor:u64)
+  v7:u64 = const() {"value":2}
+  v8:u64 = int.mul.wrap(frame__index,v7)
+  v9:usize = int.cast(v8) {"mode":"wrap"}
+  v10:usize = int.add.wrap(frame__pcm,v9)
+  v11:usize = const() {"value":146}
+  v12:u8 = buffer.load(frame__pack,v10)
+  _ = buffer.store(frame__state,v11,v12)
+  v13:usize = const() {"value":147}
+  v14:usize = const() {"value":1}
+  v15:usize = int.add.wrap(v10,v14)
+  v16:u8 = buffer.load(frame__pack,v15)
+  _ = buffer.store(frame__state,v13,v16)
+  v17:u32 = call(frame__state) {"function":"pc_sinc_append_frame"}
+  v18:u64 = const() {"value":1}
+  v19:u64 = int.add.wrap(frame__index,v18)
+  v20:u64 = const() {"value":8000}
+  v21:u64 = call(v19,v20,frame__rate,frame__radius) {"function":"pc_sinc_nonfinal"}
+  v22:u64 = call(frame__state,frame__out,frame__work,v21,frame__cursor) {"function":"pc_sinc_emit"}
+  v23:u32 = call(frame__state) {"function":"pc_sinc_discard"}
+  jump loop(frame__pack,frame__pcm,frame__rate,frame__state,frame__out,frame__work,frame__radius,v19,v22)
+block flush(flush__rate:u64,flush__state:mutbuf,flush__out:mutbuf,flush__work:mutbuf,flush__cursor:u64)
+  v24:u64 = const() {"value":4000}
+  v25:u64 = const() {"value":8000}
+  v26:u32 = const() {"value":1}
+  v27:u64 = call(v24,v25,flush__rate,v26) {"function":"pc_sinc_target"}
+  v28:u64 = call(flush__state,flush__out,flush__work,v27,flush__cursor) {"function":"pc_sinc_emit"}
+  v29:u32 = call(flush__state) {"function":"pc_sinc_clear_runtime"}
+  v30:u32 = int.cast(v28) {"mode":"wrap"}
+  ret(v30)
+end
+fn pc_dtmf_asset_load(pack:readbuf,key:u32,rate:u32,state:mutbuf,out:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(pack:readbuf,key:u32,rate:u32,state:mutbuf,out:mutbuf,work:mutbuf)
+  v1:u32,v2:usize,v3:usize,v4:u32,v5:u32 = call(pack,key,rate) {"function":"_dtmf_assets_plan"}
+  v6:u32 = const() {"value":0}
+  v7:bool = compare.eq(v1,v6)
+  branch v7 capacity(pack,rate,state,out,work,v3,v4,v5) error(v1)
+block capacity(capacity__pack:readbuf,capacity__rate:u32,capacity__state:mutbuf,capacity__out:mutbuf,capacity__work:mutbuf,capacity__pcm:usize,capacity__count:u32,capacity__statebytes:u32)
+  v8:usize = buffer.len(capacity__state)
+  v9:usize = int.cast(capacity__statebytes) {"mode":"wrap"}
+  v10:bool = compare.ge(v8,v9)
+  v11:usize = buffer.len(capacity__out)
+  v12:usize = int.cast(capacity__count) {"mode":"wrap"}
+  v13:bool = compare.ge(v11,v12)
+  v14:usize = buffer.len(capacity__work)
+  v15:usize = const() {"value":96}
+  v16:bool = compare.ge(v14,v15)
+  v17:bool = bool.and(v13,v16)
+  v18:bool = bool.and(v10,v17)
+  branch v18 hash(capacity__pack,capacity__rate,capacity__state,capacity__out,capacity__work,capacity__pcm) small()
+block hash(hash__pack:readbuf,hash__rate:u32,hash__state:mutbuf,hash__out:mutbuf,hash__work:mutbuf,hash__pcm:usize)
+  v19:bool = call(hash__pack,hash__work) {"function":"_dtmf_assets_hash"}
+  branch v19 initialize(hash__pack,hash__rate,hash__state,hash__out,hash__work,hash__pcm) invalid_pack()
+block initialize(initialize__pack:readbuf,initialize__rate:u32,initialize__state:mutbuf,initialize__out:mutbuf,initialize__work:mutbuf,initialize__pcm:usize)
+  v20:u32 = const() {"value":8000}
+  v21:u16 = const() {"value":1}
+  v22:u32 = call(initialize__state,v20,initialize__rate,v21) {"function":"pc_sinc_init"}
+  v23:u32 = const() {"value":8000}
+  v24:bool = compare.eq(initialize__rate,v23)
+  branch v24 copy(initialize__pack,initialize__out,initialize__pcm) resample(initialize__pack,initialize__pcm,initialize__rate,initialize__state,initialize__out,initialize__work)
+block copy(copy__pack:readbuf,copy__out:mutbuf,copy__pcm:usize)
+  v25:usize = const() {"value":0}
+  v26:usize = const() {"value":8000}
+  _ = buffer.copy_range(copy__out,copy__pack,v25,copy__pcm,v26)
+  v27:u32 = const() {"value":8000}
+  ret(v27)
+block resample(resample__pack:readbuf,resample__pcm:usize,resample__rate:u32,resample__state:mutbuf,resample__out:mutbuf,resample__work:mutbuf)
+  v28:u32 = call(resample__pack,resample__pcm,resample__rate,resample__state,resample__out,resample__work) {"function":"_dtmf_assets_resample"}
+  ret(v28)
+block error(error__status:u32)
+  ret(error__status)
+block small()
+  v29:u32 = const() {"value":2147483650}
+  ret(v29)
+block invalid_pack()
+  v30:u32 = const() {"value":2147483652}
+  ret(v30)
+end

@@ -1,0 +1,7 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "audio/sinc_cached"
+  ],
+  "borrowed_exports": []
+}

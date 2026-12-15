@@ -35,7 +35,9 @@ Tests compile sources and execute the emitted libraries.
   [DTMF keypad/tone synthesis](docs/dtmf.md), plus mean-removed RMS
   [default onset detection and its prepared kernel](docs/onset.md), and
   [original DTMF resource loading](docs/dtmf_assets.md) with native pack integrity,
-  WAV parsing and resampling. Complete-buffer
+  WAV parsing and resampling. Its optional private phase bank preserves complete
+  native state/output controls and falls back to the direct loop if allocation
+  is unavailable; the bank is erased before release. Complete-buffer
   [phase-cached sinc](docs/sinc_cached.md) and
   [cached resource loading](docs/dtmf_assets_cached.md) retain direct-HIA bytes
   while reducing repeated filter-weight calculation.

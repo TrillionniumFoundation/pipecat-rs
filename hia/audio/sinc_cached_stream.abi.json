@@ -1,8 +1,7 @@
 {
   "schema": "pipecat.hia.abi.v1",
   "dependencies": [
-    "audio/sinc_cached",
-    "numeric/float64_pcm16"
+    "audio/sinc_cached_kernel"
   ],
   "borrowed_exports": [
     {

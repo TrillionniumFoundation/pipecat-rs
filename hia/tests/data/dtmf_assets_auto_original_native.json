@@ -1,0 +1,3334 @@
+{
+  "all_state_work_output_exact": true,
+  "baseline_receipt": {
+    "abi_sha256": "bb3f29371c413850365aa8a08fe59e5d3668701f039b26ab60af0b750d476aca",
+    "artifacts": {
+      "object": {
+        "artifact_bytes": 385072,
+        "artifact_sha256": "e629ff6d413e3f7463991632943616d0c50915f2268da56aabc44ceffaabd9e8",
+        "binary_inventory": {
+          "defined": [
+            "_f64_exponent",
+            "_f64_nan",
+            "_f64_pack",
+            "_f64_shr_jam",
+            "_f64_significand",
+            "pc_dtmf_asset_info",
+            "pc_dtmf_asset_load",
+            "pc_dtmf_asset_output_bytes",
+            "pc_dtmf_asset_pack_bytes",
+            "pc_dtmf_asset_state_bytes",
+            "pc_dtmf_asset_verify",
+            "pc_dtmf_asset_wav",
+            "pc_dtmf_asset_wav_bytes",
+            "pc_dtmf_asset_work_bytes",
+            "pc_f64_add",
+            "pc_f64_compare",
+            "pc_f64_div",
+            "pc_f64_from_i64",
+            "pc_f64_from_u64",
+            "pc_f64_is_finite",
+            "pc_f64_mul",
+            "pc_f64_sub",
+            "pc_f64_to_i64",
+            "pc_f64_to_u64",
+            "pc_hmac_sha256_scratch_bytes",
+            "pc_sha256_scratch_bytes",
+            "pc_sinc_configuration",
+            "pc_sinc_cos",
+            "pc_sinc_cos_reduced",
+            "pc_sinc_keep",
+            "pc_sinc_make_cutoff",
+            "pc_sinc_make_radius",
+            "pc_sinc_nonfinal",
+            "pc_sinc_pcm_round",
+            "pc_sinc_sin",
+            "pc_sinc_sin_reduced",
+            "pc_sinc_state_bytes",
+            "pc_sinc_target",
+            "pc_sinc_trig",
+            "pc_sinc_weight"
+          ],
+          "undefined": [
+            "abort",
+            "memcpy",
+            "memmove",
+            "memset"
+          ]
+        },
+        "build_host": {
+          "byteorder": "little",
+          "long_bits": 64,
+          "machine": "x86_64",
+          "pointer_bits": 64,
+          "size_t_bits": 64,
+          "system": "Linux"
+        },
+        "claims": {
+          "assembler_used": false,
+          "backend_refinement_proved": false,
+          "c_codegen_used": false,
+          "direct_machine_code": true,
+          "external_linker_used": false,
+          "fallback_used": false,
+          "foreign_buffer_entrypoints_exposed": true,
+          "llvm_codegen_used": false,
+          "llvm_ir_used": false,
+          "native_execution_qualified": false,
+          "rust_codegen_used": false,
+          "rust_reference_required": false,
+          "self_hosted": false,
+          "source_ast_required": false,
+          "standalone_core_reverified": true,
+          "whole_language_soundness_proved": false
+        },
+        "core_sha256": "d2e5166e05dce614825a3394fc08544758d08d4b6b4c900fd785f014dca46185",
+        "exports": [
+          "_f64_exponent",
+          "_f64_nan",
+          "_f64_pack",
+          "_f64_shr_jam",
+          "_f64_significand",
+          "pc_dtmf_asset_info",
+          "pc_dtmf_asset_load",
+          "pc_dtmf_asset_output_bytes",
+          "pc_dtmf_asset_pack_bytes",
+          "pc_dtmf_asset_state_bytes",
+          "pc_dtmf_asset_verify",
+          "pc_dtmf_asset_wav",
+          "pc_dtmf_asset_wav_bytes",
+          "pc_dtmf_asset_work_bytes",
+          "pc_f64_add",
+          "pc_f64_compare",
+          "pc_f64_div",
+          "pc_f64_from_i64",
+          "pc_f64_from_u64",
+          "pc_f64_is_finite",
+          "pc_f64_mul",
+          "pc_f64_sub",
+          "pc_f64_to_i64",
+          "pc_f64_to_u64",
+          "pc_hmac_sha256_scratch_bytes",
+          "pc_sha256_scratch_bytes",
+          "pc_sinc_configuration",
+          "pc_sinc_cos",
+          "pc_sinc_cos_reduced",
+          "pc_sinc_keep",
+          "pc_sinc_make_cutoff",
+          "pc_sinc_make_radius",
+          "pc_sinc_nonfinal",
+          "pc_sinc_pcm_round",
+          "pc_sinc_sin",
+          "pc_sinc_sin_reduced",
+          "pc_sinc_state_bytes",
+          "pc_sinc_target",
+          "pc_sinc_trig",
+          "pc_sinc_weight"
+        ],
+        "external_abi": "SysV AMD64 scalar C functions plus explicit synchronous borrowed-byte pointer/length entrypoints",
+        "flags": [],
+        "foreign_buffer_exports": [
+          [
+            "pc_dtmf_asset_info",
+            1048576
+          ],
+          [
+            "pc_dtmf_asset_load",
+            1048576
+          ],
+          [
+            "pc_dtmf_asset_verify",
+            1048576
+          ],
+          [
+            "pc_dtmf_asset_wav",
+            1048576
+          ]
+        ],
+        "function_frames": {
+          "_dtmf_assets_hash": 720,
+          "_dtmf_assets_parse": 512,
+          "_dtmf_assets_plan": 336,
+          "_dtmf_assets_resample": 816,
+          "_dtmf_assets_wav_parse": 2480,
+          "_f64_exponent": 464,
+          "_f64_nan": 176,
+          "_f64_pack": 1824,
+          "_f64_shr_jam": 416,
+          "_f64_significand": 336,
+          "_sha256_bit_length": 352,
+          "_sha256_compress": 43136,
+          "_sha256_finish": 576,
+          "_sha256_get_be": 320,
+          "_sha256_init": 240,
+          "_sha256_key_pad": 272,
+          "_sha256_put_be": 272,
+          "pc_dtmf_asset_info": 816,
+          "pc_dtmf_asset_load": 960,
+          "pc_dtmf_asset_output_bytes": 224,
+          "pc_dtmf_asset_pack_bytes": 80,
+          "pc_dtmf_asset_state_bytes": 112,
+          "pc_dtmf_asset_verify": 304,
+          "pc_dtmf_asset_wav": 512,
+          "pc_dtmf_asset_wav_bytes": 80,
+          "pc_dtmf_asset_work_bytes": 80,
+          "pc_f64_add": 1648,
+          "pc_f64_compare": 928,
+          "pc_f64_div": 2080,
+          "pc_f64_from_i64": 240,
+          "pc_f64_from_u64": 464,
+          "pc_f64_is_finite": 144,
+          "pc_f64_mul": 1952,
+          "pc_f64_sub": 128,
+          "pc_f64_to_i64": 784,
+          "pc_f64_to_u64": 512,
+          "pc_hmac_sha256": 832,
+          "pc_hmac_sha256_scratch_bytes": 80,
+          "pc_pcm_to_wav": 1120,
+          "pc_read_pcm16_wav": 400,
+          "pc_sha256": 384,
+          "pc_sha256_scratch_bytes": 80,
+          "pc_sinc_append_frame": 704,
+          "pc_sinc_buffers_fit": 368,
+          "pc_sinc_clear_runtime": 192,
+          "pc_sinc_configuration": 336,
+          "pc_sinc_copy_bytes": 384,
+          "pc_sinc_cos": 96,
+          "pc_sinc_cos_reduced": 352,
+          "pc_sinc_discard": 176,
+          "pc_sinc_emit": 2112,
+          "pc_sinc_flush": 528,
+          "pc_sinc_flush_required": 176,
+          "pc_sinc_get_base": 128,
+          "pc_sinc_get_capacity": 128,
+          "pc_sinc_get_center": 128,
+          "pc_sinc_get_channels": 128,
+          "pc_sinc_get_cutoff": 128,
+          "pc_sinc_get_extent": 128,
+          "pc_sinc_get_first": 128,
+          "pc_sinc_get_head": 128,
+          "pc_sinc_get_input_rate": 128,
+          "pc_sinc_get_magic": 128,
+          "pc_sinc_get_next": 128,
+          "pc_sinc_get_output_rate": 128,
+          "pc_sinc_get_pending": 128,
+          "pc_sinc_get_radius": 128,
+          "pc_sinc_get_remainder": 128,
+          "pc_sinc_get_reserved_one": 128,
+          "pc_sinc_get_reserved_two": 128,
+          "pc_sinc_get_total": 128,
+          "pc_sinc_identity_frame": 480,
+          "pc_sinc_init": 720,
+          "pc_sinc_keep": 224,
+          "pc_sinc_make_cutoff": 160,
+          "pc_sinc_make_radius": 144,
+          "pc_sinc_needed": 720,
+          "pc_sinc_nonfinal": 224,
+          "pc_sinc_pcm_round": 368,
+          "pc_sinc_process": 1168,
+          "pc_sinc_process_required": 192,
+          "pc_sinc_read": 320,
+          "pc_sinc_reset": 144,
+          "pc_sinc_sample": 544,
+          "pc_sinc_set_base": 144,
+          "pc_sinc_set_center": 144,
+          "pc_sinc_set_first": 144,
+          "pc_sinc_set_head": 144,
+          "pc_sinc_set_next": 144,
+          "pc_sinc_set_pending": 144,
+          "pc_sinc_set_remainder": 144,
+          "pc_sinc_set_total": 144,
+          "pc_sinc_sin": 96,
+          "pc_sinc_sin_reduced": 320,
+          "pc_sinc_snapshot": 1232,
+          "pc_sinc_state_bytes": 288,
+          "pc_sinc_store_pcm": 208,
+          "pc_sinc_target": 240,
+          "pc_sinc_trig": 560,
+          "pc_sinc_validate": 1792,
+          "pc_sinc_weight": 480,
+          "pc_sinc_write": 304,
+          "pc_wav_parse": 2208,
+          "pc_wav_read_u16": 192,
+          "pc_wav_read_u32": 304,
+          "pc_wav_to_pcm": 800,
+          "pc_wav_write_info": 304,
+          "pc_wav_write_u16": 208,
+          "pc_wav_write_u32": 288,
+          "pc_wav_write_u64": 448
+        },
+        "implementation_sha256": "a6151e88e0565c556ae02b42b11a5447a30cf2f7613fe5e567924ddf34f8f862",
+        "implicit_profitability_optimizer_used": false,
+        "input_sha256": "d2e5166e05dce614825a3394fc08544758d08d4b6b4c900fd785f014dca46185",
+        "kind": "object",
+        "machine_plan_sha256": null,
+        "machine_text_bytes": 356366,
+        "machine_text_sha256": "d27fe5be2cb7a1bf838bb0164ca29e2d0196176f5b0ffeec0560f3e791fd7f6e",
+        "object_sha256": "e629ff6d413e3f7463991632943616d0c50915f2268da56aabc44ceffaabd9e8",
+        "ok": true,
+        "output": "/workspace/scratch/d190471c088b/json-full-validation/native/audio/dtmf_assets.o",
+        "parent_death_guarded_linker": false,
+        "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+        "runtime_assumptions": [
+          "Linux x86-64 LP64 runtime and ordinary C scalar ABI",
+          "calloc/malloc return null or fresh nonaliasing allocations; calloc initializes every byte",
+          "free releases a live allocation; libc memory functions implement their standard byte semantics",
+          "abort terminates execution; traps do not promise cleanup",
+          "linker, loader, libc and host hardware are trusted; native execution has no VM step/heap/call quotas",
+          "foreign caller supplies live, correctly sized allocations for the synchronous call",
+          "mutable foreign ranges are exclusive and read-only ranges are not concurrently mutated",
+          "numeric guards do not prove allocation provenance or pointer liveness"
+        ],
+        "schema": "hepta.hia.program.direct-native.v1",
+        "status": "native_emitted_not_executed",
+        "supported_core_schemas": [
+          "hepta.hia.program.v1",
+          "hepta.hia.program.v2",
+          "hepta.hia.program.v3",
+          "hepta.hia.program.v4",
+          "hepta.hia.program.v5",
+          "hepta.hia.program.v6",
+          "hepta.hia.program.v7",
+          "hepta.hia.program.v8"
+        ],
+        "supported_opcodes": [
+          "bit.and",
+          "bit.not",
+          "bit.or",
+          "bit.xor",
+          "bool.and",
+          "bool.not",
+          "bool.or",
+          "borrow.mut",
+          "borrow.read",
+          "buffer.copy",
+          "buffer.copy_range",
+          "buffer.fill",
+          "buffer.fill_range",
+          "buffer.len",
+          "buffer.load",
+          "buffer.move_within",
+          "buffer.new",
+          "buffer.store",
+          "buffer.swap",
+          "buffer.try_new",
+          "call",
+          "chain.empty",
+          "chain.head_mut",
+          "chain.head_read",
+          "chain.is_empty",
+          "chain.pop",
+          "chain.try_push",
+          "compare.eq",
+          "compare.ge",
+          "compare.gt",
+          "compare.le",
+          "compare.lt",
+          "compare.ne",
+          "const",
+          "int.add.checked",
+          "int.add.wrap",
+          "int.cast",
+          "int.div.checked",
+          "int.mul.checked",
+          "int.mul.wrap",
+          "int.neg.checked",
+          "int.rem.checked",
+          "int.shl.checked",
+          "int.shr.checked",
+          "int.sub.checked",
+          "int.sub.wrap",
+          "loan.end",
+          "owner.drop",
+          "owner.move",
+          "select"
+        ],
+        "target": "x86_64-unknown-linux-gnu",
+        "toolchain": null
+      },
+      "shared": {
+        "artifact_bytes": 376504,
+        "artifact_sha256": "afd3a701db3b83dee9a035e27198a7fb9a3dca0f916ca18e56df86df789066ee",
+        "binary_inventory": {
+          "claims": {
+            "backend_refinement_proven": false,
+            "binary_abi_observed": true,
+            "native_execution_proven": false,
+            "whole_language_memory_safety_proven": false
+          },
+          "dynamic_exports": [
+            "_f64_exponent",
+            "_f64_nan",
+            "_f64_pack",
+            "_f64_shr_jam",
+            "_f64_significand",
+            "pc_dtmf_asset_info",
+            "pc_dtmf_asset_load",
+            "pc_dtmf_asset_output_bytes",
+            "pc_dtmf_asset_pack_bytes",
+            "pc_dtmf_asset_state_bytes",
+            "pc_dtmf_asset_verify",
+            "pc_dtmf_asset_wav",
+            "pc_dtmf_asset_wav_bytes",
+            "pc_dtmf_asset_work_bytes",
+            "pc_f64_add",
+            "pc_f64_compare",
+            "pc_f64_div",
+            "pc_f64_from_i64",
+            "pc_f64_from_u64",
+            "pc_f64_is_finite",
+            "pc_f64_mul",
+            "pc_f64_sub",
+            "pc_f64_to_i64",
+            "pc_f64_to_u64",
+            "pc_hmac_sha256_scratch_bytes",
+            "pc_sha256_scratch_bytes",
+            "pc_sinc_configuration",
+            "pc_sinc_cos",
+            "pc_sinc_cos_reduced",
+            "pc_sinc_keep",
+            "pc_sinc_make_cutoff",
+            "pc_sinc_make_radius",
+            "pc_sinc_nonfinal",
+            "pc_sinc_pcm_round",
+            "pc_sinc_sin",
+            "pc_sinc_sin_reduced",
+            "pc_sinc_state_bytes",
+            "pc_sinc_target",
+            "pc_sinc_trig",
+            "pc_sinc_weight"
+          ],
+          "format": "ELF64",
+          "kind": "ET_DYN",
+          "machine": 62,
+          "schema": "hepta.elf-shared-abi.v1",
+          "source_exports_rechecked": true,
+          "unresolved_imports": [
+            "abort",
+            "memcpy",
+            "memmove",
+            "memset"
+          ]
+        },
+        "build_host": {
+          "byteorder": "little",
+          "long_bits": 64,
+          "machine": "x86_64",
+          "pointer_bits": 64,
+          "size_t_bits": 64,
+          "system": "Linux"
+        },
+        "claims": {
+          "assembler_used": false,
+          "backend_refinement_proved": false,
+          "c_codegen_used": false,
+          "direct_machine_code": true,
+          "external_linker_used": true,
+          "fallback_used": false,
+          "foreign_buffer_entrypoints_exposed": true,
+          "llvm_codegen_used": false,
+          "llvm_ir_used": false,
+          "native_execution_qualified": false,
+          "rust_codegen_used": false,
+          "rust_reference_required": false,
+          "self_hosted": false,
+          "source_ast_required": false,
+          "standalone_core_reverified": true,
+          "whole_language_soundness_proved": false
+        },
+        "core_sha256": "d2e5166e05dce614825a3394fc08544758d08d4b6b4c900fd785f014dca46185",
+        "exports": [
+          "_f64_exponent",
+          "_f64_nan",
+          "_f64_pack",
+          "_f64_shr_jam",
+          "_f64_significand",
+          "pc_dtmf_asset_info",
+          "pc_dtmf_asset_load",
+          "pc_dtmf_asset_output_bytes",
+          "pc_dtmf_asset_pack_bytes",
+          "pc_dtmf_asset_state_bytes",
+          "pc_dtmf_asset_verify",
+          "pc_dtmf_asset_wav",
+          "pc_dtmf_asset_wav_bytes",
+          "pc_dtmf_asset_work_bytes",
+          "pc_f64_add",
+          "pc_f64_compare",
+          "pc_f64_div",
+          "pc_f64_from_i64",
+          "pc_f64_from_u64",
+          "pc_f64_is_finite",
+          "pc_f64_mul",
+          "pc_f64_sub",
+          "pc_f64_to_i64",
+          "pc_f64_to_u64",
+          "pc_hmac_sha256_scratch_bytes",
+          "pc_sha256_scratch_bytes",
+          "pc_sinc_configuration",
+          "pc_sinc_cos",
+          "pc_sinc_cos_reduced",
+          "pc_sinc_keep",
+          "pc_sinc_make_cutoff",
+          "pc_sinc_make_radius",
+          "pc_sinc_nonfinal",
+          "pc_sinc_pcm_round",
+          "pc_sinc_sin",
+          "pc_sinc_sin_reduced",
+          "pc_sinc_state_bytes",
+          "pc_sinc_target",
+          "pc_sinc_trig",
+          "pc_sinc_weight"
+        ],
+        "external_abi": "SysV AMD64 scalar C functions plus explicit synchronous borrowed-byte pointer/length entrypoints",
+        "flags": [
+          "-m",
+          "elf_x86_64",
+          "-shared",
+          "-z",
+          "defs",
+          "-z",
+          "noexecstack",
+          "-z",
+          "relro",
+          "-z",
+          "now",
+          "--build-id=none",
+          "--hash-style=both"
+        ],
+        "foreign_buffer_exports": [
+          [
+            "pc_dtmf_asset_info",
+            1048576
+          ],
+          [
+            "pc_dtmf_asset_load",
+            1048576
+          ],
+          [
+            "pc_dtmf_asset_verify",
+            1048576
+          ],
+          [
+            "pc_dtmf_asset_wav",
+            1048576
+          ]
+        ],
+        "function_frames": {
+          "_dtmf_assets_hash": 720,
+          "_dtmf_assets_parse": 512,
+          "_dtmf_assets_plan": 336,
+          "_dtmf_assets_resample": 816,
+          "_dtmf_assets_wav_parse": 2480,
+          "_f64_exponent": 464,
+          "_f64_nan": 176,
+          "_f64_pack": 1824,
+          "_f64_shr_jam": 416,
+          "_f64_significand": 336,
+          "_sha256_bit_length": 352,
+          "_sha256_compress": 43136,
+          "_sha256_finish": 576,
+          "_sha256_get_be": 320,
+          "_sha256_init": 240,
+          "_sha256_key_pad": 272,
+          "_sha256_put_be": 272,
+          "pc_dtmf_asset_info": 816,
+          "pc_dtmf_asset_load": 960,
+          "pc_dtmf_asset_output_bytes": 224,
+          "pc_dtmf_asset_pack_bytes": 80,
+          "pc_dtmf_asset_state_bytes": 112,
+          "pc_dtmf_asset_verify": 304,
+          "pc_dtmf_asset_wav": 512,
+          "pc_dtmf_asset_wav_bytes": 80,
+          "pc_dtmf_asset_work_bytes": 80,
+          "pc_f64_add": 1648,
+          "pc_f64_compare": 928,
+          "pc_f64_div": 2080,
+          "pc_f64_from_i64": 240,
+          "pc_f64_from_u64": 464,
+          "pc_f64_is_finite": 144,
+          "pc_f64_mul": 1952,
+          "pc_f64_sub": 128,
+          "pc_f64_to_i64": 784,
+          "pc_f64_to_u64": 512,
+          "pc_hmac_sha256": 832,
+          "pc_hmac_sha256_scratch_bytes": 80,
+          "pc_pcm_to_wav": 1120,
+          "pc_read_pcm16_wav": 400,
+          "pc_sha256": 384,
+          "pc_sha256_scratch_bytes": 80,
+          "pc_sinc_append_frame": 704,
+          "pc_sinc_buffers_fit": 368,
+          "pc_sinc_clear_runtime": 192,
+          "pc_sinc_configuration": 336,
+          "pc_sinc_copy_bytes": 384,
+          "pc_sinc_cos": 96,
+          "pc_sinc_cos_reduced": 352,
+          "pc_sinc_discard": 176,
+          "pc_sinc_emit": 2112,
+          "pc_sinc_flush": 528,
+          "pc_sinc_flush_required": 176,
+          "pc_sinc_get_base": 128,
+          "pc_sinc_get_capacity": 128,
+          "pc_sinc_get_center": 128,
+          "pc_sinc_get_channels": 128,
+          "pc_sinc_get_cutoff": 128,
+          "pc_sinc_get_extent": 128,
+          "pc_sinc_get_first": 128,
+          "pc_sinc_get_head": 128,
+          "pc_sinc_get_input_rate": 128,
+          "pc_sinc_get_magic": 128,
+          "pc_sinc_get_next": 128,
+          "pc_sinc_get_output_rate": 128,
+          "pc_sinc_get_pending": 128,
+          "pc_sinc_get_radius": 128,
+          "pc_sinc_get_remainder": 128,
+          "pc_sinc_get_reserved_one": 128,
+          "pc_sinc_get_reserved_two": 128,
+          "pc_sinc_get_total": 128,
+          "pc_sinc_identity_frame": 480,
+          "pc_sinc_init": 720,
+          "pc_sinc_keep": 224,
+          "pc_sinc_make_cutoff": 160,
+          "pc_sinc_make_radius": 144,
+          "pc_sinc_needed": 720,
+          "pc_sinc_nonfinal": 224,
+          "pc_sinc_pcm_round": 368,
+          "pc_sinc_process": 1168,
+          "pc_sinc_process_required": 192,
+          "pc_sinc_read": 320,
+          "pc_sinc_reset": 144,
+          "pc_sinc_sample": 544,
+          "pc_sinc_set_base": 144,
+          "pc_sinc_set_center": 144,
+          "pc_sinc_set_first": 144,
+          "pc_sinc_set_head": 144,
+          "pc_sinc_set_next": 144,
+          "pc_sinc_set_pending": 144,
+          "pc_sinc_set_remainder": 144,
+          "pc_sinc_set_total": 144,
+          "pc_sinc_sin": 96,
+          "pc_sinc_sin_reduced": 320,
+          "pc_sinc_snapshot": 1232,
+          "pc_sinc_state_bytes": 288,
+          "pc_sinc_store_pcm": 208,
+          "pc_sinc_target": 240,
+          "pc_sinc_trig": 560,
+          "pc_sinc_validate": 1792,
+          "pc_sinc_weight": 480,
+          "pc_sinc_write": 304,
+          "pc_wav_parse": 2208,
+          "pc_wav_read_u16": 192,
+          "pc_wav_read_u32": 304,
+          "pc_wav_to_pcm": 800,
+          "pc_wav_write_info": 304,
+          "pc_wav_write_u16": 208,
+          "pc_wav_write_u32": 288,
+          "pc_wav_write_u64": 448
+        },
+        "implementation_sha256": "a6151e88e0565c556ae02b42b11a5447a30cf2f7613fe5e567924ddf34f8f862",
+        "implicit_profitability_optimizer_used": false,
+        "input_sha256": "d2e5166e05dce614825a3394fc08544758d08d4b6b4c900fd785f014dca46185",
+        "kind": "shared",
+        "machine_plan_sha256": null,
+        "machine_text_bytes": 356366,
+        "machine_text_sha256": "d27fe5be2cb7a1bf838bb0164ca29e2d0196176f5b0ffeec0560f3e791fd7f6e",
+        "object_sha256": "e629ff6d413e3f7463991632943616d0c50915f2268da56aabc44ceffaabd9e8",
+        "ok": true,
+        "output": "/workspace/scratch/d190471c088b/json-full-validation/native/audio/dtmf_assets.so",
+        "parent_death_guarded_linker": false,
+        "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+        "runtime_assumptions": [
+          "Linux x86-64 LP64 runtime and ordinary C scalar ABI",
+          "calloc/malloc return null or fresh nonaliasing allocations; calloc initializes every byte",
+          "free releases a live allocation; libc memory functions implement their standard byte semantics",
+          "abort terminates execution; traps do not promise cleanup",
+          "linker, loader, libc and host hardware are trusted; native execution has no VM step/heap/call quotas",
+          "foreign caller supplies live, correctly sized allocations for the synchronous call",
+          "mutable foreign ranges are exclusive and read-only ranges are not concurrently mutated",
+          "numeric guards do not prove allocation provenance or pointer liveness"
+        ],
+        "schema": "hepta.hia.program.direct-native.v1",
+        "status": "native_emitted_not_executed",
+        "supported_core_schemas": [
+          "hepta.hia.program.v1",
+          "hepta.hia.program.v2",
+          "hepta.hia.program.v3",
+          "hepta.hia.program.v4",
+          "hepta.hia.program.v5",
+          "hepta.hia.program.v6",
+          "hepta.hia.program.v7",
+          "hepta.hia.program.v8"
+        ],
+        "supported_opcodes": [
+          "bit.and",
+          "bit.not",
+          "bit.or",
+          "bit.xor",
+          "bool.and",
+          "bool.not",
+          "bool.or",
+          "borrow.mut",
+          "borrow.read",
+          "buffer.copy",
+          "buffer.copy_range",
+          "buffer.fill",
+          "buffer.fill_range",
+          "buffer.len",
+          "buffer.load",
+          "buffer.move_within",
+          "buffer.new",
+          "buffer.store",
+          "buffer.swap",
+          "buffer.try_new",
+          "call",
+          "chain.empty",
+          "chain.head_mut",
+          "chain.head_read",
+          "chain.is_empty",
+          "chain.pop",
+          "chain.try_push",
+          "compare.eq",
+          "compare.ge",
+          "compare.gt",
+          "compare.le",
+          "compare.lt",
+          "compare.ne",
+          "const",
+          "int.add.checked",
+          "int.add.wrap",
+          "int.cast",
+          "int.div.checked",
+          "int.mul.checked",
+          "int.mul.wrap",
+          "int.neg.checked",
+          "int.rem.checked",
+          "int.shl.checked",
+          "int.shr.checked",
+          "int.sub.checked",
+          "int.sub.wrap",
+          "loan.end",
+          "owner.drop",
+          "owner.move",
+          "select"
+        ],
+        "target": "x86_64-unknown-linux-gnu",
+        "toolchain": {
+          "default_target": "elf_x86_64 (explicit emulation)",
+          "mode": "gnu-ld",
+          "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+          "role": "link_generated_object_only",
+          "sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+          "version": "GNU ld (GNU Binutils for Debian) 2.44"
+        }
+      }
+    },
+    "assembled_source_sha256": "c1fe62753eb671d333787bf7d424c2f8a280f54d5c7a37b8559fcccc028322de",
+    "borrowed_exports": [
+      [
+        "pc_dtmf_asset_verify",
+        1048576
+      ],
+      [
+        "pc_dtmf_asset_info",
+        1048576
+      ],
+      [
+        "pc_dtmf_asset_wav",
+        1048576
+      ],
+      [
+        "pc_dtmf_asset_load",
+        1048576
+      ]
+    ],
+    "commands": [
+      {
+        "argv": [
+          "/usr/bin/x86_64-linux-gnu-ld.bfd",
+          "--version"
+        ],
+        "returncode": 0,
+        "status": "completed",
+        "stderr_complete": true,
+        "stderr_hex": "",
+        "stderr_total_bytes": 0,
+        "stdout_complete": true,
+        "stdout_hex": "474e55206c642028474e552042696e7574696c7320666f722044656269616e2920322e34340a436f70797269676874202843292032303235204672656520536f66747761726520466f756e646174696f6e2c20496e632e0a546869732070726f6772616d206973206672656520736f6674776172653b20796f75206d61792072656469737472696275746520697420756e64657220746865207465726d73206f660a74686520474e552047656e6572616c205075626c6963204c6963656e73652076657273696f6e2033206f722028617420796f7572206f7074696f6e292061206c617465722076657273696f6e2e0a546869732070726f6772616d20686173206162736f6c7574656c79206e6f2077617272616e74792e0a",
+        "stdout_total_bytes": 281
+      },
+      {
+        "argv": [
+          "/usr/bin/x86_64-linux-gnu-ld.bfd",
+          "-m",
+          "elf_x86_64",
+          "-shared",
+          "-z",
+          "defs",
+          "-z",
+          "noexecstack",
+          "-z",
+          "relro",
+          "-z",
+          "now",
+          "--build-id=none",
+          "--hash-style=both",
+          "/workspace/scratch/d190471c088b/json-full-validation/native/audio/.hia-direct-v76ci9zm/program.o",
+          "-lc",
+          "-o",
+          "/workspace/scratch/d190471c088b/json-full-validation/native/audio/.hia-direct-v76ci9zm/program.so"
+        ],
+        "returncode": 0,
+        "status": "completed",
+        "stderr_complete": true,
+        "stderr_hex": "",
+        "stderr_total_bytes": 0,
+        "stdout_complete": true,
+        "stdout_hex": "",
+        "stdout_total_bytes": 0
+      }
+    ],
+    "compiler": {
+      "commit": "dafd797f12c3175241d5977166a243db51b2cea7",
+      "complete_upstream_checkout": false,
+      "lock_sha256": "72bc68fcbf79e81e962c3660eb73bf617f232547ad9b70f3bc8db38d567c05e5",
+      "source_byte_count": 6148698,
+      "source_file_count": 274,
+      "source_inventory_sha256": "6e773ecf4986279155fc93b66cc6ae7b76935648f4b64b6b98f0a9e9d3540e96",
+      "source_profile": "pinned-direct-compiler-package-and-named-resources",
+      "target": "x86_64-unknown-linux-gnu",
+      "tree": "37ab1fd742e3c487c79fc9bca0ef92bc1bb7fcf4"
+    },
+    "core_sha256": "d2e5166e05dce614825a3394fc08544758d08d4b6b4c900fd785f014dca46185",
+    "exports": [
+      "_f64_exponent",
+      "_f64_nan",
+      "_f64_pack",
+      "_f64_shr_jam",
+      "_f64_significand",
+      "pc_dtmf_asset_info",
+      "pc_dtmf_asset_load",
+      "pc_dtmf_asset_output_bytes",
+      "pc_dtmf_asset_pack_bytes",
+      "pc_dtmf_asset_state_bytes",
+      "pc_dtmf_asset_verify",
+      "pc_dtmf_asset_wav",
+      "pc_dtmf_asset_wav_bytes",
+      "pc_dtmf_asset_work_bytes",
+      "pc_f64_add",
+      "pc_f64_compare",
+      "pc_f64_div",
+      "pc_f64_from_i64",
+      "pc_f64_from_u64",
+      "pc_f64_is_finite",
+      "pc_f64_mul",
+      "pc_f64_sub",
+      "pc_f64_to_i64",
+      "pc_f64_to_u64",
+      "pc_hmac_sha256_scratch_bytes",
+      "pc_sha256_scratch_bytes",
+      "pc_sinc_configuration",
+      "pc_sinc_cos",
+      "pc_sinc_cos_reduced",
+      "pc_sinc_keep",
+      "pc_sinc_make_cutoff",
+      "pc_sinc_make_radius",
+      "pc_sinc_nonfinal",
+      "pc_sinc_pcm_round",
+      "pc_sinc_sin",
+      "pc_sinc_sin_reduced",
+      "pc_sinc_state_bytes",
+      "pc_sinc_target",
+      "pc_sinc_trig",
+      "pc_sinc_weight"
+    ],
+    "functions": 110,
+    "hosted_build_driver": true,
+    "inputs": [
+      {
+        "abi_sha256": "1eca3662c7b46bedd8109472c921de953f7ff919d4eef90c513116e35b37811d",
+        "module": "audio/wav",
+        "source_sha256": "228ac73003657b002cca7e7ff2fd9d712d1151bb22f7038be8e243f3f0fb6e76"
+      },
+      {
+        "abi_sha256": "50b2c705b56c7ad1ea7aec4b5b1cbfa68b6895993f85ccef6595f621dcce8146",
+        "module": "numeric/float64_ops",
+        "source_sha256": "e54a34314c240ddc3eb0bd95a0064bbe57d550c752d802d2706e2affaa78fde6"
+      },
+      {
+        "abi_sha256": "8d20fe70d92fc0e95b8293004acd11e8a57003f480c8af72703eac71ab85866d",
+        "module": "audio/sinc_math",
+        "source_sha256": "f29e457c1fdb2d5d23b2fd6ae29d84be058cc4fd931a6b0e5269f78442fd9050"
+      },
+      {
+        "abi_sha256": "58485a955302feecad384796ba5ff577d5dac2d8542e5986fd86c63f06ad9128",
+        "module": "audio/sinc",
+        "source_sha256": "5a037fcab1b71737e5b9e5dc288bf319b31d0fdf50f35f1ae104bd73aecf22ff"
+      },
+      {
+        "abi_sha256": "dbc2aaec9b3dc5c165087c987b1d58516547d0217acbbcac868fd59e76e9c3c6",
+        "module": "crypto/sha256",
+        "source_sha256": "059dee8d21e7598cc2347a5d61ee2cf5c6643ea66fed004025601acfb77741f5"
+      },
+      {
+        "abi_sha256": "bb3f29371c413850365aa8a08fe59e5d3668701f039b26ab60af0b750d476aca",
+        "module": "audio/dtmf_assets",
+        "source_sha256": "f2b7eb5e101ad984cf90e8c824b8deec22f88e08cee4c0c01e1cb1af80f080e5"
+      }
+    ],
+    "module": "audio/dtmf_assets",
+    "module_executed": false,
+    "operations": 7860,
+    "production_routes_replaced": false,
+    "schema": "pipecat.hia.module-build.v1",
+    "self_hosted": false,
+    "signatures": {
+      "_f64_exponent": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "i64"
+        ]
+      },
+      "_f64_nan": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "_f64_pack": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64",
+          "i64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "_f64_shr_jam": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "_f64_significand": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_dtmf_asset_info": {
+        "borrowed": true,
+        "params": [
+          "readbuf",
+          "u32",
+          "u32",
+          "mutbuf",
+          "mutbuf"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_dtmf_asset_load": {
+        "borrowed": true,
+        "params": [
+          "readbuf",
+          "u32",
+          "u32",
+          "mutbuf",
+          "mutbuf",
+          "mutbuf"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_dtmf_asset_output_bytes": {
+        "borrowed": false,
+        "params": [
+          "u32"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_dtmf_asset_pack_bytes": {
+        "borrowed": false,
+        "params": [],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_dtmf_asset_state_bytes": {
+        "borrowed": false,
+        "params": [
+          "u32"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_dtmf_asset_verify": {
+        "borrowed": true,
+        "params": [
+          "readbuf",
+          "mutbuf"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_dtmf_asset_wav": {
+        "borrowed": true,
+        "params": [
+          "readbuf",
+          "u32",
+          "mutbuf",
+          "mutbuf"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_dtmf_asset_wav_bytes": {
+        "borrowed": false,
+        "params": [],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_dtmf_asset_work_bytes": {
+        "borrowed": false,
+        "params": [],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_f64_add": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_f64_compare": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_f64_div": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_f64_from_i64": {
+        "borrowed": false,
+        "params": [
+          "i64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_f64_from_u64": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_f64_is_finite": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_f64_mul": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_f64_sub": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_f64_to_i64": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "i64"
+        ]
+      },
+      "pc_f64_to_u64": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_hmac_sha256_scratch_bytes": {
+        "borrowed": false,
+        "params": [],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_sha256_scratch_bytes": {
+        "borrowed": false,
+        "params": [],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_sinc_configuration": {
+        "borrowed": false,
+        "params": [
+          "u32",
+          "u32",
+          "u16"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_sinc_cos": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_cos_reduced": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_keep": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_make_cutoff": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_make_radius": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_nonfinal": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64",
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_pcm_round": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "i16"
+        ]
+      },
+      "pc_sinc_sin": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_sin_reduced": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_state_bytes": {
+        "borrowed": false,
+        "params": [
+          "u32",
+          "u32",
+          "u16"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_sinc_target": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64",
+          "u64",
+          "u32"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_trig": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u32"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_weight": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      }
+    },
+    "source": "/workspace/scratch/d190471c088b/json-validated/hia/audio/dtmf_assets.hia",
+    "source_sha256": "f2b7eb5e101ad984cf90e8c824b8deec22f88e08cee4c0c01e1cb1af80f080e5",
+    "status": "NATIVE_EMITTED"
+  },
+  "cases": [
+    {
+      "cached_cpu_seconds": 0.030077509000000002,
+      "cached_wall_seconds": 0.03007334100038861,
+      "direct_cpu_seconds": 0.031623177,
+      "direct_wall_seconds": 0.0316197470001498,
+      "input": {
+        "key": 0,
+        "rate": 8000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 8017,
+      "output_sha256": "c85b33eff44ffca6139cea6939dc9e014be654064096b06d85913c56536a3e29",
+      "pcm_sha256": "5dd6d6cecf3c317fd5f391b805bc78602ab758360dd2625c5fa6f7e0bf643ce0",
+      "state_bytes": 305,
+      "state_sha256": "14e0cfe61340e0fa3caccc397b2f14fe4e348c2a5afd8b90f9200dfc17b0ff0c",
+      "status": 8000,
+      "work_bytes": 112,
+      "work_sha256": "ab1b07f20030b5bee78d8cb87bbcfb9dc8ad97f02a2b1635596ce82ac9df9e13"
+    },
+    {
+      "cached_cpu_seconds": 0.02598507600000005,
+      "cached_wall_seconds": 0.025979886000641272,
+      "direct_cpu_seconds": 0.02546474799999998,
+      "direct_wall_seconds": 0.025480304000666365,
+      "input": {
+        "key": 1,
+        "rate": 8000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 8017,
+      "output_sha256": "0010b5190dfb686ce88d57b641213731ae091e4c0e548c13777c631c3f1205e3",
+      "pcm_sha256": "c1417769db1e82ec443863f6fe8b7f4e6e81aa00147e9699f774406bcd5a9077",
+      "state_bytes": 305,
+      "state_sha256": "14e0cfe61340e0fa3caccc397b2f14fe4e348c2a5afd8b90f9200dfc17b0ff0c",
+      "status": 8000,
+      "work_bytes": 112,
+      "work_sha256": "ab1b07f20030b5bee78d8cb87bbcfb9dc8ad97f02a2b1635596ce82ac9df9e13"
+    },
+    {
+      "cached_cpu_seconds": 0.03645577400000011,
+      "cached_wall_seconds": 0.0364545239990548,
+      "direct_cpu_seconds": 0.04875532600000004,
+      "direct_wall_seconds": 0.048752641001556185,
+      "input": {
+        "key": 2,
+        "rate": 8000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 8017,
+      "output_sha256": "72eb8fb63710a96fd64ac529baf04b4fcf2f4f520b1dcd6f5b46793ef238fd84",
+      "pcm_sha256": "397ee6eb966205351d03620b23f5d805f886ebb9c8accf0592daf2bfaa9ac1db",
+      "state_bytes": 305,
+      "state_sha256": "14e0cfe61340e0fa3caccc397b2f14fe4e348c2a5afd8b90f9200dfc17b0ff0c",
+      "status": 8000,
+      "work_bytes": 112,
+      "work_sha256": "ab1b07f20030b5bee78d8cb87bbcfb9dc8ad97f02a2b1635596ce82ac9df9e13"
+    },
+    {
+      "cached_cpu_seconds": 0.04786134299999989,
+      "cached_wall_seconds": 0.04786164299912343,
+      "direct_cpu_seconds": 0.02826657399999999,
+      "direct_wall_seconds": 0.02827820899983635,
+      "input": {
+        "key": 3,
+        "rate": 8000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 8017,
+      "output_sha256": "29ff2d06add5c25c7612d6325733223502a506687df497cb8db3b7cc6b155f6a",
+      "pcm_sha256": "81dbc06231fa522265d3215cbb9dcb86d66c879f6b441127e562a2d58f7fec4b",
+      "state_bytes": 305,
+      "state_sha256": "14e0cfe61340e0fa3caccc397b2f14fe4e348c2a5afd8b90f9200dfc17b0ff0c",
+      "status": 8000,
+      "work_bytes": 112,
+      "work_sha256": "ab1b07f20030b5bee78d8cb87bbcfb9dc8ad97f02a2b1635596ce82ac9df9e13"
+    },
+    {
+      "cached_cpu_seconds": 0.02678850300000002,
+      "cached_wall_seconds": 0.02678584199929901,
+      "direct_cpu_seconds": 0.029047516999999967,
+      "direct_wall_seconds": 0.029063710000627907,
+      "input": {
+        "key": 4,
+        "rate": 8000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 8017,
+      "output_sha256": "8407c0ced90ee1543beabc3a785ba9e3aa0892cf6d947c2ea8738bbbd0742de4",
+      "pcm_sha256": "5559f8fbb1c805fa5952d2b032f8c8e93bb0df4b830ea80036b719cdd00e6a73",
+      "state_bytes": 305,
+      "state_sha256": "14e0cfe61340e0fa3caccc397b2f14fe4e348c2a5afd8b90f9200dfc17b0ff0c",
+      "status": 8000,
+      "work_bytes": 112,
+      "work_sha256": "ab1b07f20030b5bee78d8cb87bbcfb9dc8ad97f02a2b1635596ce82ac9df9e13"
+    },
+    {
+      "cached_cpu_seconds": 0.031325968999999954,
+      "cached_wall_seconds": 0.03134819700062508,
+      "direct_cpu_seconds": 0.03197761899999996,
+      "direct_wall_seconds": 0.03234220299964363,
+      "input": {
+        "key": 5,
+        "rate": 8000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 8017,
+      "output_sha256": "1132ab9cde115d4b7185423885222c99fdf29fc9eabcb64d5c02130087b7df2d",
+      "pcm_sha256": "72bb0ca723d840c7dee5b8e3d7fa2602da086770cb7244e7d52d7e073dd5bf1b",
+      "state_bytes": 305,
+      "state_sha256": "14e0cfe61340e0fa3caccc397b2f14fe4e348c2a5afd8b90f9200dfc17b0ff0c",
+      "status": 8000,
+      "work_bytes": 112,
+      "work_sha256": "ab1b07f20030b5bee78d8cb87bbcfb9dc8ad97f02a2b1635596ce82ac9df9e13"
+    },
+    {
+      "cached_cpu_seconds": 0.032496745000000105,
+      "cached_wall_seconds": 0.032497868000064045,
+      "direct_cpu_seconds": 0.038484207999999964,
+      "direct_wall_seconds": 0.03855614100029925,
+      "input": {
+        "key": 6,
+        "rate": 8000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 8017,
+      "output_sha256": "e376e23736613b1f2d153a473686d273946a32ca59ebb0e46519dbf07de7058f",
+      "pcm_sha256": "26eb83d8cf35094d5204269c222696b0e8b9b630cd6acc22948108a1785b6c4f",
+      "state_bytes": 305,
+      "state_sha256": "14e0cfe61340e0fa3caccc397b2f14fe4e348c2a5afd8b90f9200dfc17b0ff0c",
+      "status": 8000,
+      "work_bytes": 112,
+      "work_sha256": "ab1b07f20030b5bee78d8cb87bbcfb9dc8ad97f02a2b1635596ce82ac9df9e13"
+    },
+    {
+      "cached_cpu_seconds": 0.027168017000000044,
+      "cached_wall_seconds": 0.027166163999936543,
+      "direct_cpu_seconds": 0.044417629999999986,
+      "direct_wall_seconds": 0.04448842300007527,
+      "input": {
+        "key": 7,
+        "rate": 8000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 8017,
+      "output_sha256": "5c985204009f07d3fbc288e05adb06d4ea1e41d40dcbdb7a67600cedea10cd33",
+      "pcm_sha256": "bc9215f64132bbd0f46a75a9000a922f63954c1f5c0335b6535db420fcf037e2",
+      "state_bytes": 305,
+      "state_sha256": "14e0cfe61340e0fa3caccc397b2f14fe4e348c2a5afd8b90f9200dfc17b0ff0c",
+      "status": 8000,
+      "work_bytes": 112,
+      "work_sha256": "ab1b07f20030b5bee78d8cb87bbcfb9dc8ad97f02a2b1635596ce82ac9df9e13"
+    },
+    {
+      "cached_cpu_seconds": 0.048054340000000084,
+      "cached_wall_seconds": 0.04827982100141526,
+      "direct_cpu_seconds": 0.028602650000000063,
+      "direct_wall_seconds": 0.02861698500055354,
+      "input": {
+        "key": 8,
+        "rate": 8000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 8017,
+      "output_sha256": "9cf30192b902880afc8d0a4ddefe3827576a020f6f9d327cf7bd0d35e890e0cb",
+      "pcm_sha256": "1d6d1ba73ab42972b594e015288eaaa6f282609999c5e5f94feeb322eed38383",
+      "state_bytes": 305,
+      "state_sha256": "14e0cfe61340e0fa3caccc397b2f14fe4e348c2a5afd8b90f9200dfc17b0ff0c",
+      "status": 8000,
+      "work_bytes": 112,
+      "work_sha256": "ab1b07f20030b5bee78d8cb87bbcfb9dc8ad97f02a2b1635596ce82ac9df9e13"
+    },
+    {
+      "cached_cpu_seconds": 0.028449337999999935,
+      "cached_wall_seconds": 0.028553062000355567,
+      "direct_cpu_seconds": 0.037245697999999994,
+      "direct_wall_seconds": 0.03747879100046703,
+      "input": {
+        "key": 9,
+        "rate": 8000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 8017,
+      "output_sha256": "f7709568092a535b467a7cab4c43a539cbd92f42377f29abdb67fa00c51c32a8",
+      "pcm_sha256": "4574fa319e74b1b3f199bb5a5b71054a682a2eac5af80e5f07caa11190586977",
+      "state_bytes": 305,
+      "state_sha256": "14e0cfe61340e0fa3caccc397b2f14fe4e348c2a5afd8b90f9200dfc17b0ff0c",
+      "status": 8000,
+      "work_bytes": 112,
+      "work_sha256": "ab1b07f20030b5bee78d8cb87bbcfb9dc8ad97f02a2b1635596ce82ac9df9e13"
+    },
+    {
+      "cached_cpu_seconds": 0.04393199300000017,
+      "cached_wall_seconds": 0.043576934998782235,
+      "direct_cpu_seconds": 0.030938163999999935,
+      "direct_wall_seconds": 0.030953766001402983,
+      "input": {
+        "key": 10,
+        "rate": 8000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 8017,
+      "output_sha256": "588ed56ff87f95b685115cd1631d4b567626427f519d293d976dd168bb2fe9a8",
+      "pcm_sha256": "da4f2d6bd8ac516917fe38646094e638db193e9ac1a2eea64355e52026266261",
+      "state_bytes": 305,
+      "state_sha256": "14e0cfe61340e0fa3caccc397b2f14fe4e348c2a5afd8b90f9200dfc17b0ff0c",
+      "status": 8000,
+      "work_bytes": 112,
+      "work_sha256": "ab1b07f20030b5bee78d8cb87bbcfb9dc8ad97f02a2b1635596ce82ac9df9e13"
+    },
+    {
+      "cached_cpu_seconds": 0.027950554000000016,
+      "cached_wall_seconds": 0.02795143100047426,
+      "direct_cpu_seconds": 0.034555946999999865,
+      "direct_wall_seconds": 0.03457333600090351,
+      "input": {
+        "key": 11,
+        "rate": 8000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 8017,
+      "output_sha256": "52e4e3a76888f2b215ab9476bfb58a11f8493134d0a633f228a1a2dd3334a11a",
+      "pcm_sha256": "f0397d4f0e2bf9c1de09f6a3cf64db812f4a333602ecf447e013ef9cee1210ab",
+      "state_bytes": 305,
+      "state_sha256": "14e0cfe61340e0fa3caccc397b2f14fe4e348c2a5afd8b90f9200dfc17b0ff0c",
+      "status": 8000,
+      "work_bytes": 112,
+      "work_sha256": "ab1b07f20030b5bee78d8cb87bbcfb9dc8ad97f02a2b1635596ce82ac9df9e13"
+    },
+    {
+      "cached_cpu_seconds": 0.48466562500000165,
+      "cached_wall_seconds": 0.48497104400121316,
+      "direct_cpu_seconds": 18.031928863,
+      "direct_wall_seconds": 18.071052974999475,
+      "input": {
+        "key": 0,
+        "rate": 16000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 16017,
+      "output_sha256": "4d5e2340e486e00ccccb57fa6be0514ac56dcbaa9ecb91efaaac75ba396395ff",
+      "pcm_sha256": "7e3906526482c57964035cf6ce9bb2e28530e64fac7cd7bca3b3f19e501f5529",
+      "state_bytes": 305,
+      "state_sha256": "d5b442c042ab4f6465ccedbdf47de124ac5bb5c78eecff89baa0d34dc9138486",
+      "status": 16000,
+      "work_bytes": 112,
+      "work_sha256": "c7f43f12285a10c677c98a198096344100069a390e0501b8087429543f8fb46f"
+    },
+    {
+      "cached_cpu_seconds": 0.3314149519999958,
+      "cached_wall_seconds": 0.3315199370008486,
+      "direct_cpu_seconds": 20.981472398,
+      "direct_wall_seconds": 21.183938296000633,
+      "input": {
+        "key": 1,
+        "rate": 16000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 16017,
+      "output_sha256": "1ce9fae02d6d380cbe25f276d88987b4657a3bfd75eff6823818b589e6cc441b",
+      "pcm_sha256": "5bb6f32570213f0dd2a2db756f877c01b6a2b19b82f9c25499501a35711ee5c6",
+      "state_bytes": 305,
+      "state_sha256": "d5b442c042ab4f6465ccedbdf47de124ac5bb5c78eecff89baa0d34dc9138486",
+      "status": 16000,
+      "work_bytes": 112,
+      "work_sha256": "c7f43f12285a10c677c98a198096344100069a390e0501b8087429543f8fb46f"
+    },
+    {
+      "cached_cpu_seconds": 0.8546728850000065,
+      "cached_wall_seconds": 0.8707388619986887,
+      "direct_cpu_seconds": 15.326625979999996,
+      "direct_wall_seconds": 15.512968399998499,
+      "input": {
+        "key": 2,
+        "rate": 16000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 16017,
+      "output_sha256": "9b3e53080aa45570d771b2991ffc3a71f2ca9982513487c947a0fe926f0d215e",
+      "pcm_sha256": "67eafd534ccc50551de3d851d0627f11cb96c5dd040dc29b038864fa6a56a9ca",
+      "state_bytes": 305,
+      "state_sha256": "d5b442c042ab4f6465ccedbdf47de124ac5bb5c78eecff89baa0d34dc9138486",
+      "status": 16000,
+      "work_bytes": 112,
+      "work_sha256": "c7f43f12285a10c677c98a198096344100069a390e0501b8087429543f8fb46f"
+    },
+    {
+      "cached_cpu_seconds": 0.32218760800000723,
+      "cached_wall_seconds": 0.32286425700112886,
+      "direct_cpu_seconds": 15.840093059000004,
+      "direct_wall_seconds": 16.35227551999924,
+      "input": {
+        "key": 3,
+        "rate": 16000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 16017,
+      "output_sha256": "048d654dc64b7484fbbe4c44f9c78bf0e05af0a3a8d7b3a78364e18f63b800f5",
+      "pcm_sha256": "cf863bd747bc000e2189c0075846e03ff4ffc867ebc30a0de18ea059877cc6c4",
+      "state_bytes": 305,
+      "state_sha256": "d5b442c042ab4f6465ccedbdf47de124ac5bb5c78eecff89baa0d34dc9138486",
+      "status": 16000,
+      "work_bytes": 112,
+      "work_sha256": "c7f43f12285a10c677c98a198096344100069a390e0501b8087429543f8fb46f"
+    },
+    {
+      "cached_cpu_seconds": 0.47749795000000006,
+      "cached_wall_seconds": 0.4799355340001057,
+      "direct_cpu_seconds": 21.728053645000003,
+      "direct_wall_seconds": 22.51256961999934,
+      "input": {
+        "key": 4,
+        "rate": 16000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 16017,
+      "output_sha256": "8b8a9a4aba9fa3f1003e8c25f9661f8291642907659d3b735fdf7ef0db9fe445",
+      "pcm_sha256": "751dcafc4c802c50ec727fa36d21cd0c3e6d782fc6c4c0531b7b488bbea1ee28",
+      "state_bytes": 305,
+      "state_sha256": "d5b442c042ab4f6465ccedbdf47de124ac5bb5c78eecff89baa0d34dc9138486",
+      "status": 16000,
+      "work_bytes": 112,
+      "work_sha256": "c7f43f12285a10c677c98a198096344100069a390e0501b8087429543f8fb46f"
+    },
+    {
+      "cached_cpu_seconds": 1.3303490220000072,
+      "cached_wall_seconds": 2.253315344998555,
+      "direct_cpu_seconds": 25.233446279000006,
+      "direct_wall_seconds": 29.704134001000057,
+      "input": {
+        "key": 5,
+        "rate": 16000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 16017,
+      "output_sha256": "24c5d4b8e44f67a51f23e7ccebb09ea3411d07aa86fd1073b750601a125fef81",
+      "pcm_sha256": "d04a3eaa91c4654706511c7489a7b2bbefdc717b1bd6fec5a271cc516745e16f",
+      "state_bytes": 305,
+      "state_sha256": "d5b442c042ab4f6465ccedbdf47de124ac5bb5c78eecff89baa0d34dc9138486",
+      "status": 16000,
+      "work_bytes": 112,
+      "work_sha256": "c7f43f12285a10c677c98a198096344100069a390e0501b8087429543f8fb46f"
+    },
+    {
+      "cached_cpu_seconds": 0.43675824599998236,
+      "cached_wall_seconds": 0.47039111300000513,
+      "direct_cpu_seconds": 24.107943808,
+      "direct_wall_seconds": 29.825762562999444,
+      "input": {
+        "key": 6,
+        "rate": 16000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 16017,
+      "output_sha256": "3a1989ee529aeae2de2ee06a56c9e1d6e22954bd69542f9df5aeb2a77b73351b",
+      "pcm_sha256": "c91626a4971663237670fe3b02da4ffb76d3c89598d883d99fb85c1d40f65b93",
+      "state_bytes": 305,
+      "state_sha256": "d5b442c042ab4f6465ccedbdf47de124ac5bb5c78eecff89baa0d34dc9138486",
+      "status": 16000,
+      "work_bytes": 112,
+      "work_sha256": "c7f43f12285a10c677c98a198096344100069a390e0501b8087429543f8fb46f"
+    },
+    {
+      "cached_cpu_seconds": 0.48116193200002044,
+      "cached_wall_seconds": 0.6442773740000121,
+      "direct_cpu_seconds": 24.651207440999997,
+      "direct_wall_seconds": 32.21155911200003,
+      "input": {
+        "key": 7,
+        "rate": 16000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 16017,
+      "output_sha256": "4e249e2b603a06099cca056c825e6b866646b8285c9d5b007a2f2300662ce58d",
+      "pcm_sha256": "08c9a4a9082e0fffb224b9892755dc2105133a6217cef5c0b6a5f16e309f24a4",
+      "state_bytes": 305,
+      "state_sha256": "d5b442c042ab4f6465ccedbdf47de124ac5bb5c78eecff89baa0d34dc9138486",
+      "status": 16000,
+      "work_bytes": 112,
+      "work_sha256": "c7f43f12285a10c677c98a198096344100069a390e0501b8087429543f8fb46f"
+    },
+    {
+      "cached_cpu_seconds": 0.28953376600000524,
+      "cached_wall_seconds": 0.5578675889992155,
+      "direct_cpu_seconds": 23.338742438999986,
+      "direct_wall_seconds": 31.365715482999803,
+      "input": {
+        "key": 8,
+        "rate": 16000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 16017,
+      "output_sha256": "16bb5cd07ff4e32a92bde27e8f65aeb070a4f7e03f91587370b03102917ce295",
+      "pcm_sha256": "528b4da39c4043048ff0e2253fc3c46154249396761fbeaf131c844293d07c16",
+      "state_bytes": 305,
+      "state_sha256": "d5b442c042ab4f6465ccedbdf47de124ac5bb5c78eecff89baa0d34dc9138486",
+      "status": 16000,
+      "work_bytes": 112,
+      "work_sha256": "c7f43f12285a10c677c98a198096344100069a390e0501b8087429543f8fb46f"
+    },
+    {
+      "cached_cpu_seconds": 0.494952488000024,
+      "cached_wall_seconds": 0.4976751369995327,
+      "direct_cpu_seconds": 27.754611726999997,
+      "direct_wall_seconds": 37.17257679499926,
+      "input": {
+        "key": 9,
+        "rate": 16000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 16017,
+      "output_sha256": "84080fe9fe0dbdf0d2757a9e6729f66e24cf4828ad7120a3f018f9787c1b388e",
+      "pcm_sha256": "4214887f834803ba5e7e6a60774d2c47a8cfc673ace300923b8a0ba74a43d29b",
+      "state_bytes": 305,
+      "state_sha256": "d5b442c042ab4f6465ccedbdf47de124ac5bb5c78eecff89baa0d34dc9138486",
+      "status": 16000,
+      "work_bytes": 112,
+      "work_sha256": "c7f43f12285a10c677c98a198096344100069a390e0501b8087429543f8fb46f"
+    },
+    {
+      "cached_cpu_seconds": 0.2935333499999899,
+      "cached_wall_seconds": 0.29363336200003687,
+      "direct_cpu_seconds": 21.089206064999985,
+      "direct_wall_seconds": 22.428137814000365,
+      "input": {
+        "key": 10,
+        "rate": 16000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 16017,
+      "output_sha256": "c847a6c902070cc5269e9567c985be2970e724f509a809ad76f43127701ba263",
+      "pcm_sha256": "ad8af3e4e0cef5ee93de8a78f188de6707eb31a2c0169a2c5cddb575b75e5eb0",
+      "state_bytes": 305,
+      "state_sha256": "d5b442c042ab4f6465ccedbdf47de124ac5bb5c78eecff89baa0d34dc9138486",
+      "status": 16000,
+      "work_bytes": 112,
+      "work_sha256": "c7f43f12285a10c677c98a198096344100069a390e0501b8087429543f8fb46f"
+    },
+    {
+      "cached_cpu_seconds": 0.40956317699999545,
+      "cached_wall_seconds": 0.4726544559998729,
+      "direct_cpu_seconds": 12.123358127000017,
+      "direct_wall_seconds": 12.27355422799883,
+      "input": {
+        "key": 11,
+        "rate": 16000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 16017,
+      "output_sha256": "07942bb252b9b5cc8f04cd26d8924530a69afd8b61a42d78961ed5f306b69bed",
+      "pcm_sha256": "feb2112f6e99b9868c60185c0819323275aba565d461bc384a78e9a0fd9a3418",
+      "state_bytes": 305,
+      "state_sha256": "d5b442c042ab4f6465ccedbdf47de124ac5bb5c78eecff89baa0d34dc9138486",
+      "status": 16000,
+      "work_bytes": 112,
+      "work_sha256": "c7f43f12285a10c677c98a198096344100069a390e0501b8087429543f8fb46f"
+    },
+    {
+      "cached_cpu_seconds": 0.33379435099999455,
+      "cached_wall_seconds": 0.33514413599914405,
+      "direct_cpu_seconds": 8.747267469000008,
+      "direct_wall_seconds": 9.398981422000361,
+      "input": {
+        "key": 0,
+        "rate": 125
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 143,
+      "output_sha256": "ea86a8421c78e050950368fd55b5e10efc0842610062f2f19f012e07e5727743",
+      "pcm_sha256": "76ef10540f3840a0d10e16217eb0ae816783fd2ded13e2bd95c7ff89562c6705",
+      "state_bytes": 8881,
+      "state_sha256": "ff9214be6e740eabc01b28f7d3f9d10ecaad36f09971f58ff980199188289602",
+      "status": 126,
+      "work_bytes": 112,
+      "work_sha256": "2f7135efe57224cb2bf0bd90a3e76d026b8e3cfc2bb8f40a497e2e9d97a7bd5f"
+    },
+    {
+      "cached_cpu_seconds": 8.944103237000036,
+      "cached_wall_seconds": 9.565583064000748,
+      "direct_cpu_seconds": 9.057477707000032,
+      "direct_wall_seconds": 9.948290976999488,
+      "input": {
+        "key": 1,
+        "rate": 126
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 143,
+      "output_sha256": "1996dbf742f2b40ce2316ce0a397aea92e2b34c62515ceb039a11ac6e5dd93c9",
+      "pcm_sha256": "677786061855e999b47798f34cd409f94b4cce77f8ed87651bab0d57eded3abf",
+      "state_bytes": 8813,
+      "state_sha256": "ba69669659b1f8ed5a1ed4ef1d3b3d29ad0a6be54cfb9750a11e6497e7c0dbcc",
+      "status": 126,
+      "work_bytes": 112,
+      "work_sha256": "3afb2cb06c2e86ecc7ed05eff50364de5b41b1b0c345ec946297761d66e6b93e"
+    },
+    {
+      "cached_cpu_seconds": 0.12635116899997456,
+      "cached_wall_seconds": 0.12671171500005585,
+      "direct_cpu_seconds": 6.758173959999965,
+      "direct_wall_seconds": 6.905753327999264,
+      "input": {
+        "key": 2,
+        "rate": 1000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 1017,
+      "output_sha256": "e9cc58547cfb613794326ef8adb9ed98c40d92a7bcbadfa6551d1970faed52b7",
+      "pcm_sha256": "31edf1f78c30fb56c949cc0da527c9234e0ce692deb9b488b6604cdbdc33bc19",
+      "state_bytes": 1257,
+      "state_sha256": "19d17413e87ae9c6f19443a95000e9ad8374ec15fd11b38ce1e50fc4d71549d8",
+      "status": 1000,
+      "work_bytes": 112,
+      "work_sha256": "c7f43f12285a10c677c98a198096344100069a390e0501b8087429543f8fb46f"
+    },
+    {
+      "cached_cpu_seconds": 0.1937949080000294,
+      "cached_wall_seconds": 0.19400879400018312,
+      "direct_cpu_seconds": 7.127185822000001,
+      "direct_wall_seconds": 7.628729326999746,
+      "input": {
+        "key": 3,
+        "rate": 4000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 4017,
+      "output_sha256": "3ee46aee9d1ef5be6e205cb4ba82872d09617760443b045a6f7ff741be127ccb",
+      "pcm_sha256": "8f24e9fb43d541219418529ccac2fabc00fcec096d0671f58cd4ea7cf1506434",
+      "state_bytes": 441,
+      "state_sha256": "397df992dad4c6c1c4d82d625ebe8c90773e535ed39a39308c751f48f6a6dcdd",
+      "status": 4000,
+      "work_bytes": 112,
+      "work_sha256": "c7f43f12285a10c677c98a198096344100069a390e0501b8087429543f8fb46f"
+    },
+    {
+      "cached_cpu_seconds": 6.167481167000005,
+      "cached_wall_seconds": 6.187049774000116,
+      "direct_cpu_seconds": 7.621958027000005,
+      "direct_wall_seconds": 7.661466985999141,
+      "input": {
+        "key": 4,
+        "rate": 8001
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 8019,
+      "output_sha256": "c96ff39335357d38b91ca7d95b18ccaf2aadb5ff8aabd79a2069d41cb912a2f7",
+      "pcm_sha256": "4de3a6065ff5e45a33a50674ecd09ebedeffa825025411f60f8b2a8745659a12",
+      "state_bytes": 305,
+      "state_sha256": "cd4ab13fa1f319f087244779e1243ecaaadb7d2eac5f26824f4725acb5a9cd56",
+      "status": 8002,
+      "work_bytes": 112,
+      "work_sha256": "c7f43f12285a10c677c98a198096344100069a390e0501b8087429543f8fb46f"
+    },
+    {
+      "cached_cpu_seconds": 1.2117225680000274,
+      "cached_wall_seconds": 1.2323424559999694,
+      "direct_cpu_seconds": 13.968846013000018,
+      "direct_wall_seconds": 14.649350341000172,
+      "input": {
+        "key": 5,
+        "rate": 11025
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 11043,
+      "output_sha256": "d1c4afb8e8195505fb1fc09f03bc4021aefffeddc8057f807d10b77c30eeadc2",
+      "pcm_sha256": "041145d8cddaf4c54d4c0b3f3fe7fd6a2e25a597a39a9e673d7bb23758058d20",
+      "state_bytes": 305,
+      "state_sha256": "aea4ed10f83fd37042440119c905dcdb7bba254a983527c65caee43f1b0f1a2c",
+      "status": 11026,
+      "work_bytes": 112,
+      "work_sha256": "c7f43f12285a10c677c98a198096344100069a390e0501b8087429543f8fb46f"
+    },
+    {
+      "cached_cpu_seconds": 1.9454542040000433,
+      "cached_wall_seconds": 2.0384697190002043,
+      "direct_cpu_seconds": 29.62677967100001,
+      "direct_wall_seconds": 37.5213447060014,
+      "input": {
+        "key": 6,
+        "rate": 22050
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 22067,
+      "output_sha256": "bf5b193f1a9a3e2e44f3b9cc8b9fef3bf71532ba609a346d0afccd557dee233b",
+      "pcm_sha256": "520fb186db15088dd260ba230a4987e38c6a9225054694e4df22c64558659d3e",
+      "state_bytes": 305,
+      "state_sha256": "25e17f57231e9080d4695973e557bbe11e15899910af88fd4594cb4750390b46",
+      "status": 22050,
+      "work_bytes": 112,
+      "work_sha256": "c7f43f12285a10c677c98a198096344100069a390e0501b8087429543f8fb46f"
+    },
+    {
+      "cached_cpu_seconds": 1.1437279119999744,
+      "cached_wall_seconds": 1.1448395050010731,
+      "direct_cpu_seconds": 51.79077018199996,
+      "direct_wall_seconds": 59.54254238200156,
+      "input": {
+        "key": 7,
+        "rate": 44100
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 44117,
+      "output_sha256": "bf72b9c58595b94b1e44b9f4e78e9acfa28a7fea813231c2888af94622db50ed",
+      "pcm_sha256": "dad47f33e2bee180a028dcfc4e98db34ffa06d42647cd145d84c0d41326c7a97",
+      "state_bytes": 305,
+      "state_sha256": "32359ff852a709eb53d2a15b1ad0b4af411af174dc8d0c51924c413c32d090b6",
+      "status": 44100,
+      "work_bytes": 112,
+      "work_sha256": "c7f43f12285a10c677c98a198096344100069a390e0501b8087429543f8fb46f"
+    },
+    {
+      "cached_cpu_seconds": 1.1879219589999934,
+      "cached_wall_seconds": 1.1882111960003385,
+      "direct_cpu_seconds": 46.24158774800003,
+      "direct_wall_seconds": 46.74329047900028,
+      "input": {
+        "key": 8,
+        "rate": 48000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 48017,
+      "output_sha256": "8bd626fb7b0f28184e2c2bf78f64348e474dc411985ef7d079563f209e28e092",
+      "pcm_sha256": "fe677bf477a1a1a6a41148860e1fe9f33ada4ed4675f06e3a80a0e497bda1392",
+      "state_bytes": 305,
+      "state_sha256": "9edd703c43911ab4787e8dd17411f14f961516a4aad03f624c915593e95fdda6",
+      "status": 48000,
+      "work_bytes": 112,
+      "work_sha256": "c7f43f12285a10c677c98a198096344100069a390e0501b8087429543f8fb46f"
+    },
+    {
+      "cached_cpu_seconds": 9.56576209100001,
+      "cached_wall_seconds": 9.655565346000003,
+      "direct_cpu_seconds": 509.147893192,
+      "direct_wall_seconds": 541.4398336319991,
+      "input": {
+        "key": 9,
+        "rate": 512000
+      },
+      "original_max_lsb_error": 0,
+      "output_bytes": 512017,
+      "output_sha256": "1c8dadcd83e781d86d8954f5194b757661b1cb55fab31cd093e29f564edb7851",
+      "pcm_sha256": "1b1731b162cd0cb97b97c3e4d3e202978b93971a463f517b637072e6fd5d8b91",
+      "state_bytes": 305,
+      "state_sha256": "97eea7e739534f85721a5de489c606728a35eff874d018c55aebc6639e55d272",
+      "status": 512000,
+      "work_bytes": 112,
+      "work_sha256": "c7f43f12285a10c677c98a198096344100069a390e0501b8087429543f8fb46f"
+    }
+  ],
+  "current_receipt": {
+    "abi_sha256": "97c28e8b71878815e353c6949f4e3879e68a4cecd810c46654b9c8130c510bfc",
+    "artifacts": {
+      "object": {
+        "artifact_bytes": 457440,
+        "artifact_sha256": "7b2266cd278589e45a16468f400122f51c1aab21eb21dc3f4cef8e685ed65574",
+        "binary_inventory": {
+          "defined": [
+            "_f64_exponent",
+            "_f64_nan",
+            "_f64_pack",
+            "_f64_shr_jam",
+            "_f64_significand",
+            "_scc_gcd",
+            "pc_dtmf_asset_info",
+            "pc_dtmf_asset_load",
+            "pc_dtmf_asset_output_bytes",
+            "pc_dtmf_asset_pack_bytes",
+            "pc_dtmf_asset_state_bytes",
+            "pc_dtmf_asset_verify",
+            "pc_dtmf_asset_wav",
+            "pc_dtmf_asset_wav_bytes",
+            "pc_dtmf_asset_work_bytes",
+            "pc_f64_add",
+            "pc_f64_compare",
+            "pc_f64_div",
+            "pc_f64_from_i64",
+            "pc_f64_from_u64",
+            "pc_f64_is_finite",
+            "pc_f64_mul",
+            "pc_f64_mul_i16",
+            "pc_f64_sub",
+            "pc_f64_to_i64",
+            "pc_f64_to_u64",
+            "pc_hmac_sha256_scratch_bytes",
+            "pc_sha256_scratch_bytes",
+            "pc_sinc_cached_cache_bytes",
+            "pc_sinc_cached_output_bytes",
+            "pc_sinc_configuration",
+            "pc_sinc_cos",
+            "pc_sinc_cos_reduced",
+            "pc_sinc_keep",
+            "pc_sinc_make_cutoff",
+            "pc_sinc_make_radius",
+            "pc_sinc_nonfinal",
+            "pc_sinc_pcm_round",
+            "pc_sinc_sin",
+            "pc_sinc_sin_reduced",
+            "pc_sinc_state_bytes",
+            "pc_sinc_target",
+            "pc_sinc_trig",
+            "pc_sinc_weight"
+          ],
+          "undefined": [
+            "abort",
+            "calloc",
+            "free",
+            "memcpy",
+            "memmove",
+            "memset"
+          ]
+        },
+        "build_host": {
+          "byteorder": "little",
+          "long_bits": 64,
+          "machine": "x86_64",
+          "pointer_bits": 64,
+          "size_t_bits": 64,
+          "system": "Linux"
+        },
+        "claims": {
+          "assembler_used": false,
+          "backend_refinement_proved": false,
+          "c_codegen_used": false,
+          "direct_machine_code": true,
+          "external_linker_used": false,
+          "fallback_used": false,
+          "foreign_buffer_entrypoints_exposed": true,
+          "llvm_codegen_used": false,
+          "llvm_ir_used": false,
+          "native_execution_qualified": false,
+          "rust_codegen_used": false,
+          "rust_reference_required": false,
+          "self_hosted": false,
+          "source_ast_required": false,
+          "standalone_core_reverified": true,
+          "whole_language_soundness_proved": false
+        },
+        "core_sha256": "e32d6e51b4fd83d4c528b77d14a0a4f017aa0984b2682461f48f173886d895ee",
+        "exports": [
+          "_f64_exponent",
+          "_f64_nan",
+          "_f64_pack",
+          "_f64_shr_jam",
+          "_f64_significand",
+          "_scc_gcd",
+          "pc_dtmf_asset_info",
+          "pc_dtmf_asset_load",
+          "pc_dtmf_asset_output_bytes",
+          "pc_dtmf_asset_pack_bytes",
+          "pc_dtmf_asset_state_bytes",
+          "pc_dtmf_asset_verify",
+          "pc_dtmf_asset_wav",
+          "pc_dtmf_asset_wav_bytes",
+          "pc_dtmf_asset_work_bytes",
+          "pc_f64_add",
+          "pc_f64_compare",
+          "pc_f64_div",
+          "pc_f64_from_i64",
+          "pc_f64_from_u64",
+          "pc_f64_is_finite",
+          "pc_f64_mul",
+          "pc_f64_mul_i16",
+          "pc_f64_sub",
+          "pc_f64_to_i64",
+          "pc_f64_to_u64",
+          "pc_hmac_sha256_scratch_bytes",
+          "pc_sha256_scratch_bytes",
+          "pc_sinc_cached_cache_bytes",
+          "pc_sinc_cached_output_bytes",
+          "pc_sinc_configuration",
+          "pc_sinc_cos",
+          "pc_sinc_cos_reduced",
+          "pc_sinc_keep",
+          "pc_sinc_make_cutoff",
+          "pc_sinc_make_radius",
+          "pc_sinc_nonfinal",
+          "pc_sinc_pcm_round",
+          "pc_sinc_sin",
+          "pc_sinc_sin_reduced",
+          "pc_sinc_state_bytes",
+          "pc_sinc_target",
+          "pc_sinc_trig",
+          "pc_sinc_weight"
+        ],
+        "external_abi": "SysV AMD64 scalar C functions plus explicit synchronous borrowed-byte pointer/length entrypoints",
+        "flags": [],
+        "foreign_buffer_exports": [
+          [
+            "pc_dtmf_asset_info",
+            1048576
+          ],
+          [
+            "pc_dtmf_asset_load",
+            1048576
+          ],
+          [
+            "pc_dtmf_asset_verify",
+            1048576
+          ],
+          [
+            "pc_dtmf_asset_wav",
+            1048576
+          ]
+        ],
+        "function_frames": {
+          "_dtmf_assets_hash": 720,
+          "_dtmf_assets_parse": 512,
+          "_dtmf_assets_plan": 336,
+          "_dtmf_assets_resample": 816,
+          "_dtmf_assets_resample_auto": 1136,
+          "_dtmf_assets_resample_cached": 912,
+          "_dtmf_assets_wav_parse": 2480,
+          "_f64_exponent": 464,
+          "_f64_nan": 176,
+          "_f64_pack": 1824,
+          "_f64_shr_jam": 416,
+          "_f64_significand": 336,
+          "_scc_build": 1440,
+          "_scc_gcd": 160,
+          "_scc_layout": 208,
+          "_scc_one": 2000,
+          "_scc_render": 1712,
+          "_scc_resample_range": 1520,
+          "_scc_sample": 400,
+          "_sccs_accumulate": 1312,
+          "_sccs_emit": 1904,
+          "_sccs_pcm": 208,
+          "_sccs_prepare": 544,
+          "_sha256_bit_length": 352,
+          "_sha256_compress": 43136,
+          "_sha256_finish": 576,
+          "_sha256_get_be": 320,
+          "_sha256_init": 240,
+          "_sha256_key_pad": 272,
+          "_sha256_put_be": 272,
+          "pc_dtmf_asset_info": 816,
+          "pc_dtmf_asset_load": 960,
+          "pc_dtmf_asset_output_bytes": 224,
+          "pc_dtmf_asset_pack_bytes": 80,
+          "pc_dtmf_asset_state_bytes": 112,
+          "pc_dtmf_asset_verify": 304,
+          "pc_dtmf_asset_wav": 512,
+          "pc_dtmf_asset_wav_bytes": 80,
+          "pc_dtmf_asset_work_bytes": 80,
+          "pc_f64_add": 1648,
+          "pc_f64_compare": 928,
+          "pc_f64_div": 2080,
+          "pc_f64_from_i64": 240,
+          "pc_f64_from_u64": 464,
+          "pc_f64_is_finite": 144,
+          "pc_f64_mul": 1952,
+          "pc_f64_mul_i16": 3952,
+          "pc_f64_sub": 128,
+          "pc_f64_to_i64": 784,
+          "pc_f64_to_u64": 512,
+          "pc_hmac_sha256": 832,
+          "pc_hmac_sha256_scratch_bytes": 80,
+          "pc_pcm_to_wav": 1120,
+          "pc_read_pcm16_wav": 400,
+          "pc_sha256": 384,
+          "pc_sha256_scratch_bytes": 80,
+          "pc_sinc_append_frame": 704,
+          "pc_sinc_buffers_fit": 368,
+          "pc_sinc_cached_cache_bytes": 304,
+          "pc_sinc_cached_output_bytes": 432,
+          "pc_sinc_cached_resample": 304,
+          "pc_sinc_clear_runtime": 192,
+          "pc_sinc_configuration": 336,
+          "pc_sinc_copy_bytes": 384,
+          "pc_sinc_cos": 96,
+          "pc_sinc_cos_reduced": 352,
+          "pc_sinc_discard": 176,
+          "pc_sinc_emit": 2112,
+          "pc_sinc_flush": 528,
+          "pc_sinc_flush_required": 176,
+          "pc_sinc_get_base": 128,
+          "pc_sinc_get_capacity": 128,
+          "pc_sinc_get_center": 128,
+          "pc_sinc_get_channels": 128,
+          "pc_sinc_get_cutoff": 128,
+          "pc_sinc_get_extent": 128,
+          "pc_sinc_get_first": 128,
+          "pc_sinc_get_head": 128,
+          "pc_sinc_get_input_rate": 128,
+          "pc_sinc_get_magic": 128,
+          "pc_sinc_get_next": 128,
+          "pc_sinc_get_output_rate": 128,
+          "pc_sinc_get_pending": 128,
+          "pc_sinc_get_radius": 128,
+          "pc_sinc_get_remainder": 128,
+          "pc_sinc_get_reserved_one": 128,
+          "pc_sinc_get_reserved_two": 128,
+          "pc_sinc_get_total": 128,
+          "pc_sinc_identity_frame": 480,
+          "pc_sinc_init": 720,
+          "pc_sinc_keep": 224,
+          "pc_sinc_make_cutoff": 160,
+          "pc_sinc_make_radius": 144,
+          "pc_sinc_needed": 720,
+          "pc_sinc_nonfinal": 224,
+          "pc_sinc_pcm_round": 368,
+          "pc_sinc_process": 1168,
+          "pc_sinc_process_required": 192,
+          "pc_sinc_read": 320,
+          "pc_sinc_reset": 144,
+          "pc_sinc_sample": 544,
+          "pc_sinc_set_base": 144,
+          "pc_sinc_set_center": 144,
+          "pc_sinc_set_first": 144,
+          "pc_sinc_set_head": 144,
+          "pc_sinc_set_next": 144,
+          "pc_sinc_set_pending": 144,
+          "pc_sinc_set_remainder": 144,
+          "pc_sinc_set_total": 144,
+          "pc_sinc_sin": 96,
+          "pc_sinc_sin_reduced": 320,
+          "pc_sinc_snapshot": 1232,
+          "pc_sinc_state_bytes": 288,
+          "pc_sinc_store_pcm": 208,
+          "pc_sinc_target": 240,
+          "pc_sinc_trig": 560,
+          "pc_sinc_validate": 1792,
+          "pc_sinc_weight": 480,
+          "pc_sinc_write": 304,
+          "pc_wav_parse": 2208,
+          "pc_wav_read_u16": 192,
+          "pc_wav_read_u32": 304,
+          "pc_wav_to_pcm": 800,
+          "pc_wav_write_info": 304,
+          "pc_wav_write_u16": 208,
+          "pc_wav_write_u32": 288,
+          "pc_wav_write_u64": 448
+        },
+        "implementation_sha256": "a6151e88e0565c556ae02b42b11a5447a30cf2f7613fe5e567924ddf34f8f862",
+        "implicit_profitability_optimizer_used": false,
+        "input_sha256": "e32d6e51b4fd83d4c528b77d14a0a4f017aa0984b2682461f48f173886d895ee",
+        "kind": "object",
+        "machine_plan_sha256": null,
+        "machine_text_bytes": 425036,
+        "machine_text_sha256": "b401852822bb0667da0162390cf7d8544077132aa050d42c1c3e807f236e0697",
+        "object_sha256": "7b2266cd278589e45a16468f400122f51c1aab21eb21dc3f4cef8e685ed65574",
+        "ok": true,
+        "output": "/workspace/scratch/d190471c088b/dtmf-auto-native-v2/audio/dtmf_assets.o",
+        "parent_death_guarded_linker": false,
+        "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+        "runtime_assumptions": [
+          "Linux x86-64 LP64 runtime and ordinary C scalar ABI",
+          "calloc/malloc return null or fresh nonaliasing allocations; calloc initializes every byte",
+          "free releases a live allocation; libc memory functions implement their standard byte semantics",
+          "abort terminates execution; traps do not promise cleanup",
+          "linker, loader, libc and host hardware are trusted; native execution has no VM step/heap/call quotas",
+          "foreign caller supplies live, correctly sized allocations for the synchronous call",
+          "mutable foreign ranges are exclusive and read-only ranges are not concurrently mutated",
+          "numeric guards do not prove allocation provenance or pointer liveness"
+        ],
+        "schema": "hepta.hia.program.direct-native.v1",
+        "status": "native_emitted_not_executed",
+        "supported_core_schemas": [
+          "hepta.hia.program.v1",
+          "hepta.hia.program.v2",
+          "hepta.hia.program.v3",
+          "hepta.hia.program.v4",
+          "hepta.hia.program.v5",
+          "hepta.hia.program.v6",
+          "hepta.hia.program.v7",
+          "hepta.hia.program.v8"
+        ],
+        "supported_opcodes": [
+          "bit.and",
+          "bit.not",
+          "bit.or",
+          "bit.xor",
+          "bool.and",
+          "bool.not",
+          "bool.or",
+          "borrow.mut",
+          "borrow.read",
+          "buffer.copy",
+          "buffer.copy_range",
+          "buffer.fill",
+          "buffer.fill_range",
+          "buffer.len",
+          "buffer.load",
+          "buffer.move_within",
+          "buffer.new",
+          "buffer.store",
+          "buffer.swap",
+          "buffer.try_new",
+          "call",
+          "chain.empty",
+          "chain.head_mut",
+          "chain.head_read",
+          "chain.is_empty",
+          "chain.pop",
+          "chain.try_push",
+          "compare.eq",
+          "compare.ge",
+          "compare.gt",
+          "compare.le",
+          "compare.lt",
+          "compare.ne",
+          "const",
+          "int.add.checked",
+          "int.add.wrap",
+          "int.cast",
+          "int.div.checked",
+          "int.mul.checked",
+          "int.mul.wrap",
+          "int.neg.checked",
+          "int.rem.checked",
+          "int.shl.checked",
+          "int.shr.checked",
+          "int.sub.checked",
+          "int.sub.wrap",
+          "loan.end",
+          "owner.drop",
+          "owner.move",
+          "select"
+        ],
+        "target": "x86_64-unknown-linux-gnu",
+        "toolchain": null
+      },
+      "shared": {
+        "artifact_bytes": 443048,
+        "artifact_sha256": "492cad12bef133af37bb80fa73a8a27e1eefc0bd52028b11f507d8df7c1d587a",
+        "binary_inventory": {
+          "claims": {
+            "backend_refinement_proven": false,
+            "binary_abi_observed": true,
+            "native_execution_proven": false,
+            "whole_language_memory_safety_proven": false
+          },
+          "dynamic_exports": [
+            "_f64_exponent",
+            "_f64_nan",
+            "_f64_pack",
+            "_f64_shr_jam",
+            "_f64_significand",
+            "_scc_gcd",
+            "pc_dtmf_asset_info",
+            "pc_dtmf_asset_load",
+            "pc_dtmf_asset_output_bytes",
+            "pc_dtmf_asset_pack_bytes",
+            "pc_dtmf_asset_state_bytes",
+            "pc_dtmf_asset_verify",
+            "pc_dtmf_asset_wav",
+            "pc_dtmf_asset_wav_bytes",
+            "pc_dtmf_asset_work_bytes",
+            "pc_f64_add",
+            "pc_f64_compare",
+            "pc_f64_div",
+            "pc_f64_from_i64",
+            "pc_f64_from_u64",
+            "pc_f64_is_finite",
+            "pc_f64_mul",
+            "pc_f64_mul_i16",
+            "pc_f64_sub",
+            "pc_f64_to_i64",
+            "pc_f64_to_u64",
+            "pc_hmac_sha256_scratch_bytes",
+            "pc_sha256_scratch_bytes",
+            "pc_sinc_cached_cache_bytes",
+            "pc_sinc_cached_output_bytes",
+            "pc_sinc_configuration",
+            "pc_sinc_cos",
+            "pc_sinc_cos_reduced",
+            "pc_sinc_keep",
+            "pc_sinc_make_cutoff",
+            "pc_sinc_make_radius",
+            "pc_sinc_nonfinal",
+            "pc_sinc_pcm_round",
+            "pc_sinc_sin",
+            "pc_sinc_sin_reduced",
+            "pc_sinc_state_bytes",
+            "pc_sinc_target",
+            "pc_sinc_trig",
+            "pc_sinc_weight"
+          ],
+          "format": "ELF64",
+          "kind": "ET_DYN",
+          "machine": 62,
+          "schema": "hepta.elf-shared-abi.v1",
+          "source_exports_rechecked": true,
+          "unresolved_imports": [
+            "abort",
+            "calloc",
+            "free",
+            "memcpy",
+            "memmove",
+            "memset"
+          ]
+        },
+        "build_host": {
+          "byteorder": "little",
+          "long_bits": 64,
+          "machine": "x86_64",
+          "pointer_bits": 64,
+          "size_t_bits": 64,
+          "system": "Linux"
+        },
+        "claims": {
+          "assembler_used": false,
+          "backend_refinement_proved": false,
+          "c_codegen_used": false,
+          "direct_machine_code": true,
+          "external_linker_used": true,
+          "fallback_used": false,
+          "foreign_buffer_entrypoints_exposed": true,
+          "llvm_codegen_used": false,
+          "llvm_ir_used": false,
+          "native_execution_qualified": false,
+          "rust_codegen_used": false,
+          "rust_reference_required": false,
+          "self_hosted": false,
+          "source_ast_required": false,
+          "standalone_core_reverified": true,
+          "whole_language_soundness_proved": false
+        },
+        "core_sha256": "e32d6e51b4fd83d4c528b77d14a0a4f017aa0984b2682461f48f173886d895ee",
+        "exports": [
+          "_f64_exponent",
+          "_f64_nan",
+          "_f64_pack",
+          "_f64_shr_jam",
+          "_f64_significand",
+          "_scc_gcd",
+          "pc_dtmf_asset_info",
+          "pc_dtmf_asset_load",
+          "pc_dtmf_asset_output_bytes",
+          "pc_dtmf_asset_pack_bytes",
+          "pc_dtmf_asset_state_bytes",
+          "pc_dtmf_asset_verify",
+          "pc_dtmf_asset_wav",
+          "pc_dtmf_asset_wav_bytes",
+          "pc_dtmf_asset_work_bytes",
+          "pc_f64_add",
+          "pc_f64_compare",
+          "pc_f64_div",
+          "pc_f64_from_i64",
+          "pc_f64_from_u64",
+          "pc_f64_is_finite",
+          "pc_f64_mul",
+          "pc_f64_mul_i16",
+          "pc_f64_sub",
+          "pc_f64_to_i64",
+          "pc_f64_to_u64",
+          "pc_hmac_sha256_scratch_bytes",
+          "pc_sha256_scratch_bytes",
+          "pc_sinc_cached_cache_bytes",
+          "pc_sinc_cached_output_bytes",
+          "pc_sinc_configuration",
+          "pc_sinc_cos",
+          "pc_sinc_cos_reduced",
+          "pc_sinc_keep",
+          "pc_sinc_make_cutoff",
+          "pc_sinc_make_radius",
+          "pc_sinc_nonfinal",
+          "pc_sinc_pcm_round",
+          "pc_sinc_sin",
+          "pc_sinc_sin_reduced",
+          "pc_sinc_state_bytes",
+          "pc_sinc_target",
+          "pc_sinc_trig",
+          "pc_sinc_weight"
+        ],
+        "external_abi": "SysV AMD64 scalar C functions plus explicit synchronous borrowed-byte pointer/length entrypoints",
+        "flags": [
+          "-m",
+          "elf_x86_64",
+          "-shared",
+          "-z",
+          "defs",
+          "-z",
+          "noexecstack",
+          "-z",
+          "relro",
+          "-z",
+          "now",
+          "--build-id=none",
+          "--hash-style=both"
+        ],
+        "foreign_buffer_exports": [
+          [
+            "pc_dtmf_asset_info",
+            1048576
+          ],
+          [
+            "pc_dtmf_asset_load",
+            1048576
+          ],
+          [
+            "pc_dtmf_asset_verify",
+            1048576
+          ],
+          [
+            "pc_dtmf_asset_wav",
+            1048576
+          ]
+        ],
+        "function_frames": {
+          "_dtmf_assets_hash": 720,
+          "_dtmf_assets_parse": 512,
+          "_dtmf_assets_plan": 336,
+          "_dtmf_assets_resample": 816,
+          "_dtmf_assets_resample_auto": 1136,
+          "_dtmf_assets_resample_cached": 912,
+          "_dtmf_assets_wav_parse": 2480,
+          "_f64_exponent": 464,
+          "_f64_nan": 176,
+          "_f64_pack": 1824,
+          "_f64_shr_jam": 416,
+          "_f64_significand": 336,
+          "_scc_build": 1440,
+          "_scc_gcd": 160,
+          "_scc_layout": 208,
+          "_scc_one": 2000,
+          "_scc_render": 1712,
+          "_scc_resample_range": 1520,
+          "_scc_sample": 400,
+          "_sccs_accumulate": 1312,
+          "_sccs_emit": 1904,
+          "_sccs_pcm": 208,
+          "_sccs_prepare": 544,
+          "_sha256_bit_length": 352,
+          "_sha256_compress": 43136,
+          "_sha256_finish": 576,
+          "_sha256_get_be": 320,
+          "_sha256_init": 240,
+          "_sha256_key_pad": 272,
+          "_sha256_put_be": 272,
+          "pc_dtmf_asset_info": 816,
+          "pc_dtmf_asset_load": 960,
+          "pc_dtmf_asset_output_bytes": 224,
+          "pc_dtmf_asset_pack_bytes": 80,
+          "pc_dtmf_asset_state_bytes": 112,
+          "pc_dtmf_asset_verify": 304,
+          "pc_dtmf_asset_wav": 512,
+          "pc_dtmf_asset_wav_bytes": 80,
+          "pc_dtmf_asset_work_bytes": 80,
+          "pc_f64_add": 1648,
+          "pc_f64_compare": 928,
+          "pc_f64_div": 2080,
+          "pc_f64_from_i64": 240,
+          "pc_f64_from_u64": 464,
+          "pc_f64_is_finite": 144,
+          "pc_f64_mul": 1952,
+          "pc_f64_mul_i16": 3952,
+          "pc_f64_sub": 128,
+          "pc_f64_to_i64": 784,
+          "pc_f64_to_u64": 512,
+          "pc_hmac_sha256": 832,
+          "pc_hmac_sha256_scratch_bytes": 80,
+          "pc_pcm_to_wav": 1120,
+          "pc_read_pcm16_wav": 400,
+          "pc_sha256": 384,
+          "pc_sha256_scratch_bytes": 80,
+          "pc_sinc_append_frame": 704,
+          "pc_sinc_buffers_fit": 368,
+          "pc_sinc_cached_cache_bytes": 304,
+          "pc_sinc_cached_output_bytes": 432,
+          "pc_sinc_cached_resample": 304,
+          "pc_sinc_clear_runtime": 192,
+          "pc_sinc_configuration": 336,
+          "pc_sinc_copy_bytes": 384,
+          "pc_sinc_cos": 96,
+          "pc_sinc_cos_reduced": 352,
+          "pc_sinc_discard": 176,
+          "pc_sinc_emit": 2112,
+          "pc_sinc_flush": 528,
+          "pc_sinc_flush_required": 176,
+          "pc_sinc_get_base": 128,
+          "pc_sinc_get_capacity": 128,
+          "pc_sinc_get_center": 128,
+          "pc_sinc_get_channels": 128,
+          "pc_sinc_get_cutoff": 128,
+          "pc_sinc_get_extent": 128,
+          "pc_sinc_get_first": 128,
+          "pc_sinc_get_head": 128,
+          "pc_sinc_get_input_rate": 128,
+          "pc_sinc_get_magic": 128,
+          "pc_sinc_get_next": 128,
+          "pc_sinc_get_output_rate": 128,
+          "pc_sinc_get_pending": 128,
+          "pc_sinc_get_radius": 128,
+          "pc_sinc_get_remainder": 128,
+          "pc_sinc_get_reserved_one": 128,
+          "pc_sinc_get_reserved_two": 128,
+          "pc_sinc_get_total": 128,
+          "pc_sinc_identity_frame": 480,
+          "pc_sinc_init": 720,
+          "pc_sinc_keep": 224,
+          "pc_sinc_make_cutoff": 160,
+          "pc_sinc_make_radius": 144,
+          "pc_sinc_needed": 720,
+          "pc_sinc_nonfinal": 224,
+          "pc_sinc_pcm_round": 368,
+          "pc_sinc_process": 1168,
+          "pc_sinc_process_required": 192,
+          "pc_sinc_read": 320,
+          "pc_sinc_reset": 144,
+          "pc_sinc_sample": 544,
+          "pc_sinc_set_base": 144,
+          "pc_sinc_set_center": 144,
+          "pc_sinc_set_first": 144,
+          "pc_sinc_set_head": 144,
+          "pc_sinc_set_next": 144,
+          "pc_sinc_set_pending": 144,
+          "pc_sinc_set_remainder": 144,
+          "pc_sinc_set_total": 144,
+          "pc_sinc_sin": 96,
+          "pc_sinc_sin_reduced": 320,
+          "pc_sinc_snapshot": 1232,
+          "pc_sinc_state_bytes": 288,
+          "pc_sinc_store_pcm": 208,
+          "pc_sinc_target": 240,
+          "pc_sinc_trig": 560,
+          "pc_sinc_validate": 1792,
+          "pc_sinc_weight": 480,
+          "pc_sinc_write": 304,
+          "pc_wav_parse": 2208,
+          "pc_wav_read_u16": 192,
+          "pc_wav_read_u32": 304,
+          "pc_wav_to_pcm": 800,
+          "pc_wav_write_info": 304,
+          "pc_wav_write_u16": 208,
+          "pc_wav_write_u32": 288,
+          "pc_wav_write_u64": 448
+        },
+        "implementation_sha256": "a6151e88e0565c556ae02b42b11a5447a30cf2f7613fe5e567924ddf34f8f862",
+        "implicit_profitability_optimizer_used": false,
+        "input_sha256": "e32d6e51b4fd83d4c528b77d14a0a4f017aa0984b2682461f48f173886d895ee",
+        "kind": "shared",
+        "machine_plan_sha256": null,
+        "machine_text_bytes": 425036,
+        "machine_text_sha256": "b401852822bb0667da0162390cf7d8544077132aa050d42c1c3e807f236e0697",
+        "object_sha256": "7b2266cd278589e45a16468f400122f51c1aab21eb21dc3f4cef8e685ed65574",
+        "ok": true,
+        "output": "/workspace/scratch/d190471c088b/dtmf-auto-native-v2/audio/dtmf_assets.so",
+        "parent_death_guarded_linker": false,
+        "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+        "runtime_assumptions": [
+          "Linux x86-64 LP64 runtime and ordinary C scalar ABI",
+          "calloc/malloc return null or fresh nonaliasing allocations; calloc initializes every byte",
+          "free releases a live allocation; libc memory functions implement their standard byte semantics",
+          "abort terminates execution; traps do not promise cleanup",
+          "linker, loader, libc and host hardware are trusted; native execution has no VM step/heap/call quotas",
+          "foreign caller supplies live, correctly sized allocations for the synchronous call",
+          "mutable foreign ranges are exclusive and read-only ranges are not concurrently mutated",
+          "numeric guards do not prove allocation provenance or pointer liveness"
+        ],
+        "schema": "hepta.hia.program.direct-native.v1",
+        "status": "native_emitted_not_executed",
+        "supported_core_schemas": [
+          "hepta.hia.program.v1",
+          "hepta.hia.program.v2",
+          "hepta.hia.program.v3",
+          "hepta.hia.program.v4",
+          "hepta.hia.program.v5",
+          "hepta.hia.program.v6",
+          "hepta.hia.program.v7",
+          "hepta.hia.program.v8"
+        ],
+        "supported_opcodes": [
+          "bit.and",
+          "bit.not",
+          "bit.or",
+          "bit.xor",
+          "bool.and",
+          "bool.not",
+          "bool.or",
+          "borrow.mut",
+          "borrow.read",
+          "buffer.copy",
+          "buffer.copy_range",
+          "buffer.fill",
+          "buffer.fill_range",
+          "buffer.len",
+          "buffer.load",
+          "buffer.move_within",
+          "buffer.new",
+          "buffer.store",
+          "buffer.swap",
+          "buffer.try_new",
+          "call",
+          "chain.empty",
+          "chain.head_mut",
+          "chain.head_read",
+          "chain.is_empty",
+          "chain.pop",
+          "chain.try_push",
+          "compare.eq",
+          "compare.ge",
+          "compare.gt",
+          "compare.le",
+          "compare.lt",
+          "compare.ne",
+          "const",
+          "int.add.checked",
+          "int.add.wrap",
+          "int.cast",
+          "int.div.checked",
+          "int.mul.checked",
+          "int.mul.wrap",
+          "int.neg.checked",
+          "int.rem.checked",
+          "int.shl.checked",
+          "int.shr.checked",
+          "int.sub.checked",
+          "int.sub.wrap",
+          "loan.end",
+          "owner.drop",
+          "owner.move",
+          "select"
+        ],
+        "target": "x86_64-unknown-linux-gnu",
+        "toolchain": {
+          "default_target": "elf_x86_64 (explicit emulation)",
+          "mode": "gnu-ld",
+          "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+          "role": "link_generated_object_only",
+          "sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+          "version": "GNU ld (GNU Binutils for Debian) 2.44"
+        }
+      }
+    },
+    "assembled_source_sha256": "de1f41fe3d989518032f18d0fc557ed2cf9bf4141aaef64492515a1e294c042f",
+    "borrowed_exports": [
+      [
+        "pc_dtmf_asset_verify",
+        1048576
+      ],
+      [
+        "pc_dtmf_asset_info",
+        1048576
+      ],
+      [
+        "pc_dtmf_asset_wav",
+        1048576
+      ],
+      [
+        "pc_dtmf_asset_load",
+        1048576
+      ]
+    ],
+    "commands": [
+      {
+        "argv": [
+          "/usr/bin/x86_64-linux-gnu-ld.bfd",
+          "--version"
+        ],
+        "returncode": 0,
+        "status": "completed",
+        "stderr_complete": true,
+        "stderr_hex": "",
+        "stderr_total_bytes": 0,
+        "stdout_complete": true,
+        "stdout_hex": "474e55206c642028474e552042696e7574696c7320666f722044656269616e2920322e34340a436f70797269676874202843292032303235204672656520536f66747761726520466f756e646174696f6e2c20496e632e0a546869732070726f6772616d206973206672656520736f6674776172653b20796f75206d61792072656469737472696275746520697420756e64657220746865207465726d73206f660a74686520474e552047656e6572616c205075626c6963204c6963656e73652076657273696f6e2033206f722028617420796f7572206f7074696f6e292061206c617465722076657273696f6e2e0a546869732070726f6772616d20686173206162736f6c7574656c79206e6f2077617272616e74792e0a",
+        "stdout_total_bytes": 281
+      },
+      {
+        "argv": [
+          "/usr/bin/x86_64-linux-gnu-ld.bfd",
+          "-m",
+          "elf_x86_64",
+          "-shared",
+          "-z",
+          "defs",
+          "-z",
+          "noexecstack",
+          "-z",
+          "relro",
+          "-z",
+          "now",
+          "--build-id=none",
+          "--hash-style=both",
+          "/workspace/scratch/d190471c088b/dtmf-auto-native-v2/audio/.hia-direct-v80yns9n/program.o",
+          "-lc",
+          "-o",
+          "/workspace/scratch/d190471c088b/dtmf-auto-native-v2/audio/.hia-direct-v80yns9n/program.so"
+        ],
+        "returncode": 0,
+        "status": "completed",
+        "stderr_complete": true,
+        "stderr_hex": "",
+        "stderr_total_bytes": 0,
+        "stdout_complete": true,
+        "stdout_hex": "",
+        "stdout_total_bytes": 0
+      }
+    ],
+    "compiler": {
+      "commit": "dafd797f12c3175241d5977166a243db51b2cea7",
+      "complete_upstream_checkout": false,
+      "lock_sha256": "72bc68fcbf79e81e962c3660eb73bf617f232547ad9b70f3bc8db38d567c05e5",
+      "source_byte_count": 6148698,
+      "source_file_count": 274,
+      "source_inventory_sha256": "6e773ecf4986279155fc93b66cc6ae7b76935648f4b64b6b98f0a9e9d3540e96",
+      "source_profile": "pinned-direct-compiler-package-and-named-resources",
+      "target": "x86_64-unknown-linux-gnu",
+      "tree": "37ab1fd742e3c487c79fc9bca0ef92bc1bb7fcf4"
+    },
+    "core_sha256": "e32d6e51b4fd83d4c528b77d14a0a4f017aa0984b2682461f48f173886d895ee",
+    "exports": [
+      "_f64_exponent",
+      "_f64_nan",
+      "_f64_pack",
+      "_f64_shr_jam",
+      "_f64_significand",
+      "_scc_gcd",
+      "pc_dtmf_asset_info",
+      "pc_dtmf_asset_load",
+      "pc_dtmf_asset_output_bytes",
+      "pc_dtmf_asset_pack_bytes",
+      "pc_dtmf_asset_state_bytes",
+      "pc_dtmf_asset_verify",
+      "pc_dtmf_asset_wav",
+      "pc_dtmf_asset_wav_bytes",
+      "pc_dtmf_asset_work_bytes",
+      "pc_f64_add",
+      "pc_f64_compare",
+      "pc_f64_div",
+      "pc_f64_from_i64",
+      "pc_f64_from_u64",
+      "pc_f64_is_finite",
+      "pc_f64_mul",
+      "pc_f64_mul_i16",
+      "pc_f64_sub",
+      "pc_f64_to_i64",
+      "pc_f64_to_u64",
+      "pc_hmac_sha256_scratch_bytes",
+      "pc_sha256_scratch_bytes",
+      "pc_sinc_cached_cache_bytes",
+      "pc_sinc_cached_output_bytes",
+      "pc_sinc_configuration",
+      "pc_sinc_cos",
+      "pc_sinc_cos_reduced",
+      "pc_sinc_keep",
+      "pc_sinc_make_cutoff",
+      "pc_sinc_make_radius",
+      "pc_sinc_nonfinal",
+      "pc_sinc_pcm_round",
+      "pc_sinc_sin",
+      "pc_sinc_sin_reduced",
+      "pc_sinc_state_bytes",
+      "pc_sinc_target",
+      "pc_sinc_trig",
+      "pc_sinc_weight"
+    ],
+    "functions": 127,
+    "hosted_build_driver": true,
+    "inputs": [
+      {
+        "abi_sha256": "1eca3662c7b46bedd8109472c921de953f7ff919d4eef90c513116e35b37811d",
+        "module": "audio/wav",
+        "source_sha256": "228ac73003657b002cca7e7ff2fd9d712d1151bb22f7038be8e243f3f0fb6e76"
+      },
+      {
+        "abi_sha256": "50b2c705b56c7ad1ea7aec4b5b1cbfa68b6895993f85ccef6595f621dcce8146",
+        "module": "numeric/float64_ops",
+        "source_sha256": "e54a34314c240ddc3eb0bd95a0064bbe57d550c752d802d2706e2affaa78fde6"
+      },
+      {
+        "abi_sha256": "8d20fe70d92fc0e95b8293004acd11e8a57003f480c8af72703eac71ab85866d",
+        "module": "audio/sinc_math",
+        "source_sha256": "f29e457c1fdb2d5d23b2fd6ae29d84be058cc4fd931a6b0e5269f78442fd9050"
+      },
+      {
+        "abi_sha256": "58485a955302feecad384796ba5ff577d5dac2d8542e5986fd86c63f06ad9128",
+        "module": "audio/sinc",
+        "source_sha256": "5a037fcab1b71737e5b9e5dc288bf319b31d0fdf50f35f1ae104bd73aecf22ff"
+      },
+      {
+        "abi_sha256": "dbc2aaec9b3dc5c165087c987b1d58516547d0217acbbcac868fd59e76e9c3c6",
+        "module": "crypto/sha256",
+        "source_sha256": "059dee8d21e7598cc2347a5d61ee2cf5c6643ea66fed004025601acfb77741f5"
+      },
+      {
+        "abi_sha256": "341acc306a420e0310ac8e88a04da142aae54c811c417c524e5491f5ca1c546b",
+        "module": "audio/dtmf_assets_core",
+        "source_sha256": "679b228bfdd7cd270a2dc0b5ae74f8c21b399a10680fc83739ca6f2b99019a08"
+      },
+      {
+        "abi_sha256": "8d20fe70d92fc0e95b8293004acd11e8a57003f480c8af72703eac71ab85866d",
+        "module": "numeric/float64_pcm16",
+        "source_sha256": "c641a70b2838c2029f530d28eb23bdbd3a5352645dbce553c3459292551c5acc"
+      },
+      {
+        "abi_sha256": "f9c6c6526d464bfbff53080207b9b423df66d25fd04a29220b9b91cf52532cb5",
+        "module": "audio/sinc_cached",
+        "source_sha256": "33cf56f10f6f7aead3df5eb82e23dc180fc26261c800ed0615a1138138ab7bc0"
+      },
+      {
+        "abi_sha256": "3e7d92cd5a10f3678fde5a8f95c0c8c142bd13833b7734d6ec70c0463125c8b4",
+        "module": "audio/sinc_cached_kernel",
+        "source_sha256": "559c52eb7d22e55d3ffdc67a1fff9bd835cc0e7b9b8e40048afb952b8eae98c3"
+      },
+      {
+        "abi_sha256": "97c28e8b71878815e353c6949f4e3879e68a4cecd810c46654b9c8130c510bfc",
+        "module": "audio/dtmf_assets",
+        "source_sha256": "5076264779bd6ff88399ce64cd2658bb1875b2da6bc8ec0bf32050e6fe877ce8"
+      }
+    ],
+    "module": "audio/dtmf_assets",
+    "module_executed": false,
+    "operations": 8398,
+    "production_routes_replaced": false,
+    "schema": "pipecat.hia.module-build.v1",
+    "self_hosted": false,
+    "signatures": {
+      "_f64_exponent": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "i64"
+        ]
+      },
+      "_f64_nan": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "_f64_pack": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64",
+          "i64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "_f64_shr_jam": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "_f64_significand": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "_scc_gcd": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_dtmf_asset_info": {
+        "borrowed": true,
+        "params": [
+          "readbuf",
+          "u32",
+          "u32",
+          "mutbuf",
+          "mutbuf"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_dtmf_asset_load": {
+        "borrowed": true,
+        "params": [
+          "readbuf",
+          "u32",
+          "u32",
+          "mutbuf",
+          "mutbuf",
+          "mutbuf"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_dtmf_asset_output_bytes": {
+        "borrowed": false,
+        "params": [
+          "u32"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_dtmf_asset_pack_bytes": {
+        "borrowed": false,
+        "params": [],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_dtmf_asset_state_bytes": {
+        "borrowed": false,
+        "params": [
+          "u32"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_dtmf_asset_verify": {
+        "borrowed": true,
+        "params": [
+          "readbuf",
+          "mutbuf"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_dtmf_asset_wav": {
+        "borrowed": true,
+        "params": [
+          "readbuf",
+          "u32",
+          "mutbuf",
+          "mutbuf"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_dtmf_asset_wav_bytes": {
+        "borrowed": false,
+        "params": [],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_dtmf_asset_work_bytes": {
+        "borrowed": false,
+        "params": [],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_f64_add": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_f64_compare": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_f64_div": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_f64_from_i64": {
+        "borrowed": false,
+        "params": [
+          "i64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_f64_from_u64": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_f64_is_finite": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_f64_mul": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_f64_mul_i16": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "i16"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_f64_sub": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_f64_to_i64": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "i64"
+        ]
+      },
+      "pc_f64_to_u64": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_hmac_sha256_scratch_bytes": {
+        "borrowed": false,
+        "params": [],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_sha256_scratch_bytes": {
+        "borrowed": false,
+        "params": [],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_sinc_cached_cache_bytes": {
+        "borrowed": false,
+        "params": [
+          "u32",
+          "u32"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_sinc_cached_output_bytes": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u32",
+          "u32",
+          "u16"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_sinc_configuration": {
+        "borrowed": false,
+        "params": [
+          "u32",
+          "u32",
+          "u16"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_sinc_cos": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_cos_reduced": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_keep": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_make_cutoff": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_make_radius": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_nonfinal": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64",
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_pcm_round": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "i16"
+        ]
+      },
+      "pc_sinc_sin": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_sin_reduced": {
+        "borrowed": false,
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_state_bytes": {
+        "borrowed": false,
+        "params": [
+          "u32",
+          "u32",
+          "u16"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "pc_sinc_target": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64",
+          "u64",
+          "u32"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_trig": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u32"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "pc_sinc_weight": {
+        "borrowed": false,
+        "params": [
+          "u64",
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      }
+    },
+    "source": "/workspace/scratch/d190471c088b/pipecat-rs/hia/audio/dtmf_assets.hia",
+    "source_sha256": "5076264779bd6ff88399ce64cd2658bb1875b2da6bc8ec0bf32050e6fe877ce8",
+    "status": "NATIVE_EMITTED"
+  },
+  "observations_sha256": "ca2496ca578797d9c8c59a9d4c767c8715ab874ac3766b6d3768f817de8ab039",
+  "original_fixture_sha256": "6868fd07134d0c7c7d38b9b74035265b30a4f97b968d17e873bc9e231ef807cb",
+  "pack_sha256": "9a0f6c542afb0f382de4e725b958c51e069066bd9fde8a0671f326ff07c7d0d1",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "recorder_sha256": "71976a798c929c727784a8d81dc288e92479c490a33c148c439abe401af0fd1a",
+  "recovery": {
+    "completed_cases": 33,
+    "partial_sha256": "5ce6c66ff992339a37827d5d3230f0b7dc043c0e3ac63da012bfa024a6c034c8",
+    "prefix_observations_sha256": "d9d3678cb8251fc1a5b3aa5fbf86362f4af3abc0a5bfcbe6b14f052e94e69520",
+    "reason": "execution service invalidated the original process ID",
+    "recorder_sha256": "a019f458f3f6f42f413bdd4d91f6de8b368cdd434fe5b0a0ef4b0928d23a72c2",
+    "schema": "pipecat.hia.dtmf-assets-auto-recovery.v1"
+  },
+  "schema": "pipecat.hia.dtmf-assets-auto-qualification.v1",
+  "status": "PASS"
+}

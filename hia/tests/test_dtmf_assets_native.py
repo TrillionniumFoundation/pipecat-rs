@@ -15,6 +15,7 @@ import unittest
 import zlib
 from native import Buffer,HIA_ROOT,load_module
 import build_dtmf_assets_oracle as original
+import dtmf_assets_auto_fixture as auto_fixture
 
 KEY,SMALL,RATE,PACK,RATIO,FORMAT=0x80000001,0x80000002,0x80000003,0x80000004,0x80000005,0x80000006
 EXTENT,MASK=1<<20,(1<<64)-1
@@ -57,6 +58,7 @@ class DtmfAssetsNativeTests(unittest.TestCase):
         cls.oracle=original.load(path) if path else None
         cls.calls=cls.compared=cls.max_error=0
         cls.fixture=json.loads(FIXTURE.read_text())
+        cls.direct_controls=auto_fixture.load(retained_specs())
         f=cls.fixture
         if (f.get("schema")!="pipecat.hia.dtmf-assets-original.v1"
             or f["original_sources"]!=original.source_hashes()
@@ -108,7 +110,7 @@ class DtmfAssetsNativeTests(unittest.TestCase):
         self.assertEqual(work.bytes(),before)
         for item in (pack,out,work):item.assert_canaries()
 
-    def load_asset(self,key,rate,expected=None,raw=None,state_capacity=None,capacity=None,work_capacity=112,live=True):
+    def load_asset(self,key,rate,expected=None,raw=None,state_capacity=None,capacity=None,work_capacity=112,live=True,witness=None):
         pack=self.pack if raw is None else Buffer(raw)
         needed=self.lib.pc_dtmf_asset_output_bytes(rate)
         state_needed=self.lib.pc_dtmf_asset_state_bytes(rate)
@@ -145,6 +147,8 @@ class DtmfAssetsNativeTests(unittest.TestCase):
                 else:self.assertEqual(other.bytes(),b"\xCC"*capacity)
             type(self).calls+=1;other.assert_canaries()
         for item in (pack,state,output,work):item.assert_canaries()
+        if witness is not None:
+            auto_fixture.compare(witness,state.bytes(),output.bytes(),work.bytes(),status)
         return value
 
     def test_01_retained_and_live_original_resources(self):
@@ -153,10 +157,10 @@ class DtmfAssetsNativeTests(unittest.TestCase):
         for field in ("fallback_used","c_codegen_used","rust_codegen_used","llvm_codegen_used","assembler_used"):
             self.assertFalse(claims[field])
         self.assertEqual(len(self.fixture["cases"]),34)
-        for case in self.fixture["cases"]:
+        for case,witness in zip(self.fixture["cases"],self.direct_controls,strict=True):
             spec=case["input"];reference=retained_pcm(case)
             print(json.dumps(dict(asset_case=spec,bytes=len(reference))),flush=True)
-            value=self.load_asset(spec["key"],spec["rate"])
+            value=self.load_asset(spec["key"],spec["rate"],witness=witness)
             self.compare(value,reference,exact=spec["rate"]==8000)
 
     def test_02_native_pack_identity_selection_and_metadata(self):
