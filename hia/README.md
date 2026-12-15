@@ -87,6 +87,9 @@ Tests compile sources and execute the emitted libraries.
   [Bedrock prepared-body request construction](docs/bedrock_request.md) joins
   endpoint/configuration admission, two-level model encoding, signing and Accept
   headers in one native entrypoint; URL parsing and body preparation remain upstream.
+  [Native Bedrock settings resolution](docs/bedrock_settings.md) now preserves
+  tri-state overrides, exact sampling bits, sorted extra-map overlay and all
+  original settings errors, publishing a complete borrowed result without allocation.
 - [`core/`](core/README.md): all 179 frame classifications, synchronous queue,
   interruption epochs, health state and ordered turn-stop policy components,
   plus [composition membership](docs/pipeline_lifecycle.md) and the

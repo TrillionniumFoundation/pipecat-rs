@@ -1,0 +1,12 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/value_forest"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_bedrock_settings_resolve",
+      "max_extent": 1048576
+    }
+  ]
+}
