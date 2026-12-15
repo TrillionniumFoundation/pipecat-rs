@@ -1,0 +1,19 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "services/context",
+    "protocol/json_forest",
+    "protocol/base64",
+    "services/bedrock_s3_uri"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_bedrock_body_size",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_bedrock_body_write",
+      "max_extent": 1048576
+    }
+  ]
+}

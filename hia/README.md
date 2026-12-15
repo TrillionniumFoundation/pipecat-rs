@@ -111,6 +111,10 @@ Tests compile sources and execute the emitted libraries.
   [S3 media URI admission](docs/bedrock_s3_uri.md) now preserves the original
   url 2.5.8 acceptance predicate and unchanged URI bytes, with 8,865 original
   observations including exact 1 MiB host, port and path boundaries.
+  [Bedrock body preparation](docs/bedrock_body.md) constructs canonical typed
+  bodies after Context validation and settings resolution. The actual native
+  stages match all 2,762 original prepare observations, including exact JSON
+  serialization and ordered errors, with atomic private-owner publication.
 - [`core/`](core/README.md): all 179 frame classifications, synchronous queue,
   interruption epochs, health state and ordered turn-stop policy components,
   plus [composition membership](docs/pipeline_lifecycle.md) and the
