@@ -122,3 +122,29 @@ receipt. These are observations on the recorded Linux x86-64 host.
 The GitHub native-contract workflow runs the full module suite, a fresh cold
 compiler qualification, and the 74 executable cases, retaining their reports.
 A workflow definition alone does not establish a successful CI run.
+
+
+## Independent GitHub cold replay at `ff28d36`
+
+GitHub Actions [run 49459928596](https://github.com/TrillionniumFoundation/pipecat-rs/actions/runs/49459928596),
+static-audio job `152254182596`, checked out application commit
+`ff28d362654c5bb931ec24792aa8210b537ce4d9` and pinned compiler commit
+`dafd797f12c3175241d5977166a243db51b2cea7`. The actual job completed
+`COLD_SELFHOST_REPLAY_PASS`: all 11 cold-isolation checks and 5,049 nested
+compiler checks passed. All four produced static executables passed the
+unchanged 74-case audio qualification. The cold replay took 94.384 seconds
+within its unchanged 180-second budget.
+
+The downloaded artifact `16843000056` was checked locally against its GitHub
+ZIP digest `89ed30aa2d386a28ecd96b85d647ee686f8b65f413d220933fe2e11c48336b3c`.
+The build receipt, cold receipt, nested report, four generated sources and four
+ELF hashes agree across the artifact. The two input HIA/ABI pairs match the
+exact application commit. The build receipt SHA-256 is
+`fa276236e4735e98627fae6d1f8916a44c31ed8a80b76137cd5ec8a4f1f67bce`;
+the 74-case qualification receipt SHA-256 is
+`8efd7d6bb57f729bf750893478a59ad7cbfe70d0353208ecc91912bbd1a0edac`.
+
+This is executed evidence for the existing four bounded static filters. They
+collect complete input before transformation; the result does not qualify an
+incremental audio deadline, the asynchronous queued worker, the other native
+modules' selfhost interfaces, or whole-project replacement.
