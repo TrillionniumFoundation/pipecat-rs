@@ -1,0 +1,12 @@
+{
+  "cases_sha256": "7a7eb8abc3fa02357ce0317c286f9d43e2ca7724bb455684434e5c99281a2dbc",
+  "operations": 68788,
+  "schema": "pipecat.hia.token-aggregator-original-inputs.v1",
+  "sha256": {
+    ".github/workflows/token_aggregator_oracle.yml": "55748449e8a9d6c8d0ec9268d82706445bcb58cec40a2ab0b93872b1b4ecb5de",
+    "hia/tests/token_aggregator_build_oracle.py": "741c825af29213d0ad653770d3cc5f66db247cafd712faf923379054de57eed9",
+    "hia/tests/token_aggregator_cases.py": "e557d8c64efe305c3521cfb12fc0e2fd8715f639bcc92e9d0e18b22e9bd053a3",
+    "hia/tests/token_aggregator_oracle.rs": "2313edbfaaa530f349faed87cfe1d2f1adda86b4ca179a6a4da3ec216005ae6b"
+  },
+  "traces": 4481
+}

@@ -1,0 +1,123 @@
+name: HIA original SentenceX sentence boundary evidence
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sentence_boundary_oracle.yml'
+      - 'hia/tests/sentence_boundary_build_oracle.py'
+      - 'hia/tests/sentence_boundary_oracle.rs'
+      - 'hia/tests/sentence_boundary_cases.py'
+      - 'rust/Cargo.toml'
+      - 'rust/Cargo.lock'
+      - 'rust/crates/pipecat-core/**'
+      - 'rust/crates/pipecat-text/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hia-sentence-boundary-original-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  sentence-boundary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CARGO_TERM_COLOR: never
+      CARGO_NET_RETRY: '3'
+    steps:
+      - name: Check out original sources and test transport
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install fixed test-only Rust toolchain
+        shell: bash
+        env:
+          PIPECAT_SENTENCE_BOUNDARY_ORACLE_ROOT: ${{ runner.temp }}/pipecat-sentence-boundary-original
+          CARGO_HOME: ${{ runner.temp }}/pipecat-sentence-boundary-cargo
+        run: |
+          set -euo pipefail
+          mkdir -p "$PIPECAT_SENTENCE_BOUNDARY_ORACLE_ROOT/evidence"
+          printf 'PIPECAT_SENTENCE_BOUNDARY_ORACLE_ROOT=%s\n' "$PIPECAT_SENTENCE_BOUNDARY_ORACLE_ROOT" >> "$GITHUB_ENV"
+          printf 'CARGO_HOME=%s\n' "$CARGO_HOME" >> "$GITHUB_ENV"
+          rustup toolchain install 1.99.1 --profile minimal --no-self-update 2>&1 | tee "$PIPECAT_SENTENCE_BOUNDARY_ORACLE_ROOT/evidence/rustup.log"
+          printf 'PIPECAT_ORACLE_CARGO=%s\n' "$(rustup which --toolchain 1.99.1 cargo)" >> "$GITHUB_ENV"
+          printf 'PIPECAT_ORACLE_RUSTC=%s\n' "$(rustup which --toolchain 1.99.1 rustc)" >> "$GITHUB_ENV"
+      - name: Fetch locked dependencies and execute unchanged original sentence boundary and Unicode primitives
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B hia/tests/sentence_boundary_build_oracle.py \
+            --cargo "$PIPECAT_ORACLE_CARGO" --rustc "$PIPECAT_ORACLE_RUSTC" \
+            --output "$PIPECAT_SENTENCE_BOUNDARY_ORACLE_ROOT/oracle" \
+            --fixture "$PIPECAT_SENTENCE_BOUNDARY_ORACLE_ROOT/evidence/sentence_boundary_original.json.gz" \
+            --prefetch 2>&1 | tee "$PIPECAT_SENTENCE_BOUNDARY_ORACLE_ROOT/evidence/oracle.log"
+      - name: Bind original observations and compiled artifact to this source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import gzip, hashlib, json, os, subprocess, sys
+          from pathlib import Path
+          root = Path.cwd()
+          out = Path(os.environ['PIPECAT_SENTENCE_BOUNDARY_ORACLE_ROOT'])
+          sys.path.insert(0, str(root / 'hia/tests'))
+          import sentence_boundary_build_oracle as original
+          fixture = original.validate_fixture(json.loads(gzip.decompress((out / 'evidence/sentence_boundary_original.json.gz').read_bytes())))
+          library = original.load(out / 'oracle/libsentence_boundary_original.so')
+          if fixture['receipt'] != library.receipt:
+              raise SystemExit('fixture and compiled oracle receipts differ')
+          head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          tree = subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip()
+          if head != os.environ['GITHUB_SHA']:
+              raise SystemExit('checkout differs from triggering commit')
+          names = ['.github/workflows/sentence_boundary_oracle.yml',
+                   'hia/tests/sentence_boundary_build_oracle.py', 'hia/tests/sentence_boundary_oracle.rs']
+          names += ['hia/tests/' + name for name in original.SUPPORT]
+          names += [row['path'] for row in original.sources()]
+          inputs = {}
+          for name in sorted(set(names)):
+              raw = (root / name).read_bytes()
+              if raw != subprocess.check_output(['git', 'show', 'HEAD:' + name]):
+                  raise SystemExit('source changed during execution: ' + name)
+              inputs[name] = hashlib.sha256(raw).hexdigest()
+          artifacts = {}
+          for directory in ('evidence', 'oracle'):
+              for path in sorted((out / directory).iterdir()):
+                  if path.is_file():
+                      artifacts[path.relative_to(out).as_posix()] = dict(sha256=original.digest(path), bytes=path.stat().st_size)
+          envelope = dict(schema='pipecat.hia.sentence-boundary-ci.v1', status='PASS', production_dependency=False,
+                          commit=head, source_tree=tree, repository=os.environ['GITHUB_REPOSITORY'],
+                          run_id=os.environ['GITHUB_RUN_ID'], run_attempt=os.environ['GITHUB_RUN_ATTEMPT'],
+                          source_sha256=inputs, artifacts=artifacts, execution=fixture['receipt']['execution'])
+          (out / 'evidence/source-bound.artifact.json').write_text(json.dumps(envelope, indent=2, sort_keys=True) + '\n')
+          print(json.dumps(dict(status='PASS', **envelope['execution'])))
+          PY
+      - name: Upload successful original SentenceX sentence boundary evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hia-sentence-boundary-original-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/pipecat-sentence-boundary-original/evidence/*
+            ${{ runner.temp }}/pipecat-sentence-boundary-original/oracle/*.so
+            ${{ runner.temp }}/pipecat-sentence-boundary-original/oracle/*.json
+            ${{ runner.temp }}/pipecat-sentence-boundary-original/oracle/*.json.gz
+            ${{ runner.temp }}/pipecat-sentence-boundary-original/oracle/*.crate
+            ${{ runner.temp }}/pipecat-sentence-boundary-original/oracle/*.log
+            ${{ runner.temp }}/pipecat-sentence-boundary-original/oracle/Cargo.toml
+            ${{ runner.temp }}/pipecat-sentence-boundary-original/oracle/Cargo.lock
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preserve failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hia-sentence-boundary-original-diagnostics-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/pipecat-sentence-boundary-original/evidence/*.log
+            ${{ runner.temp }}/pipecat-sentence-boundary-original/oracle/*.log
+          if-no-files-found: ignore
+          retention-days: 14
