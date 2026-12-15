@@ -272,6 +272,11 @@ The next [97-module, 966-test GitHub qualification](docs/native_validation_21a0c
 includes word timestamp merging and passed in 298.445 seconds with the same
 deadlines, zero skips and complete cleanup. Its 724 source files and all native
 artifact identities were independently checked against the exact tested tree.
+The [98-module classifier timeout review](docs/prepare_classifier_timeout.md)
+retains that failed GitHub execution, unchanged production artifact identities,
+and the completed local crash-child harness correction under the original
+120-second deadline. Its new focused GitHub run still requires actual runner
+qualification.
 The [100-module, 1,006-test local qualification](docs/native_validation_e539cd6.md)
 adds both complete Bedrock Prepare profiles and the compact word-completion
 state bank. All 93 test modules passed in 470.057 seconds at the same deadlines.
