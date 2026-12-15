@@ -1,0 +1,16 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "text/alnum"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_word_timestamps_size",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_word_timestamps_write",
+      "max_extent": 1048576
+    }
+  ]
+}

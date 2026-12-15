@@ -157,3 +157,14 @@ persistent state buffer. The retained qualification contains 778 original cases,
 10 tests also passed 18,034 fresh original Rust calls. WordCompletionTracker and
 higher-level context/aggregation remain separate work, and provider reports do
 not establish audio-device playout.
+
+## Word timestamp punctuation merging
+
+[`word_timestamps.hia`](word_timestamps.hia) implements the complete bounded
+original `merge_punct_tokens` transformation. It preserves per-token markup
+classification, punctuation grouping, Rust trim and the first token's exact
+64-bit timestamp. Input and output use explicit 16-byte rows and UTF-8 pools;
+validation and measurement precede atomic publication, with no allocation.
+The [contract and original execution evidence](../docs/word_timestamps.md)
+record 4,625 exact native cases, three explicit out-of-profile original
+successes, and independent full-crate Rust builds on two hosts.

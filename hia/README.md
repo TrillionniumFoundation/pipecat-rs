@@ -166,6 +166,10 @@ Tests compile sources and execute the emitted libraries.
   explicit limits. [Word completion tracking](docs/word_completion.md) adds the
   complete bounded generation, reporting, source-span and reset lifecycle, with
   independent original Rust builds agreeing on all 808 traces and 9,014 snapshots.
+  [Word timestamp punctuation merging](docs/word_timestamps.md) now preserves
+  complete original grouping, Rust trimming and raw timestamp bits, with
+  4,625 exact native comparisons and three explicit profile exclusions from
+  independently built original Rust observations. It performs no allocation.
   Actual audio playout remains a separate observation.
 
 These native boundaries do not yet establish HTTP/WebSocket sessions or an
