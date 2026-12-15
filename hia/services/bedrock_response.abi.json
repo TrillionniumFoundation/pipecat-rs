@@ -1,0 +1,48 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/json_access"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_bedrock_response_text_size",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_bedrock_response_text_write",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_bedrock_response_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_bedrock_response_headers",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_bedrock_response_feed",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_bedrock_response_eof",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_bedrock_response_size",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_bedrock_response_finish",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_bedrock_response_fail",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_bedrock_response_clear",
+      "max_extent": 1048576
+    }
+  ]
+}

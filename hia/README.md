@@ -219,7 +219,11 @@ EOF and atomic capacity retries; real transport and asynchronous channel ownersh
 remain open.
 The [non-streaming collected-body selector](docs/bedrock_converse.md) also
 preserves whole-Value admission, first-text selection and output-byte limits;
-response collection, HTTP and cancellation remain upstream.
+the [native response owner](docs/bedrock_response.md) adds decoded-header
+admission, incremental body collection, EOF/failure cleanup and text extraction.
+Eight tests compare the complete original client on 1,110 inputs, with explicit
+large-body and raw-HTTP exclusions. Actual HTTP/TLS, clocks and asynchronous
+cancellation remain upstream.
 
 ## Whole-application acceptance
 
