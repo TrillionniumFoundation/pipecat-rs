@@ -108,6 +108,9 @@ Tests compile sources and execute the emitted libraries.
   [Native Bedrock settings resolution](docs/bedrock_settings.md) now preserves
   tri-state overrides, exact sampling bits, sorted extra-map overlay and all
   original settings errors, publishing a complete borrowed result without allocation.
+  [S3 media URI admission](docs/bedrock_s3_uri.md) now preserves the original
+  url 2.5.8 acceptance predicate and unchanged URI bytes, with 8,865 original
+  observations including exact 1 MiB host, port and path boundaries.
 - [`core/`](core/README.md): all 179 frame classifications, synchronous queue,
   interruption epochs, health state and ordered turn-stop policy components,
   plus [composition membership](docs/pipeline_lifecycle.md) and the

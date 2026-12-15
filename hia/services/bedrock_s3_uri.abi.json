@@ -1,0 +1,12 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/utf8"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_bedrock_s3_uri_validate",
+      "max_extent": 1048576
+    }
+  ]
+}
