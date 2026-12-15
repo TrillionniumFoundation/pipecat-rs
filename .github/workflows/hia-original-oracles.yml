@@ -1,0 +1,162 @@
+name: HIA original oracle evidence
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hia-original-oracles.yml'
+      - 'hia/tools/prefetch_json_oracle.py'
+      - 'hia/tests/build_json_forest_oracle.py'
+      - 'hia/tests/json_forest_cases.py'
+      - 'hia/tests/json_forest_oracle.rs'
+      - 'rust/Cargo.lock'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hia-original-oracles-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  json-forest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PIPECAT_ORACLE_ROOT: ${{ runner.temp }}/pipecat-original-oracles
+      CARGO_HOME: ${{ runner.temp }}/pipecat-json-oracle-cargo
+      CARGO_TERM_COLOR: never
+      CARGO_NET_RETRY: '3'
+    steps:
+      - name: Check out oracle sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the fixed test-only Rust toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$PIPECAT_ORACLE_ROOT/evidence"
+          python3 -c 'import sys; assert sys.version_info >= (3, 11), sys.version'
+          rustup toolchain install 1.99.1 --profile minimal --no-self-update 2>&1 | tee "$PIPECAT_ORACLE_ROOT/evidence/rustup.log"
+          oracle_cargo="$(rustup which --toolchain 1.99.1 cargo)"
+          oracle_rustc="$(rustup which --toolchain 1.99.1 rustc)"
+          printf 'PIPECAT_ORACLE_CARGO=%s\n' "$oracle_cargo" >> "$GITHUB_ENV"
+          printf 'PIPECAT_ORACLE_RUSTC=%s\n' "$oracle_rustc" >> "$GITHUB_ENV"
+          "$oracle_rustc" -vV | tee "$PIPECAT_ORACLE_ROOT/evidence/rustc.log"
+          "$oracle_cargo" -vV | tee "$PIPECAT_ORACLE_ROOT/evidence/cargo.log"
+
+      - name: Prefetch the exact original serde and zmij closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B hia/tools/prefetch_json_oracle.py \
+            --cargo "$PIPECAT_ORACLE_CARGO" --rustc "$PIPECAT_ORACLE_RUSTC" \
+            --output "$PIPECAT_ORACLE_ROOT/prefetch" \
+            2>&1 | tee "$PIPECAT_ORACLE_ROOT/evidence/prefetch.log"
+
+      - name: Build and execute the unchanged original oracle offline
+        shell: bash
+        env:
+          CARGO_NET_OFFLINE: 'true'
+        run: |
+          set -euo pipefail
+          python3 -B hia/tests/build_json_forest_oracle.py \
+            --cargo "$PIPECAT_ORACLE_CARGO" --rustc "$PIPECAT_ORACLE_RUSTC" \
+            --output "$PIPECAT_ORACLE_ROOT/oracle" \
+            --fixture "$PIPECAT_ORACLE_ROOT/evidence/json_forest_original.json.gz" \
+            2>&1 | tee "$PIPECAT_ORACLE_ROOT/evidence/oracle.log"
+
+      - name: Bind successful artifacts to the checked-out source and run
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import gzip, hashlib, json, os, subprocess, sys
+          from pathlib import Path
+          root = Path.cwd()
+          output = Path(os.environ['PIPECAT_ORACLE_ROOT'])
+          sys.path.insert(0, str(root / 'hia/tests'))
+          import build_json_forest_oracle as original
+          fixture_path = output / 'evidence/json_forest_original.json.gz'
+          fixture = original.validate_fixture(json.loads(gzip.decompress(fixture_path.read_bytes())))
+          library = original.load(output / 'oracle/libjson_forest_oracle.so')
+          if fixture['receipt'] != library.receipt:
+              raise SystemExit('fixture and compiled oracle receipts differ')
+          prefetch = json.loads((output / 'prefetch/prefetch.build.json').read_text())
+          if (prefetch['status'] != 'PASS' or prefetch['production_dependency'] is not False
+                  or prefetch['lock_sha256'] != original.digest(original.LOCK)
+                  or prefetch['helper_sha256'] != original.digest(root / 'hia/tools/prefetch_json_oracle.py')):
+              raise SystemExit('prefetch receipt does not match current source')
+          head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          tree = subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip()
+          if head != os.environ['GITHUB_SHA']:
+              raise SystemExit('checkout differs from the triggering commit')
+          inputs = ['.github/workflows/hia-original-oracles.yml',
+                    'hia/tools/prefetch_json_oracle.py',
+                    'hia/tests/build_json_forest_oracle.py',
+                    'hia/tests/json_forest_cases.py',
+                    'hia/tests/json_forest_oracle.rs', 'rust/Cargo.lock']
+          source = {}
+          for relative in inputs:
+              data = (root / relative).read_bytes()
+              committed = subprocess.check_output(['git', 'show', 'HEAD:' + relative])
+              if data != committed:
+                  raise SystemExit('oracle source changed after checkout: ' + relative)
+              source[relative] = hashlib.sha256(data).hexdigest()
+          required = ['evidence/json_forest_original.json.gz',
+                      'oracle/libjson_forest_oracle.so',
+                      'oracle/json-forest-original.build.json',
+                      'oracle/cargo.stdout.log', 'oracle/cargo.stderr.log',
+                      'prefetch/prefetch.build.json']
+          for relative in required:
+              if not (output / relative).is_file():
+                  raise SystemExit('missing oracle artifact: ' + relative)
+          artifacts = {}
+          for directory in ('evidence', 'oracle', 'prefetch'):
+              for path in sorted((output / directory).iterdir()):
+                  if path.is_file():
+                      artifacts[path.relative_to(output).as_posix()] = {
+                          'sha256': original.digest(path), 'bytes': path.stat().st_size}
+          receipt = dict(schema='pipecat.hia.original-oracle-ci.v1', status='PASS',
+                         production_dependency=False, commit=head, source_tree=tree,
+                         repository=os.environ['GITHUB_REPOSITORY'],
+                         run_id=os.environ['GITHUB_RUN_ID'], run_attempt=os.environ['GITHUB_RUN_ATTEMPT'],
+                         source_sha256=source, artifacts=artifacts,
+                         execution=fixture['receipt']['execution'])
+          (output / 'evidence/source-bound.artifact.json').write_text(
+              json.dumps(receipt, indent=2, sort_keys=True) + '\n')
+          print(json.dumps(dict(status='PASS', **receipt['execution'])))
+          PY
+
+      - name: Upload successful source-bound original evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hia-original-oracles-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/pipecat-original-oracles/evidence/*
+            ${{ runner.temp }}/pipecat-original-oracles/oracle/*.so
+            ${{ runner.temp }}/pipecat-original-oracles/oracle/*.json
+            ${{ runner.temp }}/pipecat-original-oracles/oracle/*.log
+            ${{ runner.temp }}/pipecat-original-oracles/oracle/Cargo.lock
+            ${{ runner.temp }}/pipecat-original-oracles/oracle/Cargo.toml
+            ${{ runner.temp }}/pipecat-original-oracles/prefetch/*.json
+            ${{ runner.temp }}/pipecat-original-oracles/prefetch/*.log
+            ${{ runner.temp }}/pipecat-original-oracles/prefetch/Cargo.lock
+            ${{ runner.temp }}/pipecat-original-oracles/prefetch/Cargo.toml
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Preserve failure diagnostics without a success artifact
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hia-original-oracles-diagnostics-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/pipecat-original-oracles/evidence/*.log
+            ${{ runner.temp }}/pipecat-original-oracles/oracle/*.log
+            ${{ runner.temp }}/pipecat-original-oracles/prefetch/*.log
+          if-no-files-found: ignore
+          retention-days: 14
