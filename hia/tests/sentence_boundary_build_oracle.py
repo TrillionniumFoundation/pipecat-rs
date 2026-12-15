@@ -244,7 +244,7 @@ def write_gzip(path, value):
 def export_unicode(library, identity, path):
     """Compress actual primitive scalar records; never invoke a sentence reference in production."""
     ranges, lowers, uppers = [], [], []
-    raw_hash = hashlib.sha256(); total = 0; batches = 0
+    raw_hash = hashlib.sha256(); total = 0; batches = 0; contextual_differences = 0
     for start in range(0,0x110000,32768):
         count = min(32768,0x110000-start)
         expected_points = [cp for cp in range(start,start+count) if not 0xd800 <= cp <= 0xdfff]
@@ -258,15 +258,18 @@ def export_unicode(library, identity, path):
         for cp, row in zip(expected_points, struct.iter_unpack('<10I',raw), strict=True):
             if row[0] != cp or row[1] & ~0xf03ff or not 1 <= row[8] <= 3 or not 1 <= row[9] <= 3:
                 raise ValueError('malformed original scalar record')
-            flags = row[1] & 1023
+            flags = row[1]
             cased, ignorable = bool(flags & 128), bool(flags & 256)
-            # Four actual std::str::to_lowercase calls confirm that the locked
-            # regex Cased/Case_Ignorable tables implement the Rust contextual
-            # Sigma predicates over every Unicode scalar, not a guessed version.
+            # Preserve the four actual std::str::to_lowercase observations.
+            # Rust's effective contextual predicates need not agree with the
+            # separately locked regex property tables (U+0295 is one example).
             right = int(cased and not ignorable); through = int(cased or ignorable)
             expected_sigma = (right<<16)|(through<<17)|(right<<18)|(through<<19)
             if row[1] & 0xf0000 != expected_sigma:
-                raise ValueError('Rust and regex contextual-case properties differ at U+%06X'%cp)
+                contextual_differences += 1
+            observed = flags >> 16
+            if observed & 3 != observed >> 2 or observed & 1 and not observed & 2:
+                raise ValueError('inconsistent actual Rust contextual predicates at U+%06X'%cp)
             lower, upper = list(row[2:2+row[8]]), list(row[5:5+row[9]])
             if (any(not 0 <= p <= 0x10ffff or 0xd800 <= p <= 0xdfff for p in lower+upper)
                     or any(v != 0xffffffff for v in row[2+row[8]:5]+row[5+row[9]:8])):
@@ -282,10 +285,12 @@ def export_unicode(library, identity, path):
     value = dict(schema='pipecat.hia.sentence-unicode-table.v1', identity=identity,
                  scalar_count=total, record_format='10u32le:cp,flags,lower3,upper3,lower_count,upper_count',
                  record_sha256=raw_hash.hexdigest(), flags=ranges, lowercase=lowers, uppercase=uppers,
+                 flag_layout='bits0..9:original scalar properties;bits16..19:four actual Rust contextual probes',
                  execution=dict(transport_measure_calls=batches,transport_write_calls=batches,
                                 scalar_property_rows=total, original_case_mapping_calls=2*total,
                                 original_has_alnum_calls=total, original_contextual_lower_calls=4*total,
-                                contextual_property_checks=4*total),
+                                contextual_probe_consistency_checks=2*total,
+                                regex_contextual_property_differences=contextual_differences),
                  sentence_result_lookup=False, production_dependency=False)
     write_gzip(path,value)
     return dict(sha256=digest(path),scalar_count=total,record_sha256=value['record_sha256'],
