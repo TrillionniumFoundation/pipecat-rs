@@ -35,13 +35,6 @@ jobs:
         env:
           PIPECAT_HEPTA_ROOT: ${{ github.workspace }}/.hia-toolchain
         run: python3 -B hia/tools/verify.py --output "$RUNNER_TEMP/pipecat-hia-validation" --source-tree "$(git rev-parse 'HEAD^{tree}')" --test-jobs 4
-      - name: Cold-qualify compiler and build static HIA audio filters
-        id: static_audio
-        env:
-          PIPECAT_HEPTA_ROOT: ${{ github.workspace }}/.hia-toolchain
-        run: |
-          python3 -B hia/tools/build_audio_filters.py --hepta "$PIPECAT_HEPTA_ROOT" --output "$RUNNER_TEMP/pipecat-audio-filters"
-          python3 -B hia/tools/qualify_audio_filters.py --hepta "$PIPECAT_HEPTA_ROOT" --build "$RUNNER_TEMP/pipecat-audio-filters" --output "$RUNNER_TEMP/pipecat-audio-filter-tests"
       - name: Preserve source-bound validation evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -50,6 +43,29 @@ jobs:
           path: ${{ runner.temp }}/pipecat-hia-validation
           if-no-files-found: error
           retention-days: 14
+
+  static-audio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out application
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out pinned HIA compiler
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: dafd797f12c3175241d5977166a243db51b2cea7
+          path: .hia-toolchain
+          persist-credentials: false
+      - name: Cold-qualify compiler and build static HIA audio filters
+        id: static_audio
+        env:
+          PIPECAT_HEPTA_ROOT: ${{ github.workspace }}/.hia-toolchain
+        run: |
+          python3 -B hia/tools/build_audio_filters.py --hepta "$PIPECAT_HEPTA_ROOT" --output "$RUNNER_TEMP/pipecat-audio-filters"
+          python3 -B hia/tools/qualify_audio_filters.py --hepta "$PIPECAT_HEPTA_ROOT" --build "$RUNNER_TEMP/pipecat-audio-filters" --output "$RUNNER_TEMP/pipecat-audio-filter-tests"
       - name: Preserve static audio and cold-qualification evidence
         if: always() && steps.static_audio.outcome != 'skipped'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

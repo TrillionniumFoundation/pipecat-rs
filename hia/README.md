@@ -202,6 +202,10 @@ the tested source has not changed, and writes source hashes, build receipts,
 artifacts, test logs and `validation.json`. The GitHub `HIA native contracts`
 workflow runs the same entry on pushes and pull requests. CI run success must be
 observed separately; adding a workflow file is not evidence it has run.
+The independent static-audio job checks out the same pinned compiler and runs
+the complete cold self-compilation replay and executable filter qualification
+in parallel with the native contract job. Both jobs must pass for CI success;
+their evidence remains separate and neither substitutes for the other.
 The verifier records stage wall-clock budgets: 600 seconds each for registry
 checking and building, and 1,200 seconds for the complete execution suite.
 Four isolated Python workers execute the discovered native test modules under
