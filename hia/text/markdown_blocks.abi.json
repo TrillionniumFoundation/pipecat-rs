@@ -1,0 +1,24 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "text/literal"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_markdown_blocks_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_markdown_blocks_snapshot",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_markdown_blocks_size",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_markdown_blocks_write",
+      "max_extent": 1048576
+    }
+  ]
+}

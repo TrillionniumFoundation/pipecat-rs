@@ -195,6 +195,9 @@ Tests compile sources and execute the emitted libraries.
   and frame publication atomically. All 575 original traces pass in fresh and
   retained modes, including 234 injected allocation failures. The entry accepts
   `complete=true`; SentenceX and token streaming remain separate work.
+  [Markdown block-state filtering](docs/markdown_blocks.md) now implements both
+  public code/table methods and interruption hooks without allocation. Seven
+  tests match 2,484 original traces; full CommonMark filtering remains separate.
   Actual audio playout remains a separate observation.
 
 These native boundaries do not yet establish HTTP/WebSocket sessions or an

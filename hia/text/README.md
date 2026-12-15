@@ -12,6 +12,10 @@ are implemented in the separate module below. SentenceX segmentation, general
 language normalization, text aggregation, Markdown filtering, alignment,
 sequencers and processor integration remain separate migration work.
 
+The [Markdown block-state module](../docs/markdown_blocks.md) separately
+qualifies public code-block/table removal and interruption/reset methods. Its
+seven native tests do not establish the complete CommonMark filter.
+
 ## Borrowed API
 
 Every buffer parameter becomes `(pointer, uint64_length)`. Exported buffer
