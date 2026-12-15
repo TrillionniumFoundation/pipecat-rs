@@ -150,8 +150,14 @@ class BedrockPrepareTests(unittest.TestCase):
   with tempfile.TemporaryDirectory(prefix='prepare-classifiers-') as directory:
    root=Path(directory);report=root/'report.json'
    command=[sys.executable,'-B',str(HIA_ROOT/'tests/review_bedrock_prepare_names.py'),'--hepta',hepta,'--output',str(root/'build'),'--report',str(report),'--replacement',str(HIA_ROOT/'services/bedrock_prepare.hia')]
-   result=subprocess.run(command,capture_output=True,text=True,timeout=120);self.assertEqual(result.returncode,0,result.stderr or result.stdout)
+   try:result=subprocess.run(command,capture_output=True,text=True,timeout=120)
+   except subprocess.TimeoutExpired as exc:
+    details=(exc.stderr or b'')
+    if isinstance(details,bytes):details=details.decode('utf-8',errors='replace')
+    self.fail('classifier review exceeded the unchanged 120 second deadline; last progress:\n'+details)
+   self.assertEqual(result.returncode,0,result.stderr or result.stdout)
    value=json.loads(report.read_text());self.assertEqual(value['status'],'PASS');self.assertEqual(value['semantic_cases']['cases'],182938);self.assertEqual(value['invalid_span_controls']['calls'],192)
+   self.assertEqual(value['invalid_span_controls']['non_dumpable_children'],192);self.assertTrue(value['invalid_span_controls']['parent_dump_policy_unchanged'])
    for path,wanted in value['sources'].items():self.assertEqual(hashlib.sha256(Path(path).read_bytes()).hexdigest(),wanted)
    type(self).names_review={key:value[key] for key in ['semantic_cases','invalid_span_controls']}
  def test_07_checked_composition_and_constant_controls(self):

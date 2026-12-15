@@ -18,6 +18,10 @@ import generate_context_value as context_author
 import generate_completion_request_value as request_author
 U64_MAX=(1<<64)-1
 
+def progress(phase,started,**details):
+    print(json.dumps(dict(classifier_review_phase=phase,elapsed_seconds=time.monotonic()-started,
+                          **details),sort_keys=True),file=sys.stderr,flush=True)
+
 def digest(data):return hashlib.sha256(data).hexdigest()
 def functions(raw):
     text=raw.decode();rows=re.findall(r'^fn (\w+)\([^\n]*\n.*?^end\n',text,re.M|re.S)
@@ -81,7 +85,7 @@ def bind(output,module,source):
             fn.argtypes=[C.c_void_p,C.c_uint64,C.c_uint64,C.c_uint64,C.c_void_p,C.c_uint64];fn.restype=C.c_uint64
     return library,receipt
 
-def compare(library,names):
+def compare(library,names,progress_callback=None):
     sha=hashlib.sha256();count=0
     def observe(family,data,at,size,expected,misalign=0):
         nonlocal count
@@ -111,10 +115,19 @@ def compare(library,names):
             if size not in {len(v) for v in encoded}:observe(family,b'',U64_MAX,size,U64_MAX)
         last=next(iter(encoded));data=bytes((1<<20)-len(last))+last
         observe(family,data,len(data)-len(last),len(last),encoded[last],1)
+        if progress_callback:progress_callback('semantic_family_complete',family=family,cases=count)
     return dict(cases=count,native_calls=2*count,observations_sha256=sha.hexdigest())
 
-def traps(library,names):
+def traps(library,names,progress_callback=None):
     count=0;sha=hashlib.sha256()
+    # RLIMIT_CORE alone does not suppress a piped Linux crash collector. Disable
+    # dumping only in each expected-crash child; retain the actual SIGABRT test.
+    # https://man7.org/linux/man-pages/man5/core.5.html
+    # https://man7.org/linux/man-pages/man2/PR_SET_DUMPABLE.2const.html
+    prctl=C.CDLL(None,use_errno=True).prctl
+    prctl.argtypes=[C.c_int,C.c_ulong,C.c_ulong,C.c_ulong,C.c_ulong];prctl.restype=C.c_int
+    parent_dumpable=prctl(3,0,0,0,0)
+    if parent_dumpable<0:raise OSError(C.get_errno(),'PR_GET_DUMPABLE failed')
     for family,table in names.items():
         for size in sorted({len(s) for s in table}):
             for data,at in [(bytes(size-1),0),(b'z'*(size+2),3),(b'x'*size,U64_MAX)]:
@@ -123,6 +136,7 @@ def traps(library,names):
                     child=os.fork()
                     if child==0:
                         resource.setrlimit(resource.RLIMIT_CORE,(0,0));signal.signal(signal.SIGABRT,signal.SIG_DFL)
+                        if prctl(4,0,0,0,0)!=0 or prctl(3,0,0,0,0)!=0:os._exit(43)
                         fd=os.open(os.devnull,os.O_WRONLY);os.dup2(fd,2);os.close(fd)
                         fn(source.ptr,source.size,at,size,out.ptr,8);os._exit(42)
                     _,status=os.waitpid(child,0)
@@ -130,7 +144,10 @@ def traps(library,names):
                         raise AssertionError(('invalid span trap changed',family,variant,size,at,status))
                     source.assert_canaries();out.assert_canaries();count+=1
                     sha.update(json.dumps([family,variant,size,at,digest(data),os.WTERMSIG(status)],separators=(',',':')).encode())
-    return dict(calls=count,signal='SIGABRT',observations_sha256=sha.hexdigest())
+        if progress_callback:progress_callback('trap_family_complete',family=family,calls=count)
+    if prctl(3,0,0,0,0)!=parent_dumpable:raise AssertionError('parent dump policy changed')
+    return dict(calls=count,signal='SIGABRT',observations_sha256=sha.hexdigest(),
+                non_dumpable_children=count,parent_dump_policy_unchanged=True)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -141,19 +158,30 @@ def main():
     a=p.parse_args();directory=a.output.absolute()
     if directory.exists() or a.report.exists():p.error('output directory and report must be new')
     directory.mkdir(parents=True);started=time.monotonic()
+    timings={};phase_started=started
+    progress('staging',started)
     source,module,inputs,selected,names=stage(directory,a.replacement.resolve(strict=True))
+    timings['stage_seconds']=time.monotonic()-phase_started;phase_started=time.monotonic()
     command=[sys.executable,'-I','-B',str(ROOT/'hia/tools/build.py'),'--hepta',str(a.hepta.resolve(strict=True)),
              '--source-root',str(directory/'source'),'--module',module,'--kind','shared','--output',str(directory/'native'),'--jobs','1']
+    progress('native_build',started)
     result=subprocess.run(command,capture_output=True,text=True,timeout=180)
     (directory/'build.stdout.log').write_text(result.stdout);(directory/'build.stderr.log').write_text(result.stderr)
     if result.returncode:raise ValueError(result.stdout+result.stderr)
     library,receipt=bind(directory/'native',module,source)
-    cases=compare(library,names);bad=traps(library,names)
+    timings['build_seconds']=time.monotonic()-phase_started;phase_started=time.monotonic()
+    progress('semantic_comparison',started)
+    callback=lambda phase,**details:progress(phase,started,**details)
+    cases=compare(library,names,callback)
+    timings['semantic_seconds']=time.monotonic()-phase_started;phase_started=time.monotonic()
+    progress('invalid_span_traps',started)
+    bad=traps(library,names,callback)
+    timings['trap_seconds']=time.monotonic()-phase_started
     for path,expected in inputs.items():
         if digest(Path(path).read_bytes())!=expected:raise ValueError('review input changed while executing: '+path)
     report=dict(schema='pipecat.hia.bedrock-prepare-name-review.v1',status='PASS',
         sources=inputs,selected_functions=selected,original_names=names,native_receipt=receipt,
-        semantic_cases=cases,invalid_span_controls=bad,elapsed_seconds=time.monotonic()-started,
+        semantic_cases=cases,invalid_span_controls=bad,phase_timings=timings,elapsed_seconds=time.monotonic()-started,
         classifier_authored_in_review=False,production_sources_modified=False,
         original_function_operations_preserved=True,test_only_symbol_renaming=True,
         whole_prepare_claim=False,hosted_build_driver=True,self_hosted=False)

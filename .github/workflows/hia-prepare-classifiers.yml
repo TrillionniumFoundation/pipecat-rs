@@ -1,0 +1,90 @@
+name: HIA prepare classifier controls
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'hia/tests/review_bedrock_prepare_names.py'
+      - 'hia/tests/test_bedrock_prepare_native.py'
+      - '.github/workflows/hia-prepare-classifiers.yml'
+  pull_request:
+    paths:
+      - 'hia/tests/review_bedrock_prepare_names.py'
+      - 'hia/tests/test_bedrock_prepare_native.py'
+      - '.github/workflows/hia-prepare-classifiers.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hia-prepare-classifiers-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  classifiers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out application
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out pinned HIA compiler
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: dafd797f12c3175241d5977166a243db51b2cea7
+          path: .hia-toolchain
+          persist-credentials: false
+      - name: Retain every classifier case under the original deadline
+        env:
+          PIPECAT_HEPTA_ROOT: ${{ github.workspace }}/.hia-toolchain
+        run: |
+          python3 -B - <<'PY'
+          import hashlib, importlib.util, json, os, subprocess, sys
+          from pathlib import Path
+          root = Path.cwd()
+          spec = importlib.util.spec_from_file_location('classifier_stage_owner', root / 'hia/tools/verify.py')
+          verify = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(verify)
+          output = Path(os.environ['RUNNER_TEMP']) / 'pipecat-prepare-classifiers'
+          output.mkdir()
+          before = verify.inventory()
+          verify.write(output / 'source_hashes.json', before)
+          command = [sys.executable, '-B', str(root / 'hia/tests/review_bedrock_prepare_names.py'),
+                     '--hepta', os.environ['PIPECAT_HEPTA_ROOT'], '--output', str(output / 'build'),
+                     '--report', str(output / 'report.json')]
+          with (output / 'stdout.log').open('wb') as stdout, (output / 'stderr.log').open('wb') as stderr:
+              code, owner = verify.run_stage(command, cwd=root, env=dict(os.environ),
+                                             stdout=stdout, stderr=stderr, timeout=120)
+          unchanged = before == verify.inventory()
+          passed = code == 0 and unchanged
+          if passed:
+              report = json.loads((output / 'report.json').read_text())
+              passed = (report['status'] == 'PASS' and report['semantic_cases']['cases'] == 182938
+                        and report['semantic_cases']['native_calls'] == 365876
+                        and report['invalid_span_controls']['calls'] == 192
+                        and report['invalid_span_controls']['non_dumpable_children'] == 192
+                        and report['invalid_span_controls']['parent_dump_policy_unchanged']
+                        and all(hashlib.sha256(Path(p).read_bytes()).hexdigest() == sha
+                                for p, sha in report['sources'].items()))
+          evidence = dict(schema='pipecat.hia.classifier-execution.v1', status='PASS' if passed else 'FAIL',
+                          returncode=code, owner=owner, source_unchanged=unchanged,
+                          commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+                          tree=subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip(),
+                          deadline_seconds=120, command=command)
+          verify.write(output / 'execution.json', evidence)
+          print((output / 'stdout.log').read_text())
+          print((output / 'stderr.log').read_text())
+          print(json.dumps(evidence, sort_keys=True))
+          sys.exit(0 if passed else 1)
+          PY
+      - name: Preserve source-bound classifier evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hia-prepare-classifiers-${{ github.sha }}
+          path: ${{ runner.temp }}/pipecat-prepare-classifiers
+          if-no-files-found: error
+          retention-days: 14
