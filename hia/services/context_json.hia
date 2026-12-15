@@ -1,0 +1,119 @@
+hia-asm.v1 hepta.hia.program.v8 pipecat_context_json
+
+fn pc_context_json_validate(v0:readbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(v0:readbuf)
+  v1:usize = const() {"value":16}
+  v2:buffer,v3:bool = buffer.try_new(v1)
+  v4:u32 = const() {"value":2147486977}
+  branch v3 measure(v0,v2) metadata_cleanup(v2,v4)
+block measure(v5:readbuf,v6:buffer)
+  v7:mutbuf = borrow.mut(v6)
+  v8:u32 = call(v5,v7) {"function":"pc_json_forest_size"}
+  _ = loan.end(v7)
+  v9:u32 = const() {"value":0}
+  v10:bool = compare.eq(v8,v9)
+  branch v10 allocate(v5,v6) metadata_cleanup(v6,v8)
+block allocate(v11:readbuf,v12:buffer)
+  v13:readbuf = borrow.read(v12)
+  v14:u64 = const() {"value":0}
+  v15:usize = const() {"value":4}
+  v16:u8 = buffer.load(v13,v15)
+  v17:u64 = int.cast(v16) {"mode":"wrap"}
+  v18:u64 = const() {"value":0}
+  v19:u64 = int.shl.checked(v17,v18)
+  v20:u64 = bit.or(v14,v19)
+  v21:usize = const() {"value":5}
+  v22:u8 = buffer.load(v13,v21)
+  v23:u64 = int.cast(v22) {"mode":"wrap"}
+  v24:u64 = const() {"value":8}
+  v25:u64 = int.shl.checked(v23,v24)
+  v26:u64 = bit.or(v20,v25)
+  v27:usize = const() {"value":6}
+  v28:u8 = buffer.load(v13,v27)
+  v29:u64 = int.cast(v28) {"mode":"wrap"}
+  v30:u64 = const() {"value":16}
+  v31:u64 = int.shl.checked(v29,v30)
+  v32:u64 = bit.or(v26,v31)
+  v33:usize = const() {"value":7}
+  v34:u8 = buffer.load(v13,v33)
+  v35:u64 = int.cast(v34) {"mode":"wrap"}
+  v36:u64 = const() {"value":24}
+  v37:u64 = int.shl.checked(v35,v36)
+  v38:u64 = bit.or(v32,v37)
+  v39:usize = int.cast(v38) {"mode":"wrap"}
+  v40:u64 = const() {"value":0}
+  v41:usize = const() {"value":8}
+  v42:u8 = buffer.load(v13,v41)
+  v43:u64 = int.cast(v42) {"mode":"wrap"}
+  v44:u64 = const() {"value":0}
+  v45:u64 = int.shl.checked(v43,v44)
+  v46:u64 = bit.or(v40,v45)
+  v47:usize = const() {"value":9}
+  v48:u8 = buffer.load(v13,v47)
+  v49:u64 = int.cast(v48) {"mode":"wrap"}
+  v50:u64 = const() {"value":8}
+  v51:u64 = int.shl.checked(v49,v50)
+  v52:u64 = bit.or(v46,v51)
+  v53:usize = const() {"value":10}
+  v54:u8 = buffer.load(v13,v53)
+  v55:u64 = int.cast(v54) {"mode":"wrap"}
+  v56:u64 = const() {"value":16}
+  v57:u64 = int.shl.checked(v55,v56)
+  v58:u64 = bit.or(v52,v57)
+  v59:usize = const() {"value":11}
+  v60:u8 = buffer.load(v13,v59)
+  v61:u64 = int.cast(v60) {"mode":"wrap"}
+  v62:u64 = const() {"value":24}
+  v63:u64 = int.shl.checked(v61,v62)
+  v64:u64 = bit.or(v58,v63)
+  v65:usize = int.cast(v64) {"mode":"wrap"}
+  _ = loan.end(v13)
+  v66:buffer,v67:bool = buffer.try_new(v39)
+  v68:buffer,v69:bool = buffer.try_new(v65)
+  v70:bool = bool.and(v67,v69)
+  v71:u32 = const() {"value":2147486977}
+  branch v70 parse(v11,v12,v66,v68) all_cleanup(v12,v66,v68,v71)
+block parse(v72:readbuf,v73:buffer,v74:buffer,v75:buffer)
+  v76:mutbuf = borrow.mut(v74)
+  v77:mutbuf = borrow.mut(v75)
+  v78:mutbuf = borrow.mut(v73)
+  v79:u32 = call(v72,v76,v77,v78) {"function":"pc_json_forest_parse"}
+  _ = loan.end(v76)
+  _ = loan.end(v77)
+  _ = loan.end(v78)
+  v80:u32 = const() {"value":0}
+  v81:bool = compare.eq(v79,v80)
+  branch v81 validate(v73,v74,v75) all_cleanup(v73,v74,v75,v79)
+block validate(v82:buffer,v83:buffer,v84:buffer)
+  v85:readbuf = borrow.read(v83)
+  v86:readbuf = borrow.read(v84)
+  v87:u32 = const() {"value":0}
+  v88:u32 = call(v85,v86,v87) {"function":"pc_context_value_validate"}
+  _ = loan.end(v85)
+  _ = loan.end(v86)
+  jump all_cleanup(v82,v83,v84,v88)
+block all_cleanup(v89:buffer,v90:buffer,v91:buffer,v92:u32)
+  v93:mutbuf = borrow.mut(v89)
+  v94:u8 = const() {"value":0}
+  _ = buffer.fill(v93,v94)
+  _ = loan.end(v93)
+  _ = owner.drop(v89)
+  v95:mutbuf = borrow.mut(v90)
+  v96:u8 = const() {"value":0}
+  _ = buffer.fill(v95,v96)
+  _ = loan.end(v95)
+  _ = owner.drop(v90)
+  v97:mutbuf = borrow.mut(v91)
+  v98:u8 = const() {"value":0}
+  _ = buffer.fill(v97,v98)
+  _ = loan.end(v97)
+  _ = owner.drop(v91)
+  ret(v92)
+block metadata_cleanup(v99:buffer,v100:u32)
+  v101:mutbuf = borrow.mut(v99)
+  v102:u8 = const() {"value":0}
+  _ = buffer.fill(v101,v102)
+  _ = loan.end(v101)
+  _ = owner.drop(v99)
+  ret(v100)
+end

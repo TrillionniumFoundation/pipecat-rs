@@ -1,0 +1,13 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/json_forest",
+    "services/context_value"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_context_json_validate",
+      "max_extent": 1048576
+    }
+  ]
+}

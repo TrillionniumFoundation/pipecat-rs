@@ -83,6 +83,10 @@ Tests compile sources and execute the emitted libraries.
   [Value-to-Context extraction](docs/context_value.md) now produces those
   descriptors natively, preserving original serde defaults, sequence and enum
   representations, optional fields and exact tool argument/schema Values.
+  [Raw JSON Context validation](docs/context_json.md) composes the native parser,
+  Value conversion and semantic checks in one entrypoint. Its 5,998 retained
+  inputs agree with the two real Rust libraries executed in sequence; duplicate
+  fields follow Value's decoded-key replacement before Context conversion.
 - [AWS EventStream](docs/aws_eventstream.md): CRC32, all ten typed headers,
   sorted borrowed descriptors, string-header encoding and AudioEvent construction.
   [AWS auth primitives](docs/aws_auth.md) add credential/name/timestamp validation,
