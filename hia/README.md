@@ -259,6 +259,10 @@ passed in 499.385 seconds at the original deadlines, with all 87 test modules
 complete and zero remaining child processes. Its retained archive also includes
 the separate four-executable static audio qualification and the earlier DTMF
 timeout evidence. Later source additions require their own integration result.
+The next [97-module, 966-test GitHub qualification](docs/native_validation_21a0ce7.md)
+includes word timestamp merging and passed in 298.445 seconds with the same
+deadlines, zero skips and complete cleanup. Its 724 source files and all native
+artifact identities were independently checked against the exact tested tree.
 
 [`migration.json`](migration.json) inventories all 52 baseline crates and records
 remaining whole-application gates. It deliberately separates completed native
