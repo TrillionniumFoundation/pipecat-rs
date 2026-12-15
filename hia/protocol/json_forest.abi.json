@@ -1,0 +1,17 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "protocol/json_number",
+    "protocol/json_string"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_json_forest_parse",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_json_forest_size",
+      "max_extent": 1048576
+    }
+  ]
+}

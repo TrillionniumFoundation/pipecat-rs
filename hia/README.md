@@ -69,7 +69,10 @@ Tests compile sources and execute the emitted libraries.
   [byte-exact native number serialization](docs/json_number_format.md) and a
   [validated typed Value forest](docs/value_forest.md) shared by higher-level
   admission and [complete typed Value serialization](docs/value_json.md), with
-  iterative nesting and atomic output capacity checks.
+  iterative nesting and atomic output capacity checks. Native
+  [JSON-to-Value construction](docs/json_forest.md) now applies decoded-key
+  sorting and duplicate replacement, while [complete JSON normalization](docs/json_normalize.md)
+  composes parsing and serialization with atomic output and private-owner cleanup.
 - `services/`: [incremental SSE decoding](docs/sse.md), with explicit consumed-input
   cursors, event backpressure and bounded UTF-8/event storage; the
   [native batch owner](docs/sse_batch.md) stages and commits an entire chunk
@@ -193,9 +196,18 @@ artifacts, test logs and `validation.json`. The GitHub `HIA native contracts`
 workflow runs the same entry on pushes and pull requests. CI run success must be
 observed separately; adding a workflow file is not evidence it has run.
 The verifier records stage wall-clock budgets: 600 seconds each for registry
-checking and building, and 1,200 seconds for the complete execution suite. The
-execution budget accommodates full-output PCM controls without dropping cases;
-source identity, compiler limits and the no-skipped-tests gate are unchanged.
+checking and building, and 1,200 seconds for the complete execution suite.
+Four isolated Python workers execute the discovered native test modules under
+that one execution deadline; `--test-jobs` selects 1 through 16 workers. Every
+expected module must return a successful, nonempty report with zero skips or
+expected failures. Completed-module counts and logs remain available if a
+later worker fails or the stage times out. This does not reduce the cases or
+raise the existing budget. CI cancels superseded runs of the same branch so
+the latest source can qualify without waiting for obsolete execution stages.
+A private Linux child-subreaper supervises each stage, including descendants
+that create new sessions. Deadline, cancellation and early-leader-exit paths
+reap owned children; unexpected background children prevent a successful gate.
+A complete run must still demonstrate that the suite fits its deadline.
 
 [`migration.json`](migration.json) inventories all 52 baseline crates and records
 remaining whole-application gates. It deliberately separates completed native
