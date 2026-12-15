@@ -1,0 +1,2529 @@
+{
+  "base_unit": "protocol/utf8",
+  "closure_roots": [
+    "pc_utf8_validate_range",
+    "pc_utf8_validate",
+    "pc_aggregated_sequencer_new",
+    "pc_aggregated_sequencer_step",
+    "pc_aggregated_sequencer_snapshot",
+    "pc_aggregated_sequencer_clear",
+    "pc_tts_frame_identity_init",
+    "pc_tts_frame_identity_validate"
+  ],
+  "complete_unique_function_count": 193,
+  "driver": {
+    "module": "text/aggregated_sequencer",
+    "source_bytes": 165739,
+    "source_lines": 3697,
+    "source_sha256": "d2422348aefcf8abcc398a0a0246bed6ca02fea57f1475f8a5b741aa957ef87e"
+  },
+  "exports": [
+    "pc_aggregated_sequencer_new",
+    "pc_aggregated_sequencer_step",
+    "pc_aggregated_sequencer_snapshot",
+    "pc_aggregated_sequencer_clear",
+    "pc_tts_frame_identity_init",
+    "pc_tts_frame_identity_validate"
+  ],
+  "function_inventory": [
+    {
+      "calls": [],
+      "name": "pc_utf8_validate_range",
+      "source_origins": [
+        "protocol/utf8",
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "16914e2b78201d06f37daa21a932453a7a86d3ab2c2d379c1d8f4d99df5d8489"
+    },
+    {
+      "calls": [
+        "pc_utf8_validate_range"
+      ],
+      "name": "pc_utf8_validate",
+      "source_origins": [
+        "protocol/utf8",
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "5afe2a4faa1bd1657d1ec9f5cfb15f91d705fd57d0160fa211377795fd1db34d"
+    },
+    {
+      "calls": [],
+      "name": "_pc_text_next",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "2a8de44ac085aaa2f309eec2db093945d488383d1a1a00b423eb423592af74f3"
+    },
+    {
+      "calls": [],
+      "name": "pc_text_markup_whitespace",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "1609ddc0ff546fc753e016d504b77ff8335459c2a10999a25ae4811c4960451e"
+    },
+    {
+      "calls": [],
+      "name": "_pc_markup_next_tag",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "f02407b2076e38b3c4f7985b92c7eeda20f9a032ec0c6611c0b5eacb5d1f129d"
+    },
+    {
+      "calls": [],
+      "name": "_pc_text_copy",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "9660cf4852769193cc360964b646b65a42ba374972deb057c5b4b52f047c5100"
+    },
+    {
+      "calls": [
+        "_pc_markup_next_tag",
+        "_pc_text_copy"
+      ],
+      "name": "_pc_markup_strip_complete",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "5cc2d94db48ce54bb201bcea3471078f5b3976ac8002f2dfe9d8c3f55173bebb"
+    },
+    {
+      "calls": [
+        "_pc_text_copy"
+      ],
+      "name": "_pc_markup_strip_fragment",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "710d6039099433be84ecddcffedf95cef1b93b891b9c749bcfbc38f995422d5e"
+    },
+    {
+      "calls": [
+        "_pc_markup_strip_fragment",
+        "pc_utf8_validate"
+      ],
+      "name": "pc_text_strip_markup",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "e08579ebd9de911b03e325a1c6f9213debcd887cbd9f8d809263dfda4d607000"
+    },
+    {
+      "calls": [
+        "_pc_markup_strip_complete",
+        "pc_utf8_validate"
+      ],
+      "name": "pc_text_strip_complete_markup",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "0d77d12efcf188d329ae72babbd46c2bf2e45e2780a6802704fbc92762f785ad"
+    },
+    {
+      "calls": [
+        "_pc_text_next",
+        "pc_utf8_validate"
+      ],
+      "name": "pc_text_scalar_count",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "cd98ceb71af2ee69d7fedf6e8092bdaad4b2174ad0a54c317eb035ec9521bcff"
+    },
+    {
+      "calls": [
+        "_pc_text_next",
+        "pc_utf8_validate"
+      ],
+      "name": "pc_text_char_to_byte",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "c2f5a099c2687ec06e570c3edb6dccea773e7c079b46c2769a33902cb4b946a1"
+    },
+    {
+      "calls": [
+        "_pc_text_next",
+        "pc_utf8_validate"
+      ],
+      "name": "pc_text_raw_offset_after_clean_chars",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "3585ccc709a46090b2cd509bff0b6672032ae3361c2b7e3c6897d1aeec0aa7a1"
+    },
+    {
+      "calls": [
+        "_pc_text_next",
+        "pc_text_markup_whitespace"
+      ],
+      "name": "_pc_text_token_end",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "c95c43c80a9bf36c86ec9e1eb56c04bc2663d9fd217b7eee3c1c044fe1b52cbc"
+    },
+    {
+      "calls": [
+        "_pc_markup_next_tag"
+      ],
+      "name": "_pc_markup_token_tag",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "e374c637e708f6521b8cc240da4878c351e25bbe07de0eab0de437431a8d97da"
+    },
+    {
+      "calls": [],
+      "name": "_pc_text_store64",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "a91229127b22e0463fe101333395e2712274f728c6d45c20504d5ba040341672"
+    },
+    {
+      "calls": [
+        "_pc_text_store64"
+      ],
+      "name": "_pc_markup_emit_run",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "f72bcd62010fad12d01ef88ea3367be5c078c1362d2e89d7d260e71efa215b55"
+    },
+    {
+      "calls": [
+        "_pc_markup_emit_run",
+        "_pc_markup_next_tag",
+        "_pc_markup_token_tag",
+        "_pc_text_token_end"
+      ],
+      "name": "_pc_markup_runs",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "e2de8b5a942ba3f9d3ab6bb23e430b55267fa913c1bca5cb8f492443272cb149"
+    },
+    {
+      "calls": [
+        "_pc_markup_runs",
+        "pc_utf8_validate"
+      ],
+      "name": "pc_text_split_markup_runs",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "6aa23199465aa563e72ec179d024bd8ffdfe52b5c95e30406d5015b42c94bd26"
+    },
+    {
+      "calls": [],
+      "name": "_pc_alnum_category_page",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "9fe656489eee963461522c506dbded039ade53e7771af05955d54365af72b105"
+    },
+    {
+      "calls": [],
+      "name": "_pc_alnum_fold",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "718b148d0fa8cc2451dd891854a65d3a4fb35b73eda48d47c34b7613c87dd75c"
+    },
+    {
+      "calls": [],
+      "name": "_pc_alnum_typography",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "aa0054e6a126ea06550a878fcccfe000f215b8239ba7f5e4127552049e600c11"
+    },
+    {
+      "calls": [],
+      "name": "_pc_alnum_valid",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "d74d983f75e5c1da79171eeeef48e1ac00ad2868410fe9e76f64334043c9cf85"
+    },
+    {
+      "calls": [
+        "_pc_alnum_category_page"
+      ],
+      "name": "_pc_alnum_kind",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "8da584737e23411b8d696ad429999546f3fc648e89f75a4f3cb00ce8ed02be17"
+    },
+    {
+      "calls": [],
+      "name": "pc_text_alnum_unicode_version",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "2e794ebd02ac2cf1d5638180f78c77a57e84b3c38b6cb565f306b0bde6b467b9"
+    },
+    {
+      "calls": [
+        "_pc_alnum_kind",
+        "_pc_alnum_valid",
+        "pc_text_markup_whitespace"
+      ],
+      "name": "pc_text_alnum_class",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "690b159d8a00231375154f6e7c5e9e71d529ee2f698dc59ff0c897209b840ab1"
+    },
+    {
+      "calls": [
+        "_pc_alnum_fold",
+        "_pc_alnum_kind",
+        "_pc_alnum_typography"
+      ],
+      "name": "_pc_alnum_scalar",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "935bf8257bf571ce44489dfea8adf275558217131cffb9457fc45fc726567cae"
+    },
+    {
+      "calls": [
+        "_pc_alnum_scalar",
+        "_pc_alnum_valid"
+      ],
+      "name": "pc_text_alnum_fold_scalar",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "e8a3b65eab6ea7c3ef858db4f4d874e3a1c1deed65581e3920f3cb30d6678bb7"
+    },
+    {
+      "calls": [],
+      "name": "_pc_alnum_size",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "a73d1fd0af78d56731239053240b2fe4c1628410a1042e31080e2ff239cd4ce3"
+    },
+    {
+      "calls": [
+        "_pc_alnum_size"
+      ],
+      "name": "_pc_alnum_emit",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "1d2f6cf715b555dc852d47eff64c9bcafd3e846bbafbfea0df37b9fcff1cdcd4"
+    },
+    {
+      "calls": [
+        "_pc_alnum_emit",
+        "_pc_alnum_scalar",
+        "_pc_markup_next_tag",
+        "_pc_text_next"
+      ],
+      "name": "_pc_alnum_render",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "db1f203d737b3889d39e5ae1190a164ea076387d02a13015741c0528abc0ad39"
+    },
+    {
+      "calls": [
+        "_pc_alnum_render",
+        "pc_utf8_validate"
+      ],
+      "name": "pc_text_fold_typography",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "ee6dd35be030bebb4084f5582d1459389ddb53484666160699e2c1f3f3e0c719"
+    },
+    {
+      "calls": [
+        "_pc_alnum_render",
+        "pc_utf8_validate"
+      ],
+      "name": "pc_text_fold_for_matching",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "49ec72ca4670a0fed81a1407d8b075df9b8d1e0fdac4645c43d8e0cf5a6e2bde"
+    },
+    {
+      "calls": [
+        "_pc_alnum_render",
+        "pc_utf8_validate"
+      ],
+      "name": "pc_text_alnum_only",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "05605cb3d28546dbb650fb351bc7f8b5c6c63440bf9e6ae751464d0c627007e1"
+    },
+    {
+      "calls": [
+        "_pc_alnum_kind",
+        "_pc_text_next"
+      ],
+      "name": "_pc_alnum_trim_end",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "994737aada82e44b85f043bf1c090274e8d7a58290f128788747565b4ff8b02c"
+    },
+    {
+      "calls": [
+        "_pc_alnum_trim_end",
+        "pc_utf8_validate"
+      ],
+      "name": "pc_text_strip_trailing_punctuation",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "718a36664bffa764b620a8124955061ecae1cf2b89784884ae68bdadeb94fdda"
+    },
+    {
+      "calls": [
+        "_pc_alnum_kind",
+        "_pc_markup_next_tag",
+        "_pc_text_next",
+        "pc_utf8_validate"
+      ],
+      "name": "pc_text_has_alnum",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "a193d9fb546357221fd22b5e8d470302c496bf812223f32c41f27995c83f24eb"
+    },
+    {
+      "calls": [
+        "_pc_alnum_kind",
+        "_pc_text_next",
+        "pc_text_markup_whitespace"
+      ],
+      "name": "_pc_alnum_advance",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "9386f1edb08100eeb3f4fe4853dd0fa5740131f4250794cd569111a238402778"
+    },
+    {
+      "calls": [],
+      "name": "_pc_alnum_store64",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "10cff3c6b1a55ffc00b5006793c814d6af8b98c6516520c50e8aa86cef4d6665"
+    },
+    {
+      "calls": [
+        "_pc_alnum_advance",
+        "_pc_alnum_store64",
+        "pc_utf8_validate"
+      ],
+      "name": "pc_text_advance_by_chars",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "7b42b16019338d4983eb1b28ad7c4f3301fb7853896807d4f30b82bba6beb05f"
+    },
+    {
+      "calls": [
+        "_pc_alnum_advance",
+        "_pc_alnum_store64",
+        "pc_utf8_validate"
+      ],
+      "name": "pc_text_advance_by_alnums",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "faf1228ee71fdea26979e9a05ca3f7303841491ceac43e991baf80dd10a9d3e4"
+    },
+    {
+      "calls": [],
+      "name": "_pc_tsm_getr",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "b75b174f1b9c1080c4a796d6261f50890a3b5e5c9a6b1a329621313646dcf22c"
+    },
+    {
+      "calls": [],
+      "name": "_pc_tsm_getm",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "adc8acd74d71e52d867f6fadf6c7c556f3cce4e17f2b6abb4ac4f839fae9aa87"
+    },
+    {
+      "calls": [],
+      "name": "_pc_tsm_put",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "204b6580d53b994d7c03ee368b57209aeb9ba533431ae68a5252e37f353338f7"
+    },
+    {
+      "calls": [],
+      "name": "_pc_tsm_minimum",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "ac42d9f90a131fcdd0aa5ed38d7ebeca1b9d631b31d98d5f638476753eafcdc9"
+    },
+    {
+      "calls": [],
+      "name": "_pc_tsm_maximum",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "c5521caae2142c4e8fd1b42a59902bea070a80a2e8a6818c4860271c9918865a"
+    },
+    {
+      "calls": [],
+      "name": "_pc_tsm_tag",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "4ef977f002ceffdd65217984cebc99df752ea627f5a417461b7ece6f8439321f"
+    },
+    {
+      "calls": [],
+      "name": "_pc_tsm_scanmode",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "2eadad5307642123fbaf8f904023964303d524721c0fac8510a3ef9c1b2a196a"
+    },
+    {
+      "calls": [
+        "_pc_tsm_decode",
+        "_pc_tsm_fold",
+        "_pc_tsm_tag"
+      ],
+      "name": "_pc_tsm_nextcp",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "617f97bbf5e7e44e6705b8a52973bc9e600cfac85587c5922592749022de244d"
+    },
+    {
+      "calls": [
+        "_pc_tsm_nextcp",
+        "_pc_tsm_scanmode"
+      ],
+      "name": "_pc_tsm_count",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "268b113baf06fe8d9b0ffdf9acc5f121953a09baac61f454d6d242f9020c2e7e"
+    },
+    {
+      "calls": [
+        "_pc_tsm_decode"
+      ],
+      "name": "_pc_tsm_at",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "6ba9250811d07b0ae655dffd695dd84e5c68501f1c0cf89a4b5fd303320b2135"
+    },
+    {
+      "calls": [
+        "_pc_tsm_nextcp",
+        "_pc_tsm_scanmode"
+      ],
+      "name": "_pc_tsm_equal",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "459bb3423155d8c7463ffd6f6c326fe354c628da9e915adfde2be002a79c500b"
+    },
+    {
+      "calls": [],
+      "name": "_pc_tsm_compare",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "2532276ec3a8581f13119806aff30f5dae092025b53f4bfd8431644ae899c49c"
+    },
+    {
+      "calls": [
+        "_pc_tsm_klass",
+        "_pc_tsm_nextcp",
+        "_pc_tsm_scanmode"
+      ],
+      "name": "_pc_tsm_has",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "86e17ddad0cddf01f2983f26fc4c4e57fb97f3e542203ec0988e31b7c294d32d"
+    },
+    {
+      "calls": [
+        "_pc_tsm_decode",
+        "_pc_tsm_klass"
+      ],
+      "name": "_pc_tsm_lead",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "ab10bfb7b1b0a0cf10e8d5a710bd03feaf03e1b8ba48be9a01323c026484b5c9"
+    },
+    {
+      "calls": [
+        "_pc_tsm_klass",
+        "_pc_tsm_nextcp",
+        "_pc_tsm_scanmode"
+      ],
+      "name": "_pc_tsm_trimend",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "1029ca300b021e28e7fc6690bf4eca5c5b04bf87ee1131474e7ba3cefc69b978"
+    },
+    {
+      "calls": [
+        "_pc_tsm_nextcp",
+        "_pc_tsm_scanmode"
+      ],
+      "name": "_pc_tsm_dropone",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "80915b2cffc26198636d257be1d49e15afe73b9f2edd5c4f55d1bebf05a08617"
+    },
+    {
+      "calls": [
+        "_pc_tsm_decode",
+        "_pc_tsm_klass"
+      ],
+      "name": "_pc_tsm_words",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "5d7e432fd305e6efa4ad298330a015e124f6a82011f2a3470e7eff13e81945c8"
+    },
+    {
+      "calls": [
+        "_pc_tsm_equal",
+        "_pc_tsm_words"
+      ],
+      "name": "_pc_tsm_transformed",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "5cd0cb2e5397ee3c8c931f54ed88b4e78226edb1c7c468a437b51d7a31f0b421"
+    },
+    {
+      "calls": [
+        "_pc_tsm_at",
+        "_pc_tsm_count",
+        "_pc_tsm_decode",
+        "_pc_tsm_klass",
+        "_pc_tsm_tag"
+      ],
+      "name": "_pc_tsm_advance",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "8229fcd2b01f06311191a266d61df3450af12d614da2ee6f546c6320a556a902"
+    },
+    {
+      "calls": [
+        "_pc_tsm_klass",
+        "_pc_tsm_nextcp",
+        "_pc_tsm_scanmode"
+      ],
+      "name": "_pc_tsm_prefix",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "4579744ef2a045a19480822a3afa579e07f5a592c51e8faacf633e2d2f765a79"
+    },
+    {
+      "calls": [
+        "_pc_tsm_count",
+        "_pc_tsm_dropone",
+        "_pc_tsm_prefix",
+        "_pc_tsm_trimend"
+      ],
+      "name": "_pc_tsm_variants",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "dc5588df3f61da2e4a922ab467963d413243a6acf444c146f2a05c55a5880b33"
+    },
+    {
+      "calls": [
+        "_pc_tsm_count",
+        "_pc_tsm_nextcp",
+        "_pc_tsm_scanmode"
+      ],
+      "name": "_pc_tsm_rawclean",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "39d772f962297da8eada7db6b29ae60aad743f0b6f8a2f5e2cb5f74650b9bd6a"
+    },
+    {
+      "calls": [
+        "_pc_tsm_count",
+        "_pc_tsm_decode",
+        "_pc_tsm_has",
+        "_pc_tsm_klass",
+        "_pc_tsm_lead",
+        "_pc_tsm_rawclean",
+        "_pc_tsm_variants"
+      ],
+      "name": "_pc_tsm_classify",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "073d32e944f5ad01db70891aa86dbd030e3128f322233a3d61e1c7437c869365"
+    },
+    {
+      "calls": [
+        "_pc_tsm_klass",
+        "_pc_tsm_nextcp",
+        "_pc_tsm_scanmode"
+      ],
+      "name": "_pc_tsm_pending",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "c95fc110b5ee1589d811972debba8313729dd180e2e69dfb8e81b07391ee8172"
+    },
+    {
+      "calls": [
+        "_pc_tsm_at",
+        "_pc_tsm_getr",
+        "_pc_tsm_has",
+        "_pc_tsm_pending"
+      ],
+      "name": "_pc_tsm_complete",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "c976c312eac41dc463f1a14f58762b961ff065c7fdb66db80200e2e3bfd1c16c"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getr"
+      ],
+      "name": "_pc_tsm_intransform",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "0473d2aff9b083fcbe0ba967a2fe39907063921033dc327b6c566445567b8320"
+    },
+    {
+      "calls": [
+        "_pc_tsm_at",
+        "_pc_tsm_decode",
+        "_pc_tsm_getr",
+        "_pc_tsm_klass",
+        "_pc_tsm_lead",
+        "_pc_tsm_prefix"
+      ],
+      "name": "_pc_tsm_symbol",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "fbb2abf03411ca30d3a5e0eb440bb8b778f0462f9dd1e3538559a2b4a71735dc"
+    },
+    {
+      "calls": [
+        "_pc_tsm_at",
+        "_pc_tsm_classify",
+        "_pc_tsm_getr",
+        "_pc_tsm_has",
+        "_pc_tsm_symbol"
+      ],
+      "name": "_pc_tsm_belongs",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "76452d93c090595e8101bc7e12e37ad61fa534c129db7ed88b95e4577b815390"
+    },
+    {
+      "calls": [
+        "_pc_tsm_advance",
+        "_pc_tsm_at",
+        "_pc_tsm_count",
+        "_pc_tsm_equal",
+        "_pc_tsm_getm",
+        "_pc_tsm_getr",
+        "_pc_tsm_has",
+        "_pc_tsm_maximum",
+        "_pc_tsm_minimum",
+        "_pc_tsm_put",
+        "_pc_tsm_trimend"
+      ],
+      "name": "_pc_tsm_cursor",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "05c45ac58c1eeb3d7ba3a29f0c929cc6fdc79e4ec96ec3db5c21d7a713bd5d21"
+    },
+    {
+      "calls": [
+        "_pc_tsm_at",
+        "_pc_tsm_count",
+        "_pc_tsm_equal",
+        "_pc_tsm_getr",
+        "_pc_tsm_lead",
+        "_pc_tsm_trimend"
+      ],
+      "name": "_pc_tsm_duplicate",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "ed678f3d90a5c684e9fe0f21c140ca731cad28d1bb12d742aaa32277efb2b650"
+    },
+    {
+      "calls": [
+        "_pc_tsm_at",
+        "_pc_tsm_classify",
+        "_pc_tsm_cursor",
+        "_pc_tsm_duplicate",
+        "_pc_tsm_getm",
+        "_pc_tsm_getr",
+        "_pc_tsm_put"
+      ],
+      "name": "_pc_tsm_advance_impl",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "0e542d088c8338a47f6f0d01b1de6c6893883275e9635e696bae248f674c2dca"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getr"
+      ],
+      "name": "_pc_tsm_commit",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "4157724f7c083d0dba8c7195049cbd884eadffe49679bf30bd3b3ae80d65b492"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getr"
+      ],
+      "name": "_pc_tsm_snapshot_size",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "35c4ec3b30c77ee251fd84a68888a34eaf85ff35df3a96110646856d33f40487"
+    },
+    {
+      "calls": [
+        "_pc_tsm_complete",
+        "_pc_tsm_getr",
+        "_pc_tsm_intransform",
+        "_pc_tsm_put"
+      ],
+      "name": "_pc_tsm_snapshot",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "19072721132d47da0d667274f12ff056e6a3faf31825bf7e2e99b3dc6e11a664"
+    },
+    {
+      "calls": [],
+      "name": "_pc_tsm_range_ok",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "bf66be7c85c11c4aa639cffce667bd3f8d5241d8ec63b5bbf82dbaf091f50e18"
+    },
+    {
+      "calls": [
+        "_pc_tsm_count",
+        "_pc_tsm_getr",
+        "_pc_tsm_state_rows_valid",
+        "_pc_tsm_valid_utf8"
+      ],
+      "name": "_pc_tsm_state_valid",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "db910d4179dc87d9d8d74b65657d52de9e8af647cf61905b77ed5fd101f950c2"
+    },
+    {
+      "calls": [
+        "_pc_tsm_count",
+        "_pc_tsm_getr",
+        "_pc_tsm_valid_utf8"
+      ],
+      "name": "_pc_tsm_state_rows_valid",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "66cff4d00436708f259905fed0c7bafbfe067f6fbdf9efca235d9018bd0b327c"
+    },
+    {
+      "calls": [
+        "_pc_tsm_equal",
+        "_pc_tsm_getr",
+        "_pc_tsm_range_ok",
+        "_pc_tsm_valid_utf8"
+      ],
+      "name": "_pc_tsm_packet_valid",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "38f6196ec37f9c2f6d7ee1c94a91ab2b332c4b327b42fe374751db6fc29dedd7"
+    },
+    {
+      "calls": [
+        "_pc_tsm_put"
+      ],
+      "name": "_pc_tsm_append",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "10d9927151a60ebb7cd5e84c78a4131d7ebfe0aef565a21a26fda2c54b263a0c"
+    },
+    {
+      "calls": [
+        "_pc_tsm_append",
+        "_pc_tsm_compare",
+        "_pc_tsm_count",
+        "_pc_tsm_getr"
+      ],
+      "name": "_pc_tsm_explicit",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "2afcd9da55a2d3a76b878faa345ab4d3f9a72d8cf042aead8cf0afd6d554b402"
+    },
+    {
+      "calls": [
+        "_pc_tsm_decode",
+        "_pc_tsm_klass",
+        "_pc_tsm_put"
+      ],
+      "name": "_pc_tsm_tokenize",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "7fd78fc791d3b7b48e0e979890bdbb81bf356d6fdc32c4bdf1474111d0e158d3"
+    },
+    {
+      "calls": [
+        "_pc_tsm_compare",
+        "_pc_tsm_getm",
+        "_pc_tsm_minimum",
+        "_pc_tsm_put"
+      ],
+      "name": "_pc_tsm_sort_tokens",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "38a19e6faf579de97675decb01b702375668f39f73c548f19a5d83c531c0d72c"
+    },
+    {
+      "calls": [
+        "_pc_tsm_compare",
+        "_pc_tsm_getm"
+      ],
+      "name": "_pc_tsm_bound",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "6dd3f73efba3fad8b110d6cd49d79bcb9fe764430da01ff3e21ddb671bfee174"
+    },
+    {
+      "calls": [
+        "_pc_tsm_bound",
+        "_pc_tsm_getm",
+        "_pc_tsm_getr",
+        "_pc_tsm_put"
+      ],
+      "name": "_pc_tsm_longest",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "db3885a52e69358dc9568873b2713ccf7b23eaa0cf62cd97af60afea9b91db5c"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getm",
+        "_pc_tsm_longest",
+        "_pc_tsm_put"
+      ],
+      "name": "_pc_tsm_find_blocks",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "fbd9b5d97b7c0f8df2ebcd35085a65480a4cd5cbade10f0bf1125b14cc66e9e7"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getm",
+        "_pc_tsm_put"
+      ],
+      "name": "_pc_tsm_order_blocks",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "d13eab6c40fd29e29c6681ef6c0d5ce929af1f4bd8ba50eb3bca3ef18a568978"
+    },
+    {
+      "calls": [
+        "_pc_tsm_tag"
+      ],
+      "name": "_pc_tsm_findtag",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "47be3d884ef18c4ee9349be5abba5307192241eefdea5e92e3e66764a52cf52a"
+    },
+    {
+      "calls": [
+        "_pc_tsm_decode",
+        "_pc_tsm_klass"
+      ],
+      "name": "_pc_tsm_tokenend",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "1c119068e4036125d206f57aa6554767139c0851f903e65a6456892daedabecb"
+    },
+    {
+      "calls": [
+        "_pc_tsm_append",
+        "_pc_tsm_findtag",
+        "_pc_tsm_tokenend"
+      ],
+      "name": "_pc_tsm_split_equal",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "884b393557ced90dec50c36705d7dfb99992f4cf50c91c48e116c9e4e6134fbe"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getm",
+        "_pc_tsm_getr"
+      ],
+      "name": "_pc_tsm_tokenpos",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "01e465c82586483a8ce03a8dc20a5c20cd10e4bc147a576d658be4fbe85601f1"
+    },
+    {
+      "calls": [
+        "_pc_tsm_append",
+        "_pc_tsm_getm",
+        "_pc_tsm_getr",
+        "_pc_tsm_split_equal",
+        "_pc_tsm_tokenpos"
+      ],
+      "name": "_pc_tsm_segments_blocks",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "e8681c185124e300a0684b270ff2e4b409a3b7e6102ce60e41ca77f316df80e3"
+    },
+    {
+      "calls": [
+        "_pc_tsm_find_blocks",
+        "_pc_tsm_getr",
+        "_pc_tsm_order_blocks",
+        "_pc_tsm_segments_blocks",
+        "_pc_tsm_sort_tokens",
+        "_pc_tsm_tokenize"
+      ],
+      "name": "_pc_tsm_auto_segments",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "5afe5c293bce31e775122bab176650fefefa155a4915fa76e1356f0e913fae82"
+    },
+    {
+      "calls": [
+        "_pc_tsm_auto_segments",
+        "_pc_tsm_count",
+        "_pc_tsm_equal",
+        "_pc_tsm_explicit",
+        "_pc_tsm_getm",
+        "_pc_tsm_getr",
+        "_pc_tsm_packet_valid",
+        "_pc_tsm_put",
+        "_pc_tsm_transformed"
+      ],
+      "name": "_pc_tsm_create",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "74e8e935fff4fcf2543ac31ee1b7897637c9b27c029ea67590d3e309cfa1d697"
+    },
+    {
+      "calls": [
+        "_pc_tsm_advance_impl",
+        "_pc_tsm_getr",
+        "_pc_tsm_state_valid",
+        "_pc_tsm_valid_utf8"
+      ],
+      "name": "_pc_tsm_prepare_update",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "77d21d139a05d41b7ba4be4a9051434806e357a53d0b1940eb9ce508e339b9b7"
+    },
+    {
+      "calls": [
+        "_pc_tsm_belongs",
+        "_pc_tsm_getr",
+        "_pc_tsm_state_valid",
+        "_pc_tsm_valid_utf8"
+      ],
+      "name": "_pc_tsm_public_belongs",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "048d745dddc7c1efadf2181fb2c73d4df85f1399828afb1561c5fe99a7c5584f"
+    },
+    {
+      "calls": [
+        "_pc_tsm_snapshot",
+        "_pc_tsm_snapshot_size",
+        "_pc_tsm_state_valid"
+      ],
+      "name": "_pc_tsm_public_snapshot",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "1c833a6081021ee964f13b7be827fac566dd941cf322321a3096e97018080b26"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getm",
+        "_pc_tsm_put"
+      ],
+      "name": "_pc_tsm_reset_impl",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "28cf1c53033caca99ee571af207de5f5ac45cb05ebaa121da6d3e4c2d11cf23f"
+    },
+    {
+      "calls": [
+        "_pc_tsm_put"
+      ],
+      "name": "_pc_tsm_default_packet",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "e040afe4ed79a4ef393f256a914b3c98afc0f261d758eb5bd4f97926158bb9ed"
+    },
+    {
+      "calls": [
+        "_pc_text_next"
+      ],
+      "name": "_pc_tsm_decode",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "8af0797a2bbc011ee73749616f49d843f72cad4aa7c094429fd50c25bf9a83a1"
+    },
+    {
+      "calls": [
+        "pc_text_alnum_class"
+      ],
+      "name": "_pc_tsm_klass",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "735336804e8675c3dd1185627bf585146560d0fcd21bd13553c349ed73bdfbfb"
+    },
+    {
+      "calls": [
+        "pc_text_alnum_fold_scalar"
+      ],
+      "name": "_pc_tsm_fold",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "b84ad8dca5d204adf80e72b456d7519db1e615184a3da8a6bd2626a1ceb9320d"
+    },
+    {
+      "calls": [
+        "pc_utf8_validate_range"
+      ],
+      "name": "_pc_tsm_valid_utf8",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "75f70447c632aa1323cb4ef611ebc18b1534cc7c05c327e9422113bb3d2efc4a"
+    },
+    {
+      "calls": [
+        "_pc_tsm_create"
+      ],
+      "name": "pc_text_segment_map_create",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "8febdd1d4918d279fab1ba968ba863dc00d64be4fa7a6ae20cd00a51761b45de"
+    },
+    {
+      "calls": [
+        "_pc_tsm_public_belongs"
+      ],
+      "name": "pc_text_segment_map_belongs",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "644fe789b798a688d45045d5b22ed428929cb46255f09ca6820d4f1be44f18ff"
+    },
+    {
+      "calls": [
+        "_pc_tsm_public_snapshot"
+      ],
+      "name": "pc_text_segment_map_snapshot",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "823cdd16e80dd0bc7696b83b5d7881f2c5af3e15f1babda53ec38b8a28c234e9"
+    },
+    {
+      "calls": [
+        "_pc_tsm_default_packet"
+      ],
+      "name": "pc_text_segment_map_default_packet",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "ae52277d55129d36fb26ca6cd328179d2eb41e10bc4fe7b0bc88d8b0a260643d"
+    },
+    {
+      "calls": [
+        "_pc_tsm_commit",
+        "_pc_tsm_prepare_update"
+      ],
+      "name": "pc_text_segment_map_advance",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "824a351448c4d380a3cf89bac6760bbf3b6f0180982f3f41d46c3f65de050575"
+    },
+    {
+      "calls": [
+        "_pc_tsm_reset_impl",
+        "_pc_tsm_state_valid"
+      ],
+      "name": "pc_text_segment_map_reset",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "54ff0268a59eab7d94f58bd44e8efeb5b87136f396a6d7b228e7952d9123d300"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getm",
+        "_pc_tsm_state_valid"
+      ],
+      "name": "pc_text_segment_map_clear",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "a78f1960133a94083b00f76b6aa10855d445aa11490972e96c1e506a9f7af104"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getr",
+        "_pc_tsm_state_valid",
+        "_pc_tsm_valid_utf8"
+      ],
+      "name": "_pc_wct_valid",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "34413228eb966798db49f6d97f1f74ce64d3e7034c65bc16ba20ffcb8972239f"
+    },
+    {
+      "calls": [
+        "_pc_tsm_at",
+        "_pc_tsm_complete",
+        "_pc_tsm_getr",
+        "_pc_tsm_put"
+      ],
+      "name": "_pc_wct_snapshot",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "da5c3bb228840b114b8de7dd03cc11fb92cc81ca6dd85f4133ee2a737ead4933"
+    },
+    {
+      "calls": [
+        "_pc_tsm_belongs",
+        "_pc_tsm_getr",
+        "_pc_tsm_valid_utf8",
+        "_pc_wct_valid"
+      ],
+      "name": "_pc_wct_prepare",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "502f1522ab3501131c4ebc313ef83e22464b860b25fbf74a14b6651a295f3dca"
+    },
+    {
+      "calls": [
+        "_pc_tsm_at",
+        "_pc_tsm_complete",
+        "_pc_tsm_count",
+        "_pc_tsm_getm",
+        "_pc_tsm_getr",
+        "_pc_tsm_intransform",
+        "_pc_tsm_klass",
+        "_pc_tsm_lead",
+        "_pc_tsm_maximum",
+        "_pc_tsm_minimum",
+        "_pc_tsm_nextcp",
+        "_pc_tsm_put",
+        "_pc_tsm_scanmode",
+        "_pc_tsm_trimend"
+      ],
+      "name": "_pc_wct_update",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "baf046aeb727607d9bce4fafa40c6cb76f2d7419fe9f4895b07e9db59858e1de"
+    },
+    {
+      "calls": [
+        "_pc_tsm_put"
+      ],
+      "name": "_pc_wct_initialize",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "5e64876de877cd159f486a0b1b5b956f91f8f5e6a28f756b1b8278a1cb6819a9"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getr",
+        "_pc_tsm_nextcp",
+        "_pc_tsm_put",
+        "_pc_tsm_range_ok",
+        "_pc_tsm_scanmode",
+        "_pc_tsm_valid_utf8"
+      ],
+      "name": "_pc_wct_packet",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "c87c848138711e1960f458f190385388f962854143508f2fd01094a0defac7f3"
+    },
+    {
+      "calls": [
+        "_pc_tsm_advance_impl",
+        "_pc_tsm_commit",
+        "_pc_tsm_getr",
+        "_pc_wct_prepare",
+        "_pc_wct_snapshot",
+        "_pc_wct_update"
+      ],
+      "name": "_pc_wct_event",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "1fc699d0cf62cdc766e48c16e6c20dc1f31ee1bf538c3f6af6972351ae4202ed"
+    },
+    {
+      "calls": [
+        "_pc_wct_event"
+      ],
+      "name": "pc_word_completion_add",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "c0c9180aeacc95a1e4289308341baf21e98ef8df4649e32c37c4d93b34ec5e0f"
+    },
+    {
+      "calls": [
+        "_pc_wct_event"
+      ],
+      "name": "pc_word_completion_complete",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "17758c97a167502b16ad8db443df3e271436a4fc77211694858e8f46bbc52fae"
+    },
+    {
+      "calls": [
+        "_pc_tsm_create",
+        "_pc_tsm_getr",
+        "_pc_wct_initialize",
+        "_pc_wct_packet"
+      ],
+      "name": "pc_word_completion_new",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "f3869afecebef912801ecc8593c2f24d2438a71a72bc173fcc66fdc1dd475607"
+    },
+    {
+      "calls": [
+        "_pc_tsm_state_valid",
+        "_pc_wct_initialize"
+      ],
+      "name": "pc_word_completion_from_map",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "a0c907a6c6311dbd981726bd3ff2995b698c05d0cd0cfe42a557bab25ccd1ea1"
+    },
+    {
+      "calls": [
+        "_pc_wct_snapshot",
+        "_pc_wct_valid"
+      ],
+      "name": "pc_word_completion_snapshot",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "8cc772a1827e527b5964d500885ba7879a23726f00c34f5cfc326efb62d7758c"
+    },
+    {
+      "calls": [
+        "_pc_tsm_public_belongs",
+        "_pc_wct_valid"
+      ],
+      "name": "pc_word_completion_belongs",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "a561506cb515e9786c1b30b439a96bf9042c21ba7c2a1c23d464e76e0c147983"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getm",
+        "_pc_tsm_reset_impl",
+        "_pc_wct_initialize",
+        "_pc_wct_valid"
+      ],
+      "name": "pc_word_completion_reset",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "a9512b39b048202c4da8bc2f1ca1417190208b9c57e32c31bf7f60633ff84111"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getm",
+        "_pc_wct_valid"
+      ],
+      "name": "pc_word_completion_clear",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "387e6007502eef32b8e3f35fced644b34a7d395c6a3bbc0290c7962d0ea840a3"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getr"
+      ],
+      "name": "_pc_wcb_structure",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "d7fb4d7d5b5f45af9533aa590325bbcd27ddf822b0ef5029c1beea5372fe9789"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getr"
+      ],
+      "name": "_pc_wcb_locate",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "de59540a5016980d6e085ceadcba4ee31ef9ff6a8196f74c95ef09b8198a3a1a"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getr"
+      ],
+      "name": "_pc_wcb_restore",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "d6b09560366eea41838f2ad35e8cbd06415abd73f832f2160c89b1ebeb642ef6"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getr",
+        "_pc_wcb_restore_valid"
+      ],
+      "name": "_pc_wcb_check",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "40095eb280dcfa15538e4d59ea2c504657e2d34fe9c38e0694bffd5591b882f2"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getr",
+        "_pc_wct_valid"
+      ],
+      "name": "_pc_wcb_pair",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "30efdbd196ace0f30c49a8503de2a30eaed72139b69ce0461c993162651628af"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getm",
+        "_pc_tsm_getr",
+        "_pc_tsm_put"
+      ],
+      "name": "_pc_wcb_put_record",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "eba3ba633b23762ef0bc64087de91cd219f815fd8bdd77a1d71f6ed9303123d2"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getr",
+        "_pc_wcb_restore"
+      ],
+      "name": "_pc_wcb_unpack_record",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "c588e91631c8439b0b938664edc45b3ef32b49b5210f8aa48ae838b8540be5c4"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getm",
+        "_pc_tsm_put"
+      ],
+      "name": "_pc_wcb_remove_record",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "04a205c932eb9293ad9eaafc8867554b7c6c0806cbb92da901159bc79d237113"
+    },
+    {
+      "calls": [
+        "_pc_tsm_put"
+      ],
+      "name": "_pc_wcb_initialize",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "a976638f3662eea5c89a9633d14b44a16761db719beeee5e1d9a53b1cb7a85e2"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getm"
+      ],
+      "name": "_pc_wcb_erase",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "0dcc7245732dc5a5262004f609358dc215fb4d552d6b03e0ebaf2735c61ea936"
+    },
+    {
+      "calls": [
+        "_pc_wcb_restore",
+        "_pc_wct_valid"
+      ],
+      "name": "_pc_wcb_restore_valid",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "0d3a5fb14fab2fc82f4a6e0e92b8626dfdbddb25a95d45f6b2d5ff2ccd003c17"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getr",
+        "_pc_wcb_check",
+        "_pc_wcb_structure"
+      ],
+      "name": "pc_word_completion_bank_validate",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "8aae3625221836227a68957f52fba8eefc93874743ff281e9740d0df667a1c5a"
+    },
+    {
+      "calls": [
+        "_pc_wcb_initialize"
+      ],
+      "name": "pc_word_completion_bank_init",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "0b8ee50325b14d9b66178e51df7b012cb21ae834628bd77c72bd6ea7c04b4571"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getr",
+        "pc_word_completion_bank_validate"
+      ],
+      "name": "pc_word_completion_bank_used",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "13dabb16b4b352659522836f48d93000225ac715b21af70b0e2d47a8274d850b"
+    },
+    {
+      "calls": [
+        "_pc_wcb_locate",
+        "_pc_wcb_pair",
+        "_pc_wcb_put_record",
+        "pc_word_completion_bank_validate"
+      ],
+      "name": "pc_word_completion_bank_put",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "cf03ecedfd4111ef6800deceaaf8b180aaf2e64f1698769bde2a8b29bcdaee55"
+    },
+    {
+      "calls": [
+        "_pc_wcb_locate",
+        "_pc_wcb_unpack_record",
+        "pc_word_completion_bank_validate"
+      ],
+      "name": "pc_word_completion_bank_unpack",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "5f2e85e2de2e7c60b8b6dc2fd2c9d5c166e7b8209cfb27926625474ec971abc7"
+    },
+    {
+      "calls": [
+        "_pc_wcb_locate",
+        "_pc_wcb_remove_record",
+        "pc_word_completion_bank_validate"
+      ],
+      "name": "pc_word_completion_bank_remove",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "3c6b474478081e17c5abf47e09a0362ff5784155f92a4f66dff868c020f7a1ea"
+    },
+    {
+      "calls": [
+        "_pc_wcb_erase",
+        "_pc_wcb_structure"
+      ],
+      "name": "pc_word_completion_bank_clear",
+      "source_origins": [
+        "text/word_completion_bank"
+      ],
+      "source_sha256": "b17e34ce8162408329090e03e60c198b91a83e4a6a91380286a074cf0f9214df"
+    },
+    {
+      "calls": [],
+      "name": "_pc_tfi_getr",
+      "source_origins": [
+        "text/tts_frame_identity"
+      ],
+      "source_sha256": "597a2d997bf6d763291a1a0f8699b4206ba447812a2a6eec77d3c8c77ff8b9dc"
+    },
+    {
+      "calls": [],
+      "name": "_pc_tfi_getm",
+      "source_origins": [
+        "text/tts_frame_identity"
+      ],
+      "source_sha256": "c6a9d126158489f9bfb2e2476f3c8e21ce0a482a04e907806fab610581a5f472"
+    },
+    {
+      "calls": [],
+      "name": "_pc_tfi_put",
+      "source_origins": [
+        "text/tts_frame_identity"
+      ],
+      "source_sha256": "aa0bfafdd7466ea31b7b501d047a456d0f3bb96bef82380796b239d20df96888"
+    },
+    {
+      "calls": [
+        "_pc_tfi_getr"
+      ],
+      "name": "_pc_tfi_valid",
+      "source_origins": [
+        "text/tts_frame_identity"
+      ],
+      "source_sha256": "ebb2a07c88728f26bd64cb4c5f3f810685627f79e6d4bd9f9ef6e5fac50a6d64"
+    },
+    {
+      "calls": [
+        "_pc_tfi_getm",
+        "_pc_tfi_put"
+      ],
+      "name": "_pc_tfi_initialize",
+      "source_origins": [
+        "text/tts_frame_identity"
+      ],
+      "source_sha256": "c0b6d77d239a774e91c313c01cec9ad21e1e48d56eef8e2a2c460e1e735a90d4"
+    },
+    {
+      "calls": [
+        "_pc_tfi_getm",
+        "_pc_tfi_put"
+      ],
+      "name": "_pc_tfi_issue_context",
+      "source_origins": [
+        "text/tts_frame_identity"
+      ],
+      "source_sha256": "1bb80e5fd05bf8a094bfbcccf65c54b51922146fd84ad9c8d4e4d00cdfcb7955"
+    },
+    {
+      "calls": [
+        "_pc_tfi_getm",
+        "_pc_tfi_put"
+      ],
+      "name": "_pc_tfi_next_name",
+      "source_origins": [
+        "text/tts_frame_identity"
+      ],
+      "source_sha256": "1097509a43be27eabf828cd26caf733f6181457a66d00e1361d62d300d090d77"
+    },
+    {
+      "calls": [
+        "_pc_tfi_getm",
+        "_pc_tfi_put"
+      ],
+      "name": "_pc_tfi_next_frame",
+      "source_origins": [
+        "text/tts_frame_identity"
+      ],
+      "source_sha256": "af3946a525247f2f4f284f4c21bba72ba046ed913efc7d23eb0a187c5149fd82"
+    },
+    {
+      "calls": [
+        "_pc_tfi_initialize"
+      ],
+      "name": "pc_tts_frame_identity_init",
+      "source_origins": [
+        "text/tts_frame_identity"
+      ],
+      "source_sha256": "57b88eef6e9b443efcf5a562174e0fa564ecc7a046b3fd27abf6aaefe7ccf47b"
+    },
+    {
+      "calls": [
+        "_pc_tfi_valid"
+      ],
+      "name": "pc_tts_frame_identity_validate",
+      "source_origins": [
+        "text/tts_frame_identity"
+      ],
+      "source_sha256": "820a6dbb19474308c2d8a263646aec2ef513a2dcc6c8fea01fd3134a17c2cdae"
+    },
+    {
+      "calls": [
+        "_pc_tfi_issue_context",
+        "_pc_tfi_valid"
+      ],
+      "name": "pc_tts_frame_identity_issue_context",
+      "source_origins": [
+        "text/tts_frame_identity"
+      ],
+      "source_sha256": "56d9e713581f750a3bd50104813745bbf23c51dceb521a63de7cb038843637a9"
+    },
+    {
+      "calls": [
+        "_pc_tsm_valid_utf8"
+      ],
+      "name": "_ags_span",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "bb50f7de80d31fbdcb2a45143ca3f86677a5f5af3a0459e68150e013075a7e93"
+    },
+    {
+      "calls": [
+        "_ags_span",
+        "_pc_tsm_getr"
+      ],
+      "name": "_ags_packet",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "909dc32e9cacd12afe2e2d58fc6b066f44c37688885a11d72c43f84a9f0e7488"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getr"
+      ],
+      "name": "_ags_configuration",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "5903c43ed2e2648facf1ebe6207f9d790f5452e107f53d59337d17c96728379e"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getr",
+        "_pc_tsm_put"
+      ],
+      "name": "_ags_initialize",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "06870d65b15373d6f2bb224a8498c91d4991d1ebc8475547dd7d9b4307f42614"
+    },
+    {
+      "calls": [
+        "_pc_tsm_minimum"
+      ],
+      "name": "_ags_effective",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "8c6afede23d5e0357853f1af7958d109bc4fc683f700eca4b80d424878681fd9"
+    },
+    {
+      "calls": [
+        "_ags_effective",
+        "_pc_tsm_getr"
+      ],
+      "name": "_ags_problem",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "ce2392ae245ba55d67720d6a19133a1ba055865afbf7e818dcda482790eab636"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getr"
+      ],
+      "name": "_ags_context_place",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "843289edd2a0caaef829a29306348cf17ba8d608be4b5d86e4f36aac9954b18a"
+    },
+    {
+      "calls": [
+        "_ags_context_place",
+        "_pc_tsm_getr"
+      ],
+      "name": "_ags_context_check",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "175c871b51407793298a908ef0205ee7dce37eb773906415e659b0cfcc310801"
+    },
+    {
+      "calls": [
+        "_ags_context_place",
+        "_pc_tsm_getr",
+        "_pc_tsm_valid_utf8"
+      ],
+      "name": "_ags_structure",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "872be61ee43c212d6cd4b8d078b5c61868fbf75fac30752e0f3310ff78522252"
+    },
+    {
+      "calls": [
+        "_pc_tsm_decode",
+        "_pc_tsm_klass"
+      ],
+      "name": "_ags_lookahead_profile",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "f2d175cf46a0135864be291300f985077846b61746391d58017404802022c41a"
+    },
+    {
+      "calls": [
+        "_ags_effective",
+        "_ags_lookahead_profile",
+        "_pc_tsm_complete",
+        "_pc_tsm_getm",
+        "_pc_tsm_getr",
+        "_pc_wcb_locate",
+        "_pc_wcb_restore_valid"
+      ],
+      "name": "_ags_cross",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "bf7fd700a25ba501a0438ca902df6bb5c758737dcdf254034c4b05eb4f74b19f"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getr",
+        "_pc_tsm_put"
+      ],
+      "name": "_ags_snapshot",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "27bad7878b069727263c1363efeb0d80bad88870101e53d15211b5ac8931c563"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getr"
+      ],
+      "name": "_ags_reserve",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "2faf8d859492b2d4b7bd6bf20e1f84beceae1da818d67a75a80d468f8280f6b8"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getr"
+      ],
+      "name": "_ags_slot_budget",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "ba0acb085bbf44674a01d534d0219f2cc5f8a9ab7b712da897105de806e96579"
+    },
+    {
+      "calls": [
+        "_pc_tsm_put"
+      ],
+      "name": "_ags_events_init",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "828caed96aabe7e7dd650d08b27ed7c43ea6d816b20ab509067591f69cb56d66"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getm",
+        "_pc_tsm_getr",
+        "_pc_tsm_put"
+      ],
+      "name": "_ags_event_base",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "72bc8270d22cacc930111147744d6443c4c361026126ec9bfa3a2a9a0b0c6c3b"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getm",
+        "_pc_tsm_put"
+      ],
+      "name": "_ags_event_span",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "c794d8a79c14a67543bb3901afda249d143209668fc592a7f56848f9a67dacdb"
+    },
+    {
+      "calls": [
+        "_ags_event_base",
+        "_ags_event_span",
+        "_pc_tsm_getm",
+        "_pc_tsm_getr",
+        "_pc_tsm_put"
+      ],
+      "name": "_ags_skipped_event",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "476259b661a9ff6d35764a5a24a484329c7ed264e92a8fcd392acb72a6f2b90a"
+    },
+    {
+      "calls": [
+        "_ags_skipped_event",
+        "_pc_tsm_getm",
+        "_pc_tsm_put",
+        "_pc_wcb_locate",
+        "_pc_wcb_remove_record"
+      ],
+      "name": "_ags_flush",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "b5c42de6a703543b9c1ee278081911d8c22173000338c7683f800ba1b5b7ae67"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getr"
+      ],
+      "name": "_ags_active",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "9e2982a1851779ca64a0b98941550eae61fc1dbd8db2136a8a6671c487d8ef16"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getr",
+        "_pc_tsm_put"
+      ],
+      "name": "_ags_result_id",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "3fc324b2322a28c6260b9bc3df31acd511327216482e24445723e0ab50b0ad1c"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getr",
+        "_pc_tsm_put"
+      ],
+      "name": "_ags_result",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "aa3588c644473fbe23d68e4fba250f9e43afe62f19fec9d075d2a335320d7b37"
+    },
+    {
+      "calls": [
+        "_ags_effective",
+        "_pc_tsm_getr",
+        "_pc_tsm_put"
+      ],
+      "name": "_ags_tracker_packet",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "0b57f324a1074e112d15003574fb5cb0ac1af37c4c3844f82370a8392e00c2e8"
+    },
+    {
+      "calls": [
+        "_ags_reserve",
+        "_ags_result_id",
+        "_pc_tsm_getm",
+        "_pc_tsm_getr",
+        "_pc_tsm_put"
+      ],
+      "name": "_ags_open_context",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "71b890b269c48c6a91e837cbe4989d6f9a7819175f4bb3779f71fac7540905ce"
+    },
+    {
+      "calls": [
+        "_ags_context_check",
+        "_ags_flush",
+        "_ags_lookahead_profile",
+        "_ags_problem",
+        "_ags_reserve",
+        "_ags_result_id",
+        "_ags_slot_budget",
+        "_ags_tracker_new",
+        "_pc_tsm_getm",
+        "_pc_tsm_getr",
+        "_pc_tsm_put",
+        "_pc_wcb_locate",
+        "_pc_wcb_put_record"
+      ],
+      "name": "_ags_register",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "4f384c50461b3623e5d2d22499416ac0d90d43b4edcd6596af455634062ec1f5"
+    },
+    {
+      "calls": [
+        "_pc_wcb_locate",
+        "_pc_wcb_unpack_record"
+      ],
+      "name": "_ags_restore",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "7d159b366722e3ddc84ba3ad12d8859bff2f97cc72d3ec336f6744bba4bd7053"
+    },
+    {
+      "calls": [
+        "_ags_context_place",
+        "_ags_event_base",
+        "_ags_event_span",
+        "_pc_tsm_complete",
+        "_pc_tsm_getm",
+        "_pc_tsm_getr",
+        "_pc_tsm_put"
+      ],
+      "name": "_ags_completion_event",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "2b8a1510a25dffded11e26b757bbd82e8306a9e21ca8e9cfee434f9ed16a22f1"
+    },
+    {
+      "calls": [
+        "_ags_event_base",
+        "_ags_event_span",
+        "_pc_tsm_getm",
+        "_pc_tsm_getr",
+        "_pc_tsm_put"
+      ],
+      "name": "_ags_unmatched",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "d56a25f662c579fc84f5411b2d303d2f6aca620a73c081943faf82ccbde2db72"
+    },
+    {
+      "calls": [
+        "_ags_active",
+        "_ags_completion_event",
+        "_ags_context_check",
+        "_ags_flush",
+        "_ags_problem",
+        "_ags_restore",
+        "_ags_tracker_word",
+        "_ags_unmatched",
+        "_pc_tsm_belongs",
+        "_pc_tsm_complete",
+        "_pc_tsm_getm",
+        "_pc_tsm_getr",
+        "_pc_tsm_put",
+        "_pc_wcb_locate",
+        "_pc_wcb_put_record"
+      ],
+      "name": "_ags_process",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "41e299b4bae3ed49f2a9ed81024afef593ae8be9f47d99d6d3709acc5b3dfbcc"
+    },
+    {
+      "calls": [
+        "_ags_active",
+        "_ags_completion_event",
+        "_ags_context_check",
+        "_ags_context_place",
+        "_ags_flush",
+        "_ags_problem",
+        "_ags_restore",
+        "_ags_tracker_word",
+        "_pc_tsm_getm",
+        "_pc_tsm_getr",
+        "_pc_tsm_put",
+        "_pc_wcb_locate",
+        "_pc_wcb_put_record"
+      ],
+      "name": "_ags_close_context",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "0bee23655e1ac061ba3df5c5a28e22baf49c3c70cebf7e525aa30df818c4d9b3"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getm",
+        "_pc_tsm_put",
+        "_pc_wcb_initialize"
+      ],
+      "name": "_ags_interrupt",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "3b85647ee055136ee63be726b0a0b2ff46431f98716961ece4b983d2dbf5e8d4"
+    },
+    {
+      "calls": [
+        "_ags_close_context",
+        "_ags_interrupt",
+        "_ags_open_context",
+        "_ags_process",
+        "_ags_register",
+        "_pc_tsm_getr"
+      ],
+      "name": "_ags_run",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "39a5ca30a8d6d756758349b5b17ffe1914594d919336b669fa816f52193ab530"
+    },
+    {
+      "calls": [
+        "_ags_tracker_packet",
+        "_pc_tsm_getr",
+        "pc_word_completion_new"
+      ],
+      "name": "_ags_tracker_new",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "23b5564c6f64ecd7944bf73037c4194e3e7e049f8c1884a024df04fa7985b158"
+    },
+    {
+      "calls": [
+        "_pc_tsm_getr",
+        "pc_word_completion_add",
+        "pc_word_completion_complete"
+      ],
+      "name": "_ags_tracker_word",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "cd87d98727ace04989606a7a30930f414b0b94b6e69595cd9b685edca55f1c8a"
+    },
+    {
+      "calls": [
+        "_ags_cross",
+        "_ags_structure",
+        "_pc_tsm_getr",
+        "_pc_wcb_structure",
+        "pc_tts_frame_identity_validate"
+      ],
+      "name": "_ags_valid",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "767a1d81ed860b3e402bb1e95fb4e569bf56ca1cfa8166940f4cee517e2e1c28"
+    },
+    {
+      "calls": [
+        "_ags_snapshot",
+        "_ags_valid"
+      ],
+      "name": "pc_aggregated_sequencer_snapshot",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "c0b232afe70c9eb3e3022575a6117aa336d985e5631b9db053a8a43fbe30ca6d"
+    },
+    {
+      "calls": [
+        "_ags_structure",
+        "_pc_tsm_getm",
+        "_pc_wcb_structure"
+      ],
+      "name": "pc_aggregated_sequencer_clear",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "eaf86ce58d3663a5a8b57c48c75e07941238980d1cc562faa3fabf2dfe228c1f"
+    },
+    {
+      "calls": [
+        "_ags_configuration",
+        "_ags_initialize",
+        "_ags_packet",
+        "_pc_tsm_getm",
+        "_pc_wcb_initialize",
+        "pc_tts_frame_identity_issue_context",
+        "pc_tts_frame_identity_validate"
+      ],
+      "name": "pc_aggregated_sequencer_new",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "27a4af7dfc44942924043aca369dfdbeeda67f5e3bd8eede16d6b4b668e5d6a1"
+    },
+    {
+      "calls": [
+        "_ags_events_init",
+        "_ags_packet",
+        "_ags_result",
+        "_ags_run",
+        "_ags_valid",
+        "_pc_tsm_getr"
+      ],
+      "name": "pc_aggregated_sequencer_step",
+      "source_origins": [
+        "text/aggregated_sequencer"
+      ],
+      "source_sha256": "a099e596a40b9bfb9e842bd0b7f18bbe810358c6f9b4fd9dc402626caf8bfd70"
+    }
+  ],
+  "generator_inputs": [
+    {
+      "path": "text/aggregated_sequencer_composition.py",
+      "sha256": "6f5acdda6c7785731e5e849e62640b9d6013b236ea1015d889912275443f5933"
+    },
+    {
+      "path": "text/generate_aggregated_sequencer.py",
+      "sha256": "a2db8ca5b1338495721de840547b9e6d58c7dfd097854a9d51e4f0426a20a329"
+    },
+    {
+      "path": "text/aggregated_sequencer_core.py",
+      "sha256": "f144bc716829415212baa52003104e1942b16e7be6d0466d2361d49f7a630350"
+    },
+    {
+      "path": "text/aggregated_sequencer_layout.py",
+      "sha256": "8369ce6819f01ac44036dcbddae8c93dfa5c8c93d05b52314241719213cc2313"
+    },
+    {
+      "path": "text/generate_word_completion.py",
+      "sha256": "3e3bd9205eeb3cb46e6678e2f13f13ebb5b61435a4ee2a800135d8f8406c4aa1"
+    },
+    {
+      "path": "text/generate_segment_map.py",
+      "sha256": "677fecce026ed6b6efd6a93e3bed40c52ffdfb01beacbff4d987a2fcd84c6909"
+    },
+    {
+      "path": "protocol/generate_json_number_format.py",
+      "sha256": "101865b571313084adf638b49a6061bc6cc1cddf4e0b7dbd9f1699c1a1fe0a45"
+    },
+    {
+      "path": "text/segment_map_core.py",
+      "sha256": "a6f4f0fc54f8addb3b364de0eb72b6240b3eb03f0fa0db29c9950f44774167bf"
+    },
+    {
+      "path": "text/word_completion_bank_core.py",
+      "sha256": "8ca08497998ea165036eca4c37a96328eeed787210b02fceaea233a19ee9c4c8"
+    }
+  ],
+  "profile": "aggregated_sequencer_v1",
+  "schema": "pipecat.hia.checked-core-composition.v1",
+  "selected_function_count": 133,
+  "selected_functions": [
+    "pc_utf8_validate_range",
+    "pc_utf8_validate",
+    "_pc_tsm_getr",
+    "_ags_configuration",
+    "_pc_tsm_put",
+    "_ags_initialize",
+    "_pc_tsm_valid_utf8",
+    "_ags_span",
+    "_ags_packet",
+    "_pc_tsm_getm",
+    "_pc_wcb_initialize",
+    "_pc_tfi_getm",
+    "_pc_tfi_put",
+    "_pc_tfi_issue_context",
+    "_pc_tfi_getr",
+    "_pc_tfi_valid",
+    "pc_tts_frame_identity_issue_context",
+    "pc_tts_frame_identity_validate",
+    "pc_aggregated_sequencer_new",
+    "_ags_events_init",
+    "_ags_result",
+    "_ags_active",
+    "_ags_context_place",
+    "_ags_event_base",
+    "_ags_event_span",
+    "_pc_text_next",
+    "_pc_tsm_decode",
+    "_pc_tsm_at",
+    "_pc_alnum_category_page",
+    "_pc_alnum_kind",
+    "_pc_alnum_valid",
+    "pc_text_markup_whitespace",
+    "pc_text_alnum_class",
+    "_pc_tsm_klass",
+    "_pc_alnum_fold",
+    "_pc_alnum_typography",
+    "_pc_alnum_scalar",
+    "pc_text_alnum_fold_scalar",
+    "_pc_tsm_fold",
+    "_pc_tsm_tag",
+    "_pc_tsm_nextcp",
+    "_pc_tsm_scanmode",
+    "_pc_tsm_has",
+    "_pc_tsm_pending",
+    "_pc_tsm_complete",
+    "_ags_completion_event",
+    "_ags_context_check",
+    "_ags_skipped_event",
+    "_pc_wcb_locate",
+    "_pc_wcb_remove_record",
+    "_ags_flush",
+    "_pc_tsm_minimum",
+    "_ags_effective",
+    "_ags_problem",
+    "_pc_wcb_restore",
+    "_pc_wcb_unpack_record",
+    "_ags_restore",
+    "_pc_tsm_count",
+    "_pc_tsm_lead",
+    "_pc_tsm_rawclean",
+    "_pc_tsm_dropone",
+    "_pc_tsm_prefix",
+    "_pc_tsm_trimend",
+    "_pc_tsm_variants",
+    "_pc_tsm_classify",
+    "_pc_tsm_advance",
+    "_pc_tsm_equal",
+    "_pc_tsm_maximum",
+    "_pc_tsm_cursor",
+    "_pc_tsm_duplicate",
+    "_pc_tsm_advance_impl",
+    "_pc_tsm_commit",
+    "_pc_tsm_symbol",
+    "_pc_tsm_belongs",
+    "_pc_tsm_state_rows_valid",
+    "_pc_tsm_state_valid",
+    "_pc_wct_valid",
+    "_pc_wct_prepare",
+    "_pc_wct_snapshot",
+    "_pc_tsm_intransform",
+    "_pc_wct_update",
+    "_pc_wct_event",
+    "pc_word_completion_add",
+    "pc_word_completion_complete",
+    "_ags_tracker_word",
+    "_pc_wcb_put_record",
+    "_ags_close_context",
+    "_ags_interrupt",
+    "_ags_reserve",
+    "_ags_result_id",
+    "_ags_open_context",
+    "_ags_unmatched",
+    "_ags_process",
+    "_ags_lookahead_profile",
+    "_ags_slot_budget",
+    "_ags_tracker_packet",
+    "_pc_tsm_compare",
+    "_pc_tsm_bound",
+    "_pc_tsm_longest",
+    "_pc_tsm_find_blocks",
+    "_pc_tsm_order_blocks",
+    "_pc_tsm_append",
+    "_pc_tsm_findtag",
+    "_pc_tsm_tokenend",
+    "_pc_tsm_split_equal",
+    "_pc_tsm_tokenpos",
+    "_pc_tsm_segments_blocks",
+    "_pc_tsm_sort_tokens",
+    "_pc_tsm_tokenize",
+    "_pc_tsm_auto_segments",
+    "_pc_tsm_explicit",
+    "_pc_tsm_range_ok",
+    "_pc_tsm_packet_valid",
+    "_pc_tsm_words",
+    "_pc_tsm_transformed",
+    "_pc_tsm_create",
+    "_pc_wct_initialize",
+    "_pc_wct_packet",
+    "pc_word_completion_new",
+    "_ags_tracker_new",
+    "_ags_register",
+    "_ags_run",
+    "_pc_wcb_restore_valid",
+    "_ags_cross",
+    "_ags_structure",
+    "_pc_wcb_structure",
+    "_ags_valid",
+    "pc_aggregated_sequencer_step",
+    "_ags_snapshot",
+    "pc_aggregated_sequencer_snapshot",
+    "pc_aggregated_sequencer_clear",
+    "_pc_tfi_initialize",
+    "pc_tts_frame_identity_init"
+  ],
+  "source_inputs": [
+    {
+      "abi_sha256": "58c98663db3d55a105e5aad5c8f3785365efedd9529d2ef8f8b8ca5f6e501227",
+      "module": "protocol/utf8",
+      "source_sha256": "70886b8181a298112e7d31ab0f5c976a5892225702f1247ecab81bce0f9564ec"
+    },
+    {
+      "abi_sha256": "0c7878eee1db98d5231a1b50430c73928b818a274b7cab3ef4c1738d0d0b2fd4",
+      "module": "text/markup",
+      "source_sha256": "374d86028c7b58ebaac0d26d937faef13270a4d57f953d746dfc270b386d3b70"
+    },
+    {
+      "abi_sha256": "e5c5e298bac84c5ae7d8d14fce49c9ac64180c0ecd24fa0c7d3fd1efe354edfa",
+      "module": "text/alnum",
+      "source_sha256": "4060c562aa6eea1479e2701777a7937080d62644c6947f658fe50f254a80bdf7"
+    },
+    {
+      "abi_sha256": "a3da5feb7929f479eb5f20491395456630e19eec122f6a856bfd24e0c285dacd",
+      "module": "text/segment_map",
+      "source_sha256": "2483cfa7b7db8a9881ba1eb090cdacf3bb3d5aec2c8f6ff16bf59e9d86c23c0f"
+    },
+    {
+      "abi_sha256": "925afd80543302b326d72844a12f8385760017d11743017ae61136efbff64e51",
+      "module": "text/word_completion",
+      "source_sha256": "8e5f494e1a6cc9fdd356a66bd2dc3f6c7a70cef1efb11be03075caeae5a35ecf"
+    },
+    {
+      "abi_sha256": "a653f2490cf0b4ac37c2cfb4140ed0f18cb7f704a9e254c82390babd940f665e",
+      "module": "text/word_completion_bank",
+      "source_sha256": "3a66831afbd5fc70948d27cee5740248aa625608b9d4cefd40c952903ad3b0c1"
+    },
+    {
+      "abi_sha256": "de97dc986dd8500087abba46c14b38fbe1d10b7c43144d882215263798c6618a",
+      "module": "text/tts_frame_identity",
+      "source_sha256": "3d04f76a6d01c5aa2363d125507883e9de79d480486ff11afba1289e807ef792"
+    },
+    {
+      "abi_sha256": "7a7f2e7d9bef3e4fd5ddc3927a6516c7e98262b870764c4a43eaeca808c83668",
+      "module": "text/aggregated_sequencer",
+      "source_sha256": "d2422348aefcf8abcc398a0a0246bed6ca02fea57f1475f8a5b741aa957ef87e"
+    }
+  ],
+  "source_sha256": "d2422348aefcf8abcc398a0a0246bed6ca02fea57f1475f8a5b741aa957ef87e",
+  "source_transform": "none; retained function bodies byte-identical",
+  "source_units": [
+    {
+      "inputs": [
+        {
+          "abi_sha256": "58c98663db3d55a105e5aad5c8f3785365efedd9529d2ef8f8b8ca5f6e501227",
+          "module": "protocol/utf8",
+          "source_sha256": "70886b8181a298112e7d31ab0f5c976a5892225702f1247ecab81bce0f9564ec"
+        }
+      ],
+      "module": "protocol/utf8",
+      "source_bytes": 3937,
+      "source_lines": 106,
+      "source_sha256": "b5e8d62405a855cc284a5b1f5a00ed7592bb22144cc941dbd9bcad8d63fb18c7"
+    },
+    {
+      "inputs": [
+        {
+          "abi_sha256": "58c98663db3d55a105e5aad5c8f3785365efedd9529d2ef8f8b8ca5f6e501227",
+          "module": "protocol/utf8",
+          "source_sha256": "70886b8181a298112e7d31ab0f5c976a5892225702f1247ecab81bce0f9564ec"
+        },
+        {
+          "abi_sha256": "0c7878eee1db98d5231a1b50430c73928b818a274b7cab3ef4c1738d0d0b2fd4",
+          "module": "text/markup",
+          "source_sha256": "374d86028c7b58ebaac0d26d937faef13270a4d57f953d746dfc270b386d3b70"
+        },
+        {
+          "abi_sha256": "e5c5e298bac84c5ae7d8d14fce49c9ac64180c0ecd24fa0c7d3fd1efe354edfa",
+          "module": "text/alnum",
+          "source_sha256": "4060c562aa6eea1479e2701777a7937080d62644c6947f658fe50f254a80bdf7"
+        },
+        {
+          "abi_sha256": "a3da5feb7929f479eb5f20491395456630e19eec122f6a856bfd24e0c285dacd",
+          "module": "text/segment_map",
+          "source_sha256": "2483cfa7b7db8a9881ba1eb090cdacf3bb3d5aec2c8f6ff16bf59e9d86c23c0f"
+        },
+        {
+          "abi_sha256": "925afd80543302b326d72844a12f8385760017d11743017ae61136efbff64e51",
+          "module": "text/word_completion",
+          "source_sha256": "8e5f494e1a6cc9fdd356a66bd2dc3f6c7a70cef1efb11be03075caeae5a35ecf"
+        },
+        {
+          "abi_sha256": "a653f2490cf0b4ac37c2cfb4140ed0f18cb7f704a9e254c82390babd940f665e",
+          "module": "text/word_completion_bank",
+          "source_sha256": "3a66831afbd5fc70948d27cee5740248aa625608b9d4cefd40c952903ad3b0c1"
+        }
+      ],
+      "module": "text/word_completion_bank",
+      "source_bytes": 634750,
+      "source_lines": 15319,
+      "source_sha256": "790dd47ab7e76a05e60f9dd4433383c39a30644b2de6c0261b7bedb50dc53656"
+    },
+    {
+      "inputs": [
+        {
+          "abi_sha256": "de97dc986dd8500087abba46c14b38fbe1d10b7c43144d882215263798c6618a",
+          "module": "text/tts_frame_identity",
+          "source_sha256": "3d04f76a6d01c5aa2363d125507883e9de79d480486ff11afba1289e807ef792"
+        }
+      ],
+      "module": "text/tts_frame_identity",
+      "source_bytes": 8301,
+      "source_lines": 246,
+      "source_sha256": "3f15ebf73815adee46210626ddd284dca6294d9861932f2d490e77af51a60ab3"
+    }
+  ]
+}

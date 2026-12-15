@@ -302,6 +302,21 @@ artifacts are byte-identical, and the three new shared libraries match their
 separately qualified artifacts. This local result does not assert GitHub Actions
 completion for a different commit.
 
+The [105-module, 1,047-test local qualification](docs/native_validation_5cba964.md)
+adds shared TTS identities, frame mapping, complete-aggregate TTS lifecycle,
+Bedrock response ownership and Markdown block state. All 98 test modules passed
+in 722.815 seconds at the original deadlines, with zero skips and complete
+process cleanup. All 824 source files and 105 native artifact sets were checked
+against the tested tree; the preceding 100 artifacts remain byte-identical.
+
+The [multi-context aggregated frame sequencer](docs/aggregated_sequencer.md)
+subsequently adds the complete public context lifecycle as a separately
+qualified component. Nine tests passed with both freshly executed Rust and
+retained observations; eight additional build controls passed against its final
+artifact. Its explicit Core recipe preserves all 105 preceding module inputs.
+A later full integration result is required to include this addition in the
+complete-suite count.
+
 [`migration.json`](migration.json) inventories all 52 baseline crates and records
 remaining whole-application gates. It deliberately separates completed native
 components from complete crate replacement. The current [effect integration

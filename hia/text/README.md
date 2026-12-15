@@ -16,6 +16,13 @@ The [Markdown block-state module](../docs/markdown_blocks.md) separately
 qualifies public code-block/table removal and interruption/reset methods. Its
 seven native tests do not establish the complete CommonMark filter.
 
+The [multi-context aggregated frame sequencer](../docs/aggregated_sequencer.md)
+now qualifies all public constructors and lifecycle methods, including interleaved
+contexts, skipped text, word callbacks, close and interruption. Its original
+semantic errors preserve the observed partial state; byte-profile and allocator
+refusals remain atomic. SentenceX-driven aggregation and TokenFrameSequencer
+remain separate work.
+
 ## Borrowed API
 
 Every buffer parameter becomes `(pointer, uint64_length)`. Exported buffer

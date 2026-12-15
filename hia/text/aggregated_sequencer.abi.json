@@ -1,0 +1,31 @@
+{
+  "borrowed_exports": [
+    {
+      "max_extent": 1048576,
+      "name": "pc_aggregated_sequencer_new"
+    },
+    {
+      "max_extent": 1048576,
+      "name": "pc_aggregated_sequencer_step"
+    },
+    {
+      "max_extent": 1048576,
+      "name": "pc_aggregated_sequencer_snapshot"
+    },
+    {
+      "max_extent": 1048576,
+      "name": "pc_aggregated_sequencer_clear"
+    },
+    {
+      "max_extent": 1048576,
+      "name": "pc_tts_frame_identity_init"
+    },
+    {
+      "max_extent": 1048576,
+      "name": "pc_tts_frame_identity_validate"
+    }
+  ],
+  "core_composition": "aggregated_sequencer_v1",
+  "dependencies": [],
+  "schema": "pipecat.hia.abi.v1"
+}
