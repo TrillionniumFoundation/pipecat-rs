@@ -120,6 +120,9 @@ Tests compile sources and execute the emitted libraries.
   bodies after Context validation and settings resolution. The actual native
   stages match all 2,762 original prepare observations, including exact JSON
   serialization and ordered errors, with atomic private-owner publication.
+  [Bedrock request admission](docs/bedrock_admission.md) now owns schema, Context
+  policy and settings resolution together, and distinguishes their error stages
+  before publishing the typed inputs consumed by body construction.
 - [`core/`](core/README.md): all 179 frame classifications, synchronous queue,
   interruption epochs, health state and ordered turn-stop policy components,
   plus [composition membership](docs/pipeline_lifecycle.md) and the

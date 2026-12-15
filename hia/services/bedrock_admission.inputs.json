@@ -1,0 +1,1411 @@
+{
+  "schema": "pipecat.hia.static-function-composition.v1",
+  "exports": [
+    "pc_bedrock_admission_size",
+    "pc_bedrock_admission_extract"
+  ],
+  "source_inputs": [
+    {
+      "module": "protocol/utf8",
+      "source_sha256": "70886b8181a298112e7d31ab0f5c976a5892225702f1247ecab81bce0f9564ec",
+      "abi_sha256": "58c98663db3d55a105e5aad5c8f3785365efedd9529d2ef8f8b8ca5f6e501227",
+      "functions": [
+        "pc_utf8_validate_range",
+        "pc_utf8_validate"
+      ]
+    },
+    {
+      "module": "protocol/value_forest",
+      "source_sha256": "077b6c1b5358d0410b7fdc7b15d07579c40807d2ba51384afb0aaa2a53d4a65b",
+      "abi_sha256": "12550581cce2a13917a59c1d9d6e17723a74fd0822840098982885c0e0d75276",
+      "functions": [
+        "_vf_load",
+        "_vf_span",
+        "_vf_compare",
+        "_vf_payload",
+        "_vf_rows",
+        "_vf_container",
+        "pc_value_forest_validate"
+      ]
+    },
+    {
+      "module": "services/context",
+      "source_sha256": "3de82b3e7861da9bd76ea8cb70583cf07b97b6e1499742e94ab117db4a2caf09",
+      "abi_sha256": "4064e4ed9277f57524f4102af78dd5d60f855989327bf9e71da36979655f751f",
+      "functions": [
+        "_ctx_string",
+        "_ctx_optional",
+        "_ctx_header",
+        "_ctx_messages_admit",
+        "_ctx_parts_admit",
+        "_ctx_calls_admit",
+        "_ctx_tools_admit",
+        "_ctx_arguments",
+        "_ctx_part",
+        "_ctx_call_unique",
+        "_ctx_tool_unique",
+        "_ctx_policy",
+        "pc_context_validate"
+      ]
+    },
+    {
+      "module": "services/context_value",
+      "source_sha256": "3915be73394bb11e271fbbe0e16d82e43d2063c4fa62634825c7b24bcd7825c3",
+      "abi_sha256": "d0639384b050ccf46181270f1e8ac18fa9dd8e16844cdab4bb549e884658d961",
+      "functions": [
+        "_cval_load",
+        "_cval_store",
+        "_cval_put",
+        "_cval_name",
+        "_cval_kind",
+        "_cval_field",
+        "_cval_struct",
+        "_cval_string",
+        "_cval_bool",
+        "_cval_external",
+        "_cval_role",
+        "_cval_choice",
+        "_cval_redacted",
+        "_cval_part",
+        "_cval_call",
+        "_cval_tool",
+        "_cval_message",
+        "_cval_walk",
+        "_cval_drive",
+        "pc_context_value_extract",
+        "pc_context_value_size",
+        "pc_context_value_validate"
+      ]
+    },
+    {
+      "module": "numeric/float64_ops",
+      "source_sha256": "e54a34314c240ddc3eb0bd95a0064bbe57d550c752d802d2706e2affaa78fde6",
+      "abi_sha256": "50b2c705b56c7ad1ea7aec4b5b1cbfa68b6895993f85ccef6595f621dcce8146",
+      "functions": [
+        "_f64_nan",
+        "pc_f64_is_finite",
+        "_f64_shr_jam",
+        "_f64_significand",
+        "_f64_exponent",
+        "_f64_pack",
+        "pc_f64_add",
+        "pc_f64_sub",
+        "pc_f64_mul",
+        "pc_f64_div",
+        "pc_f64_from_u64",
+        "pc_f64_from_i64",
+        "pc_f64_to_u64",
+        "pc_f64_to_i64",
+        "pc_f64_compare"
+      ]
+    },
+    {
+      "module": "services/completion_request_value",
+      "source_sha256": "5b81325a5112b071cfc4558f242398d011978b416a7e8e323291a1b29550b2cc",
+      "abi_sha256": "4d59f031afd409cba4dee2cbdd9c7ee75fc526050265831bc81c4c261be1d65a",
+      "functions": [
+        "_rq_name",
+        "_rq_field",
+        "_rq_string",
+        "_rq_number",
+        "_rq_turn_config",
+        "_rq_setting",
+        "_rq_service_settings",
+        "_rq_llm_settings",
+        "_rq_request",
+        "pc_completion_request_value_extract"
+      ]
+    },
+    {
+      "module": "services/bedrock_settings",
+      "source_sha256": "54d785623c8c99f2c2022ecfc35779a87ac36ad484d0b6af82193722b0e10cd8",
+      "abi_sha256": "2bda0dc12f934412b1a245d2939f01d9d55c9a92d533c035e8e13df0090138aa",
+      "functions": [
+        "_bs_store",
+        "_bs_output_flags",
+        "_bs_eq_stop_sequences",
+        "_bs_eq_latency",
+        "_bs_eq_effort",
+        "_bs_eq_enable_prompt_caching",
+        "_bs_eq_additional_model_request_fields",
+        "_bs_eq_standard",
+        "_bs_eq_optimized",
+        "_bs_eq_low",
+        "_bs_eq_medium",
+        "_bs_eq_high",
+        "_bs_eq_xhigh",
+        "_bs_eq_max",
+        "_bs_eq_claude",
+        "_bs_eq_claude_2",
+        "_bs_eq_claude_instant",
+        "_bs_eq_claude_3",
+        "_bs_eq_claude_opus_4_0",
+        "_bs_eq_claude_opus_4_1",
+        "_bs_eq_claude_sonnet_4_0",
+        "_bs_eq_claude_sonnet_4_5",
+        "_bs_eq_claude_haiku_4_5",
+        "_bs_contains_claude",
+        "_bs_contains_claude_2",
+        "_bs_contains_claude_instant",
+        "_bs_contains_claude_3",
+        "_bs_contains_claude_opus_4_0",
+        "_bs_contains_claude_opus_4_1",
+        "_bs_contains_claude_sonnet_4_0",
+        "_bs_contains_claude_sonnet_4_5",
+        "_bs_contains_claude_haiku_4_5",
+        "_bs_trailing",
+        "_bs_model",
+        "_bs_extra_root",
+        "_bs_shape",
+        "_bs_stop",
+        "_bs_extra_admit",
+        "_bs_first",
+        "_bs_next",
+        "_bs_extras_admit",
+        "_bs_admit",
+        "_bs_find_stop_sequences",
+        "_bs_find_latency",
+        "_bs_find_effort",
+        "_bs_find_enable_prompt_caching",
+        "_bs_find_additional_model_request_fields",
+        "_bs_publish",
+        "pc_bedrock_settings_resolve"
+      ]
+    }
+  ],
+  "generator_inputs": [
+    {
+      "path": "services/generate_bedrock_admission.py",
+      "sha256": "61c1b111a8e4e3f1a2f0513aac005cd314de7bfb3c71a5f9df2e3ff2c1c0f09f"
+    },
+    {
+      "path": "services/generate_completion_request_json.py",
+      "sha256": "4cb3bb4130d855090c960ce097efae01f7b8a94ecfc648b7a815f46a1d81407e"
+    },
+    {
+      "path": "protocol/generate_json_normalize.py",
+      "sha256": "7de068287ed5aacd91b5a70f28a12440b03bfb63eefa961c50f7a873eaa48cb7"
+    },
+    {
+      "path": "protocol/generate_json_number_format.py",
+      "sha256": "101865b571313084adf638b49a6061bc6cc1cddf4e0b7dbd9f1699c1a1fe0a45"
+    }
+  ],
+  "function_inventory": [
+    {
+      "name": "pc_utf8_validate_range",
+      "module": "protocol/utf8",
+      "sha256": "16914e2b78201d06f37daa21a932453a7a86d3ab2c2d379c1d8f4d99df5d8489",
+      "calls": []
+    },
+    {
+      "name": "pc_utf8_validate",
+      "module": "protocol/utf8",
+      "sha256": "5afe2a4faa1bd1657d1ec9f5cfb15f91d705fd57d0160fa211377795fd1db34d",
+      "calls": [
+        "pc_utf8_validate_range"
+      ]
+    },
+    {
+      "name": "_vf_load",
+      "module": "protocol/value_forest",
+      "sha256": "a3299410ff23a2148489f9f4dcf854a300f6614c1b5368adaf7fc9813f619147",
+      "calls": []
+    },
+    {
+      "name": "_vf_span",
+      "module": "protocol/value_forest",
+      "sha256": "6a72f83212bbef3400d219e3565a94bb2a4681ec8cc936cc088a580a1d08841d",
+      "calls": [
+        "pc_utf8_validate_range"
+      ]
+    },
+    {
+      "name": "_vf_compare",
+      "module": "protocol/value_forest",
+      "sha256": "2b140c22b933444c45c970ae8bb8e16a774cc87cb80ec0dc4832855edeecdc78",
+      "calls": []
+    },
+    {
+      "name": "_vf_payload",
+      "module": "protocol/value_forest",
+      "sha256": "f7cf5775b0643800675e0ee0b1254b0dc8d33b73163f71945b39e736c8d16f3e",
+      "calls": [
+        "_vf_load",
+        "_vf_span"
+      ]
+    },
+    {
+      "name": "_vf_rows",
+      "module": "protocol/value_forest",
+      "sha256": "2aee13f4ababa721d89d68147f3a70b662ec7587ac1b97ff1745e4a49fbf625c",
+      "calls": [
+        "_vf_load",
+        "_vf_payload",
+        "_vf_span"
+      ]
+    },
+    {
+      "name": "_vf_container",
+      "module": "protocol/value_forest",
+      "sha256": "e05593dc65ecd21729f7b44529347c8f68e2954c01502db83d1bbfa05fda18b8",
+      "calls": [
+        "_vf_compare",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "pc_value_forest_validate",
+      "module": "protocol/value_forest",
+      "sha256": "8bcb7bf4c98263354bb28386d29cab970b256dd79fba53278edda9393528372f",
+      "calls": [
+        "_vf_container",
+        "_vf_load",
+        "_vf_rows"
+      ]
+    },
+    {
+      "name": "_ctx_string",
+      "module": "services/context",
+      "sha256": "04fb7a5bb79450dd178f069d09f652f4c2841d3f352a40dc33a2a643c9e69211",
+      "calls": [
+        "pc_utf8_validate_range"
+      ]
+    },
+    {
+      "name": "_ctx_optional",
+      "module": "services/context",
+      "sha256": "044eea179edb1ffd6a3b4808d930c2da6fe36818bb96d4222045c48e5c506c2c",
+      "calls": [
+        "_ctx_string"
+      ]
+    },
+    {
+      "name": "_ctx_header",
+      "module": "services/context",
+      "sha256": "f0270b870b44f8737bedb90ce1e671497e188a9613964cb16019931abf3569ee",
+      "calls": [
+        "_ctx_optional",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_ctx_messages_admit",
+      "module": "services/context",
+      "sha256": "6c26d7be155d25379219e5a9a6eb57623977f526264d450fc15f7470d6ea09bb",
+      "calls": [
+        "_ctx_optional",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_ctx_parts_admit",
+      "module": "services/context",
+      "sha256": "ec5706dda4f525a3851d51dc3a8b0731706cbc820a5a0ef018d74d6b97ee7f62",
+      "calls": [
+        "_ctx_optional",
+        "_ctx_string",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_ctx_calls_admit",
+      "module": "services/context",
+      "sha256": "cd2a64b40ecbd224cd2dfc6815a852a91e8d7a68ffed9e523e7adde8e67ee227",
+      "calls": [
+        "_ctx_string",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_ctx_tools_admit",
+      "module": "services/context",
+      "sha256": "005f5331f3d8eb74a2936f521434904037d09f4bd3d4b842be66724469732598",
+      "calls": [
+        "_ctx_string",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_ctx_arguments",
+      "module": "services/context",
+      "sha256": "37439d72812c66279d764741a1794b55e7fcc3eac7104e07a4b1f1f10c420ea1",
+      "calls": [
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_ctx_part",
+      "module": "services/context",
+      "sha256": "1a0fea0c1323bdb237182c93f6dee0f4b6710eb027b42c1abf201e74dde5ec9c",
+      "calls": [
+        "_ctx_arguments",
+        "_vf_compare",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_ctx_call_unique",
+      "module": "services/context",
+      "sha256": "8752ae3627e4f70ecd5cdd0ac4109c33678c0e855efce3df85cbf8668d9d9fbf",
+      "calls": [
+        "_vf_compare",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_ctx_tool_unique",
+      "module": "services/context",
+      "sha256": "eef8ec3a6a0686bef0bff5c0444e85e38e8aed370d26a11454dce124f092e629",
+      "calls": [
+        "_vf_compare",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_ctx_policy",
+      "module": "services/context",
+      "sha256": "44682c737a649e9cf3296aeead76a9f705ccbeb8655f74a433ce563735617e2e",
+      "calls": [
+        "_ctx_call_unique",
+        "_ctx_part",
+        "_ctx_tool_unique",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "pc_context_validate",
+      "module": "services/context",
+      "sha256": "9ab231a710e3b35388a1ca1beaadc4c6b974001fd7981e6d210ff60897febe19",
+      "calls": [
+        "_ctx_calls_admit",
+        "_ctx_header",
+        "_ctx_messages_admit",
+        "_ctx_parts_admit",
+        "_ctx_policy",
+        "_ctx_tools_admit",
+        "pc_value_forest_validate"
+      ]
+    },
+    {
+      "name": "_cval_load",
+      "module": "services/context_value",
+      "sha256": "f3a73ecfec11e374edb0637eae3f20104de184b5d3754cba4a7712a2aebd97e5",
+      "calls": []
+    },
+    {
+      "name": "_cval_store",
+      "module": "services/context_value",
+      "sha256": "9f4caaf2b7f07317d6f5d8f093a624fbe845cfaf71081af16a31e9c6846c1769",
+      "calls": []
+    },
+    {
+      "name": "_cval_put",
+      "module": "services/context_value",
+      "sha256": "0da78f28f8f3fd71fc6f1a0039f199f8ff9673e51b0c52d3ed92b8fa78a6249d",
+      "calls": [
+        "_cval_load",
+        "_cval_store"
+      ]
+    },
+    {
+      "name": "_cval_name",
+      "module": "services/context_value",
+      "sha256": "c8a783d3c422cd67000089bfd5a13ee879f6fbbd579597d2e64906897e203b4b",
+      "calls": []
+    },
+    {
+      "name": "_cval_kind",
+      "module": "services/context_value",
+      "sha256": "040204286d0a663434564d35bd33286e65bc723465a02853099f4a0ca0bd5afb",
+      "calls": [
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_cval_field",
+      "module": "services/context_value",
+      "sha256": "ab5c5e7663ff295ef64e12428dc55e36762119d19a0456b1a67275c830dfc2a3",
+      "calls": [
+        "_cval_kind",
+        "_cval_name",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_cval_struct",
+      "module": "services/context_value",
+      "sha256": "c26286e3bb3650a2581e0847bff164a025e0c7378f003d9b8cf221b71a7692fe",
+      "calls": [
+        "_cval_kind",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_cval_string",
+      "module": "services/context_value",
+      "sha256": "f6fda7ad611d26594403a394e6b8ab738e2146f7bbd85b212af3bc2b4e6c7a3d",
+      "calls": [
+        "_cval_kind",
+        "_cval_put",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_cval_bool",
+      "module": "services/context_value",
+      "sha256": "c463e26dd17f440323cfb3c705be5aba3dd97af4698bb1381f8aa74b1b2012ac",
+      "calls": [
+        "_cval_kind",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_cval_external",
+      "module": "services/context_value",
+      "sha256": "8694dd5a89b81176710050e68a91aec98a5649ff75a69a4873bcd9b3ad101942",
+      "calls": [
+        "_cval_kind",
+        "_cval_name",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_cval_role",
+      "module": "services/context_value",
+      "sha256": "7df6cbb540861d502c4a74e5a69a5225c4a0a92bdcf6dc7e68654c720ef3d10e",
+      "calls": [
+        "_cval_external",
+        "_cval_kind"
+      ]
+    },
+    {
+      "name": "_cval_choice",
+      "module": "services/context_value",
+      "sha256": "66010edfe46211f8b48c23c7f6689543d6438c1cfe2a632ad6a7dbb5157493e4",
+      "calls": [
+        "_cval_external",
+        "_cval_kind",
+        "_cval_put",
+        "_cval_string"
+      ]
+    },
+    {
+      "name": "_cval_redacted",
+      "module": "services/context_value",
+      "sha256": "ebc25ff40392f9cd70b831e8f321dffe78a3a946af414097ddb24e2b6e21762c",
+      "calls": [
+        "_cval_kind",
+        "_cval_load",
+        "_cval_put",
+        "_cval_store",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_cval_part",
+      "module": "services/context_value",
+      "sha256": "2755faf960bab930c1f890f32369e209c839e46468820de62973aaa86574e136",
+      "calls": [
+        "_cval_bool",
+        "_cval_field",
+        "_cval_kind",
+        "_cval_load",
+        "_cval_name",
+        "_cval_put",
+        "_cval_redacted",
+        "_cval_store",
+        "_cval_string",
+        "_cval_struct",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_cval_call",
+      "module": "services/context_value",
+      "sha256": "d76261adf9aaf8fe046de67f7232b0e59f2a3a68fa913d521b5b28274061db02",
+      "calls": [
+        "_cval_field",
+        "_cval_load",
+        "_cval_put",
+        "_cval_store",
+        "_cval_string",
+        "_cval_struct"
+      ]
+    },
+    {
+      "name": "_cval_tool",
+      "module": "services/context_value",
+      "sha256": "fa2ce8f38bd399ee888f8fdc0d146681ba24b0f08a658734c9525d3b5f3ced40",
+      "calls": [
+        "_cval_field",
+        "_cval_load",
+        "_cval_put",
+        "_cval_store",
+        "_cval_string",
+        "_cval_struct"
+      ]
+    },
+    {
+      "name": "_cval_message",
+      "module": "services/context_value",
+      "sha256": "8054a4bff52ccf19c14bc180968e3781b4ba3ce8f8b66fcde78b61cf781f65f0",
+      "calls": [
+        "_cval_call",
+        "_cval_field",
+        "_cval_kind",
+        "_cval_load",
+        "_cval_part",
+        "_cval_put",
+        "_cval_role",
+        "_cval_store",
+        "_cval_string",
+        "_cval_struct",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_cval_walk",
+      "module": "services/context_value",
+      "sha256": "55b17ac7ea3966821c6a5b0bcf6fed181e0af4d741f3397070212231b5530240",
+      "calls": [
+        "_cval_choice",
+        "_cval_field",
+        "_cval_kind",
+        "_cval_load",
+        "_cval_message",
+        "_cval_put",
+        "_cval_struct",
+        "_cval_tool",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_cval_drive",
+      "module": "services/context_value",
+      "sha256": "5ba6f36b9d9855c526d1da2fb0ab9c1cb7f6fb48d03b7d028f2b074dc2211575",
+      "calls": [
+        "_cval_load",
+        "_cval_store",
+        "_cval_walk",
+        "pc_value_forest_validate"
+      ]
+    },
+    {
+      "name": "pc_context_value_extract",
+      "module": "services/context_value",
+      "sha256": "b1ec4eb9e7416b9a675791dd57b07c917b33ee1ecc1c3c5010c64bb139224b02",
+      "calls": [
+        "_cval_drive"
+      ]
+    },
+    {
+      "name": "pc_context_value_size",
+      "module": "services/context_value",
+      "sha256": "3880ed8602ee0799a57f969085306109849d434a46bf9c2818f9a11ae7090c79",
+      "calls": [
+        "_cval_drive"
+      ]
+    },
+    {
+      "name": "pc_context_value_validate",
+      "module": "services/context_value",
+      "sha256": "af2735949aa7d0a9acc3b35e29ee97c6152e3b7edf3f3b3bcbc8f9a2ec05a46d",
+      "calls": [
+        "_vf_load",
+        "pc_context_validate",
+        "pc_context_value_extract",
+        "pc_context_value_size"
+      ]
+    },
+    {
+      "name": "_f64_nan",
+      "module": "numeric/float64_ops",
+      "sha256": "44c978110f8603e21fcae3b9885470f6c9328f0ce2c6992fc696670631fb2286",
+      "calls": []
+    },
+    {
+      "name": "pc_f64_is_finite",
+      "module": "numeric/float64_ops",
+      "sha256": "d73426f2f4fcb20178af0c2fdacab8a4b6f5dc8b01089f75cd0eceecca44812a",
+      "calls": []
+    },
+    {
+      "name": "_f64_shr_jam",
+      "module": "numeric/float64_ops",
+      "sha256": "3584ac6c9f39bdcba06054130308d0ec40ad339bb06ac9823f03da608e36ff4c",
+      "calls": []
+    },
+    {
+      "name": "_f64_significand",
+      "module": "numeric/float64_ops",
+      "sha256": "a0aaa9c9062c98a484edd4423d71c303b2f5cc43c14b7cc6883f4b1ec308b3d2",
+      "calls": []
+    },
+    {
+      "name": "_f64_exponent",
+      "module": "numeric/float64_ops",
+      "sha256": "e1ccec69d5ef624cd3d9513d43e2cb89cf387cf4b12f49f1bba664a4876ec055",
+      "calls": []
+    },
+    {
+      "name": "_f64_pack",
+      "module": "numeric/float64_ops",
+      "sha256": "3ee98b4c574a30616c43c226e573df89f7597a9d0700fadcb11c4193d0f591a1",
+      "calls": [
+        "_f64_shr_jam"
+      ]
+    },
+    {
+      "name": "pc_f64_add",
+      "module": "numeric/float64_ops",
+      "sha256": "2ca946bdecc8aaaa93b4557bce1e6fa442a59bcb73177eb5f04bf213a2dfbe52",
+      "calls": [
+        "_f64_exponent",
+        "_f64_nan",
+        "_f64_pack",
+        "_f64_shr_jam",
+        "_f64_significand"
+      ]
+    },
+    {
+      "name": "pc_f64_sub",
+      "module": "numeric/float64_ops",
+      "sha256": "bcbb8f15170db8e585847e78a72c488c8a62ad46c09bd92aa291edb39292db9e",
+      "calls": [
+        "pc_f64_add"
+      ]
+    },
+    {
+      "name": "pc_f64_mul",
+      "module": "numeric/float64_ops",
+      "sha256": "53ae75327364ded60beb2a726137a2f44bd6695b161dbd272e391d30576b484b",
+      "calls": [
+        "_f64_exponent",
+        "_f64_nan",
+        "_f64_pack",
+        "_f64_significand"
+      ]
+    },
+    {
+      "name": "pc_f64_div",
+      "module": "numeric/float64_ops",
+      "sha256": "676586d8b7f14f976ba8c3e716821740f8eb0042607b68a32ba203ff34bf9af8",
+      "calls": [
+        "_f64_exponent",
+        "_f64_nan",
+        "_f64_pack",
+        "_f64_significand"
+      ]
+    },
+    {
+      "name": "pc_f64_from_u64",
+      "module": "numeric/float64_ops",
+      "sha256": "91a0cbb71fdeb58b1384125b50f41916df549096033a52e4621ee4d81abd082e",
+      "calls": [
+        "_f64_pack",
+        "_f64_shr_jam"
+      ]
+    },
+    {
+      "name": "pc_f64_from_i64",
+      "module": "numeric/float64_ops",
+      "sha256": "fb98f2e659c2d608f9618c1dc965c993c5c718fa8eb4b1137bc68a78e42a6742",
+      "calls": [
+        "pc_f64_from_u64"
+      ]
+    },
+    {
+      "name": "pc_f64_to_u64",
+      "module": "numeric/float64_ops",
+      "sha256": "3928ce16eba01f8e6eaa6e1aac45ba373e32d7bd38dcc0c6f2828fa8135c3ea2",
+      "calls": [
+        "_f64_nan"
+      ]
+    },
+    {
+      "name": "pc_f64_to_i64",
+      "module": "numeric/float64_ops",
+      "sha256": "a3e275855e1a2568e7f1e40882557831ae1f8926e97ce496ceb79cfc47952262",
+      "calls": [
+        "_f64_nan"
+      ]
+    },
+    {
+      "name": "pc_f64_compare",
+      "module": "numeric/float64_ops",
+      "sha256": "725a941ab09cec1d69c11b786bbaeab8624bab875828c002a09425eba740d0cf",
+      "calls": [
+        "_f64_nan"
+      ]
+    },
+    {
+      "name": "_rq_name",
+      "module": "services/completion_request_value",
+      "sha256": "48dfe832e50c9b30b8054befd7ffecda8a8d276fcf93e08b2569c3d2cda4b2b0",
+      "calls": []
+    },
+    {
+      "name": "_rq_field",
+      "module": "services/completion_request_value",
+      "sha256": "bd3047c9008ade630171659e3a1ee46f01f28ebf901b6f4758ebf730515b47ac",
+      "calls": [
+        "_cval_kind",
+        "_rq_name",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_rq_string",
+      "module": "services/completion_request_value",
+      "sha256": "9519b7d478ded7e54ffefa25eddcf16bae4021e903e91b86cc638faba86da859",
+      "calls": [
+        "_cval_kind",
+        "_cval_store",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_rq_number",
+      "module": "services/completion_request_value",
+      "sha256": "df608ad479bab1f10e91d466e7d648f696e08dbbe620804a89d90f3e70620f98",
+      "calls": [
+        "_cval_kind",
+        "_cval_store",
+        "_vf_load",
+        "pc_f64_from_i64",
+        "pc_f64_from_u64"
+      ]
+    },
+    {
+      "name": "_rq_turn_config",
+      "module": "services/completion_request_value",
+      "sha256": "c1ea3c61ce4f76833f939a2f36688d46325c548c72accaba7e4b05d74d3d0d5f",
+      "calls": [
+        "_cval_struct",
+        "_rq_field",
+        "_rq_number",
+        "_rq_string"
+      ]
+    },
+    {
+      "name": "_rq_setting",
+      "module": "services/completion_request_value",
+      "sha256": "2e1a39d2f096b62abc48923e4995fc1b763e46a7cdad1ad025859ba9fe309e5d",
+      "calls": [
+        "_cval_bool",
+        "_cval_kind",
+        "_cval_store",
+        "_cval_struct",
+        "_rq_field",
+        "_rq_name",
+        "_rq_number",
+        "_rq_string",
+        "_rq_turn_config",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_rq_service_settings",
+      "module": "services/completion_request_value",
+      "sha256": "fd8dcb4a2a47557cd1ea760819f593f2ca39071f199146bb58e3595c21059c96",
+      "calls": [
+        "_cval_kind",
+        "_cval_store",
+        "_cval_struct",
+        "_rq_field",
+        "_rq_setting"
+      ]
+    },
+    {
+      "name": "_rq_llm_settings",
+      "module": "services/completion_request_value",
+      "sha256": "310feab550e17c575d2ad329d4d99f8444466a966a7c59416907d927359502df",
+      "calls": [
+        "_cval_load",
+        "_cval_store",
+        "_cval_struct",
+        "_rq_field",
+        "_rq_service_settings",
+        "_rq_setting"
+      ]
+    },
+    {
+      "name": "_rq_request",
+      "module": "services/completion_request_value",
+      "sha256": "496d591c1c56df159d334d2b7c48c4de4e58da2925dea12391e7682880f388fd",
+      "calls": [
+        "_cval_kind",
+        "_cval_load",
+        "_cval_store",
+        "_cval_struct",
+        "_rq_field",
+        "_rq_llm_settings",
+        "_rq_number",
+        "_rq_string",
+        "pc_context_value_size"
+      ]
+    },
+    {
+      "name": "pc_completion_request_value_extract",
+      "module": "services/completion_request_value",
+      "sha256": "3c07f9fdca66fdd9360442f52186fed3d83a69e076ed0a9a3067f462c3b3504c",
+      "calls": [
+        "_cval_store",
+        "_rq_request",
+        "pc_value_forest_validate"
+      ]
+    },
+    {
+      "name": "_bs_store",
+      "module": "services/bedrock_settings",
+      "sha256": "2120f66bb63ebbd74f987c4b8310cdc6fb5b3d5bd1bb130c8f8aebeec2fca456",
+      "calls": []
+    },
+    {
+      "name": "_bs_output_flags",
+      "module": "services/bedrock_settings",
+      "sha256": "4c4168bbf09e9566f82c127f6faa87c95ac8ff78829c2a7083a3062798a1e0d3",
+      "calls": []
+    },
+    {
+      "name": "_bs_eq_stop_sequences",
+      "module": "services/bedrock_settings",
+      "sha256": "184f4b2b801b625693f3df326c12861182859d89716dada92cbb8d33a52170a2",
+      "calls": []
+    },
+    {
+      "name": "_bs_eq_latency",
+      "module": "services/bedrock_settings",
+      "sha256": "e64136a8459703cc8ec5c3853194d994ae2e8f739b1c38ac446ac1f617884e28",
+      "calls": []
+    },
+    {
+      "name": "_bs_eq_effort",
+      "module": "services/bedrock_settings",
+      "sha256": "15e31c4d08c512292d4c3bcd55fe074734446e747ff38b9581ac6fec483313fc",
+      "calls": []
+    },
+    {
+      "name": "_bs_eq_enable_prompt_caching",
+      "module": "services/bedrock_settings",
+      "sha256": "815ab8bf46a5de7d9f26af3f112d21ce396c613bc00ba53d1fa1afb1fc76db3e",
+      "calls": []
+    },
+    {
+      "name": "_bs_eq_additional_model_request_fields",
+      "module": "services/bedrock_settings",
+      "sha256": "9e6e9f54e03ab70486d38c65ee1a595fac24df4975f735d61b142bb7bd09708c",
+      "calls": []
+    },
+    {
+      "name": "_bs_eq_standard",
+      "module": "services/bedrock_settings",
+      "sha256": "ea3157fc2d04af5283ea20c2d12c316d0c105574426d9f949cc3d32ac8208328",
+      "calls": []
+    },
+    {
+      "name": "_bs_eq_optimized",
+      "module": "services/bedrock_settings",
+      "sha256": "e409f275515e0347e772a44ae4badf7c01707788831cac02d6b1920279901b09",
+      "calls": []
+    },
+    {
+      "name": "_bs_eq_low",
+      "module": "services/bedrock_settings",
+      "sha256": "9ceeeee77584cfcc590901dc1ff166288c19c1e44fc241e91768307406b85605",
+      "calls": []
+    },
+    {
+      "name": "_bs_eq_medium",
+      "module": "services/bedrock_settings",
+      "sha256": "fe1ab6eb2b4b7b3e9f813ded0128b1c3e1e87ee2eb0edce74b80502ea2602a51",
+      "calls": []
+    },
+    {
+      "name": "_bs_eq_high",
+      "module": "services/bedrock_settings",
+      "sha256": "673f9b89632205a0e6836174f819bb5cfaabee2ac9db5667ea9a23875275181a",
+      "calls": []
+    },
+    {
+      "name": "_bs_eq_xhigh",
+      "module": "services/bedrock_settings",
+      "sha256": "38eb4e59d930a0d514ae1bf824ee7b567813c11daa222b8fd4e06ad353363390",
+      "calls": []
+    },
+    {
+      "name": "_bs_eq_max",
+      "module": "services/bedrock_settings",
+      "sha256": "9a3c94e4edecb7a123e9b04a00c13c44303dbada369f5d3812790155390fb659",
+      "calls": []
+    },
+    {
+      "name": "_bs_eq_claude",
+      "module": "services/bedrock_settings",
+      "sha256": "d85fb1b47c6de0de996850eef57adfce3506b8c9ac10f810dcd9859df6a96213",
+      "calls": []
+    },
+    {
+      "name": "_bs_eq_claude_2",
+      "module": "services/bedrock_settings",
+      "sha256": "f664a2e24bd07cd1d38aaab1368a691394f8a7eb2ecb7feb3ee9abc9fc3a62d2",
+      "calls": []
+    },
+    {
+      "name": "_bs_eq_claude_instant",
+      "module": "services/bedrock_settings",
+      "sha256": "a53f1c2fa32a08123a14112b10914df443be09fd1efebdff7bda4fb4afa3b68a",
+      "calls": []
+    },
+    {
+      "name": "_bs_eq_claude_3",
+      "module": "services/bedrock_settings",
+      "sha256": "36345ebac10a90e543520807a745ad733a6f436b118188dae78d35c9c64b718c",
+      "calls": []
+    },
+    {
+      "name": "_bs_eq_claude_opus_4_0",
+      "module": "services/bedrock_settings",
+      "sha256": "ff678079ef6a612170c235ab0c0fa01dd24cb825f3a7f75953a5f177926577e0",
+      "calls": []
+    },
+    {
+      "name": "_bs_eq_claude_opus_4_1",
+      "module": "services/bedrock_settings",
+      "sha256": "48351d62306577fe1050cbb471eea9091e69bb48c2dc3906b337d691a1f8abed",
+      "calls": []
+    },
+    {
+      "name": "_bs_eq_claude_sonnet_4_0",
+      "module": "services/bedrock_settings",
+      "sha256": "b539ed0f229402487de32e798efe25a57f675c91070bc4fe70756b4e0678b92c",
+      "calls": []
+    },
+    {
+      "name": "_bs_eq_claude_sonnet_4_5",
+      "module": "services/bedrock_settings",
+      "sha256": "d87794199ecc3969330a78319eba73293de1859fba2de31f485ad73af20767ee",
+      "calls": []
+    },
+    {
+      "name": "_bs_eq_claude_haiku_4_5",
+      "module": "services/bedrock_settings",
+      "sha256": "0e8058fc4ed79635f07e0e07ac19346d50d504f6a9909dc228960a868bc51a0d",
+      "calls": []
+    },
+    {
+      "name": "_bs_contains_claude",
+      "module": "services/bedrock_settings",
+      "sha256": "ed122b317069653e58379b3caeb5ae3b7911bae548215a6fa1d6e256eda3bbbd",
+      "calls": [
+        "_bs_eq_claude"
+      ]
+    },
+    {
+      "name": "_bs_contains_claude_2",
+      "module": "services/bedrock_settings",
+      "sha256": "830148f3475095d5fba19df9dfc9f94824cfbe537a67414bd7b6ab0777714d92",
+      "calls": [
+        "_bs_eq_claude_2"
+      ]
+    },
+    {
+      "name": "_bs_contains_claude_instant",
+      "module": "services/bedrock_settings",
+      "sha256": "4447cb80017b7d239e8ffadb5d3a962a1441e5686eb7e50851afd607114e1f42",
+      "calls": [
+        "_bs_eq_claude_instant"
+      ]
+    },
+    {
+      "name": "_bs_contains_claude_3",
+      "module": "services/bedrock_settings",
+      "sha256": "9dada2a7f2559e9c9d7b71527e908ba5cd8042480e25e0f1a45ac05b37fae0d6",
+      "calls": [
+        "_bs_eq_claude_3"
+      ]
+    },
+    {
+      "name": "_bs_contains_claude_opus_4_0",
+      "module": "services/bedrock_settings",
+      "sha256": "f83e21f214f41717026bce3f9be6116d87f6eccdf62ff0b4d657780e77df3bf5",
+      "calls": [
+        "_bs_eq_claude_opus_4_0"
+      ]
+    },
+    {
+      "name": "_bs_contains_claude_opus_4_1",
+      "module": "services/bedrock_settings",
+      "sha256": "fb710065edc9650ff8271c6d8c67a003b194d5454435c78e4b70551dbee81f00",
+      "calls": [
+        "_bs_eq_claude_opus_4_1"
+      ]
+    },
+    {
+      "name": "_bs_contains_claude_sonnet_4_0",
+      "module": "services/bedrock_settings",
+      "sha256": "205cbce254d021a9389aa76a86c8411661cc4daf65d053b063aa8e47f15be69d",
+      "calls": [
+        "_bs_eq_claude_sonnet_4_0"
+      ]
+    },
+    {
+      "name": "_bs_contains_claude_sonnet_4_5",
+      "module": "services/bedrock_settings",
+      "sha256": "a7147dedb2025ede0f6d2a0e65b1864df309e529c1fb19a3e15696a4692cdfdd",
+      "calls": [
+        "_bs_eq_claude_sonnet_4_5"
+      ]
+    },
+    {
+      "name": "_bs_contains_claude_haiku_4_5",
+      "module": "services/bedrock_settings",
+      "sha256": "c3d807d7140a71f652d80b12e1df4020eb85a4c742158d24373200089ffefde2",
+      "calls": [
+        "_bs_eq_claude_haiku_4_5"
+      ]
+    },
+    {
+      "name": "_bs_trailing",
+      "module": "services/bedrock_settings",
+      "sha256": "ac4db3462c6908bba3b3167359f44fe728d9a6510cfb7c2f8a1a750245819bb0",
+      "calls": [
+        "_bs_contains_claude",
+        "_bs_contains_claude_2",
+        "_bs_contains_claude_3",
+        "_bs_contains_claude_haiku_4_5",
+        "_bs_contains_claude_instant",
+        "_bs_contains_claude_opus_4_0",
+        "_bs_contains_claude_opus_4_1",
+        "_bs_contains_claude_sonnet_4_0",
+        "_bs_contains_claude_sonnet_4_5"
+      ]
+    },
+    {
+      "name": "_bs_model",
+      "module": "services/bedrock_settings",
+      "sha256": "e2d1137d7c2160eed4606eda95db62a921bf97f98b47ae0cf167ca10999820bf",
+      "calls": []
+    },
+    {
+      "name": "_bs_extra_root",
+      "module": "services/bedrock_settings",
+      "sha256": "77d28310954dfe27ddafddd92075a9926e92c08f2c4b138ba46444e384c95b76",
+      "calls": [
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_bs_shape",
+      "module": "services/bedrock_settings",
+      "sha256": "9bb0e2cd53969b0d9201c28ea644017476ed626d9ed3e3b3d5e165776edde13a",
+      "calls": [
+        "_bs_extra_root",
+        "_vf_load",
+        "_vf_span",
+        "pc_value_forest_validate"
+      ]
+    },
+    {
+      "name": "_bs_stop",
+      "module": "services/bedrock_settings",
+      "sha256": "d7d97017f624398f516ffa368909289a7f5e67bc080229bc23cb388856aff746",
+      "calls": [
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_bs_extra_admit",
+      "module": "services/bedrock_settings",
+      "sha256": "3bad211f751b2a5e338ab0509bf9edc5d10f2918af5281e090f8af53ee0a47ca",
+      "calls": [
+        "_bs_eq_additional_model_request_fields",
+        "_bs_eq_effort",
+        "_bs_eq_enable_prompt_caching",
+        "_bs_eq_high",
+        "_bs_eq_latency",
+        "_bs_eq_low",
+        "_bs_eq_max",
+        "_bs_eq_medium",
+        "_bs_eq_optimized",
+        "_bs_eq_standard",
+        "_bs_eq_stop_sequences",
+        "_bs_eq_xhigh",
+        "_bs_stop",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_bs_first",
+      "module": "services/bedrock_settings",
+      "sha256": "3b84981372fabcc53c87ae41bdbba43ad6618b33ce3c4b9ca7cd3988100047da",
+      "calls": [
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_bs_next",
+      "module": "services/bedrock_settings",
+      "sha256": "1db3b59e5b195786bd008e236b17647caf8d4da84548a92098658768e73f4e99",
+      "calls": [
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_bs_extras_admit",
+      "module": "services/bedrock_settings",
+      "sha256": "efd8f795e16ab5c0ee1fced35cb5f7ae1d4dcad3533e8c6547ec1777a306ebf2",
+      "calls": [
+        "_bs_extra_admit",
+        "_bs_first",
+        "_bs_next",
+        "_vf_compare",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_bs_admit",
+      "module": "services/bedrock_settings",
+      "sha256": "977f130696581ee4ba6cbf6abe467fe67740bb3a49673ddf4b40ac366e5e7b5a",
+      "calls": [
+        "_bs_extras_admit",
+        "_bs_model",
+        "_bs_shape",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_bs_find_stop_sequences",
+      "module": "services/bedrock_settings",
+      "sha256": "03604d7d2087030b9432354a9ac20eddc21d81fe873088fd76070f54c4db65b2",
+      "calls": [
+        "_bs_eq_stop_sequences",
+        "_bs_first",
+        "_bs_next",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_bs_find_latency",
+      "module": "services/bedrock_settings",
+      "sha256": "e1d31073781a4c25cf42528f8481da2de56a521503eeab7fcf269093a2ef6c89",
+      "calls": [
+        "_bs_eq_latency",
+        "_bs_first",
+        "_bs_next",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_bs_find_effort",
+      "module": "services/bedrock_settings",
+      "sha256": "b89cd694f8adb576425c172510332371d39f187db4327c55a32f0d9c068a7133",
+      "calls": [
+        "_bs_eq_effort",
+        "_bs_first",
+        "_bs_next",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_bs_find_enable_prompt_caching",
+      "module": "services/bedrock_settings",
+      "sha256": "1056f5eb5fd453c1484a786fd7f2139d21620162c02cbf7f1fa5c80afec13bc5",
+      "calls": [
+        "_bs_eq_enable_prompt_caching",
+        "_bs_first",
+        "_bs_next",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_bs_find_additional_model_request_fields",
+      "module": "services/bedrock_settings",
+      "sha256": "8437ccd0c43abfe63bfb5f1e31e66f18286e4c8bd819adfae0eb8a925497254d",
+      "calls": [
+        "_bs_eq_additional_model_request_fields",
+        "_bs_first",
+        "_bs_next",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "_bs_publish",
+      "module": "services/bedrock_settings",
+      "sha256": "51f8c66aecfc466990268bd49dd0f86a4554c1db9ce08d53c3af2e4ecf8c20b0",
+      "calls": [
+        "_bs_eq_high",
+        "_bs_eq_low",
+        "_bs_eq_max",
+        "_bs_eq_medium",
+        "_bs_eq_optimized",
+        "_bs_eq_standard",
+        "_bs_eq_xhigh",
+        "_bs_find_additional_model_request_fields",
+        "_bs_find_effort",
+        "_bs_find_enable_prompt_caching",
+        "_bs_find_latency",
+        "_bs_find_stop_sequences",
+        "_bs_output_flags",
+        "_bs_store",
+        "_bs_trailing",
+        "_vf_load"
+      ]
+    },
+    {
+      "name": "pc_bedrock_settings_resolve",
+      "module": "services/bedrock_settings",
+      "sha256": "02762a1317f05b7c9cbe5706d579a230ed347180f02484ecefe02d539e6cc0c7",
+      "calls": [
+        "_bs_admit",
+        "_bs_publish"
+      ]
+    },
+    {
+      "name": "_ba_drive",
+      "module": "services/bedrock_admission",
+      "sha256": "5a2c9b264352390163861e37063d444dbb1e4065d60f9660755d586aac5feaa4",
+      "calls": [
+        "_cval_store",
+        "_vf_load",
+        "pc_bedrock_settings_resolve",
+        "pc_completion_request_value_extract",
+        "pc_context_validate",
+        "pc_context_value_extract"
+      ]
+    },
+    {
+      "name": "pc_bedrock_admission_extract",
+      "module": "services/bedrock_admission",
+      "sha256": "464411d32cfbdac93e830dcbf96bc8af05aa2dc9f194064280427d70703a6d76",
+      "calls": [
+        "_ba_drive"
+      ]
+    },
+    {
+      "name": "pc_bedrock_admission_size",
+      "module": "services/bedrock_admission",
+      "sha256": "0cb298e0144014b61cf4c5830b111407fe19c7d75f84b7866bb1dd4f19032ef5",
+      "calls": [
+        "_ba_drive"
+      ]
+    }
+  ],
+  "selected_functions": [
+    "pc_utf8_validate_range",
+    "_vf_load",
+    "_vf_span",
+    "_vf_compare",
+    "_vf_payload",
+    "_vf_rows",
+    "_vf_container",
+    "pc_value_forest_validate",
+    "_ctx_string",
+    "_ctx_optional",
+    "_ctx_header",
+    "_ctx_messages_admit",
+    "_ctx_parts_admit",
+    "_ctx_calls_admit",
+    "_ctx_tools_admit",
+    "_ctx_arguments",
+    "_ctx_part",
+    "_ctx_call_unique",
+    "_ctx_tool_unique",
+    "_ctx_policy",
+    "pc_context_validate",
+    "_cval_load",
+    "_cval_store",
+    "_cval_put",
+    "_cval_name",
+    "_cval_kind",
+    "_cval_field",
+    "_cval_struct",
+    "_cval_string",
+    "_cval_bool",
+    "_cval_external",
+    "_cval_role",
+    "_cval_choice",
+    "_cval_redacted",
+    "_cval_part",
+    "_cval_call",
+    "_cval_tool",
+    "_cval_message",
+    "_cval_walk",
+    "_cval_drive",
+    "pc_context_value_extract",
+    "pc_context_value_size",
+    "_f64_shr_jam",
+    "_f64_pack",
+    "pc_f64_from_u64",
+    "pc_f64_from_i64",
+    "_rq_name",
+    "_rq_field",
+    "_rq_string",
+    "_rq_number",
+    "_rq_turn_config",
+    "_rq_setting",
+    "_rq_service_settings",
+    "_rq_llm_settings",
+    "_rq_request",
+    "pc_completion_request_value_extract",
+    "_bs_store",
+    "_bs_output_flags",
+    "_bs_eq_stop_sequences",
+    "_bs_eq_latency",
+    "_bs_eq_effort",
+    "_bs_eq_enable_prompt_caching",
+    "_bs_eq_additional_model_request_fields",
+    "_bs_eq_standard",
+    "_bs_eq_optimized",
+    "_bs_eq_low",
+    "_bs_eq_medium",
+    "_bs_eq_high",
+    "_bs_eq_xhigh",
+    "_bs_eq_max",
+    "_bs_eq_claude",
+    "_bs_eq_claude_2",
+    "_bs_eq_claude_instant",
+    "_bs_eq_claude_3",
+    "_bs_eq_claude_opus_4_0",
+    "_bs_eq_claude_opus_4_1",
+    "_bs_eq_claude_sonnet_4_0",
+    "_bs_eq_claude_sonnet_4_5",
+    "_bs_eq_claude_haiku_4_5",
+    "_bs_contains_claude",
+    "_bs_contains_claude_2",
+    "_bs_contains_claude_instant",
+    "_bs_contains_claude_3",
+    "_bs_contains_claude_opus_4_0",
+    "_bs_contains_claude_opus_4_1",
+    "_bs_contains_claude_sonnet_4_0",
+    "_bs_contains_claude_sonnet_4_5",
+    "_bs_contains_claude_haiku_4_5",
+    "_bs_trailing",
+    "_bs_model",
+    "_bs_extra_root",
+    "_bs_shape",
+    "_bs_stop",
+    "_bs_extra_admit",
+    "_bs_first",
+    "_bs_next",
+    "_bs_extras_admit",
+    "_bs_admit",
+    "_bs_find_stop_sequences",
+    "_bs_find_latency",
+    "_bs_find_effort",
+    "_bs_find_enable_prompt_caching",
+    "_bs_find_additional_model_request_fields",
+    "_bs_publish",
+    "pc_bedrock_settings_resolve",
+    "_ba_drive",
+    "pc_bedrock_admission_extract",
+    "pc_bedrock_admission_size"
+  ],
+  "imported_function_transform": "none",
+  "complete_union_functions": 121,
+  "selected_function_count": 108,
+  "assembled_lines": 16117,
+  "assembled_bytes": 629934,
+  "source_sha256": "29accd5db80597f332d92e1b38c5b99c627c372b07b0da0e0d7543d18ce8160d"
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [],
+  "borrowed_exports": [
+    {
+      "name": "pc_bedrock_admission_size",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_bedrock_admission_extract",
+      "max_extent": 1048576
+    }
+  ]
+}
