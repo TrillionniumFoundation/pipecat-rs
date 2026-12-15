@@ -1,0 +1,31 @@
+{
+  "borrowed_exports": [
+    {
+      "max_extent": 1048576,
+      "name": "pc_tts_alignment_aggregate_new"
+    },
+    {
+      "max_extent": 1048576,
+      "name": "pc_tts_alignment_aggregate_step"
+    },
+    {
+      "max_extent": 1048576,
+      "name": "pc_tts_alignment_aggregate_snapshot"
+    },
+    {
+      "max_extent": 1048576,
+      "name": "pc_tts_alignment_aggregate_clear"
+    },
+    {
+      "max_extent": 1048576,
+      "name": "pc_tts_frame_identity_init"
+    },
+    {
+      "max_extent": 1048576,
+      "name": "pc_tts_frame_identity_validate"
+    }
+  ],
+  "core_composition": "tts_alignment_aggregate_v1",
+  "dependencies": [],
+  "schema": "pipecat.hia.abi.v1"
+}

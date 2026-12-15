@@ -42,6 +42,22 @@ JSON_CORE_PROFILE = "bedrock_prepare_json_v1"
 JSON_CORE_ENTRY = "services/bedrock_prepare_json"
 JSON_CORE_PLAN = JSON_CORE_ENTRY + ".inputs.json"
 JSON_CORE_AUTHOR = "services/generate_bedrock_prepare_json.py"
+TTS_CORE_PROFILE = "tts_alignment_aggregate_v1"
+TTS_CORE_ENTRY = "text/tts_alignment_aggregate"
+TTS_CORE_PLAN = TTS_CORE_ENTRY + ".inputs.json"
+TTS_CORE_UNITS = ("protocol/utf8", "text/word_completion_bank",
+                  "numeric/float64_ops", "text/tts_alignment_frames")
+TTS_CORE_AUTHORS = (
+    "text/tts_alignment_aggregate_composition.py", "text/generate_tts_alignment_aggregate.py",
+    "text/tts_alignment_aggregate_core.py", "text/tts_alignment_aggregate_layout.py",
+    "text/tts_alignment_frames_layout.py", "text/generate_word_completion.py",
+    "text/generate_segment_map.py", "protocol/generate_json_number_format.py",
+    "text/segment_map_core.py", "text/word_completion_bank_core.py",
+)
+TTS_CORE_COMPOSER = "tts_alignment_aggregate_composition"
+TTS_CORE_EXPORTS = tuple("pc_tts_alignment_aggregate_" + name
+                        for name in ("new", "step", "snapshot", "clear")) + (
+    "pc_tts_frame_identity_init", "pc_tts_frame_identity_validate")
 
 
 def sha256(raw):
@@ -197,7 +213,7 @@ def _assembly_inputs(source, source_root):
         visiting.add(name)
         raw = path.read_bytes()
         contract, abi_raw = abi_contract(path)
-        if "core_composition" in contract:
+        if "core_composition" in contract or name in (CLOSED_CORE_ENTRY, JSON_CORE_ENTRY, TTS_CORE_ENTRY):
             raise ValueError("checked Core composition cannot be an assembly dependency: " + name)
         deps = contract.get("dependencies", [])
         if (not isinstance(deps, list) or len(deps) > 32
@@ -316,10 +332,12 @@ def module_inputs(source, source_root):
     source = Path(source).absolute()
     contract, _ = abi_contract(source)
     if "core_composition" in contract:
+        if contract["core_composition"] == TTS_CORE_PROFILE:
+            return _tts_composition_inputs(source, root, contract)
         if contract["core_composition"] == JSON_CORE_PROFILE:
             return _json_composition_inputs(source, root, contract)
         return _composition_inputs(source, root, contract)
-    if source.with_suffix("") in (root / CLOSED_CORE_ENTRY, root / JSON_CORE_ENTRY):
+    if source.with_suffix("") in (root / CLOSED_CORE_ENTRY, root / JSON_CORE_ENTRY, root / TTS_CORE_ENTRY):
         raise ValueError("the checked Core entry requires its explicit composition profile")
     return _assembly_inputs(source, root)
 
@@ -373,6 +391,101 @@ def _json_composition_inputs(source, root, contract):
     return raw, records
 
 
+def _tts_composition_inputs(source, root, contract):
+    """Bind one fixed TTS recipe without running an author or compiler.
+
+    The component closures retain ordinary assembly admission. Only the named
+    entry may use the public checked-Core composition; every source, ABI,
+    generation helper and the complete plan remains an artifact input.
+    """
+    if (contract.get("core_composition") != TTS_CORE_PROFILE
+            or source != root / (TTS_CORE_ENTRY + ".hia")
+            or contract.get("dependencies", []) != []):
+        raise ValueError("unknown or misplaced TTS Core composition profile")
+    raw = _composition_file(root, TTS_CORE_PLAN)
+    if len(raw) > 1048576:
+        raise ValueError("composition plan exceeds 1 MiB")
+    plan = load_json(raw)
+    if (not isinstance(plan, dict) or json_bytes(plan) != raw
+            or plan.get("schema") != "pipecat.hia.checked-core-composition.v1"
+            or plan.get("profile") != TTS_CORE_PROFILE
+            or plan.get("base_unit") != TTS_CORE_UNITS[0]
+            or plan.get("exports") != list(TTS_CORE_EXPORTS)):
+        raise ValueError("invalid canonical TTS Core composition plan")
+    units = plan.get("source_units")
+    if (not isinstance(units, list) or len(units) != len(TTS_CORE_UNITS)
+            or any(not isinstance(unit, dict) for unit in units)
+            or [unit.get("module") for unit in units] != list(TTS_CORE_UNITS)):
+        raise ValueError("TTS composition requires its four fixed closed units")
+    expected = {}
+    header = b"hia-asm.v1 hepta.hia.program.v8 pipecat_tts_alignment_aggregate\n"
+    for name, unit in zip(TTS_CORE_UNITS, units, strict=True):
+        _, records = _assembly_inputs(root / (name + ".hia"), root)
+        bodies = []
+        for record in records:
+            previous = expected.setdefault(record["module"], record)
+            if previous != record:
+                raise ValueError("TTS input changed between closed units")
+            body = _composition_file(root, record["module"] + ".hia")
+            bodies.append(body.split(b"\n", 1)[1])
+        unit_source = header + b"".join(bodies)
+        if (len(unit_source) > 1048576 or len(unit_source.split(b"\n")) > 16384
+                or unit != dict(module=name, inputs=records, source_sha256=sha256(unit_source),
+                                source_bytes=len(unit_source), source_lines=len(unit_source.splitlines()))):
+            raise ValueError("TTS closed unit identity or source budget changed: " + name)
+    entry_raw = _composition_file(root, TTS_CORE_ENTRY + ".hia")
+    entry_abi = _composition_file(root, TTS_CORE_ENTRY + ".abi.json")
+    if len(entry_raw) > 1048576 or len(entry_raw.split(b"\n")) > 16384:
+        raise ValueError("TTS entry exceeds unchanged assembly budget")
+    expected[TTS_CORE_ENTRY] = dict(module=TTS_CORE_ENTRY, source_sha256=sha256(entry_raw),
+                                    abi_sha256=sha256(entry_abi))
+    for name in expected:
+        other = root / (name + ".hepta")
+        if other.exists() or other.is_symlink():
+            raise ValueError("TTS module has an ambiguous source suffix: " + name)
+    for name in TTS_CORE_AUTHORS:
+        for directory in ("text", "services", "protocol"):
+            other = root / directory / Path(name).name
+            if other != root / name and (other.exists() or other.is_symlink()):
+                raise ValueError("ambiguous TTS composition author: " + name)
+    authors = [dict(path=name, sha256=sha256(_composition_file(root, name)))
+               for name in TTS_CORE_AUTHORS]
+    driver = dict(module=TTS_CORE_ENTRY, source_sha256=sha256(entry_raw),
+                  source_bytes=len(entry_raw), source_lines=len(entry_raw.splitlines()))
+    if (plan.get("source_inputs") != list(expected.values())
+            or plan.get("generator_inputs") != authors or plan.get("driver") != driver
+            or plan.get("source_sha256") != sha256(entry_raw)):
+        raise ValueError("TTS plan does not bind all current source and author bytes")
+    records = list(expected.values()) + [dict(**row, kind="composition-author") for row in authors]
+    records.append(dict(path=TTS_CORE_PLAN, sha256=sha256(raw), kind="composition-plan"))
+    return raw, records
+
+
+def _load_tts_composition_author(source_root, inputs):
+    """Execute the single fixed composer; the other bound authors stay data."""
+    authors = [row for row in inputs if row.get("kind") == "composition-author"]
+    if [row.get("path") for row in authors] != list(TTS_CORE_AUTHORS):
+        raise ValueError("incomplete fixed TTS author inventory")
+    for row in authors:
+        if sha256(_composition_file(source_root, row["path"])) != row.get("sha256"):
+            raise ValueError("TTS author changed before composition: " + row["path"])
+    name = TTS_CORE_COMPOSER
+    if name in sys.modules:
+        raise ValueError("TTS composer was imported before its source binding")
+    path = source_root / TTS_CORE_AUTHORS[0]
+    raw = _composition_file(source_root, TTS_CORE_AUTHORS[0])
+    if sha256(raw) != authors[0]["sha256"]:
+        raise ValueError("TTS composer changed before execution")
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    exec(compile(raw, str(path), "exec"), module.__dict__)
+    if (sys.modules.get(name) is not module or module.__spec__.origin != str(path)
+            or module.__file__ != str(path)):
+        raise ValueError("TTS composer module identity changed")
+    return module
+
+
 def _load_composition_author(source_root, inputs, profile=CLOSED_CORE_PROFILE):
     """Execute only the profile's bound author files, in dependency order.
 
@@ -380,6 +493,8 @@ def _load_composition_author(source_root, inputs, profile=CLOSED_CORE_PROFILE):
     Compiling the verified bytes also avoids trusting unrelated cached bytecode.
     This function is used by the isolated build worker, never the native loader.
     """
+    if profile == TTS_CORE_PROFILE:
+        return _load_tts_composition_author(source_root, inputs)
     if profile == CLOSED_CORE_PROFILE:
         authors, order = CLOSED_CORE_AUTHORS, CLOSED_CORE_IMPORT_ORDER
     elif profile == JSON_CORE_PROFILE:

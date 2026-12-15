@@ -190,6 +190,11 @@ Tests compile sources and execute the emitted libraries.
   consumption, anchor retirement and wrapping counters. Nine tests match 764
   direct original traces and the separate aggregate event corpus. Runtime callers
   serialize one shared identity owner; independent owners are not globally unique.
+  The [complete-aggregate TTS owner](docs/tts_alignment_aggregate.md) now joins
+  native queue/word tracking, timestamps, early provider reports, cancellation
+  and frame publication atomically. All 575 original traces pass in fresh and
+  retained modes, including 234 injected allocation failures. The entry accepts
+  `complete=true`; SentenceX and token streaming remain separate work.
   Actual audio playout remains a separate observation.
 
 These native boundaries do not yet establish HTTP/WebSocket sessions or an
