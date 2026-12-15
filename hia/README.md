@@ -94,6 +94,9 @@ Tests compile sources and execute the emitted libraries.
   Bedrock settings input and the Context subtree with exact extraction sizes.
   Provider policy remains a subsequent step, preserving schema successes that
   the selected provider may later reject.
+  [CompletionRequest JSON admission](docs/completion_request_json.md) publishes
+  caller-owned Value storage and typed fields in one atomic native operation;
+  6,039 original inputs cover parsing, schema, duplicate-key and lifetime behavior.
 - [AWS EventStream](docs/aws_eventstream.md): CRC32, all ten typed headers,
   sorted borrowed descriptors, string-header encoding and AudioEvent construction.
   [AWS auth primitives](docs/aws_auth.md) add credential/name/timestamp validation,
