@@ -80,6 +80,9 @@ Tests compile sources and execute the emitted libraries.
   [Typed Context validation](docs/context.md) admits all twelve content parts,
   five roles, reasoning history, tool identities and schemas with the original
   error ordering, using immutable descriptors and shared Value forests.
+  [Value-to-Context extraction](docs/context_value.md) now produces those
+  descriptors natively, preserving original serde defaults, sequence and enum
+  representations, optional fields and exact tool argument/schema Values.
 - [AWS EventStream](docs/aws_eventstream.md): CRC32, all ten typed headers,
   sorted borrowed descriptors, string-header encoding and AudioEvent construction.
   [AWS auth primitives](docs/aws_auth.md) add credential/name/timestamp validation,

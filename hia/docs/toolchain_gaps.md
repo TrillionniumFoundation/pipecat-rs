@@ -12,6 +12,23 @@ Observed controls are retained in
 [toolchain_capabilities.json](toolchain_capabilities.json). This is a
 capability audit, not complete upstream compiler qualification.
 
+## Follow-up at upstream main `167e21a`
+
+A later source inspection on the same review date read upstream snapshot
+`167e21a84ee86a46d62b0c9ec600eb25cfb42e14`. The exact three-file scope,
+SHA256 values and declarations are retained in
+[toolchain_current_interfaces.json](toolchain_current_interfaces.json).
+The public Core v8 opcode contract still declares integer scalars and
+`alloc/read/write/trap` effects. The owned executable profile remains a fixed
+stdin/stdout filter with internal allocation. The ordinary selfhost object
+adapter rejects `foreign_buffer_exports` and requires scalar exports.
+These public profiles still lack the general descriptor, network and task
+interface needed by the outstanding application runtime.
+
+This follow-up is source inspection only. The older executed probes below were
+not rerun on this new commit; no compiler upgrade is qualified by these reads.
+The application lock remains `dafd797f12c3175241d5977166a243db51b2cea7`.
+
 ## Native arithmetic
 
 The reviewed [closed instruction contract](https://github.com/TrillionniumFoundation/Hepta/blob/29ce89eda8ecfaf914f458db23f361bee2314cf7/hepta/hia_opcodes.py)

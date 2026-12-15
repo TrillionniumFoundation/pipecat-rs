@@ -1,0 +1,40 @@
+{
+  "application_compiler_lock_unchanged": "dafd797f12c3175241d5977166a243db51b2cea7",
+  "closed_declarations": {
+    "EFFECTS": "frozenset({\"alloc\", \"read\", \"write\", \"trap\"})",
+    "SCALARS": "frozenset(WIDTHS) | {\"bool\", \"unit\"}",
+    "TYPES": "SCALARS | RESOURCES"
+  },
+  "general_os_effect_declared": false,
+  "hardware_float_types_declared": false,
+  "new_cold_replay_executed": false,
+  "new_runtime_probes_executed": false,
+  "observed_commit": "167e21a84ee86a46d62b0c9ec600eb25cfb42e14",
+  "ordinary_selfhost_object_profile": "Scalar exports; foreign_buffer_exports rejected",
+  "repository": "TrillionniumFoundation/Hepta",
+  "review_date": "2026-12-14",
+  "schema": "pipecat.hia.upstream-interface-review.v1",
+  "scope": "Static review of the three listed public Core v8 and selfhost interfaces only",
+  "selfhost_exec_profile": "Fixed stdin/stdout filter with internal mmap/munmap owners",
+  "source_files": [
+    {
+      "bytes": 20723,
+      "computed_git_blob": "eb2d086258503e6e4e9b5aa16ccb059eebe1d4b3",
+      "path": "hepta/hia_opcodes.py",
+      "sha256": "05d09dad1057b9a929389ac80de1fddf533652e63160434ace41818c22f0289b"
+    },
+    {
+      "bytes": 5909,
+      "computed_git_blob": "a3d0f886d5d00b727c07579679fed5e9acc8516c",
+      "path": "docs/HIA_SELFHOST_OWNED_EXEC.md",
+      "sha256": "f3d3a4be8a4af2b00f959aeb0d85be3a6bc82d3f58711c5ac7a921c019199be9"
+    },
+    {
+      "bytes": 24132,
+      "computed_git_blob": "78dfc09c376c24a20588f4e0213210a092333d06",
+      "path": "hepta/hia_program_selfhost.py",
+      "sha256": "14ad50b32563e176fcf3c0a3663becb73fdd12fbcbfe25a01b85d517c9854340"
+    }
+  ],
+  "toolchain_upgrade_qualified": false
+}

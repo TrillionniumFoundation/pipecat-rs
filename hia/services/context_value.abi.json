@@ -1,0 +1,20 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "services/context"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_context_value_size",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_context_value_extract",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_context_value_validate",
+      "max_extent": 1048576
+    }
+  ]
+}
