@@ -74,6 +74,9 @@ Tests compile sources and execute the emitted libraries.
   cursors, event backpressure and bounded UTF-8/event storage; the
   [native batch owner](docs/sse_batch.md) stages and commits an entire chunk
   inside HIA, discarding same-chunk events after a later protocol error.
+  [Typed Context validation](docs/context.md) admits all twelve content parts,
+  five roles, reasoning history, tool identities and schemas with the original
+  error ordering, using immutable descriptors and shared Value forests.
 - [AWS EventStream](docs/aws_eventstream.md): CRC32, all ten typed headers,
   sorted borrowed descriptors, string-header encoding and AudioEvent construction.
   [AWS auth primitives](docs/aws_auth.md) add credential/name/timestamp validation,

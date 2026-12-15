@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""Emit Context descriptor admission and original ordered validation policy."""
+from pathlib import Path
+import argparse,json,sys
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE.parent/'protocol'))
+from generate_json_number_format import F
+MAX=1<<20
+HISTORY=8<<20
+MAGIC=0x31585443
+BAD_LAYOUT,BAD_FOREST=0x80000b01,0x80000b02
+ERRORS=dict(zip(('bedrock_reasoning','bedrock_redacted','bedrock_history','gemini_text','gemini_bookmark','gemini_depth','gemini_signature','gemini_history','thinking_signature','thinking_history','thinking_role','audio_role','tool_result','calls_role','call_fields','call_duplicate','tool_fields'),range(0x80000b10,0x80000b21)))
+def eq(f,a,b):return f.cmp('eq',a,b)
+def allof(f,*vs):
+ v=vs[0]
+ for x in vs[1:]:v=f.both(v,x)
+ return v
+def anyof(f,*vs):
+ v=vs[0]
+ for x in vs[1:]:v=f.either(v,x)
+ return v
+def rd(f,b,p,w=4):return f.call('_vf_load',[b,f.cast(p,'usize'),f.c(w,'usize')])
+def cf(f,b,p):return rd(f,b,f.c(p))
+def fld(f,b,p,o):return rd(f,b,f.add(p,f.c(o)))
+def nbytes(f,b):return f.cast(f.op('buffer.len',[b],'usize'),'u64')
+def count(f,b,t):return cf(f,b,4+t*4)
+def base(f,b,t):
+ v=f.c(64)
+ for i,w in enumerate((64,48,32,32)[:t]):v=f.add(v,f.mul(count(f,b,i),f.c(w)))
+ return v
+def pos(f,b,t,i):return f.add(base(f,b,t),f.mul(i,f.c((64,48,32,32)[t])))
+def value(f,b,i,o):return rd(f,b,f.add(f.mul(i,f.c(48)),f.c(o)))
+def zeros(f,b,p,os):return allof(f,*(eq(f,fld(f,b,p,o),f.c(0)) for o in os))
+def string(f,p,a,n):return eq(f,f.call('_ctx_string',[p,a,n]),f.c(0))
+def optional(f,p,v,a,n):return eq(f,f.call('_ctx_optional',[p,v,a,n]),f.c(0))
+def same(f,p,a,al,b,bl):return eq(f,f.call('_vf_compare',[p,*[f.cast(x,'usize') for x in (a,al,b,bl)]],'u32'),f.c(0,'u32'))
+def render():
+ out=['hia-asm.v1 hepta.hia.program.v8 pipecat_context\n']
+ f=F('_ctx_string',['readbuf','u64','u64']);p,a,n=f.p
+ good=allof(f,f.cmp('le',a,nbytes(f,p)),f.cmp('le',n,f.sub(nbytes(f,p),a)))
+ f.br(good,'text',f.p,'bad',[])
+ p,a,n=f.block('text',['readbuf','u64','u64'])
+ r=f.call('pc_utf8_validate_range',[p,f.cast(a,'usize'),f.cast(f.add(a,n),'usize')],'u32')
+ f.ret(f.sel(eq(f,r,f.c(0,'u32')),f.c(0),f.c(BAD_LAYOUT)))
+ f.block('bad');f.ret(f.c(BAD_LAYOUT));out.append(f.end())
+ f=F('_ctx_optional',['readbuf','u64','u64','u64']);p,v,a,n=f.p
+ f.br(eq(f,v,f.c(1)),'some',[p,a,n],'other',[v,a,n])
+ p,a,n=f.block('some',['readbuf','u64','u64']);f.ret(f.call('_ctx_string',[p,a,n]))
+ v,a,n=f.block('other',['u64']*3);f.ret(f.sel(allof(f,eq(f,v,f.c(0)),eq(f,a,f.c(0)),eq(f,n,f.c(0))),f.c(0),f.c(BAD_LAYOUT)));out.append(f.end())
+ f=F('_ctx_header',['readbuf','readbuf']);d,p=f.p
+ good=allof(f,f.cmp('ge',nbytes(f,d),f.c(64)),f.cmp('le',nbytes(f,d),f.c(MAX)),f.cmp('le',nbytes(f,p),f.c(MAX)))
+ f.br(good,'fields',f.p,'bad',[])
+ d,p=f.block('fields',['readbuf']*2);choice=cf(f,d,24);present=cf(f,d,20)
+ good=allof(f,eq(f,cf(f,d,0),f.c(MAGIC)),eq(f,base(f,d,4),nbytes(f,d)),f.cmp('le',present,f.c(1)),anyof(f,eq(f,present,f.c(1)),eq(f,count(f,d,3),f.c(0))),f.cmp('le',choice,f.c(4)),zeros(f,d,f.c(0),range(36,64,4)))
+ f.br(good,'choice',[d,p,choice],'bad',[])
+ d,p,choice=f.block('choice',['readbuf','readbuf','u64']);f.ret(f.call('_ctx_optional',[p,f.bit(eq(f,choice,f.c(4))),cf(f,d,28),cf(f,d,32)]))
+ f.block('bad');f.ret(f.c(BAD_LAYOUT));out.append(f.end())
+ f=F('_ctx_messages_admit',['readbuf']*2);d,p=f.p
+ f.j('loop',d,p,f.c(0),f.c(0),f.c(0))
+ d,p,i,pc,cc=f.block('loop',['readbuf']*2+['u64']*3)
+ f.br(f.cmp('lt',i,count(f,d,0)),'row',[d,p,i,pc,cc],'done',[d,pc,cc])
+ d,p,i,pc,cc=f.block('row',['readbuf']*2+['u64']*3);at=pos(f,d,0,i)
+ role,kind=fld(f,d,at,0),fld(f,d,at,4);parts,calls=fld(f,d,at,20),fld(f,d,at,28)
+ good=allof(f,f.cmp('le',role,f.c(4)),f.cmp('le',kind,f.c(2)),eq(f,fld(f,d,at,16),pc),eq(f,fld(f,d,at,24),cc),f.cmp('le',f.add(pc,parts),count(f,d,1)),f.cmp('le',f.add(cc,calls),count(f,d,2)),anyof(f,eq(f,kind,f.c(2)),eq(f,parts,f.c(0))),zeros(f,d,at,(56,60)))
+ f.br(good,'strings',[d,p,i,pc,cc,at,kind,parts,calls],'bad',[])
+ d,p,i,pc,cc,at,kind,parts,calls=f.block('strings',['readbuf']*2+['u64']*7)
+ good=allof(f,optional(f,p,f.bit(eq(f,kind,f.c(1))),fld(f,d,at,8),fld(f,d,at,12)),optional(f,p,fld(f,d,at,32),fld(f,d,at,36),fld(f,d,at,40)),optional(f,p,fld(f,d,at,44),fld(f,d,at,48),fld(f,d,at,52)))
+ f.br(good,'loop',[d,p,f.add(i,f.c(1)),f.add(pc,parts),f.add(cc,calls)],'bad',[])
+ d,pc,cc=f.block('done',['readbuf','u64','u64']);f.ret(f.sel(allof(f,eq(f,pc,count(f,d,1)),eq(f,cc,count(f,d,2))),f.c(0),f.c(BAD_LAYOUT)))
+ f.block('bad');f.ret(f.c(BAD_LAYOUT));out.append(f.end())
+ f=F('_ctx_parts_admit',['readbuf']*2);d,p=f.p;f.j('loop',d,p,f.c(0))
+ d,p,i=f.block('loop',['readbuf','readbuf','u64'])
+ f.br(f.cmp('lt',i,count(f,d,1)),'row',[d,p,i],'done',[])
+ d,p,i=f.block('row',['readbuf','readbuf','u64']);at=pos(f,d,1,i);kind,flags=fld(f,d,at,0),fld(f,d,at,4)
+ opt=anyof(f,*(eq(f,kind,f.c(t)) for t in (0,3,8,9)));allowed=f.sel(eq(f,kind,f.c(2)),f.c(7),f.sel(opt,f.c(1),f.c(0)))
+ good=allof(f,f.cmp('le',kind,f.c(11)),f.cmp('le',flags,allowed),zeros(f,d,at,(32,36,40,44)))
+ f.br(good,'first',[d,p,i,at,kind,flags],'bad',[])
+ d,p,i,at,kind,flags=f.block('first',['readbuf']*2+['u64']*4)
+ f.br(eq(f,kind,f.c(1)),'opaque',[d,p,i,at,kind,flags],'text',[d,p,i,at,kind,flags])
+ d,p,i,at,kind,flags=f.block('opaque',['readbuf']*2+['u64']*4);a,n=fld(f,d,at,8),fld(f,d,at,12)
+ good=allof(f,f.cmp('le',a,nbytes(f,p)),f.cmp('le',n,f.sub(nbytes(f,p),a)))
+ f.br(good,'second',[d,p,i,at,kind,flags],'bad',[])
+ d,p,i,at,kind,flags=f.block('text',['readbuf']*2+['u64']*4)
+ f.br(string(f,p,fld(f,d,at,8),fld(f,d,at,12)),'second',[d,p,i,at,kind,flags],'bad',[])
+ d,p,i,at,kind,flags=f.block('second',['readbuf']*2+['u64']*4)
+ sig=anyof(f,*(eq(f,kind,f.c(t)) for t in (0,2,3,9)));required=anyof(f,*(eq(f,kind,f.c(t)) for t in (6,7,8,11)))
+ present=f.sel(required,f.c(1),f.sel(sig,f.band(flags,f.c(1)),f.c(0)))
+ good=allof(f,optional(f,p,present,fld(f,d,at,16),fld(f,d,at,20)),optional(f,p,f.sel(eq(f,kind,f.c(8)),flags,f.c(0)),fld(f,d,at,24),fld(f,d,at,28)))
+ f.br(good,'loop',[d,p,f.add(i,f.c(1))],'bad',[])
+ f.block('done');f.ret(f.c(0));f.block('bad');f.ret(f.c(BAD_LAYOUT));out.append(f.end())
+ for table,label in ((2,'calls'),(3,'tools')):
+  f=F('_ctx_'+label+'_admit',['readbuf']*3);d,p,n=f.p;f.j('loop',d,p,n,f.c(0))
+  d,p,n,i=f.block('loop',['readbuf']*3+['u64']);f.br(f.cmp('lt',i,count(f,d,table)),'row',[d,p,n,i],'done',[])
+  d,p,n,i=f.block('row',['readbuf']*3+['u64']);at=pos(f,d,table,i)
+  good=allof(f,string(f,p,fld(f,d,at,0),fld(f,d,at,4)),string(f,p,fld(f,d,at,8),fld(f,d,at,12)),f.cmp('lt',fld(f,d,at,16),f.div(nbytes(f,n),f.c(48))),zeros(f,d,at,(20,24,28)))
+  f.br(good,'loop',[d,p,n,f.add(i,f.c(1))],'bad',[])
+  f.block('done');f.ret(f.c(0));f.block('bad');f.ret(f.c(BAD_LAYOUT));out.append(f.end())
+ # This explicit enter/return walk matches the original recursion's error order.
+ f=F('_ctx_arguments',['readbuf','u64','u64']);n,root,total=f.p;f.j('enter',n,root,root,f.c(0),total)
+ bt=['readbuf']+['u64']*4
+ n,root,i,depth,total=f.block('enter',bt);f.br(f.cmp('le',depth,f.c(128)),'node',[n,root,i,depth,total],'depth',[])
+ n,root,i,depth,total=f.block('node',bt);tag=value(f,n,i,0)
+ total=f.add(f.add(total,f.c(32)),f.sel(eq(f,tag,f.c(5)),value(f,n,i,20),f.c(0)))
+ f.br(f.cmp('gt',value(f,n,i,12),f.c(0)),'child',[n,root,i,depth,total],'complete',[n,root,i,depth,total])
+ n,root,i,depth,total=f.block('child',bt);child=f.add(i,f.c(1));f.j('enter',n,root,child,f.add(depth,f.c(1)),f.add(total,value(f,n,child,28)))
+ n,root,i,depth,total=f.block('complete',bt);f.br(f.cmp('le',total,f.c(HISTORY)),'next',[n,root,i,depth,total],'history',[])
+ n,root,i,depth,total=f.block('next',bt);f.br(eq(f,i,root),'done',[total],'parent',[n,root,i,depth,total])
+ n,root,i,depth,total=f.block('parent',bt);parent,nexti=value(f,n,i,4),value(f,n,i,8)
+ f.br(f.cmp('lt',nexti,value(f,n,parent,8)),'sibling',[n,root,nexti,depth,total],'complete',[n,root,parent,f.sub(depth,f.c(1)),total])
+ n,root,i,depth,total=f.block('sibling',bt);f.j('enter',n,root,i,depth,f.add(total,value(f,n,i,28)))
+ total,=f.block('done',['u64']);f.ret(total);f.block('depth');f.ret(f.c(ERRORS['gemini_depth']));f.block('history');f.ret(f.c(ERRORS['gemini_history']));out.append(f.end())
+ # A successful part result is a count <=8 MiB; semantic errors have bit31 set.
+ types=['readbuf']*3+['u64']*6
+ f=F('_ctx_part',types);f.j('bedrock',*f.p)
+ def block(name):
+  a=f.block(name,types);d,p,n,i,role,cs,calls,parts,total=a;at=pos(f,d,1,i);kind,flags=fld(f,d,at,0),fld(f,d,at,4)
+  return a,d,p,n,i,role,cs,calls,parts,total,at,kind,flags
+ a,d,p,n,i,role,cs,calls,parts,total,at,kind,flags=block('bedrock');f.br(eq(f,kind,f.c(0)),'reasoning',a,'redacted_kind',a)
+ a,d,p,n,i,role,cs,calls,parts,total,at,kind,flags=block('reasoning');sl=fld(f,d,at,20)
+ badsig=allof(f,eq(f,flags,f.c(1)),anyof(f,eq(f,sl,f.c(0)),f.cmp('gt',sl,f.c(MAX))))
+ f.br(anyof(f,f.cmp('ne',role,f.c(3)),badsig),'error',[f.c(ERRORS['bedrock_reasoning'])],'redacted_kind',a[:-1]+[f.add(f.add(total,fld(f,d,at,12)),sl)])
+ a,d,p,n,i,role,cs,calls,parts,total,at,kind,flags=block('redacted_kind');f.br(eq(f,kind,f.c(1)),'redacted',a,'bedrock_limit',a)
+ a,d,p,n,i,role,cs,calls,parts,total,at,kind,flags=block('redacted');length=fld(f,d,at,12)
+ f.br(anyof(f,f.cmp('ne',role,f.c(3)),eq(f,length,f.c(0))),'error',[f.c(ERRORS['bedrock_redacted'])],'bedrock_limit',a[:-1]+[f.add(total,length)])
+ a,d,p,n,i,role,cs,calls,parts,total,at,kind,flags=block('bedrock_limit');f.br(f.cmp('gt',total,f.c(HISTORY)),'error',[f.c(ERRORS['bedrock_history'])],'gemini_kind',a)
+ a,d,p,n,i,role,cs,calls,parts,total,at,kind,flags=block('gemini_kind');f.br(eq(f,kind,f.c(2)),'gemini_text',a,'bookmark_kind',a)
+ a,d,p,n,i,role,cs,calls,parts,total,at,kind,flags=block('gemini_text')
+ badinc=allof(f,f.cmp('ne',f.band(flags,f.c(4)),f.c(0)),f.cmp('ne',f.band(flags,f.c(3)),f.c(0)))
+ f.br(anyof(f,f.cmp('ne',calls,f.c(0)),badinc),'error',[f.c(ERRORS['gemini_text'])],'gemini_signature',a+[fld(f,d,at,12)])
+ a,d,p,n,i,role,cs,calls,parts,total,at,kind,flags=block('bookmark_kind');f.br(eq(f,kind,f.c(3)),'bookmark_count',a,'thinking_kind',a)
+ a,d,p,n,i,role,cs,calls,parts,total,at,kind,flags=block('bookmark_count');f.br(allof(f,eq(f,parts,f.c(1)),eq(f,calls,f.c(1))),'bookmark_id',a,'error',[f.c(ERRORS['gemini_bookmark'])])
+ a,d,p,n,i,role,cs,calls,parts,total,at,kind,flags=block('bookmark_id');call=pos(f,d,2,cs)
+ match=same(f,p,fld(f,d,at,8),fld(f,d,at,12),fld(f,d,call,0),fld(f,d,call,4))
+ f.br(match,'bookmark_arguments',a,'error',[f.c(ERRORS['gemini_bookmark'])])
+ a,d,p,n,i,role,cs,calls,parts,total,at,kind,flags=block('bookmark_arguments');call=pos(f,d,2,cs)
+ r=f.call('_ctx_arguments',[n,fld(f,d,call,16),total]);length=f.add(f.add(fld(f,d,at,12),fld(f,d,call,4)),fld(f,d,call,12))
+ f.br(f.cmp('le',r,f.c(HISTORY)),'gemini_signature',a[:-1]+[r,length],'error',[r])
+ a=f.block('gemini_signature',types+['u64']);d,p,n,i,role,cs,calls,parts,total,length=a
+ at=pos(f,d,1,i);flags=fld(f,d,at,4);sl=fld(f,d,at,20)
+ badsig=allof(f,eq(f,f.band(flags,f.c(1)),f.c(1)),anyof(f,eq(f,sl,f.c(0)),f.cmp('gt',sl,f.c(MAX))))
+ f.br(anyof(f,f.cmp('ne',role,f.c(3)),badsig),'error',[f.c(ERRORS['gemini_signature'])],'gemini_limit',a[:9]+[f.add(length,sl)])
+ a=f.block('gemini_limit',types+['u64']);d,p,n,i,role,cs,calls,parts,total,length=a
+ f.br(f.cmp('gt',length,f.sub(f.c(HISTORY),total)),'error',[f.c(ERRORS['gemini_history'])],'thinking_kind',a[:8]+[f.add(total,length)])
+ a,d,p,n,i,role,cs,calls,parts,total,at,kind,flags=block('thinking_kind');f.br(eq(f,kind,f.c(9)),'thinking',a,'thinking_role',a)
+ a,d,p,n,i,role,cs,calls,parts,total,at,kind,flags=block('thinking');sl=fld(f,d,at,20)
+ badsig=allof(f,eq(f,flags,f.c(1)),anyof(f,eq(f,sl,f.c(0)),f.cmp('gt',sl,f.c(MAX))))
+ f.br(badsig,'error',[f.c(ERRORS['thinking_signature'])],'thinking_limit',a)
+ a,d,p,n,i,role,cs,calls,parts,total,at,kind,flags=block('thinking_limit');length=f.add(fld(f,d,at,12),fld(f,d,at,20))
+ f.br(f.cmp('gt',length,f.sub(f.c(HISTORY),total)),'error',[f.c(ERRORS['thinking_history'])],'thinking_role',a[:-1]+[f.add(total,length)])
+ a,d,p,n,i,role,cs,calls,parts,total,at,kind,flags=block('thinking_role')
+ wrong=allof(f,anyof(f,eq(f,kind,f.c(9)),eq(f,kind,f.c(10))),f.cmp('ne',role,f.c(3)))
+ f.br(wrong,'error',[f.c(ERRORS['thinking_role'])],'audio_role',a)
+ a,d,p,n,i,role,cs,calls,parts,total,at,kind,flags=block('audio_role')
+ f.br(allof(f,eq(f,kind,f.c(7)),f.cmp('ne',role,f.c(2))),'error',[f.c(ERRORS['audio_role'])],'done',[total])
+ total,=f.block('done',['u64']);f.ret(total);error,=f.block('error',['u64']);f.ret(error);out.append(f.end())
+ for table,label,error in ((2,'call',ERRORS['call_duplicate']),(3,'tool',ERRORS['tool_fields'])):
+  f=F('_ctx_'+label+'_unique',['readbuf','readbuf','u64']);d,p,current=f.p;f.j('loop',d,p,current,f.c(0))
+  d,p,current,earlier=f.block('loop',['readbuf']*2+['u64']*2);f.br(f.cmp('lt',earlier,current),'compare',[d,p,current,earlier],'done',[])
+  d,p,current,earlier=f.block('compare',['readbuf']*2+['u64']*2);a,b=pos(f,d,table,current),pos(f,d,table,earlier)
+  match=same(f,p,fld(f,d,a,0),fld(f,d,a,4),fld(f,d,b,0),fld(f,d,b,4))
+  f.br(match,'duplicate',[],'loop',[d,p,current,f.add(earlier,f.c(1))])
+  f.block('done');f.ret(f.c(0));f.block('duplicate');f.ret(f.c(error));out.append(f.end())
+ f=F('_ctx_policy',['readbuf']*3);d,p,n=f.p;f.j('messages',d,p,n,f.c(0),f.c(0))
+ bt=['readbuf']*3+['u64']*2
+ d,p,n,message,total=f.block('messages',bt)
+ f.br(f.cmp('lt',message,count(f,d,0)),'message',[d,p,n,message,total],'tools',[d,p,n,f.c(0)])
+ d,p,n,message,total=f.block('message',bt);at=pos(f,d,0,message);start,parts=fld(f,d,at,16),fld(f,d,at,20)
+ f.j('parts',d,p,n,message,total,start,f.add(start,parts))
+ d,p,n,message,total,part,end=f.block('parts',bt+['u64']*2)
+ f.br(f.cmp('lt',part,end),'part',[d,p,n,message,total,part,end],'message_role',[d,p,n,message,total])
+ d,p,n,message,total,part,end=f.block('part',bt+['u64']*2);at=pos(f,d,0,message)
+ r=f.call('_ctx_part',[d,p,n,part,fld(f,d,at,0),fld(f,d,at,24),fld(f,d,at,28),fld(f,d,at,20),total])
+ f.br(f.cmp('le',r,f.c(HISTORY)),'parts',[d,p,n,message,r,f.add(part,f.c(1)),end],'error',[r])
+ d,p,n,message,total=f.block('message_role',bt);at=pos(f,d,0,message)
+ wrong=allof(f,eq(f,fld(f,d,at,0),f.c(4)),eq(f,fld(f,d,at,40),f.c(0)))
+ f.br(wrong,'error',[f.c(ERRORS['tool_result'])],'call_role',[d,p,n,message,total])
+ d,p,n,message,total=f.block('call_role',bt);at=pos(f,d,0,message);start,calls=fld(f,d,at,24),fld(f,d,at,28)
+ wrong=allof(f,f.cmp('ne',calls,f.c(0)),f.cmp('ne',fld(f,d,at,0),f.c(3)))
+ f.br(wrong,'error',[f.c(ERRORS['calls_role'])],'calls',[d,p,n,message,total,start,f.add(start,calls)])
+ d,p,n,message,total,call,end=f.block('calls',bt+['u64']*2)
+ f.br(f.cmp('lt',call,end),'call',[d,p,n,message,total,call,end],'messages',[d,p,n,f.add(message,f.c(1)),total])
+ d,p,n,message,total,call,end=f.block('call',bt+['u64']*2);at=pos(f,d,2,call)
+ good=allof(f,f.cmp('ne',fld(f,d,at,4),f.c(0)),f.cmp('ne',fld(f,d,at,12),f.c(0)),eq(f,value(f,n,fld(f,d,at,16),0),f.c(7)))
+ f.br(good,'call_unique',[d,p,n,message,total,call,end],'error',[f.c(ERRORS['call_fields'])])
+ d,p,n,message,total,call,end=f.block('call_unique',bt+['u64']*2);r=f.call('_ctx_call_unique',[d,p,call])
+ f.br(eq(f,r,f.c(0)),'calls',[d,p,n,message,total,f.add(call,f.c(1)),end],'error',[r])
+ d,p,n,tool=f.block('tools',['readbuf']*3+['u64']);f.br(f.cmp('lt',tool,count(f,d,3)),'tool',[d,p,n,tool],'done',[])
+ d,p,n,tool=f.block('tool',['readbuf']*3+['u64']);at=pos(f,d,3,tool)
+ good=allof(f,f.cmp('ne',fld(f,d,at,4),f.c(0)),eq(f,value(f,n,fld(f,d,at,16),0),f.c(7)))
+ f.br(good,'tool_unique',[d,p,n,tool],'error',[f.c(ERRORS['tool_fields'])])
+ d,p,n,tool=f.block('tool_unique',['readbuf']*3+['u64']);r=f.call('_ctx_tool_unique',[d,p,tool])
+ f.br(eq(f,r,f.c(0)),'tools',[d,p,n,f.add(tool,f.c(1))],'error',[r])
+ f.block('done');f.ret(f.c(0));error,=f.block('error',['u64']);f.ret(error);out.append(f.end())
+ f=F('pc_context_validate',['readbuf']*4,'u32');d,p,n,s=f.p;r=f.call('_ctx_header',[d,p])
+ f.br(eq(f,r,f.c(0)),'forest',f.p,'error',[r])
+ d,p,n,s=f.block('forest',['readbuf']*4);r=f.call('pc_value_forest_validate',[n,s],'u32')
+ f.br(eq(f,r,f.c(0,'u32')),'messages',[d,p,n],'error',[f.c(BAD_FOREST)])
+ for name,callee,argc in [('messages','_ctx_messages_admit',2),('parts','_ctx_parts_admit',2),('calls','_ctx_calls_admit',3),('tools','_ctx_tools_admit',3)]:
+  a=f.block(name,['readbuf']*3);r=f.call(callee,a[:argc]);nxt=dict(messages='parts',parts='calls',calls='tools',tools='policy')[name]
+  f.br(eq(f,r,f.c(0)),nxt,a,'error',[r])
+ a=f.block('policy',['readbuf']*3);f.ret(f.cast(f.call('_ctx_policy',a),'u32'))
+ r,=f.block('error',['u64']);f.ret(f.cast(r,'u32'));out.append(f.end())
+ return '\n'.join(out)
+def main():
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--check',action='store_true');a=p.parse_args()
+ abi={'schema':'pipecat.hia.abi.v1','dependencies':['protocol/value_forest'],'borrowed_exports':[{'name':'pc_context_validate','max_extent':MAX}]}
+ for path,text in [(HERE/'context.hia',render()),(HERE/'context.abi.json',json.dumps(abi,indent=2)+'\n')]:
+  if a.check:
+   if not path.is_file() or path.read_text()!=text:raise SystemExit('generated source differs: '+str(path))
+  else:path.write_text(text)
+if __name__=='__main__':main()

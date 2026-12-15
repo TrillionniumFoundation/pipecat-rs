@@ -96,7 +96,7 @@ preserves the complete output buffer. No temporary allocation is needed.
 | 32 | 8 | Resolved temperature bits, zero if absent |
 | 40 | 8 | Resolved top-p bits, zero if absent |
 | 48 | 4 | Nonempty stop-sequences array index, or 0xffffffff |
-| 52 | 4 | Additional-model-fields object index, or 0xffffffff for {} |
+| 52 | 4 | Additional-model-fields object index, or 0xffffffff for the implicit default {} |
 | 56 | 4 | Latency: 0 absent, 1 standard, 2 optimized |
 | 60 | 4 | Effort: 0 absent, 1 low, 2 medium, 3 high, 4 xhigh, 5 max |
 
@@ -168,8 +168,12 @@ unaligned rows, alias guards and error atomicity. Optional
 directory for live replay. Request extraction, body conversion and provider
 sessions require their own integration evidence.
 
-Eight native tests passed. All 3,294 freshly executed original-crate observations
+Nine tests passed, including eight native execution tests and a retained-output
+binding test. All 3,294 freshly executed original-crate observations
 match: 996 successful resolutions and 2,298 original errors, with no adapter
 errors. The independent floating controls execute 13,312 exponent/sign/mantissa
 and seeded cases. These finite observations qualify this boundary; they do not
 establish whole-crate replacement or an end-to-end provider session.
+The fixture retains the exact original output transcript, verifies its execution
+digest, and checks that the parsed result list agrees with those bytes. Mutation
+controls reject a changed transcript, result entry or expected output digest.

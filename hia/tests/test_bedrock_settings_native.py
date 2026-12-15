@@ -1,5 +1,6 @@
 """Original-crate Bedrock settings parity and atomic borrowed ABI controls."""
 from __future__ import annotations
+import copy
 import ctypes as C
 import gzip
 import hashlib
@@ -28,8 +29,8 @@ def corpus_bytes(rows):
     return b''.join((json.dumps(c, ensure_ascii=False, separators=(',', ':'), sort_keys=True) + '\n').encode() for c in rows)
 
 
-def fixture(rows):
-    f = json.loads(gzip.decompress((HERE / 'data/bedrock_settings_original.json.gz').read_bytes()))
+def fixture(rows, document=None):
+    f = document if document is not None else json.loads(gzip.decompress((HERE / 'data/bedrock_settings_original.json.gz').read_bytes()))
     r = f['receipt']; data = corpus_bytes(rows)
     if (f['schema'] != 'pipecat.hia.bedrock-settings-fixture.v1'
             or r['schema'] != 'pipecat.hia.bedrock-settings-oracle-build.v1'
@@ -40,7 +41,9 @@ def fixture(rows):
             or f['cases_source_sha256'] != original.digest(HERE / 'bedrock_settings_cases.py')
             or r['execution']['input_sha256'] != hashlib.sha256(data).hexdigest()
             or r['execution']['cases'] != len(rows) or r['execution']['adapter_errors'] != 0
-            or len(f['results']) != len(rows)):
+            or len(f['results']) != len(rows)
+            or hashlib.sha256(f['output_jsonl'].encode()).hexdigest() != r['execution']['output_sha256']
+            or [json.loads(line) for line in f['output_jsonl'].splitlines()] != f['results']):
         raise AssertionError('original Bedrock settings identity changed')
     pins = {(v['name'], v['version']): v for v in tomllib.loads((HIA_ROOT.parent / 'rust/Cargo.lock').read_text())['package']}
     for v in r['dependencies']:
@@ -193,6 +196,15 @@ class BedrockSettingsTests(unittest.TestCase):
                        check=True, capture_output=True, text=True)
         source = (HIA_ROOT / 'services/bedrock_settings.hia').read_text()
         self.assertNotIn('buffer.try_new', source); self.assertNotIn('effects(alloc', source)
+
+    def test_09_retained_oracle_output_is_bound_to_execution(self):
+        rows = cases(); document = fixture(rows)
+        altered = copy.deepcopy(document); altered['results'][0]['model'] = 'changed'
+        with self.assertRaisesRegex(AssertionError, 'identity changed'): fixture(rows, altered)
+        altered = copy.deepcopy(document); altered['output_jsonl'] = altered['output_jsonl'].replace('nova-lite', 'nova-FAKE', 1)
+        with self.assertRaisesRegex(AssertionError, 'identity changed'): fixture(rows, altered)
+        altered = copy.deepcopy(document); altered['receipt']['execution']['output_sha256'] = '0' * 64
+        with self.assertRaisesRegex(AssertionError, 'identity changed'): fixture(rows, altered)
 
 
 if __name__ == '__main__': unittest.main()
