@@ -92,6 +92,16 @@ The archive is 742,872 bytes, with SHA-256
 the uncompressed envelope is 7,310,445 bytes.
 
 The new [focused GitHub run 49487505776](https://github.com/TrillionniumFoundation/pipecat-rs/actions/runs/49487505776)
-was queued when this evidence was recorded. Actual runner qualification remains
-open. The local result neither proves the earlier timeout's exact cause nor
-replaces a complete integration result for subsequent source changes.
+has now completed successfully. The classifier took **4.334520276 seconds**
+under the unchanged 120-second supervisor deadline. Its 182,938 semantic cases
+produce 365,876 exact native comparisons; all 192 invalid-span child calls
+terminate with the expected SIGABRT while the parent dump policy is unchanged.
+Root verified all 768 source hashes against the tested commit and confirmed
+that the CI shared library is byte-identical to the locally qualified one.
+The process owner reaped its leader and all children without a timeout.
+
+The successful runner artifact and complete source-bound reports are retained
+in [prepare_classifier_ci_d9f6aea.json.gz](evidence/prepare_classifier_ci_d9f6aea.json.gz).
+This closes the focused runner qualification for the repair. The earlier
+98-module integration remains a recorded failure, its exact timeout cause is
+not established, and later changes still require their own integration.
