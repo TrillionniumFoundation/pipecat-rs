@@ -154,9 +154,25 @@ TextSegmentMap construction, explicit segment validation, matching, cursors,
 snapshots and reset in native HIA. It copies and owns source text in the caller's
 persistent state buffer. The retained qualification contains 778 original cases,
 8,254 events and 9,002 complete snapshots, including all 41 upstream traces;
-10 tests also passed 18,034 fresh original Rust calls. WordCompletionTracker and
-higher-level context/aggregation remain separate work, and provider reports do
-not establish audio-device playout.
+10 tests also passed 18,034 fresh original Rust calls. The native tracker below
+now builds on this map. Higher-level context/aggregation and sequencers remain
+separate work, and provider reports do not establish audio-device playout.
+
+## Owned word completion and compact state storage
+
+[`word_completion`](../docs/word_completion.md) implements the bounded original
+WordCompletionTracker lifecycle over owned segment-map state, including advanced
+maps, source spans, evidence, generation rules, completion and reset. Its native
+observations agree with two independent complete-crate original Rust builds.
+
+The [compact tracker bank](../docs/word_completion_bank.md) now persists several
+of those exact states in one bounded caller-owned buffer. It restores original
+offsets and all owned bytes before validation or continued event processing.
+Seven tests passed with all 808 original traces, 8,229 exact state roundtrips,
+the original 256-slot capacity and an exact 1 MiB bank. Sorting, replacement,
+removal, erasure and allocation failures are transactional. The bank's byte
+profile is separate from the original slot limit. It issues no context, segment
+or frame identifiers, and does not implement the complete TTS aggregate owner.
 
 ## Word timestamp punctuation merging
 

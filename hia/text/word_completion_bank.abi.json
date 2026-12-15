@@ -1,0 +1,36 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "text/word_completion"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_word_completion_bank_init",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_word_completion_bank_validate",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_word_completion_bank_used",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_word_completion_bank_put",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_word_completion_bank_unpack",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_word_completion_bank_remove",
+      "max_extent": 1048576
+    },
+    {
+      "name": "pc_word_completion_bank_clear",
+      "max_extent": 1048576
+    }
+  ]
+}

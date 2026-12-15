@@ -177,6 +177,10 @@ Tests compile sources and execute the emitted libraries.
   explicit limits. [Word completion tracking](docs/word_completion.md) adds the
   complete bounded generation, reporting, source-span and reset lifecycle, with
   independent original Rust builds agreeing on all 808 traces and 9,014 snapshots.
+  The [compact tracker bank](docs/word_completion_bank.md) preserves multiple
+  exact tracker/map states across event calls, including the original 256-slot
+  capacity, a separate 1 MiB byte profile, atomic replacement and full retirement
+  erasure. It retains original serials and generates no frame identities.
   [Word timestamp punctuation merging](docs/word_timestamps.md) now preserves
   complete original grouping, Rust trimming and raw timestamp bits, with
   4,625 exact native comparisons and three explicit profile exclusions from
