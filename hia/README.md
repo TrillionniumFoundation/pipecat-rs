@@ -87,6 +87,11 @@ Tests compile sources and execute the emitted libraries.
   Value conversion and semantic checks in one entrypoint. Its 5,998 retained
   inputs agree with the two real Rust libraries executed in sequence; duplicate
   fields follow Value's decoded-key replacement before Context conversion.
+  [CompletionRequest schema extraction](docs/completion_request_value.md) validates
+  all nested settings and turn configuration, then publishes the existing
+  Bedrock settings input and the Context subtree with exact extraction sizes.
+  Provider policy remains a subsequent step, preserving schema successes that
+  the selected provider may later reject.
 - [AWS EventStream](docs/aws_eventstream.md): CRC32, all ten typed headers,
   sorted borrowed descriptors, string-header encoding and AudioEvent construction.
   [AWS auth primitives](docs/aws_auth.md) add credential/name/timestamp validation,

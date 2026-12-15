@@ -1,0 +1,13 @@
+{
+  "schema": "pipecat.hia.abi.v1",
+  "dependencies": [
+    "services/context_value",
+    "numeric/float64_ops"
+  ],
+  "borrowed_exports": [
+    {
+      "name": "pc_completion_request_value_extract",
+      "max_extent": 1048576
+    }
+  ]
+}
