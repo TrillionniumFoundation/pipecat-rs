@@ -1,0 +1,15 @@
+{
+  "borrowed_exports": [
+    {
+      "max_extent": 1048576,
+      "name": "pc_bedrock_prepare_json_size"
+    },
+    {
+      "max_extent": 1048576,
+      "name": "pc_bedrock_prepare_json_write"
+    }
+  ],
+  "core_composition": "bedrock_prepare_json_v1",
+  "dependencies": [],
+  "schema": "pipecat.hia.abi.v1"
+}

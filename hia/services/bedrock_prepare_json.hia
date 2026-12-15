@@ -1,0 +1,126 @@
+hia-asm.v1 hepta.hia.program.v8 pipecat_bedrock_prepare_json
+
+fn _bpj_run(v0:readbuf,v1:u32,v2:mutbuf,v3:mutbuf,v4:mutbuf,v5:u32) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(v0:readbuf,v1:u32,v2:mutbuf,v3:mutbuf,v4:mutbuf,v5:u32)
+  v6:u32 = const() {"value":1}
+  v7:bool = compare.le(v1,v6)
+  v8:u32 = const() {"value":2147489025}
+  branch v7 initial(v0,v1,v2,v3,v4,v5) return(v8)
+block initial(v9:readbuf,v10:u32,v11:mutbuf,v12:mutbuf,v13:mutbuf,v14:u32)
+  v15:usize = const() {"value":16}
+  v16:buffer,v17:bool = buffer.try_new(v15)
+  v18:u32 = const() {"value":2147489027}
+  branch v17 measure(v9,v10,v11,v12,v13,v14,v16) cleanup1(v16,v18)
+block measure(v19:readbuf,v20:u32,v21:mutbuf,v22:mutbuf,v23:mutbuf,v24:u32,v25:buffer)
+  v26:mutbuf = borrow.mut(v25)
+  v27:u32 = call(v19,v26) {"function":"pc_json_forest_size"}
+  _ = loan.end(v26)
+  v28:u32 = const() {"value":0}
+  v29:bool = compare.eq(v27,v28)
+  branch v29 allocate(v19,v20,v21,v22,v23,v24,v25) cleanup1(v25,v27)
+block allocate(v30:readbuf,v31:u32,v32:mutbuf,v33:mutbuf,v34:mutbuf,v35:u32,v36:buffer)
+  v37:readbuf = borrow.read(v36)
+  v38:usize = const() {"value":4}
+  v39:u64 = call(v37,v38,v38) {"function":"_vf_load"}
+  v40:usize = int.cast(v39) {"mode":"wrap"}
+  v41:usize = const() {"value":8}
+  v42:u64 = call(v37,v41,v38) {"function":"_vf_load"}
+  v43:usize = int.cast(v42) {"mode":"wrap"}
+  _ = loan.end(v37)
+  v44:buffer,v45:bool = buffer.try_new(v40)
+  v46:buffer,v47:bool = buffer.try_new(v43)
+  v48:bool = bool.and(v45,v47)
+  v49:u32 = const() {"value":2147489027}
+  branch v48 parse(v30,v31,v32,v33,v34,v35,v36,v44,v46) cleanup3(v36,v44,v46,v49)
+block parse(v50:readbuf,v51:u32,v52:mutbuf,v53:mutbuf,v54:mutbuf,v55:u32,v56:buffer,v57:buffer,v58:buffer)
+  v59:mutbuf = borrow.mut(v56)
+  v60:mutbuf = borrow.mut(v57)
+  v61:mutbuf = borrow.mut(v58)
+  v62:u32 = call(v50,v60,v61,v59) {"function":"pc_json_forest_parse"}
+  _ = loan.end(v59)
+  _ = loan.end(v60)
+  _ = loan.end(v61)
+  v63:u32 = const() {"value":0}
+  v64:bool = compare.eq(v62,v63)
+  branch v64 prepare(v51,v52,v53,v54,v55,v56,v57,v58) cleanup3(v56,v57,v58,v62)
+block prepare(v65:u32,v66:mutbuf,v67:mutbuf,v68:mutbuf,v69:u32,v70:buffer,v71:buffer,v72:buffer)
+  v73:readbuf = borrow.read(v71)
+  v74:readbuf = borrow.read(v72)
+  v75:u32 = const() {"value":0}
+  v76:u32 = call(v73,v74,v75,v65,v66,v67,v68,v69) {"function":"_bp_run"}
+  _ = loan.end(v73)
+  _ = loan.end(v74)
+  jump cleanup3(v70,v71,v72,v76)
+block cleanup3(v77:buffer,v78:buffer,v79:buffer,v80:u32)
+  v81:mutbuf = borrow.mut(v79)
+  v82:u8 = const() {"value":0}
+  _ = buffer.fill(v81,v82)
+  _ = loan.end(v81)
+  _ = owner.drop(v79)
+  v83:mutbuf = borrow.mut(v78)
+  _ = buffer.fill(v83,v82)
+  _ = loan.end(v83)
+  _ = owner.drop(v78)
+  v84:mutbuf = borrow.mut(v77)
+  _ = buffer.fill(v84,v82)
+  _ = loan.end(v84)
+  _ = owner.drop(v77)
+  jump return(v80)
+block cleanup1(v85:buffer,v86:u32)
+  v87:mutbuf = borrow.mut(v85)
+  v88:u8 = const() {"value":0}
+  _ = buffer.fill(v87,v88)
+  _ = loan.end(v87)
+  _ = owner.drop(v85)
+  jump return(v86)
+block return(v89:u32)
+  v90:u32 = const() {"value":2147486466}
+  v91:bool = compare.eq(v89,v90)
+  v92:u32 = const() {"value":2147488771}
+  v93:bool = compare.eq(v89,v92)
+  v94:bool = bool.or(v91,v93)
+  v95:u32 = const() {"value":2147486467}
+  v96:bool = compare.eq(v89,v95)
+  v97:u32 = const() {"value":2147488772}
+  v98:bool = compare.eq(v89,v97)
+  v99:bool = bool.or(v96,v98)
+  v100:u32 = const() {"value":2147489027}
+  v101:u32 = select(v94,v100,v89)
+  v102:u32 = const() {"value":2147489028}
+  v103:u32 = select(v99,v102,v101)
+  v104:u32 = const() {"value":2147486465}
+  v105:bool = compare.eq(v89,v104)
+  v106:u32 = const() {"value":2147489029}
+  v107:u32 = select(v105,v106,v103)
+  ret(v107)
+end
+
+fn pc_bedrock_prepare_json_write(v0:readbuf,v1:u32,v2:mutbuf,v3:mutbuf,v4:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(v0:readbuf,v1:u32,v2:mutbuf,v3:mutbuf,v4:mutbuf)
+  v5:u32 = const() {"value":1}
+  v6:u32 = call(v0,v1,v2,v3,v4,v5) {"function":"_bpj_run"}
+  ret(v6)
+end
+
+fn pc_bedrock_prepare_json_size(v0:readbuf,v1:u32,v2:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(v0:readbuf,v1:u32,v2:mutbuf)
+  v3:usize = const() {"value":0}
+  v4:buffer,v5:bool = buffer.try_new(v3)
+  v6:buffer,v7:bool = buffer.try_new(v3)
+  v8:mutbuf = borrow.mut(v4)
+  v9:mutbuf = borrow.mut(v6)
+  v10:u32 = const() {"value":0}
+  v11:u32 = call(v0,v1,v8,v9,v2,v10) {"function":"_bpj_run"}
+  _ = loan.end(v8)
+  _ = loan.end(v9)
+  v12:mutbuf = borrow.mut(v4)
+  v13:u8 = const() {"value":0}
+  _ = buffer.fill(v12,v13)
+  _ = loan.end(v12)
+  _ = owner.drop(v4)
+  v14:mutbuf = borrow.mut(v6)
+  _ = buffer.fill(v14,v13)
+  _ = loan.end(v14)
+  _ = owner.drop(v6)
+  ret(v11)
+end

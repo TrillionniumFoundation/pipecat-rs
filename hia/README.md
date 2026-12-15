@@ -129,6 +129,11 @@ Tests compile sources and execute the emitted libraries.
   allocation failures and atomic output controls are executed. The explicit
   hosted composition profile uses the original bounded parser and public
   whole-Core patch gates, then emits direct native code.
+  [Raw JSON Bedrock preparation](docs/bedrock_prepare_json.md) now owns parsing
+  and materialization before that same transaction. Its 3,018 raw original
+  comparisons, 1,751 parser cases, 4,243 schema variants and 7,984 allocation
+  failures pass in fresh and retained modes. All 217 inherited Core definitions
+  are preserved, and source binding includes the complete original recipe.
 - [`core/`](core/README.md): all 179 frame classifications, synchronous queue,
   interruption epochs, health state and ordered turn-stop policy components,
   plus [composition membership](docs/pipeline_lifecycle.md) and the

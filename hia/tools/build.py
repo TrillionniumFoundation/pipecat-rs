@@ -38,6 +38,10 @@ CLOSED_CORE_IMPORT_ORDER = (
     "generate_bedrock_admission", "generate_context_value", "generate_completion_request_value",
     "bedrock_prepare_constants", "generate_bedrock_prepare",
 )
+JSON_CORE_PROFILE = "bedrock_prepare_json_v1"
+JSON_CORE_ENTRY = "services/bedrock_prepare_json"
+JSON_CORE_PLAN = JSON_CORE_ENTRY + ".inputs.json"
+JSON_CORE_AUTHOR = "services/generate_bedrock_prepare_json.py"
 
 
 def sha256(raw):
@@ -312,26 +316,84 @@ def module_inputs(source, source_root):
     source = Path(source).absolute()
     contract, _ = abi_contract(source)
     if "core_composition" in contract:
+        if contract["core_composition"] == JSON_CORE_PROFILE:
+            return _json_composition_inputs(source, root, contract)
         return _composition_inputs(source, root, contract)
-    if source.with_suffix("") == root / CLOSED_CORE_ENTRY:
+    if source.with_suffix("") in (root / CLOSED_CORE_ENTRY, root / JSON_CORE_ENTRY):
         raise ValueError("the checked Core entry requires its explicit composition profile")
     return _assembly_inputs(source, root)
 
 
-def _load_composition_author(source_root, inputs):
-    """Execute only the eight bound author files, in their dependency order.
+def _json_composition_inputs(source, root, contract):
+    """Bind the raw JSON driver and the complete source-bound base recipe.
+
+    The base is checked from its actual sources here. A recorded base hash or a
+    prebuilt Core file cannot replace those inputs, even in compiler-free loads.
+    """
+    if (contract.get("core_composition") != JSON_CORE_PROFILE
+            or source != root / (JSON_CORE_ENTRY + ".hia")
+            or contract.get("dependencies", []) != []):
+        raise ValueError("unknown or misplaced raw JSON Core composition profile")
+    base_source = root / (CLOSED_CORE_ENTRY + ".hia")
+    base_contract, _ = abi_contract(base_source)
+    base_material, base_inputs = _composition_inputs(base_source, root, base_contract)
+    raw = _composition_file(root, JSON_CORE_PLAN)
+    if len(raw) > 1048576:
+        raise ValueError("composition plan exceeds 1 MiB")
+    plan = load_json(raw)
+    if (not isinstance(plan, dict) or json_bytes(plan) != raw
+            or plan.get("schema") != "pipecat.hia.checked-core-composition.v1"
+            or plan.get("profile") != JSON_CORE_PROFILE
+            or plan.get("base_unit") != CLOSED_CORE_ENTRY
+            or plan.get("exports") != ["pc_bedrock_prepare_json_size", "pc_bedrock_prepare_json_write"]):
+        raise ValueError("invalid canonical raw JSON Core composition plan")
+    base = load_json(base_material)
+    expected_base = dict(profile=CLOSED_CORE_PROFILE, module=CLOSED_CORE_ENTRY,
+                         plan=CLOSED_CORE_PLAN, material_sha256=sha256(base_material), inputs=base_inputs)
+    if (plan.get("base_composition") != expected_base
+            or plan.get("source_units") != base["source_units"]):
+        raise ValueError("raw JSON composition base identity changed")
+    entry_raw = _composition_file(root, JSON_CORE_ENTRY + ".hia")
+    entry_abi = _composition_file(root, JSON_CORE_ENTRY + ".abi.json")
+    alternative = root / (JSON_CORE_ENTRY + ".hepta")
+    if alternative.exists() or alternative.is_symlink():
+        raise ValueError("composition module has an ambiguous source suffix: " + JSON_CORE_ENTRY)
+    for directory in ("services", "protocol"):
+        other = root / directory / Path(JSON_CORE_AUTHOR).name
+        if other != root / JSON_CORE_AUTHOR and (other.exists() or other.is_symlink()):
+            raise ValueError("ambiguous composition author module: " + JSON_CORE_AUTHOR)
+    entry = dict(module=JSON_CORE_ENTRY, source_sha256=sha256(entry_raw), abi_sha256=sha256(entry_abi))
+    author = dict(path=JSON_CORE_AUTHOR, sha256=sha256(_composition_file(root, JSON_CORE_AUTHOR)))
+    if (plan.get("source_inputs") != base["source_inputs"] + [entry]
+            or plan.get("generator_inputs") != base["generator_inputs"] + [author]
+            or plan.get("source_sha256") != sha256(entry_raw)):
+        raise ValueError("raw JSON composition manifest does not match current source and author bytes")
+    records = base_inputs + [entry, dict(**author, kind="composition-author"),
+                             dict(path=JSON_CORE_PLAN, sha256=sha256(raw), kind="composition-plan")]
+    return raw, records
+
+
+def _load_composition_author(source_root, inputs, profile=CLOSED_CORE_PROFILE):
+    """Execute only the profile's bound author files, in dependency order.
 
     Ordinary import search cannot select another helper with the same name.
     Compiling the verified bytes also avoids trusting unrelated cached bytecode.
     This function is used by the isolated build worker, never the native loader.
     """
-    paths = {Path(relative).stem: relative for relative in CLOSED_CORE_AUTHORS}
+    if profile == CLOSED_CORE_PROFILE:
+        authors, order = CLOSED_CORE_AUTHORS, CLOSED_CORE_IMPORT_ORDER
+    elif profile == JSON_CORE_PROFILE:
+        authors = CLOSED_CORE_AUTHORS + (JSON_CORE_AUTHOR,)
+        order = CLOSED_CORE_IMPORT_ORDER + ("generate_bedrock_prepare_json",)
+    else:
+        raise ValueError("unknown checked Core author profile")
+    paths = {Path(relative).stem: relative for relative in authors}
     expected = {row["path"]: row["sha256"] for row in inputs
                 if row.get("kind") == "composition-author"}
-    if set(paths) != set(CLOSED_CORE_IMPORT_ORDER) or set(expected) != set(CLOSED_CORE_AUTHORS):
+    if set(paths) != set(order) or set(expected) != set(authors):
         raise ValueError("incomplete fixed composition author inventory")
     loaded = {}
-    for name in CLOSED_CORE_IMPORT_ORDER:
+    for name in order:
         if name in sys.modules:
             raise ValueError("composition author was imported before its source binding: " + name)
         relative = paths[name]
@@ -349,7 +411,7 @@ def _load_composition_author(source_root, inputs):
                     or owner.__spec__.origin != str(source_root / paths[previous])
                     or owner.__file__ != str(source_root / paths[previous])):
                 raise ValueError("composition author module identity changed: " + previous)
-    return loaded["generate_bedrock_prepare"]
+    return loaded[order[-1]]
 
 
 def build_one(request):
@@ -374,9 +436,10 @@ def build_one(request):
     composition = None
     if "core_composition" in contract:
         source_root = Path(request["source_root"])
-        composer = _load_composition_author(source_root, inputs)
+        composer = _load_composition_author(source_root, inputs, contract["core_composition"])
         program, composition = composer.compose_core(source_root=source_root)
-        if (composition.get("material_sha256") != sha256(assembled)
+        if (composition.get("profile") != contract["core_composition"]
+                or composition.get("material_sha256") != sha256(assembled)
                 or composition.get("source_inputs") != inputs
                 or composition.get("final_core_sha256") != program.sha256
                 or composition.get("every_patch_whole_core_verified") is not True
@@ -433,7 +496,7 @@ def build_one(request):
                   artifacts=artifacts, commands=commands, hosted_build_driver=True,
                   self_hosted=False, module_executed=False, production_routes_replaced=False)
     if composition is not None:
-        report.update(build_profile=CLOSED_CORE_PROFILE,
+        report.update(build_profile=contract["core_composition"],
                       input_encoding="pipecat.hia.checked-core-composition.v1",
                       input_artifact=stem.with_suffix(".composition.inputs.json").name,
                       composition=composition)
