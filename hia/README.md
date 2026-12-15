@@ -254,6 +254,11 @@ reap owned children; unexpected background children prevent a successful gate.
 A complete run must still demonstrate that the suite fits its deadline.
 The frozen [94-module, 938-test integration run](docs/native_validation_9aa08c9.md)
 passed in 607.134 seconds with unchanged sources and complete process cleanup.
+The subsequent [96-module, 957-test GitHub qualification](docs/native_validation_8e40b537.md)
+passed in 499.385 seconds at the original deadlines, with all 87 test modules
+complete and zero remaining child processes. Its retained archive also includes
+the separate four-executable static audio qualification and the earlier DTMF
+timeout evidence. Later source additions require their own integration result.
 
 [`migration.json`](migration.json) inventories all 52 baseline crates and records
 remaining whole-application gates. It deliberately separates completed native
